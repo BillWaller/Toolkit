@@ -1,18 +1,16 @@
 var a02579 =
 [
-    [ "destroy_form", "d4/d70/a02579.html#ga8e0f566e6ae953068fec9e896ecb0123", null ],
-    [ "destroy_init", "d4/d70/a02579.html#gaac196563b2f701fba2d1580ac8813de7", null ],
-    [ "destroy_menu", "d4/d70/a02579.html#ga8708b20d5d31a2bd82d91d281236ce64", null ],
-    [ "destroy_pick", "d4/d70/a02579.html#gaea01afdf2f6aa68b25d51a4b714ffec2", null ],
-    [ "destroy_view", "d4/d70/a02579.html#ga519762bc6148577dc96caf851c3ebfe9", null ],
-    [ "init_form_files", "d4/d70/a02579.html#ga4da25f98e58860d93b737cdc1997e9e9", null ],
-    [ "init_menu_files", "d4/d70/a02579.html#ga6a3ca11276b38608f15cef7c3962143e", null ],
-    [ "init_pick_files", "d4/d70/a02579.html#gab40bb77758b149f33cbde8063f341b00", null ],
-    [ "init_view_files", "d4/d70/a02579.html#gac5213483d722f8f1bd5c28fbbb55369e", null ],
-    [ "new_form", "d4/d70/a02579.html#gabea148e77436a6475ea63438e5c921b8", null ],
-    [ "new_init", "d4/d70/a02579.html#ga75cffbfad8930c347fa9ae68b69f3bdf", null ],
-    [ "new_menu", "d4/d70/a02579.html#ga53c1b7dfa61a627b874094a12da2d40e", null ],
-    [ "new_pick", "d4/d70/a02579.html#ga2fe0f8ed8c8996826b6167aa109cd08a", null ],
-    [ "new_view", "d4/d70/a02579.html#gaa46e79b1ded1c4de3bfabc5508c914c3", null ],
-    [ "verify_spec_arg", "d4/d70/a02579.html#ga19e3bccd331a201ea6df17139be9b34c", null ]
+    [ "display_field", "d4/d70/a02579.html#a8691b04c4e4f8baf832b05cf6b89df16", null ],
+    [ "field_editor", "d4/d9e/a02587.html#ga14cc8bd865f05bcd5b9e59edb5ddf18e", null ],
+    [ "form_display_accept_field", "d4/d70/a02579.html#ae2b27166cf72b7a8d45dffef9cba8a55", null ],
+    [ "form_display_field", "d4/d9e/a02587.html#gabd1710f59277202b0a58f840d4da322e", null ],
+    [ "form_display_field_n", "d4/d9e/a02587.html#ga807531da295fd09484bc01e5aa81d97e", null ],
+    [ "form_fmt_field", "d4/d9e/a02587.html#ga07a8d9311c88786e7310fef638d34a41", null ],
+    [ "form_validate_field", "d4/d9e/a02587.html#gad2a5cf5a784d70bcd15fcd82ecc13185", null ],
+    [ "is_valid_date", "d4/d9e/a02587.html#ga0a88f74830d629ed3304a68dc94349da", null ],
+    [ "is_valid_time", "d4/d9e/a02587.html#ga39f3d8e17547c1a92649f7909dcb3551", null ],
+    [ "left_justify", "d4/d9e/a02587.html#ga425021d4c87474159a36d395e4dcdf65", null ],
+    [ "numeric", "d4/d9e/a02587.html#ga18db59e4c79e823f79310378183ac25c", null ],
+    [ "right_justify", "d4/d9e/a02587.html#ga3e691d040bc1f3d91824295cc562820c", null ],
+    [ "ff_tbl", "d4/d70/a02579.html#ac367b59c32b05bc7a1a832832ddc1248", null ]
 ];

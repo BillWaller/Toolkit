@@ -1,5 +1,7 @@
 var a02516 =
 [
-    [ "cf_accept", "d2/dab/a02516.html#a7acfe2a8d3cbd094c961fcf629090216", null ],
-    [ "f_erase_remainder", "d2/dab/a02516.html#abe85022880b5f1c87c325d742e646d2c", null ]
+    [ "_GNU_SOURCE", "d2/dab/a02516.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "cmenu_abend", "d2/dab/a02516.html#abc56200e6d1c24f57cce2b9a57c9a089", null ],
+    [ "cmenu_shutdown", "d2/dab/a02516.html#a9cec77430b2bd33719d503aa5f51cbf5", null ],
+    [ "main", "d2/dab/a02516.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
 ];

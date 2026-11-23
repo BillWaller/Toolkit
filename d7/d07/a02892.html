@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: rsh</title>
+<title>C-Menu: /usr/local/src/C-Menu/src/enterchr.c</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -109,102 +109,77 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d7/d07/a02892.
 </div>
 </div>
 
-<div><div class="header">
-  <div class="headertitle"><div class="title">rsh </div></div>
+<div class="header">
+  <div class="headertitle"><div class="title">/usr/local/src/C-Menu/src/enterchr.c</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h2 class="doxsection"><a class="anchor" id="ianchor-autotoc_md95ilinebr"></a>
-ianchor-autotoc_md95ilinebr</h2>
-<p>title: "rsh" section: 1 header: User Manuals footer: C-Menu Version 0.2.9 author: Bill Waller </p>
-<h2 class="doxsection"><a class="anchor" id="date-june-2026-4"></a>
-date: June 2026</h2>
-<h1 class="doxsection"><a class="anchor" id="name-2"></a>
-NAME</h1>
-<p>rsh - Root Shell Helper</p>
-<h1 class="doxsection"><a class="anchor" id="synopsis-4"></a>
-SYNOPSIS</h1>
-<p>rsh [-i] [-D] [COMMAND_ARGUMENTS...]</p>
-<h1 class="doxsection"><a class="anchor" id="description-4"></a>
-DESCRIPTION</h1>
-<p>rsh is a helper utility for C-Menu that allows users to execute commands with root privileges. It provides a secure and convenient way to run commands that require elevated permissions.</p>
-<h1 class="doxsection"><a class="anchor" id="note"></a>
-NOTE</h1>
-<p>Throughout this manual, you will see references to "user_name". This is a placeholder for the actual username of the user who has installed C-Menu. When you see "user_name", replace it with the actual user name to ensure that the instructions and commands work correctly on your system.</p>
-<h1 class="doxsection"><a class="anchor" id="root-authority"></a>
-ROOT AUTHORITY</h1>
-<p>C-Menu build installs rsh with root ownership and the setuid bit turned on. This means that when a user executes rsh, it runs with the privileges of the root user, allowing it to perform actions with elevated permissions. Although useful, this feature must be used with caution, as it can potentially be exploited if not properly secured.</p>
-<p>The first line of protection is inherent to the OS. If rsh is not owned by root with its setuid bit turned on, it is no more dangerous than any other binary.</p>
-<p>We will assume the person who installed C-Menu is a trusted user, who will understand the implications and take necessary precautions to secure the rsh binary and limit its usage to authorized users only. While there are compelling reasons for top-level administrators and developers to have and use rsh, there is no case for allowing unrestricted access.</p>
-<h1 class="doxsection"><a class="anchor" id="maintaining-security-with-rsh"></a>
-MAINTAINING SECURITY WITH RSH</h1>
-<p>To mitigate potential vulnerabilities associated with rsh, it is crucial to follow secure practices when using and managing the rsh binary. This includes restricting access to the binary, monitoring its usage, and configuring it to use additional security measures such as PAM (Pluggable Authentication Modules) or ACL (access control lists).</p>
-<h1 class="doxsection"><a class="anchor" id="best-practices-for-using-rsh"></a>
-BEST PRACTICES FOR USING RSH</h1>
-<p>Administrators and developers need root access frequently in the normal course of their work. The best practice is to operate with root privileges only as required to accomplish specific tasks. Still, bopping in and out of a root shell, entering a password every time, is like a series of speed bumps shifting your focus and disrupting your mental pace. It is tempting to just remain in a root shell and get your job done, but that is living dangerously.</p>
-<p>rsh makes the transition to and from privileged access so quick and easy that it becomes unimposing and habitual almost immediately. </p><pre class="fragment">1. You type xx and your prompt turns bright red. You have root privileges.
-2. You do your business as root, and type x. Your prompt returns to its normal color, and you resume with normal privileges.
-</pre><p>Requires:</p>
-<p>Environment variables, PS1 and XUSER set appropriately. For example:</p>
-<div class="fragment"><div class="line">export PS1=&quot;\&zwj;[\e[1;32m\&zwj;]\u@\h(\l)\W▶\&zwj;[\e[0m\&zwj;]&quot;</div>
-<div class="line">export XUSER=&quot;$(id -un)&quot;</div>
-<div class="line">[ &quot;$XUSER&quot; = &quot;root&quot; ] &amp;&amp; export PS1=&quot;\&zwj;[\e[1;31m\&zwj;]\u@\h(\l)\W▶\&zwj;[\e[0m\&zwj;]&quot;</div>
-</div><!-- fragment --><p>Environment functions xx and x defined as follows:</p>
-<div class="fragment"><div class="line">xx() { rsh -i &quot;$@&quot;; }</div>
-<div class="line">x() { exit; }</div>
-</div><!-- fragment --><p>It ain't rocket science. It's just CYA.</p>
-<h1 class="doxsection"><a class="anchor" id="restrict-access-to-rsh"></a>
-RESTRICT ACCESS TO RSH</h1>
-<p>Distribute fully enabled rsh binaries only to trusted users who need administrative access to accomplish their work. Set appropriate file permissions and use access control lists (ACLs) if necessary. For example, you can set the permissions to allow only specific users or groups to execute rsh: </p><pre class="fragment">chmod 4750 /home/user_name/menuapp/bin/rsh
-chown root:admin_group /home/user_name/menuapp/bin/rsh
-</pre><h1 class="doxsection"><a class="anchor" id="monitor-rsh-usage"></a>
-MONITOR RSH USAGE</h1>
-<p>Regularly monitor the usage of rsh to detect any unauthorized access or suspicious activity. This can be done by reviewing system logs and using intrusion detection systems (IDS) to identify potential threats. If you have systemd, use journalctl to audit rsh usage as follows: </p><pre class="fragment">journalctl -r /home/user_name/menuapp/bin/rsh
-</pre><p>Requires rsh to be built with -DRSH_LOG</p>
-<h1 class="doxsection"><a class="anchor" id="pam"></a>
-PAM</h1>
-<p>rsh can be configured to use Pluggable Authentication Modules (PAM) for additional security. This allows for more flexible authentication methods and can help prevent unauthorized access.</p>
-<p>Requires rsh to be built with -DRSH_PAM</p>
-<h1 class="doxsection"><a class="anchor" id="usage"></a>
-USAGE</h1>
-<pre class="fragment">rsh [-i] [-D2] [COMMAND_ARGUMENTS...]
-</pre><h1 class="doxsection"><a class="anchor" id="options-4"></a>
-OPTIONS</h1>
-<pre class="fragment">-i  interactive shell
-
-    rsh starts a login shell by default.
-
--D2  display result of authentication
-
-    By default, rsh does not display the result of the authentication process. This option enables the display of authentication results, which can be useful for debugging or verifying that the authentication process is working correctly.
-</pre><h1 class="doxsection"><a class="anchor" id="examples-7"></a>
-EXAMPLES</h1>
-<p>To start a login shell: </p><pre class="fragment">rsh
-</pre><p>To start an interactive root shell: </p><pre class="fragment">rsh -i
-</pre><p>To execute a command with root privileges: </p><pre class="fragment">rsh vi /etc/passwd
-</pre><h1 class="doxsection"><a class="anchor" id="reporting-bugs-2"></a>
-REPORTING BUGS</h1>
-<p>Report bugs to <a href="#" onclick="location.href='mai'+'lto:'+'bil'+'lx'+'wal'+'le'+'r@g'+'ma'+'il.'+'co'+'m'; return false;">billx<span class="obfuscator">.nosp@m.</span>wall<span class="obfuscator">.nosp@m.</span>er@gm<span class="obfuscator">.nosp@m.</span>ail.<span class="obfuscator">.nosp@m.</span>com</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="copyright-3"></a>
-COPYRIGHT</h1>
-<p>Copyright © 2026 Bill Waller.</p>
-<h1 class="doxsection"><a class="anchor" id="license-3"></a>
-LICENSE</h1>
-<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-<h1 class="doxsection"><a class="anchor" id="see-also-4"></a>
-SEE ALSO</h1>
-<p>C-Menu <a class="el" href="../../d1/d47/a02670.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../d3/dd0/a02662.html">Form</a>, <a class="el" href="../../d5/dc3/a02674.html" title="Pick data structure.">Pick</a>, <a class="el" href="../../df/dad/a02682.html">View</a>, RSH, C-Keys</p>
-<div class="fragment"></div><!-- fragment --> </div></div><!-- contents -->
-</div><!-- PageDoc -->
+<div class="fragment"><div class="line">key=$(enterchr <span class="stringliteral">&quot;Are you sure?: &quot;</span>)</div>
+<div class="line"><span class="keywordflow">if</span> [ <span class="stringliteral">&quot;$key&quot;</span> = <span class="stringliteral">&quot;Y&quot;</span> ]; then</div>
+<div class="line">    echo <span class="stringliteral">&quot;You entered Y&quot;</span></div>
+<div class="line"><span class="keywordflow">else</span></div>
+<div class="line">    echo <span class="stringliteral">&quot;You entered N&quot;</span></div>
+<div class="line">fi</div>
+</div><!-- fragment --><div class="fragment"><div class="line"></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d7d/a01880.html">cm.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;fcntl.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;sys/ioctl.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;termios.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#ifdef __USE_GNU_GETTEXT</span></div>
+<div class="line"><span class="preprocessor">#include &lt;libintl.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#define _(String) gettext(String)</span></div>
+<div class="line"><span class="preprocessor">#define gettext_noop(String) String</span></div>
+<div class="line"><span class="preprocessor">#define N_(String) gettext_noop(String)</span></div>
+<div class="line"><span class="preprocessor">#else</span></div>
+<div class="line"><span class="preprocessor">#define _(String) (String)</span></div>
+<div class="line"><span class="preprocessor">#define N_(String) String</span></div>
+<div class="line"><span class="preprocessor">#define textdomain(Domain)</span></div>
+<div class="line"><span class="preprocessor">#define bindtextdomain(Package, Directory)</span></div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"><span class="keywordtype">int</span> <a id="a0" name="a0"></a><a class="code hl_function" href="../../d1/db0/a01928.html#a840291bc02cba5474a4cb46a9b9566fe">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
+<div class="line">    <span class="keywordtype">char</span> c = <span class="charliteral">&#39;Y&#39;</span>;</div>
+<div class="line">    <span class="keywordtype">char</span> *msg;</div>
+<div class="line">    <span class="keyword">struct </span>termios raw_tioctl;</div>
+<div class="line">    <span class="keywordtype">char</span> emsg[128];</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (argc &lt; 2)</div>
+<div class="line">        strcpy(emsg, <a id="a1" name="a1"></a><a class="code hl_define" href="../../d1/d0c/a02570.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Press any key&quot;</span>));</div>
+<div class="line">    <span class="keywordflow">else</span></div>
+<div class="line">        strcpy(emsg, argv[1]);</div>
+<div class="line">    <a id="a2" name="a2"></a><a class="code hl_function" href="../../da/d37/a02598.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274">capture_shell_tioctl</a>();</div>
+<div class="line">    raw_tioctl = <a id="_a3" name="_a3"></a><a class="code hl_variable" href="../../d1/d03/a02582.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>;</div>
+<div class="line">    <a id="a4" name="a4"></a><a class="code hl_function" href="../../da/d37/a02598.html#ga9595fce25a583a656ca51a8b8f7494ae">mk_raw_tioctl</a>(&amp;raw_tioctl);</div>
+<div class="line">    tcflush(0, TCOFLUSH);</div>
+<div class="line">    <span class="keywordflow">while</span> (1) {</div>
+<div class="line">        msg = emsg;</div>
+<div class="line">        <span class="keywordflow">while</span> (*msg) {</div>
+<div class="line">            write(2, msg++, 1);</div>
+<div class="line">        }</div>
+<div class="line">        <span class="keywordflow">if</span> (read(0, &amp;c, 1) &gt; 0) {</div>
+<div class="line">            write(1, &amp;c, 1);</div>
+<div class="line">            <span class="keywordflow">break</span>;</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line">    <a id="a5" name="a5"></a><a class="code hl_function" href="../../da/d37/a02598.html#gac5e3adb304b78910fc77761ef6a743f0">restore_shell_tioctl</a>();</div>
+<div class="line">    <span class="keywordflow">if</span> (c == (<span class="keywordtype">char</span>)0x1b)</div>
+<div class="line">        <span class="keywordflow">return</span> (1);</div>
+<div class="line">    <span class="keywordflow">return</span> (0);</div>
+<div class="line">}</div>
+<div class="ttc" id="aa01880_html"><div class="ttname"><a href="../../d9/d7d/a01880.html">cm.h</a></div><div class="ttdoc">Headder for C-Menu API library, libcm.so.</div></div>
+<div class="ttc" id="aa01928_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="../../d1/db0/a01928.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/db0/a01928_source.html#l00155">ui_conformance_test.c:155</a></div></div>
+<div class="ttc" id="aa02570_html_a32a3cf3d9dd914f5aeeca5423c157934"><div class="ttname"><a href="../../d1/d0c/a02570.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a></div><div class="ttdeci">#define _(String)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d0c/a02570_source.html#l00023">amort.c:23</a></div></div>
+<div class="ttc" id="aa02582_html_a6683c571cfe7d874546506ebf41fc3d3"><div class="ttname"><a href="../../d1/d03/a02582.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a></div><div class="ttdeci">struct termios shell_tioctl</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d03/a02582_source.html#l00022">scriou.c:22</a></div></div>
+<div class="ttc" id="aa02598_html_ga0d6d5d9834cd5c2a9d14349bf7ab6274"><div class="ttname"><a href="../../da/d37/a02598.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274">capture_shell_tioctl</a></div><div class="ttdeci">bool capture_shell_tioctl()</div><div class="ttdoc">capture_shell_tioctl() - capture shell terminal settings</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d03/a02582_source.html#l00043">scriou.c:43</a></div></div>
+<div class="ttc" id="aa02598_html_ga9595fce25a583a656ca51a8b8f7494ae"><div class="ttname"><a href="../../da/d37/a02598.html#ga9595fce25a583a656ca51a8b8f7494ae">mk_raw_tioctl</a></div><div class="ttdeci">bool mk_raw_tioctl(struct termios *)</div><div class="ttdoc">mk_raw_tioctl() - set terminal to raw mode</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d03/a02582_source.html#l00132">scriou.c:132</a></div></div>
+<div class="ttc" id="aa02598_html_gac5e3adb304b78910fc77761ef6a743f0"><div class="ttname"><a href="../../da/d37/a02598.html#gac5e3adb304b78910fc77761ef6a743f0">restore_shell_tioctl</a></div><div class="ttdeci">bool restore_shell_tioctl()</div><div class="ttdoc">restore_shell_tioctl() - restore shell terminal settings</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d03/a02582_source.html#l00057">scriou.c:57</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

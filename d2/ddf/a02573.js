@@ -1,16 +1,8 @@
 var a02573 =
 [
-    [ "display_form", "d2/ddf/a02573.html#gaff3b11b68ec51ef3034ce5498913a211", null ],
-    [ "field_navigator", "d2/ddf/a02573.html#gae570c2569ffef8c9d38184b6d9446812", null ],
-    [ "form_desc_error", "d2/ddf/a02573.html#ga1532be56dda18daf874a3928c2f50a79", null ],
-    [ "form_display_fields", "d2/ddf/a02573.html#gadd0fa69826228ae8e3c50c9b5eed57f8", null ],
-    [ "form_engine", "d2/ddf/a02573.html#gada302551bf41bf8ed6132fd34328a47e", null ],
-    [ "form_exec_cmd", "d2/ddf/a02573.html#gab2e6e35d9dba586838b91f54a6dd41a2", null ],
-    [ "form_exec_receiver", "d2/ddf/a02573.html#ga0fb740802cbc6c8ba386f4751139f0a0", null ],
-    [ "form_parse_desc", "d2/ddf/a02573.html#ga23739f53779b30a5d3da63b0a97be85b", null ],
-    [ "form_post", "d2/ddf/a02573.html#gac63d5f05787a038d4ae5f4741eafbe50", null ],
-    [ "form_process", "d2/ddf/a02573.html#ga7b01ef5c3435083eeec419451b61aa85", null ],
-    [ "form_read_data", "d2/ddf/a02573.html#ga15e4844b5dff35fd08e47d8379328d55", null ],
-    [ "form_write", "d2/ddf/a02573.html#ga2839acac3143be9233fbf99458b77e64", null ],
-    [ "init_form", "d2/ddf/a02573.html#gae097ab59e3fbc4d861b04b076dfa8a3d", null ]
+    [ "_", "d2/ddf/a02573.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
+    [ "bindtextdomain", "d2/ddf/a02573.html#a19d270d34b833dec51cd00fd788010da", null ],
+    [ "N_", "d2/ddf/a02573.html#a75278405e7f034d2b1af80bfd94675fe", null ],
+    [ "textdomain", "d2/ddf/a02573.html#a3adff4c69f0a5613a459ff23d749166c", null ],
+    [ "main", "d2/ddf/a02573.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
 ];

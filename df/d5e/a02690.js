@@ -1,14 +1,17 @@
 var a02690 =
 [
-    [ "b_a", "df/d5e/a02690.html#af0d1b0eaa549b534bd641ccec9881f73", null ],
-    [ "b_b", "df/d5e/a02690.html#af265ae60d5a308b2bc9d362639d92aa8", null ],
-    [ "b_g", "df/d5e/a02690.html#ae025a44354fd7036bfd1b5b8a5a1d6fd", null ],
-    [ "b_r", "df/d5e/a02690.html#a695f2a4ac18785fdb148f005b4ee482e", null ],
-    [ "bargb", "df/d5e/a02690.html#a5f384887e1b046acb2edbcb905f2803c", null ],
-    [ "f_a", "df/d5e/a02690.html#a04f0d4a447fa10628f125917e6946d2b", null ],
-    [ "f_b", "df/d5e/a02690.html#a56093c1c658cae35e79c81dfae3c1d2b", null ],
-    [ "f_g", "df/d5e/a02690.html#a40f9c2463bef4327f7cbc6af46bdce14", null ],
-    [ "f_r", "df/d5e/a02690.html#ad29918f7f27ac76c59a9c9839c36f146", null ],
-    [ "fargb", "df/d5e/a02690.html#a5cb932397da368db30e3c9615370328c", null ],
-    [ "fb", "df/d5e/a02690.html#a7b669ad86f4f2731cef3529d1f6f2767", null ]
+    [ "active", "df/d5e/a02690.html#a000217b4bc98633c7b6f1ee66d8a363a", null ],
+    [ "alt", "df/d5e/a02690.html#ade92c3f0584d0fd7738b27d2a5cdbd44", null ],
+    [ "bstate", "df/d5e/a02690.html#a532d6e82825a07b60de3ebde403d3133", null ],
+    [ "ch", "df/d5e/a02690.html#a1bdc934f63956460595a1a366cf5fe1a", null ],
+    [ "chyron", "df/d5e/a02690.html#a790618f8d73ae09e4054895acea2012b", null ],
+    [ "ctrl", "df/d5e/a02690.html#a8c975ef5d23642307ec2f5897128029a", null ],
+    [ "in_win", "df/d5e/a02690.html#a7c3740af17212322015843a47ab3a64b", null ],
+    [ "key", "df/d5e/a02690.html#a9c0eb18f5d71125266c5662511f09bd8", null ],
+    [ "keybound", "df/d5e/a02690.html#a72d84bc244fee4d28cea262d54109f21", null ],
+    [ "mouse_action", "df/d5e/a02690.html#a231f86f2260e925351ef3e655d57bad3", null ],
+    [ "mouse_inside", "df/d5e/a02690.html#aff08a9b47830423c166d4bf0064b6c0e", null ],
+    [ "shift", "df/d5e/a02690.html#a2fabd5214af990a4cc94a6bd95a2daa9", null ],
+    [ "x", "df/d5e/a02690.html#ab94334ecc966cb3af9d51cd363b4acda", null ],
+    [ "y", "df/d5e/a02690.html#a672605a27ab0de7bb229dab49a9b892a", null ]
 ];

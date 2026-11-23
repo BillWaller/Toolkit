@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['text_0',['Text',['../d8/d4a/a02703.html',1,'']]],
-  ['time_1',['Time',['../df/d65/a02607.html',1,'']]]
+  ['sio_0',['SIO',['../d3/d57/a02834.html',1,'']]],
+  ['splitline_1',['SplitLine',['../dc/d90/a02854.html',1,'']]],
+  ['stdrgb_2',['STDRGB',['../df/d84/a02722.html',1,'']]],
+  ['string_3',['String',['../df/d0c/a02634.html',1,'']]]
 ];

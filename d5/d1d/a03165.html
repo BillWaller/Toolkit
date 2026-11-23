@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: DATE/TIME CONUNDRUM</title>
+<title>C-Menu: C-Menu - A User Interface Toolkit</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,185 +110,117 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d5/d1d/a03165.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">DATE/TIME CONUNDRUM </div></div>
+  <div class="headertitle"><div class="title">C-Menu - A User Interface Toolkit </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="datetime-conundrum"></a></p>
-<p>Bill Waller Copyright (c) 2026 <br  />
- 2026-05-25 <br  />
- MIT License <br  />
- <a href="../../email@billxwaller@gmail.com">bill waller email</a></p>
-<h1 class="doxsection"><a class="anchor" id="overview"></a>
-Overview</h1>
-<p>This note documents an issue encountered while parsing local date/time text with <span class="tt">strptime()</span>, converting the result to <span class="tt">time_t</span> with <span class="tt">mktime()</span>, and then formatting the resulting value after conversion back to local time with <span class="tt">localtime_r()</span>.</p>
-<p>I am including this documentation because the behavior can be confusing at first, and it is easy to misattribute the problem to <span class="tt">localtime_r()</span> when the real issue is usually an uninitialized <span class="tt">struct tm</span> field that affects how <span class="tt">mktime()</span> interprets the input.</p>
-<p>At first glance, the behavior can look like a GNU <span class="tt">gmtime_r()</span> or <span class="tt">localtime_r()</span> bug because the formatted output appears to shift by one hour depending on whether the <span class="tt">struct tm</span> was first cleared with <span class="tt">memset()</span>. In practice, the real problem is usually the value of <span class="tt">tm_isdst</span> before calling <span class="tt">mktime()</span>.</p>
-<p><span class="tt">strptime()</span> fills only the fields specified by the format string. It does <b>not</b> guarantee that the rest of the <span class="tt">struct tm</span> is initialized to useful values. One of the most important remaining fields is <span class="tt">tm_isdst</span>:</p>
+<div class="textblock"><p><a class="anchor" id="c-menu---a-user-interface-toolkit"></a></p>
+<div class="image">
+<img src="../../installation-guide.png" alt=""/>
+<div class="caption">
+Installation Guide</div></div>
+    <h1 class="doxsection"><a class="anchor" id="c-menu-installation"></a>
+C-Menu INSTALLATION</h1>
+<p>The instructions below will guide you through the process of installing C-Menu on your Linux system.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="environment-configuration"></a>
+Environment Configuration</h1>
 <ul>
-<li><span class="tt">tm_isdst = 0</span> means standard time is in effect.</li>
-<li><span class="tt">tm_isdst = 1</span> means daylight saving time is in effect.</li>
-<li><span class="tt">tm_isdst = -1</span> means "determine DST automatically."</li>
+<li>Configure your environment to use the C-Menu binaries and libraries:</li>
 </ul>
-<p>That means:</p>
+<p>Prepend the C-Menu bin directory to your PATH environment variable by adding the following line to your shell profile (e.g., ~/.bashrc or ~/.zshrc). Assuming you extracted the menuapp directory to your home directory, the line would look like this:</p>
+<div class="fragment"><div class="line">export PATH=&quot;$HOME&quot;/menuapp/bin:&quot;$PATH&quot;</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="download-and-install-c-menu-source"></a>
+Download and Install C-Menu Source</h2>
+<p>Currently, building from source is the recommended way to install C-Menu, as it ensures that you have the latest features and bug fixes.</p>
+<div class="fragment"><div class="line">gh repo clone BillWaller/C-Menu</div>
+</div><!-- fragment --><ul>
+<li>Copy the menuapp directory to your desired location:</li>
+</ul>
+<div class="fragment"><div class="line">cp -r C-Menu/src/menuapp /home/yourusername/</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="prerequisites-1"></a>
+Prerequisites</h3>
 <ul>
-<li>If the structure is zeroed with <span class="tt">memset()</span>, then <span class="tt">tm_isdst</span> becomes <span class="tt">0</span>, which forces <span class="tt">mktime()</span> to interpret the input as standard time even when the date falls in CDT.</li>
-<li>If the structure is <b>not</b> initialized first, <span class="tt">tm_isdst</span> may retain leftover data from prior use, which can accidentally make one test case appear correct and another appear incorrect.</li>
+<li>One of:<ul>
+<li>CMake 3.20 or higher, or</li>
+<li>GNU Make 4.3 or higher</li>
 </ul>
-<p>So the one-hour discrepancy is not caused by <span class="tt">localtime_r()</span> itself. The incorrect value is usually created earlier by <span class="tt">mktime()</span> when it receives an incompletely initialized <span class="tt">struct tm</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="correct-workaround"></a>
-Correct workaround</h1>
-<p>The safe pattern is:</p>
-<ol type="1">
-<li>Clear the full <span class="tt">struct tm</span>.</li>
-<li>Set <span class="tt">tm_isdst = -1</span>.</li>
-<li>Call <span class="tt">strptime()</span>.</li>
-<li>Call <span class="tt">mktime()</span>.</li>
-</ol>
-<p>Example:</p>
-<div class="fragment"><div class="line"><span class="keyword">struct </span>tm tm1;</div>
-<div class="line">memset(&amp;tm1, 0, <span class="keyword">sizeof</span> tm1);</div>
-<div class="line">tm1.tm_isdst = -1;</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordflow">if</span> (strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1) == NULL) {</div>
-<div class="line">    <span class="comment">/* parse error */</span></div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line">time_t t1 = mktime(&amp;tm1);</div>
-</div><!-- fragment --><p>Then format for display using a separate output structure:</p>
-<div class="fragment"><div class="line"><span class="keyword">struct </span>tm out;</div>
-<div class="line">localtime_r(&amp;t1, &amp;out);</div>
-<div class="line">strftime(buf, <span class="keyword">sizeof</span> buf, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;out);</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="why-the-previous-results-looked-contradictory"></a>
-Why the previous results looked contradictory</h1>
-<p>The earlier examples showed this pattern:</p>
+</li>
+<li>A C compiler that supports C23 or later (e.g., GCC 13 or later, Clang 15 or later)</li>
+<li>GNU GLIBC development files</li>
+<li>GNU Math Library (libm) development files</li>
+</ul>
+<p>One or both:</p><ul>
+<li>NCursesw development libraries 6.5 or later</li>
+<li>Notcurses development libraries v3.0.17 or later</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="to-build-the-c-menu-binaries-and-libraries"></a>
+To Build the C-Menu Binaries and Libraries</h1>
+<p>Change to the source directory, C-Menu/src, and type:</p>
+<div class="fragment"><div class="line">./chkui</div>
+</div><!-- fragment --><p>The script should respond with a message similar to the following:</p>
+<div class="fragment"><div class="line">menu linked with ncurses</div>
+<div class="line">CMake - NCURSES</div>
+<div class="line">Makefile - NCURSES</div>
+</div><!-- fragment --><p>If these are the options you want, proceed with the build: To switch from NCURSES to NOTCURSES or vice versa, run the chkui script again with the "-s" option.</p>
+<div class="fragment"><div class="line">./chkui -s</div>
+</div><!-- fragment --><p>The script should respond with a message similar to the following:</p>
+<div class="fragment"><div class="line">menu linked with ncurses</div>
+<div class="line">CMake - NCURSES</div>
+<div class="line">Makefile - NCURSES</div>
+<div class="line">CMake switching to NOTCURSES</div>
+<div class="line">Makefile switching to NOTCURSES</div>
+</div><!-- fragment --><hr  />
+<p>To build with CMake, remain in the source directory, C-Menu/src, and type: </p><div class="fragment"><div class="line">./cmake.sh</div>
+</div><!-- fragment --><p> This will create a build directory if it doesn't already exist. After the cmake.sh script finishes, change to the build directory and type:</p>
+<div class="fragment"><div class="line">make</div>
+<div class="line">make install</div>
+</div><!-- fragment --><hr  />
+<p>To build with GNU Makefile, remain in the source directory, C-Menu/src, and type: </p><div class="fragment"><div class="line">make</div>
+<div class="line">make install</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="finish-the-installation"></a>
+Finish the installation</h2>
 <ul>
-<li>Zeroing the structure appeared to break CDT dates.</li>
-<li>Not zeroing the structure appeared to break CST dates.</li>
+<li>Vrify that the C-Menu libraries and binaries have been installed to the correct directories (e.g., /home/yourusername/menuapp/lib64 and /home/yourusername/menuapp/bin) and that the permissions are set correctly.</li>
 </ul>
-<p>That happens because the tests were effectively toggling the initial value of <span class="tt">tm_isdst</span>:</p>
+<div class="fragment"><div class="line">ls -l &quot;$HOME&quot;/menuapp/lib64 &quot;$HOME&quot;/menuapp/bin</div>
+</div><!-- fragment --><div class="image">
+<img src="../../postmakels.png" alt=""/>
+<div class="caption">
+Directory Listing</div></div>
+    <ul>
+<li>Register the C-Menu libraries with the dynamic linker by running the following command:</li>
+</ul>
+<div class="fragment"><div class="line">sudo ldconfig -v &quot;$HOME&quot;/menuapp/lib64</div>
+</div><!-- fragment --><ul>
+<li>Add the C-Menu bin directory to your PATH environment variable by adding the following line to your shell profile (e.g., ~/.bashrc or ~/.zshrc):</li>
+</ul>
+<div class="fragment"><div class="line">export PATH=&quot;/home/yourusername/menuapp/bin:&quot;$PATH&quot;</div>
+</div><!-- fragment --><p>(replace /home/yourusername with the actual path to your menuapp directory) and save the file. 😆</p>
 <ul>
-<li><span class="tt">memset(..., 0, ...)</span> forced <span class="tt">tm_isdst = 0</span>, i.e. standard time.</li>
-<li>Reusing the same structure without reinitializing it allowed <span class="tt">tm_isdst</span> to carry stale state from earlier operations.</li>
+<li>Copy the sample minitrc from the C-Menu/menuapp directory to your home directory:</li>
 </ul>
-<p>As a result, the code was not consistently asking <span class="tt">mktime()</span> to determine DST from the input date. Once <span class="tt">tm_isdst</span> is explicitly set to <span class="tt">-1</span>, both standard-time and daylight-time dates should round-trip correctly in the local timezone.</p>
-<h1 class="doxsection"><a class="anchor" id="important-note-about-gmtime_r"></a>
-Important note about <span class="tt">gmtime_r()</span></h1>
-<p><span class="tt">gmtime_r()</span> converts a <span class="tt">time_t</span> to UTC. It does not use the local timezone rules to decide whether the original parsed time was CST or CDT. If the UTC result appears to be off by one hour, that usually means the <span class="tt">time_t</span> value produced by <span class="tt">mktime()</span> was already wrong.</p>
-<h1 class="doxsection"><a class="anchor" id="recommended-helper"></a>
-Recommended helper</h1>
-<p>A simple helper for parsing local timestamps safely:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;time.h&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="../../dc/db2/a02574.html#ga1ee26caf58dfc798273ba095a394cde8">parse_local_timestamp</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *s, time_t *out)</div>
-<div class="line">{</div>
-<div class="line">    <span class="keyword">struct </span>tm tmv;</div>
-<div class="line">    memset(&amp;tmv, 0, <span class="keyword">sizeof</span> tmv);</div>
-<div class="line">    tmv.tm_isdst = -1;</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> (strptime(s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tmv) == NULL)</div>
-<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"> </div>
-<div class="line">    time_t t = mktime(&amp;tmv);</div>
-<div class="line">    <span class="keywordflow">if</span> (t == (time_t)-1)</div>
-<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"> </div>
-<div class="line">    *out = t;</div>
-<div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="aa02574_html_ga1ee26caf58dfc798273ba095a394cde8"><div class="ttname"><a href="../../dc/db2/a02574.html#ga1ee26caf58dfc798273ba095a394cde8">parse_local_timestamp</a></div><div class="ttdeci">bool parse_local_timestamp(const char *, time_t *)</div><div class="ttdoc">Parses an ISO 8601 timestamp string in local time and converts it to time_t.</div><div class="ttdef"><b>Definition</b> <a href="../../de/d48/a02552_source.html#l00249">futil.c:249</a></div></div>
-</div><!-- fragment --><p>And a matching formatter:</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/db2/a02574.html#gaee5521bb387211a2d16e3d56585f144d">format_local_timestamp</a>(time_t t, <span class="keywordtype">char</span> *buf, <span class="keywordtype">size_t</span> n)</div>
-<div class="line">{</div>
-<div class="line">    <span class="keyword">struct </span>tm tmv;</div>
-<div class="line">    localtime_r(&amp;t, &amp;tmv);</div>
-<div class="line">    strftime(buf, n, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tmv);</div>
-<div class="line">}</div>
-<div class="ttc" id="aa02574_html_gaee5521bb387211a2d16e3d56585f144d"><div class="ttname"><a href="../../dc/db2/a02574.html#gaee5521bb387211a2d16e3d56585f144d">format_local_timestamp</a></div><div class="ttdeci">char * format_local_timestamp(time_t, char *, size_t)</div><div class="ttdoc">Formats a time_t as an ISO 8601 string in local time.</div><div class="ttdef"><b>Definition</b> <a href="../../de/d48/a02552_source.html#l00272">futil.c:272</a></div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="revised-interpretation-of-the-original-test-cases"></a>
-Revised interpretation of the original test cases</h1>
-<p>The original test cases are still useful because they show that leaving <span class="tt">tm_isdst</span> uncontrolled produces different behavior across DST boundaries. However, they do <b>not</b> demonstrate a <span class="tt">localtime_r()</span> or <span class="tt">gmtime_r()</span> bug. They demonstrate that <span class="tt">mktime()</span> needs a fully initialized <span class="tt">struct tm</span>, with <span class="tt">tm_isdst</span> set appropriately.</p>
-<h1 class="doxsection"><a class="anchor" id="original-demonstration-code"></a>
-Original demonstration code</h1>
-<div class="fragment"><div class="line"></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#define _GNU_SOURCE</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;time.h&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../de/d90/a01919.html#a840291bc02cba5474a4cb46a9b9566fe">main</a>() {</div>
-<div class="line">    <span class="keywordtype">char</span> buf[100];</div>
-<div class="line">    <span class="keywordtype">char</span> time_s[32];</div>
-<div class="line">    <span class="keyword">struct </span>tm tm1;</div>
-<div class="line">    time_t t1 = time(NULL);</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// CDT &amp;&amp; MEMSET - INCORRECT</span></div>
-<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-06-01T00:00:00&quot;</span>);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
-<div class="line">    memset(&amp;tm1, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> tm));</div>
-<div class="line">    printf(<span class="stringliteral">&quot;with memset(&amp;tm1)\n&quot;</span>);</div>
-<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    t1 = mktime(&amp;tm1);</div>
-<div class="line"> </div>
-<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// CDT &amp;&amp; NOT MEMSET - CORRECT</span></div>
-<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-06-01T00:00:00&quot;</span>);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;without memset(&amp;tm1)\n&quot;</span>);</div>
-<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    t1 = mktime(&amp;tm1);</div>
-<div class="line"> </div>
-<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// NOT CDT &amp;&amp; NOT MEMSET - INCORRECT</span></div>
-<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-03-07T00:00:00&quot;</span>);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;without memset(&amp;tm1)\n&quot;</span>);</div>
-<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    t1 = mktime(&amp;tm1);</div>
-<div class="line"> </div>
-<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// NOT CDT &amp;&amp; MEMSET - CORRECT</span></div>
-<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-03-07T00:00:00&quot;</span>);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
-<div class="line">    memset(&amp;tm1, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> tm));</div>
-<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    t1 = mktime(&amp;tm1);</div>
-<div class="line"> </div>
-<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
-<div class="line"> </div>
-<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
-<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
-<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
-<div class="line">}</div>
-<div class="ttc" id="aa01919_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="../../de/d90/a01919.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> <a href="../../de/d90/a01919_source.html#l00155">ui_conformance_test.c:155</a></div></div>
-</div><!-- fragment --> </div></div><!-- contents -->
+<div class="fragment"><div class="line">cp &quot;$HOME&quot;/menuapp/minitrc &quot;$HOME&quot;/.minitrc</div>
+</div><!-- fragment --><ul>
+<li>Edit the ~/.minitrc file to customize your C-Menu configuration as needed.</li>
+</ul>
+<div class="fragment"><div class="line">vi ~/.minitrc</div>
+</div><!-- fragment --><ul>
+<li>Source your shell profile to apply the changes to your PATH:</li>
+</ul>
+<div class="fragment"><div class="line">source ~/.bashrc</div>
+</div><!-- fragment --><ul>
+<li>Start C-Menu by running the following command in your terminal:</li>
+</ul>
+<div class="fragment"><div class="line">menu</div>
+</div><!-- fragment --><div class="image">
+<img src="../../applications_menu.png" alt=""/>
+<div class="caption">
+C-Menu Running</div></div>
+     </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

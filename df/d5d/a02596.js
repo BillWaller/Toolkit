@@ -1,5 +1,5 @@
 var a02596 =
 [
-    [ "fd", "df/d5d/a02596.html#a9de134d1dc6e6e64d92fe3839d509ebc", null ],
-    [ "token_id", "df/d5d/a02596.html#a7e7a65da93418cbf2a67728aaa585944", null ]
+    [ "get_command_type", "df/d5d/a02596.html#ga1989771e09ef0e00c4cec786094d1d26", null ],
+    [ "parse_menu_description", "df/d5d/a02596.html#gadd4bd5f0e9c89c717e460b2eb9952e6a", null ]
 ];

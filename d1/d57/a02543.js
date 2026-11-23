@@ -1,4 +1,5 @@
 var a02543 =
 [
-    [ "main", "d1/d57/a02543.html#a0ddf1224851353fc92bfbff6f499fa97", null ]
+    [ "get_command_type", "df/d5d/a02596.html#ga1989771e09ef0e00c4cec786094d1d26", null ],
+    [ "parse_menu_description", "df/d5d/a02596.html#gadd4bd5f0e9c89c717e460b2eb9952e6a", null ]
 ];

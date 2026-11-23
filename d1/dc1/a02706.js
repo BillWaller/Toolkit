@@ -1,7 +1,7 @@
 var a02706 =
 [
-    [ "attr", "d1/dc1/a02706.html#afb4b60f7dfce78dfa26776d6430d6419", null ],
-    [ "bg", "d1/dc1/a02706.html#acfad3a39be78e06510932e32a5df7347", null ],
-    [ "ch", "d1/dc1/a02706.html#a2891f73e15f8a786d468c9e890eb0e6d", null ],
-    [ "fg", "d1/dc1/a02706.html#a6bb109c9ed4f8bda0a0abb19465569cd", null ]
+    [ "ext_fds", "d1/dc1/a02706.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
+    [ "ext_nfds", "d1/dc1/a02706.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
+    [ "input_fd", "d1/dc1/a02706.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
+    [ "tty_fd", "d1/dc1/a02706.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
 ];

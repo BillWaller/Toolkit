@@ -1,7 +1,5 @@
 var a02595 =
 [
-    [ "col", "d8/d4e/a02595.html#a5d4a771a0f5b8f8542a2c235001ca70a", null ],
-    [ "len", "d8/d4e/a02595.html#a5227944302f4c823078fcc29c8205114", null ],
-    [ "line", "d8/d4e/a02595.html#a8fe1ec2a1ec422e83737ccb864bce0da", null ],
-    [ "str", "d8/d4e/a02595.html#a639b26c7f0903f268998f88470840ba0", null ]
+    [ "menu_cmd_processor", "d8/d4e/a02595.html#gaa5d0e30e7036b72b51c843d0a7e486a1", null ],
+    [ "menu_engine", "d8/d4e/a02595.html#ga7d7973d7aac92759dcc86ec52bb038f4", null ]
 ];

@@ -1,7 +1,11 @@
 var a02570 =
 [
-    [ "handle_signal", "d1/d0c/a02570.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
-    [ "sig_dfl_mode", "d1/d0c/a02570.html#ga06c1eb6cf3649dc187115565409f91af", null ],
-    [ "sig_prog_mode", "d1/d0c/a02570.html#gaca2de03f6d52d4b11237990e4e605177", null ],
-    [ "signal_handler", "d1/d0c/a02570.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ]
+    [ "_", "d1/d0c/a02570.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
+    [ "_GNU_SOURCE", "d1/d0c/a02570.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "bindtextdomain", "d1/d0c/a02570.html#a19d270d34b833dec51cd00fd788010da", null ],
+    [ "N_", "d1/d0c/a02570.html#a75278405e7f034d2b1af80bfd94675fe", null ],
+    [ "textdomain", "d1/d0c/a02570.html#a3adff4c69f0a5613a459ff23d749166c", null ],
+    [ "main", "d1/d0c/a02570.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
+    [ "print_totals", "d1/d0c/a02570.html#abbfae4c10b55e300ca22e10fdc9e84ff", null ],
+    [ "month", "d1/d0c/a02570.html#ac8f3e76eebe6c45cac2c928ac6ef2e8e", null ]
 ];

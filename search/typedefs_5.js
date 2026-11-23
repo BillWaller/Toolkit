@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['loglevel_0',['LogLevel',['../d5/da8/a01865.html#a89e937087014e8fbe4c9fa080523f45f',1,'lf.h']]]
+  ['menu_0',['Menu',['../da/d8b/a01871.html#a0367fef29909c4748fe8ea0ffb16f3de',1,'common.h']]]
 ];

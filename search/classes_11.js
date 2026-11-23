@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['wcstr_0',['WCStr',['../d4/d29/a02623.html',1,'']]]
+  ['view_0',['View',['../d7/de8/a02858.html',1,'']]],
+  ['viewstack_1',['ViewStack',['../d3/dee/a02862.html',1,'']]]
 ];

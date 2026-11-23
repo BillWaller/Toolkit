@@ -1,11 +1,10 @@
 var a02670 =
 [
-    [ "bkgd_cell", "d1/d47/a02670.html#a7428bdff38e1e4e0a4ce980e43e238d5", null ],
-    [ "cols", "d1/d47/a02670.html#a419f2274d4a108adaaa612d2e6d8f67e", null ],
-    [ "hidden", "d1/d47/a02670.html#ab3f5e35c03c0137f2c4691b66f3b842f", null ],
-    [ "lines", "d1/d47/a02670.html#a32a2d48c3977e3df73913be4aa94b90b", null ],
-    [ "name", "d1/d47/a02670.html#aea00bafb75da02f68447f018bb6f00fa", null ],
-    [ "title", "d1/d47/a02670.html#ad49f4b06a31ef506aea3294717a41f84", null ],
-    [ "x", "d1/d47/a02670.html#a42b307f044b94c4124c7cd43fdf9a3b1", null ],
-    [ "y", "d1/d47/a02670.html#a1a9a0c1c2215f1fb65020b6882050056", null ]
+    [ "child_dirs_remaining", "d1/d47/a02670.html#ad14ee7ef3ce5ae142fc2f9ea77e7c828", null ],
+    [ "depth", "d1/d47/a02670.html#a2176adba2bee40df618d97fbd438b341", null ],
+    [ "dev", "d1/d47/a02670.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "d1/d47/a02670.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "parent_idx", "d1/d47/a02670.html#a6eb4ba416c0e3e400ef870ef9f26d3e5", null ],
+    [ "path_len", "d1/d47/a02670.html#abc073312de038bb22e690aaeda3245e7", null ],
+    [ "path_offset", "d1/d47/a02670.html#ad41ebc0afbf59064fa3fe2569e2f5d41", null ]
 ];
