@@ -1,6 +1,6 @@
 var a01871 =
 [
-    [ "Init", "dc/dd5/a02614.html", "dc/dd5/a02614" ],
+    [ "Init", "db/d84/a02686.html", "db/d84/a02686" ],
     [ "_GNU_SOURCE", "da/d8b/a01871.html#a369266c24eacffb87046522897a570d5", null ],
     [ "ABOUT", "da/d8b/a01871.html#afb212d6c7153207eaa622fb59e8b0898", null ],
     [ "ACCEPT_PROMPT_CHAR", "da/d8b/a01871.html#a39891a0ab1cdd38db427edfcf5c9335b", null ],

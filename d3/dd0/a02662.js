@@ -1,10 +1,8 @@
 var a02662 =
 [
-    [ "p_int_nsec", "d3/dd0/a02662.html#a13ccc560c9a0b369a1f0bb9c83dde682", null ],
-    [ "p_int_sec", "d3/dd0/a02662.html#a00698b3228d81fec4259be25f0c329b8", null ],
-    [ "record", "d3/dd0/a02662.html#a1499b7c5272d6264bd2e9c63731ef05d", null ],
-    [ "start_nsec", "d3/dd0/a02662.html#ae257bea479d1b3a7ce54f7f83eea5727", null ],
-    [ "start_sec", "d3/dd0/a02662.html#a383d8be3902f51586c4f7c0a8c6a54ba", null ],
-    [ "thread_id", "d3/dd0/a02662.html#a40affad4d93434b34d8cbf7c5b33c8cd", null ],
-    [ "time_buf", "d3/dd0/a02662.html#a9c692c76affd258a48f774d0bb376953", null ]
+    [ "d_ino", "d3/dd0/a02662.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
+    [ "d_name", "d3/dd0/a02662.html#aa4e3670a5b0696ef29712b3e1522af61", null ],
+    [ "d_off", "d3/dd0/a02662.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
+    [ "d_reclen", "d3/dd0/a02662.html#a588b714138a6a1415a0e880f9471fd02", null ],
+    [ "d_type", "d3/dd0/a02662.html#aa069f4029719943bd781c04dd5e5f45a", null ]
 ];

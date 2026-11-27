@@ -1,5 +1,30 @@
 var a02674 =
 [
-    [ "data", "d5/dc3/a02674.html#a4edd0354a1b9b436f402bd93b9d08f59", null ],
-    [ "len", "d5/dc3/a02674.html#a208a859b8d6b4a6d8d9a1d3cada649cc", null ]
+    [ "cached_sb", "d5/dc3/a02674.html#af932e175a8b8e0f47760a380b60433b4", null ],
+    [ "child_dirs_remaining", "d5/dc3/a02674.html#a3a873babe1c5e9ae349bd017b8cc03fd", null ],
+    [ "cum_path_offset", "d5/dc3/a02674.html#adea66dd9619caa1b967db47e109243f8", null ],
+    [ "d_name", "d5/dc3/a02674.html#a066ee106416505407338ddadf0da7729", null ],
+    [ "d_name_len", "d5/dc3/a02674.html#a1cb6ac6320ff344789abef0a468a5666", null ],
+    [ "depth", "d5/dc3/a02674.html#a268eeaee3db8d11fbb9b855b65bd2f9e", null ],
+    [ "dev", "d5/dc3/a02674.html#a80861ad29ae04a3ebb6e05c7665637b7", null ],
+    [ "dir_buf", "d5/dc3/a02674.html#a19743deca9b75ff6ef4ae8d94ca333c2", null ],
+    [ "effective_type", "d5/dc3/a02674.html#ace45062fdc1aeb48ba6ef3cba54e5879", null ],
+    [ "ino", "d5/dc3/a02674.html#aad9d7d34076cb592f128af596dc0c4f5", null ],
+    [ "log_ctx", "d5/dc3/a02674.html#a42b21b5d5f3b0982e255817bb6f2f199", null ],
+    [ "output_buffer", "d5/dc3/a02674.html#aab5ebb7ad0343a0bf284d5ed1ee7baec", null ],
+    [ "parent_idx", "d5/dc3/a02674.html#a85cd778dba9ca8acab592d3661f8a7cd", null ],
+    [ "parent_path_len", "d5/dc3/a02674.html#adcc5d4d9fd39e0ce230f00579b132cd8", null ],
+    [ "path", "d5/dc3/a02674.html#aeda320617b1e6b220ca104cbe973f8d5", null ],
+    [ "path_data", "d5/dc3/a02674.html#a7222d0d2c4f63536dee6660f578629b5", null ],
+    [ "path_len", "d5/dc3/a02674.html#a66045426173aee5082f5eda9577f78f9", null ],
+    [ "path_offset", "d5/dc3/a02674.html#aef9d7191118dd6f4dd381503355aff74", null ],
+    [ "queue_idx", "d5/dc3/a02674.html#ab196d15dc95002d95439bbb21aca7db7", null ],
+    [ "stage_arena", "d5/dc3/a02674.html#ada94bfc350cf67ef912c98611a9514dc", null ],
+    [ "stage_arena_size", "d5/dc3/a02674.html#a266566db9d0b83f7d7fa3b6919a4022e", null ],
+    [ "stage_idx", "d5/dc3/a02674.html#a7cf014e2ae19fcabc006d0f26821e65a", null ],
+    [ "stage_node", "d5/dc3/a02674.html#aa9d777e48079884ed844f289ffb40c60", null ],
+    [ "stage_path_size", "d5/dc3/a02674.html#aa28b67726fd780bf5633dd884fce6ec9", null ],
+    [ "stage_queue_size", "d5/dc3/a02674.html#a0d30fd7146d832a556707f11bb149b5b", null ],
+    [ "stat_cached", "d5/dc3/a02674.html#af4c5a2cd232696af8c2f704223aa330c", null ],
+    [ "thread_id", "d5/dc3/a02674.html#a45953623b4e957b09956907019da1aae", null ]
 ];

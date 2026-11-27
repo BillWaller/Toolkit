@@ -1,12 +1,12 @@
 var searchData=
 [
   ['ncurses_5finput_0',['ncurses_input',['../de/dbd/a02507.html#ac56572bda2ebdde565aa3597c3221e0e',1,'curskeys.c']]],
-  ['new_5fform_1',['new_form',['../db/d8b/a02594.html#gabea148e77436a6475ea63438e5c921b8',1,'new_form(Init *, int, char **, uint, uint):&#160;mem.c'],['../db/d8b/a02594.html#gabea148e77436a6475ea63438e5c921b8',1,'new_form(Init *init, int argc, char **argv, uint begy, uint begx):&#160;mem.c']]],
-  ['new_5finit_2',['new_init',['../db/d8b/a02594.html#ga75cffbfad8930c347fa9ae68b69f3bdf',1,'new_init(int, char **):&#160;mem.c'],['../db/d8b/a02594.html#ga75cffbfad8930c347fa9ae68b69f3bdf',1,'new_init(int argc, char **argv):&#160;mem.c']]],
-  ['new_5fmenu_3',['new_menu',['../db/d8b/a02594.html#ga53c1b7dfa61a627b874094a12da2d40e',1,'new_menu(Init *, int, char **, uint, uint):&#160;mem.c'],['../db/d8b/a02594.html#ga53c1b7dfa61a627b874094a12da2d40e',1,'new_menu(Init *init, int argc, char **argv, uint begy, uint begx):&#160;mem.c']]],
-  ['new_5fpick_4',['new_pick',['../db/d8b/a02594.html#ga2fe0f8ed8c8996826b6167aa109cd08a',1,'new_pick(Init *, int, char **, uint, uint):&#160;mem.c'],['../db/d8b/a02594.html#ga2fe0f8ed8c8996826b6167aa109cd08a',1,'new_pick(Init *init, int argc, char **argv, uint begy, uint begx):&#160;mem.c']]],
+  ['new_5fform_1',['new_form',['../db/d8b/a02594.html#gabea148e77436a6475ea63438e5c921b8',1,'new_form(Init *init, int argc, char **argv, uint begy, uint begx):&#160;mem.c'],['../db/d8b/a02594.html#gabea148e77436a6475ea63438e5c921b8',1,'new_form(Init *, int, char **, uint, uint):&#160;mem.c']]],
+  ['new_5finit_2',['new_init',['../db/d8b/a02594.html#ga75cffbfad8930c347fa9ae68b69f3bdf',1,'new_init(int argc, char **argv):&#160;mem.c'],['../db/d8b/a02594.html#ga75cffbfad8930c347fa9ae68b69f3bdf',1,'new_init(int, char **):&#160;mem.c']]],
+  ['new_5fmenu_3',['new_menu',['../db/d8b/a02594.html#ga53c1b7dfa61a627b874094a12da2d40e',1,'new_menu(Init *init, int argc, char **argv, uint begy, uint begx):&#160;mem.c'],['../db/d8b/a02594.html#ga53c1b7dfa61a627b874094a12da2d40e',1,'new_menu(Init *, int, char **, uint, uint):&#160;mem.c']]],
+  ['new_5fpick_4',['new_pick',['../db/d8b/a02594.html#ga2fe0f8ed8c8996826b6167aa109cd08a',1,'new_pick(Init *init, int argc, char **argv, uint begy, uint begx):&#160;mem.c'],['../db/d8b/a02594.html#ga2fe0f8ed8c8996826b6167aa109cd08a',1,'new_pick(Init *, int, char **, uint, uint):&#160;mem.c']]],
   ['new_5fpick_5fview_5',['new_pick_view',['../de/d94/a02597.html#ga41d1534c1e985c35c7ca725f0b184e17',1,'pick_engine.c']]],
-  ['new_5fview_6',['new_view',['../db/d8b/a02594.html#gaa46e79b1ded1c4de3bfabc5508c914c3',1,'new_view(Init *):&#160;mem.c'],['../db/d8b/a02594.html#gaa46e79b1ded1c4de3bfabc5508c914c3',1,'new_view(Init *init):&#160;mem.c']]],
+  ['new_5fview_6',['new_view',['../db/d8b/a02594.html#gaa46e79b1ded1c4de3bfabc5508c914c3',1,'new_view(Init *init):&#160;mem.c'],['../db/d8b/a02594.html#gaa46e79b1ded1c4de3bfabc5508c914c3',1,'new_view(Init *):&#160;mem.c']]],
   ['new_5fview_5ffile_7',['new_view_file',['../de/d94/a02597.html#gac22ea664b7423900ca62515098d8841a',1,'pick_engine.c']]],
   ['next_5fpath_8',['next_path',['../db/de8/a02525.html#a3ad751d49315b1fd623601a1cac6cb6b',1,'whence.c']]],
   ['normalize_5ffile_5fspec_9',['normalize_file_spec',['../de/d48/a02589.html#gaeb688a44147992813f7e456cb6360b1f',1,'normalize_file_spec(char *):&#160;futil.c'],['../de/d48/a02589.html#gaeb688a44147992813f7e456cb6360b1f',1,'normalize_file_spec(char *fs):&#160;futil.c']]],

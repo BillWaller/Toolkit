@@ -12,7 +12,7 @@ var searchData=
   ['xbwhite_9',['XBWHITE',['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994a3c0f1eefda85a3061a92d1bbe2975fc6',1,'init.c']]],
   ['xbyellow_10',['XBYELLOW',['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994a7132722ccd9d579e868b51aed2208291',1,'init.c']]],
   ['xcyan_11',['XCYAN',['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994a7a015b3273a6e58461d737341c821c40',1,'init.c']]],
-  ['xdev_12',['xdev',['../db/d84/a02686.html#aef160bff5d5aca7ef038d588b894607d',1,'GlobalContext']]],
+  ['xdev_12',['xdev',['../df/dad/a02682.html#aef160bff5d5aca7ef038d588b894607d',1,'GlobalContext']]],
   ['xgreen_13',['XGREEN',['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994a586a659ac5c0dfa8014dc18295e1d41a',1,'init.c']]],
   ['xlen_14',['XLEN',['../de/dca/a01907.html#a72d8ee9cacfc10194a32f9af09d2e47e',1,'ui_notcurses_internal.h']]],
   ['xmagenta_15',['XMAGENTA',['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994add3ac8dd504ef7f8fb71353f8d801d6c',1,'init.c']]],

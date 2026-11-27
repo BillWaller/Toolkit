@@ -1,7 +1,7 @@
 var searchData=
 [
   ['debug_5fout_0',['debug_out',['../d1/d1a/a02546.html#a510729f9d3476b4534fa3fadbf8e10cf',1,'debug_out(GlobalContext *__G, int argc, char **argv):&#160;lf.c'],['../dc/de1/a02513.html#a3a5b88ec2e3e73972be11b7b1daaac98',1,'debug_out(GlobalContext *__G, int, char **):&#160;lf.c']]],
-  ['derive_5ffile_5fspec_1',['derive_file_spec',['../d1/df5/a02592.html#ga20c40545a1e05954b496c6d674d31458',1,'derive_file_spec(char *, char *, char *):&#160;init.c'],['../d1/df5/a02592.html#ga20c40545a1e05954b496c6d674d31458',1,'derive_file_spec(char *file_spec, char *dir, char *file_name):&#160;init.c']]],
+  ['derive_5ffile_5fspec_1',['derive_file_spec',['../d1/df5/a02592.html#ga20c40545a1e05954b496c6d674d31458',1,'derive_file_spec(char *file_spec, char *dir, char *file_name):&#160;init.c'],['../d1/df5/a02592.html#ga20c40545a1e05954b496c6d674d31458',1,'derive_file_spec(char *, char *, char *):&#160;init.c']]],
   ['deselect_5fobject_2',['deselect_object',['../de/d94/a02597.html#ga98b36615c0627c4195c40b6c23d6062a',1,'pick_engine.c']]],
   ['destroy_5fargv_3',['destroy_argv',['../de/d48/a02589.html#gac9b33b903a640f3301b406bc0d97e579',1,'destroy_argv(uint argc, char **argv):&#160;futil.c'],['../de/d48/a02589.html#gac9b33b903a640f3301b406bc0d97e579',1,'destroy_argv(uint argc, char **argv):&#160;futil.c']]],
   ['destroy_5fform_4',['destroy_form',['../db/d8b/a02594.html#ga8e0f566e6ae953068fec9e896ecb0123',1,'destroy_form(Init *init):&#160;mem.c'],['../db/d8b/a02594.html#ga8e0f566e6ae953068fec9e896ecb0123',1,'destroy_form(Init *init):&#160;mem.c']]],

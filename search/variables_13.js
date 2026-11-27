@@ -11,10 +11,10 @@ var searchData=
   ['ui_5fmm_8',['ui_mm',['../dd/df4/a02510.html#ad59d4e161acf3d7b4aaf250f6fece32d',1,'pick_engine.c']]],
   ['ui_5fpair_9',['ui_pair',['../d0/d36/a01916.html#a343770a3de16361c1596d16173385749',1,'ui_notcurses.c']]],
   ['ui_5fpair_5fcnt_10',['ui_pair_cnt',['../d6/d18/a01925.html#ab5afc362096e0fc312362cd6f76b9a7a',1,'ui_pair_cnt:&#160;ui_ncurses.c'],['../d0/d36/a01916.html#ab5afc362096e0fc312362cd6f76b9a7a',1,'ui_pair_cnt:&#160;ui_notcurses.c']]],
-  ['ui_5fruntime_11',['ui_runtime',['../db/de7/a02866.html#a3d70a46d748818bf6b6d5f31b87f82d7',1,'Line']]],
-  ['ui_5fsurface_12',['ui_surface',['../db/de7/a02866.html#a2f744b8180b28d89da78d31b9a863f11',1,'Line::ui_surface'],['../d6/d18/a01925.html#a8165e12a754304d517313c134485944a',1,'ui_surface:&#160;ui_ncurses.c'],['../d0/d36/a01916.html#a678b4d16c2b1f2916ab6e3ec31c31e7d',1,'ui_surface:&#160;ui_notcurses.c']]],
+  ['ui_5fruntime_11',['ui_runtime',['../dc/d90/a02854.html#a3d70a46d748818bf6b6d5f31b87f82d7',1,'Line']]],
+  ['ui_5fsurface_12',['ui_surface',['../dc/d90/a02854.html#a2f744b8180b28d89da78d31b9a863f11',1,'Line::ui_surface'],['../d6/d18/a01925.html#a8165e12a754304d517313c134485944a',1,'ui_surface:&#160;ui_ncurses.c'],['../d0/d36/a01916.html#a678b4d16c2b1f2916ab6e3ec31c31e7d',1,'ui_surface:&#160;ui_notcurses.c']]],
   ['unicode_13',['unicode',['../d1/de5/a02822.html#adab3332ad70a03519b3af0fe08eb95ab',1,'UiCaps']]],
-  ['unlink_14',['unlink',['../db/d84/a02686.html#a524b0e42148f0d28e5adf4ddd993d734',1,'GlobalContext']]],
-  ['user_5fid_15',['user_id',['../db/d84/a02686.html#ae7e7fb52ccf6061e8a7bfa10085e2513',1,'GlobalContext']]],
-  ['user_5fname_16',['user_name',['../db/d84/a02686.html#a9f0c8892b57f23319c4468b07ba45bcc',1,'GlobalContext']]]
+  ['unlink_14',['unlink',['../df/dad/a02682.html#a524b0e42148f0d28e5adf4ddd993d734',1,'GlobalContext']]],
+  ['user_5fid_15',['user_id',['../df/dad/a02682.html#ae7e7fb52ccf6061e8a7bfa10085e2513',1,'GlobalContext']]],
+  ['user_5fname_16',['user_name',['../df/dad/a02682.html#a9f0c8892b57f23319c4468b07ba45bcc',1,'GlobalContext']]]
 ];

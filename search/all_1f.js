@@ -12,5 +12,5 @@ var searchData=
   ['your_20environment_9',['Your Environment',['../d4/dbc/a03159.html#autotoc_md1-set-up-your-environment',1,'1. Set Up Your Environment'],['../db/d7f/a03150.html#set-up-your-environment',1,'Set Up Your Environment']]],
   ['your_20terminal_20emulator_10',['Your Terminal Emulator',['../d0/d04/a03161.html#customize-your-terminal-emulator',1,'Customize Your Terminal Emulator'],['../d0/dcc/a03148.html#customize-your-terminal-emulator-1',1,'Customize Your Terminal Emulator']]],
   ['youtube_20in_20firefox_11',['Youtube (in Firefox)',['../db/d44/a03153.html#youtube-in-firefox',1,'']]],
-  ['yyyy_12',['yyyy',['../d7/df0/a02618.html#ae1211f3e54dfb60f12092c58ff86f344',1,'Date']]]
+  ['yyyy_12',['yyyy',['../dc/dd5/a02614.html#ae1211f3e54dfb60f12092c58ff86f344',1,'Date']]]
 ];

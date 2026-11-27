@@ -1,8 +1,10 @@
 var a02666 =
 [
-    [ "d_ino", "d1/d0c/a02666.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
-    [ "d_name", "d1/d0c/a02666.html#aa4e3670a5b0696ef29712b3e1522af61", null ],
-    [ "d_off", "d1/d0c/a02666.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
-    [ "d_reclen", "d1/d0c/a02666.html#a588b714138a6a1415a0e880f9471fd02", null ],
-    [ "d_type", "d1/d0c/a02666.html#aa069f4029719943bd781c04dd5e5f45a", null ]
+    [ "child_dirs_remaining", "d1/d0c/a02666.html#ad14ee7ef3ce5ae142fc2f9ea77e7c828", null ],
+    [ "depth", "d1/d0c/a02666.html#a2176adba2bee40df618d97fbd438b341", null ],
+    [ "dev", "d1/d0c/a02666.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "d1/d0c/a02666.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "parent_idx", "d1/d0c/a02666.html#a6eb4ba416c0e3e400ef870ef9f26d3e5", null ],
+    [ "path_len", "d1/d0c/a02666.html#abc073312de038bb22e690aaeda3245e7", null ],
+    [ "path_offset", "d1/d0c/a02666.html#ad41ebc0afbf59064fa3fe2569e2f5d41", null ]
 ];
