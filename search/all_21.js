@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🐛_20how_20to_20report_20a_20bug_0',['🐛 How to Report a Bug',['../d4/dbc/a03159.html#autotoc_md-how-to-report-a-bug',1,'']]]
+  ['zero_5fopt_5fargs_0',['zero_opt_args',['../d1/df5/a02592.html#gae9b71868d00a28cdcf5f4514e662edfe',1,'zero_opt_args(Init *init):&#160;init.c'],['../d1/df5/a02592.html#gae9b71868d00a28cdcf5f4514e662edfe',1,'zero_opt_args(Init *):&#160;init.c']]]
 ];

@@ -1,6 +1,14 @@
 var a02694 =
 [
-    [ "c", "d6/d50/a02694.html#aa600d2cee43b54e32c07f7d48e0c72c4", null ],
-    [ "u32", "d6/d50/a02694.html#ab7bf6dc536da423f3260689346b56ca4", null ],
-    [ "w32", "d6/d50/a02694.html#a8a7786659edb9c0449d2de42e32e156f", null ]
+    [ "accept_cc", "d6/d50/a02694.html#a145e3091a62ad871914fb4541a2914aa", null ],
+    [ "accept_s", "d6/d50/a02694.html#a259801946ce7b016e71fee1b90139fcf", null ],
+    [ "col", "d6/d50/a02694.html#a7ae8518aac3c79697d7f032e669179c3", null ],
+    [ "display_cc", "d6/d50/a02694.html#a21b2cd47093dc1d708c1e2aee44d5ef2", null ],
+    [ "display_s", "d6/d50/a02694.html#a18d2c5754ac6b197cee2426c7da8ce16", null ],
+    [ "ff", "d6/d50/a02694.html#a80de67f38ac3fde3f1a364d52837087b", null ],
+    [ "filler_cc", "d6/d50/a02694.html#ab0bd1e9f9aa09f33039658a9b9523877", null ],
+    [ "filler_s", "d6/d50/a02694.html#aeb21dc3ca54d5787eea676e40b78e1fc", null ],
+    [ "input_s", "d6/d50/a02694.html#a977c015992c0cf877017eff6326f1979", null ],
+    [ "len", "d6/d50/a02694.html#a850f658e4a49867e94f6ed0dff3f4b20", null ],
+    [ "line", "d6/d50/a02694.html#ac855f001aa45f255afe96c1864bd5509", null ]
 ];

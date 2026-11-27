@@ -113,282 +113,352 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d7/d19/a03166.
   <div class="headertitle"><div class="title">lf </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h2 class="doxsection"><a class="anchor" id="ianchor-autotoc_md25ilinebr"></a>
-ianchor-autotoc_md25ilinebr</h2>
-<p>title: "lf" section: 1 header: User Manuals footer: C-Menu Version 0.2.9 author: Bill Waller </p>
-<h2 class="doxsection"><a class="anchor" id="date-june-2026-4"></a>
-date: June 2026</h2>
-<h1 class="doxsection"><a class="anchor" id="name-2"></a>
-NAME</h1>
-<p>lf - lightning find</p>
-<h1 class="doxsection"><a class="anchor" id="synopsis-4"></a>
-SYNOPSIS</h1>
-<p>lf [-iLRS?V] [-a time] [-b time] [-c[s]] [-d number] [-D 123456789] [-e regex] [-E file_spec] [-H[o]] [-p sgrwx] [-r regex] [-s size] [-t pcdbflsu] [-T threads] [-u user name] [&ndash;after=time] [&ndash;before=time] [&ndash;count[=s]] [&ndash;max_depth=number] [&ndash;debug=123456789] [&ndash;ere=regex] [&ndash;error_file_spec=file_spec] [&ndash;include_hidden[=o]] [&ndash;ignore_case] [&ndash;follow_links] [&ndash;include_perms=sgrwx] [&ndash;re=regex] [&ndash;sort_reverse] [&ndash;file_size_min=size] [&ndash;sort] [&ndash;include_types=pcdbflsu] [&ndash;nthreads=threads] [&ndash;user=user name] [&ndash;help] [&ndash;usage] [&ndash;version] [DIRECTORY] [REGULAR_EXPRESSION]</p>
-<h1 class="doxsection"><a class="anchor" id="description-4"></a>
-DESCRIPTION</h1>
-<p>lf recursively reads directories, listing files that match the specified criteria.</p>
-<p>Processing is concurrent on systems with multi-threading support, resulting in significant performance improvements when searching large directory trees.</p>
-<p>lf is easy to use, with a simple and intuitive command-line interface, providing a variety of options for customizing the search criteria.</p>
-<h1 class="doxsection"><a class="anchor" id="options-3"></a>
-OPTIONS</h1>
-<p>-a, &ndash;after=Modified after YYYY-MM-DDTHH:MM:SS (local time)</p>
-<p>-b, &ndash;before=Modified before YYYY-MM-DDTHH:MM:SS (local time) </p><pre class="fragment">Date Time: should be specified in the ISO 8601 standard format. Note that the "T" is a separator between the date and time. If the time is not specified, it defaults to 00:00:00.
-</pre><p>-d, &ndash;max_depth=Depth into directory tree </p><pre class="fragment">The default maximum depth is 0, which means no limit. A depth of 1 means only the specified directory, 2 means the specified directory and its immediate subdirectories, and so on.
-</pre><p>-D, &ndash;debug=12345678 </p><pre class="fragment">The debug option can be used to print various levels of debugging
-information. The levels are as follows:
-
-1-config        Print the configuration settings.
-
-2-info          Print informational messages about the program execution.
-
-3-warnings      Print warning messages about potential issues.
-
-4-errors        Print error messages about problems encountered during
-                execution.
-
-5-badlinks      Print messages about broken symbolic links.
-
-6-trace         Trace ancestor scans for cyclic links.
-
-7-all           Print all debugging information (config, info, warnings,
-                errors and badlinks).
-
-8-only_errors:  Print only error messages. This is useful for
-                examining a directory tree for errors.
-
-Debug option arguments may be combined in any order. For example, if
-you want to examine a directory tree for bad and problem links, you
-would use -D5 or -D58.
-</pre><p>-e, &ndash;ere=Exclude regular expression </p><pre class="fragment">The regular expression should be a properly formatted regular expression
-for which matching files will be excluded from the results.
-</pre><p>-H, &ndash;include_hidden Include hidden files </p><pre class="fragment">Use -H to include hidden files and directories, which lf excludes
-by default.
-</pre><p>-i, &ndash;ignore_case ignore case in search </p><pre class="fragment">Use -i to ignore case when searching for files that match the regular
-expression. By default, lf is case-sensitive.
-</pre><p>-L, &ndash;follow_links Follow symbolic links </p><pre class="fragment">Use -L to follow symbolic links. By default, lf does not follow symbolic
-links.
-</pre><p>-p, &ndash;include_perms=sgrwx </p><pre class="fragment">Use -p to include only files with the specified permissions.
-
-x-execute
-
-w-write
-
-r-read
-
-s-setuid
-
-g-setgid
-
-For example, if you want to include only files that have read and write
-permissions you would use -prw.
-
-To list all files with the setuid bit, you would use -ps.
-</pre><p>-r, &ndash;re=Regular expression to search for </p><pre class="fragment">The regular expression should be a properly formatted regular expression
-for which matching files will be listed in the results. By default, lf
-lists all files that match the other criteria specified by the options.
-If you specify a regular expression, only files that match the regular
-expression will be listed. A regular expression may be specified
-as the second non-option positional argument on the command line or
-as an argument to the -r option.
-</pre><p>-R, &ndash;sort_reverse Sort in Reverse order </p><pre class="fragment">Use -R to sort the results in reverse order. By default, results
-are not sorted.
-</pre><p>-s, &ndash;file_size_min=minimum size </p><pre class="fragment">No Suffix-bytes
-
-K-kilobytes
-
-M-Megabytes, or
-
-G-Gigabytes
-
-Use -s to include only files that are at least the specified size. A
-suffix may be used to specify the size in bytes, kilobytes, megabytes or
-gigabytes. For example, -s10M would include only files that are at least
-10 megabytes in size.
-</pre><p>-S, &ndash;sort Sort in Ascending order </p><pre class="fragment">Use -S to sort the results in ascending order. By default, results
-are not sorted.
-
-Note: This option invokes the sort command internally. It is likely
-that the user can obtain better results by piping the output of lf through
-a custom sort command tailored to the specific needs of the application.
-
-Example: lf -H | LC_ALL=C sort --parallel=4 --buffer_size=4G
-</pre><p>-t, &ndash;include_types=pcdbflsu </p><pre class="fragment">p-pipe
-
-c-character_dev
-
-d-directory
-
-b-block_dev
-
-f-regular_file
-
-l-link
-
-s-socket
-
-u-unknown
-
-Use -t to include only files of the specified types. To include only
-regular files and directories, you would use -tdf.
-</pre><p>-T, &ndash;nthreads=Number of threads to use for searching </p><pre class="fragment">Use -T to specify the number of threads to use for searching. By default,
-lf queries the operating system for the number of CPU cores and uses
-about 40% of that value as the number of threads. The optimal number of
-threads to use depends on the number of files in the directory tree and
-the speed of the storage device. If you are searching a directory tree
-with a large number of files, you may want to increase the number of
-threads. If you are searching a directory tree with a small number of
-files, you may want to decrease the number of threads.
-</pre><p>-u, &ndash;user=User Name of file owner </p><pre class="fragment">Use -u to include only files owned by the specified user. The user name
-should be the login name of the user, not the user ID number.
-</pre><p>-?, &ndash;help </p><pre class="fragment">Give this help list
-</pre><p>&ndash;usage </p><pre class="fragment">Give a short usage message
-</pre><p>-V, &ndash;version </p><pre class="fragment">Print program version
-</pre><h1 class="doxsection"><a class="anchor" id="usage-tips"></a>
-USAGE TIPS</h1>
-<p>A space after short options is optional. For example, -s10M and -s 10M are both valid.</p>
-<p>Option arguments may be ganged. For example, to list all files, directories, and links, you can use -t f -t d -t l or -tfdl.</p>
-<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
-<p>If specified, DIRECTORY is the top-level directory to search. REGULAR_EXPRESSION is a properly formatted regular expression for which matching files will be listed.</p>
-<p>Although lf has "-S" and "-R" options for sorting, it is likely that the user can obtain better results by passing the output of lf through a custom sort command taylored to the specific needs of the application. For example, if you want to sort the results in ascending order by file size, you can use the following command adjusted for your system: </p><pre class="fragment">Example: lf -H | LC_ALL=C sort --parallel=4 --buffer_size=4G
-</pre><p>lf does not have an "-exec" option like find. The preferred method for executing commands on files found is to pipe the output lf through xargs. For example, to delete all files found, you can use: </p><pre class="fragment">lf -r '.*\.tmp$' | xargs rm -f
-</pre><p>USE EXTREME CAUTION when using xargs with commands that modify or delete files. Always verify the output of lf before executing any commands that modify or delete files.</p>
-<p>xargs is a standard unix command that reads items from standard input and executes a command with those items as arguments. xargs is a powerful and highly optimized tool for processing large numbers of files. xargs may also be used with find and lf. In fact, we found that passing the output of find through xargs was significantly faster than using the exec option of find.</p>
-<p>If you are replacing find with lf in a script, you should consider that lf omits hidden files and directories by default. Use the "-H" option to include hidden files and directories. Both lf and fd omit the top-level base path from the output, don't prefix file paths, and indicate directories by appending "/".</p>
-<h1 class="doxsection"><a class="anchor" id="examples-6"></a>
-EXAMPLES</h1>
-<p>To list the bill_ui_*.log files in the /tmp directory: </p><pre class="fragment">ls -l /tmp/bill_ui_*.log
--rw-r--r-- 1 bill bill 1758 Oct  8 22:34 /tmp/bill_ui_20261008223442.log
--rw-r--r-- 1 bill bill 1758 Oct  8 22:43 /tmp/bill_ui_20261008224347.log
--rw-r--r-- 1 bill bill 1240 Oct  8 22:44 /tmp/bill_ui_20261008224350.log
--rw-r--r-- 1 bill bill 1242 Oct  8 22:48 /tmp/bill_ui_20261008224854.log
--rw-r--r-- 1 bill bill 1242 Oct  8 22:51 /tmp/bill_ui_20261008225104.log
-</pre><p>List all files in the /tmp directory that have a modification time between 22:35 and 22:50 on October 8, 2026 using lf: </p><pre class="fragment">lf /tmp -a 2026-10-08T22:35:00 -b 2026-10-08T22:50:00 | sort
-/tmp/bill_ui_20261008224347.log
-/tmp/bill_ui_20261008224350.log
-/tmp/bill_ui_20261008224854.log
-</pre><p>This handy capability is especially useful for freeing up disk space by deleting temporary files, log files, and installation artifacts that are no longer needed. </p><pre class="fragment">lf /var/log -b 2026-07-31T00:00:00 | xargs rm -f
-
-NOTE: It is highly recommended that you have "safe rm" installed on your
-system. Safe rm copies files to your trash directory before deleting them.
-Once you are comfortable that the files are no longer needed, you can empty
-your trash directory. See C-Menu Augmentation.
-</pre><p>List all files in the current directory and its subdirectories that have a .txt extension: </p><pre class="fragment">lf -r '.*\.txt$'
-</pre><p>List all C source files in the /usr/src directory that were modified after January 1, 2025: </p><pre class="fragment">lf -r '.*\.[ch]$' -a 2025-01-01T00:00:00 /usr/src
-</pre><p>List all files in the /var/log directory that are larger than 100 megabytes: </p><pre class="fragment">lf -s 100M /var/log
-</pre><p>List all files in the /home directory that were modified after January 1, 2025: </p><pre class="fragment">lf -a 2025-01-01T00:00:00 /home
-</pre><p>List all files in the /usr directory that are owned by the user "bill": </p><pre class="fragment">lf -u bill /usr
-</pre><p>List only broken or cyclic symbolic links: </p><pre class="fragment">-D5 tells lf to print messages about broken symbolic links.
--D8 tells lf to print only error messages.
-Option arguments may be combined in any order. For example:
-
-lf -L -D85 /path/to/directory
-
-Sample output:
-
-STAT_FAIL,XXXX,No such file or directory
-CYCLIC LINK:./FlameGraph/test/TEST_CYCLIC_LINK==&gt;../../FlameGraph
-Errors: 2
-
-Always delete the link listed on the left, not the target on the right.
--D58 is the preferred way to find broken or cyclic symbolic links.
-The 5 tells lf to report bad links and 8 to only report errors.
-</pre><p>List all files in the /tmp directory that are symbolic links: </p><pre class="fragment">lf -t l /tmp
-</pre><p>List all files in the /var directory that have read and write permissions for the owner: </p><pre class="fragment">lf -p rw /var
-</pre><p>List all files in the /home directory that have a .log extension and were modified before June 1, 2025: </p><pre class="fragment">lf -r '.*\.log$' -b 2025-06-01T00:00:00 /home
-</pre><p>Count the number of files in a directory tree using only 2 threads: </p><pre class="fragment">lf -L -H -T2 /path/to/directory | wc -l
-
-If you don't specify the number of threads, lf will use a reasonable value.
-</pre><p>Compare number of files found in the current working directory by find, fd, and lf: </p><pre class="fragment">find . | wc -l
-581
-
-fd . -H -I | wc -l
-580
-
-lf -H | wc -l
-580
-
-Note: Subtract 1 from the count reported by find as it includes the top-level
-base path. fd and lf do not include the top-level base path as that would be
-tautological.
-</pre><p>List all man pages that begin with "view" in MANPATH. </p><pre class="fragment">Using the script, ~/menuapp/bin/lf_path_str.sh, type:
-
-lf_path_str.sh $MANPATH '\/view.*$'
-
-Output:
-
-/home/bill/menuapp/man/man1/view.1.gz
-/usr/share/man/de/man1/view.1.gz
-/usr/share/man/da/man1/view.1.gz
-/usr/share/man/ru/man1/view.1.gz
-/usr/share/man/ja/man1/view.1.gz
-/usr/share/man/tr/man1/view.1.gz
-/usr/share/man/fr/man1/view.1.gz
-/usr/share/man/pl/man1/view.1.gz
-/usr/share/man/sv/man1/view.1.gz
-/usr/share/man/it/man1/view.1.gz
-/usr/share/man/man1/view.1.gz
-
-NOTE: Only the first file listed is C-Menu view's manual page. I suspect the
-remainder are symbolic links to vim.
-
-This can be verified with the two following commands:
-
-lf_path_str.sh $PATH '\/view$'
-
-Output:
-
-/home/bill/menuapp/bin/view
-/usr/bin/view
-/bin/view
-
-Then type:
-
-/bin/view --version | head -1
-
-Output:
-
-VIM - Vi IMproved 9.2 (2026 Feb 14)
-</pre><h1 class="doxsection"><a class="anchor" id="performance"></a>
-PERFORMANCE</h1>
-<p>The performance of any file finder is highly dependent on the number of files in the directory tree and the speed of the storage device. lf is optimized for performance on multi-core systems fast storage devices. The following benchmarks were run on a system with 8 CPU cores (circa 2016) and an ultra-low-latency NVMe SSD (Intel Optane). The performance of all file finders will be significantly better on modern systems with more CPU cores. </p><pre class="fragment">Command     User  Sys   Elap  %CPU   Memory   Pfaults  Files
-find        0.39  0.46  0.86   100   35,220k   11,980  511,170
-fd . -H -I  0.79  0.60  0.15   923  125,584k    3,627  511,169
-lf -H       0.23  0.67  0.08  1052   13,776k    3,488  511,169
-</pre><p>NOTE: find counts the root base path while lf and fd only count the files actually found during the search. As a result, find reports one more file than lf or fd. Accordingly, subtract 1 from the count reported by find to get an accurate count.</p>
-<h1 class="doxsection"><a class="anchor" id="memory-hygiene"></a>
-MEMORY HYGIENE</h1>
-<pre class="fragment">valgrind options:
-    --tool=memcheck
-    --leak-check=full
-    --show-leak-kinds=definite
-    --show-reachable=no
-    --num-callers=30
-    --leak-resolution=high
-    --track-origins=yes
-    --keep-debuginfo=yes
-    --suppressions=valgrind.supp
-    --gen-suppressions=all
-
-valgrind output:
-    HEAP SUMMARY:
-        in use at exit: 0 bytes in 0 blocks
-      total heap usage: 81 allocs, 81 frees, 13,581,697 bytes allocated
-    All heap blocks were freed -- no leaks are possible
-    ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-</pre><h1 class="doxsection"><a class="anchor" id="reporting-bugs-1"></a>
-REPORTING BUGS</h1>
-<p>Report bugs to <a href="#" onclick="location.href='mai'+'lto:'+'bil'+'lx'+'wal'+'le'+'r@g'+'ma'+'il.'+'co'+'m'; return false;">billx<span class="obfuscator">.nosp@m.</span>wall<span class="obfuscator">.nosp@m.</span>er@gm<span class="obfuscator">.nosp@m.</span>ail.<span class="obfuscator">.nosp@m.</span>com</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="copyright-4"></a>
-COPYRIGHT</h1>
-<p>Copyright © 2026 Bill Waller.</p>
-<h1 class="doxsection"><a class="anchor" id="license-4"></a>
-LICENSE</h1>
-<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-<h1 class="doxsection"><a class="anchor" id="see-also-4"></a>
-SEE ALSO</h1>
-<p>C-Menu <a class="el" href="../../d7/de8/a02858.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../d0/d9a/a02850.html">Form</a>, <a class="el" href="../../d2/d80/a02874.html" title="Pick data structure.">Pick</a>, <a class="el" href="../../db/de7/a02866.html">View</a>, RSH, C-Keys </p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md39"></a> <img src="../../lf_banner.png" alt="" class="inline" title="lf A New Lightning Fast File Finder"/>    </p>
+<h1 class="doxsection"><a class="anchor" id="lf"></a>
+lf</h1>
+<p>Moore's Law has hit a wall, and the days of exponential CPU performance growth are over. Nevertheless, consumers still expect performance improvements with each new product generation. Will you be the developer who delivers the performance they want? In the past, you could benefit from rapidly evolving hardware and capitalize on the illusion that your software was delivering the performance, but those days are rapidly coming to an end. You can still get massive performance gains, but consumer competition from Hyper-scale data centers has driven costs through the roof.</p>
+<p>The truth is that most users don't care about the number of cores in the CPU, the clock speed, or the number of lines of code. What they care about is snap. They want responsiveness. Press the button. Get the answer immediately, like a light switch. Electricity travels at nearly the speed of light, right? So, why should it take a quarter of a second to find a file. The users are right.</p>
+<p>Over the past 30 years, developers have been more concerned with completing development projects on time and within budget than with performance. One prominent industry spokesman even said, "Don't waste time doing anything to make your code faster." And, he was right. Developers were using inherently low performance languages like Java, Python, and C# to build applications that were inherently slow, and that was appropriate for the time. The next generation of machines would fix it. Fast forward to 2026, and all that bloatware is taking a toll on overall system performance. That's why the big data centers, the people who really know the value of compute are using $10,000 GPUs and redesigning their applications in C and C++ to reclaim the value of their investment in hardware.</p>
+<p>It's not about the time savings in a single operation, but the cumulative time of perhaps hundreds, thousands, or millions of operations over the course of a day, week, or month. Because a file finder is a core component of applications that deal with large numbers of files, and most do, even if your large file system application is blindingly fast, its performance is capped by the rate of file discovery and filtering by the finder. lf is three to ten times faster than its mainstream competitors and it is the tool that will give your application an astonishing competitive edge.</p>
+<p>How do we do it? With the current state of processor technology, the only dependable way to get significant gains in performance is to use more cores, and that means the software has to be specifically designed to take advantage of multiple concurrent threads. That can be notoriously difficult, but lf takes care of it for you. lf is a multi-threaded file finder that leverages multi-core processors to provide lightning fast file discovery and filtering giving your application a real chance to deliver spectacular performance.</p>
+<p>lf is a high performance file finder that can be used to generate file lists for pick, shell pipelines, or custom scripts. lf is comparable to the popular find command, but unlike find, lf is extremely user-friendly and ridiculously fast.</p>
+<p>To say that lf is fast is understated. It is easily ten times faster than find, and, twice as fast as fd. lf handles huge directories with ease. It can be used to find files based on name, type, date, size, and other attributes, making it a powerful tool for file discovery and filtering. It also has an option that only reports cyclic and broken links.</p>
+<div class="image">
+<img src="../../lf.help.png" alt=""/>
+<div class="caption">
+lf help Screenshot</div></div>
+    <h2 class="doxsection"><a class="anchor" id="what-does-lf-stand-for"></a>
+What Does lf Stand For?</h2>
+<p>Some have suggested that lf stands for "lightweight finder", or "lightning fast file finder", while others have suggested that the name is derived from the "lock-free" structures that compose its memory model. The name is not an acronym, but rather a play on words. It is pronounced "el-eff", and it is a nod to the fact that lf is a file finder that is fast, efficient, and easy to use.</p>
+<h2 class="doxsection"><a class="anchor" id="file-finder-comparative-benchmark"></a>
+File Finder Comparative Benchmark</h2>
+<p>Below is the actual output of timings for find, fd, and lf on a directory with 465,412 files. The directory is /home/bill, and it contains a mix of files and directories. The timings were done on a Linux system with a 16 x Intel® Xeon® E5-2670 @ 2.6GHz, 32GB of RAM, and an NVMe SSD.</p>
+<h1 class="doxsection"><a class="anchor" id="file-finder-benchmarks---november-22-2026"></a>
+File Finder Benchmarks - November 22, 2026</h1>
+<ul>
+<li>find (GNU findutils) version 4.11.0</li>
+<li>fd version 10.5.0</li>
+<li>lf version 0.3.3</li>
+</ul>
+<p>Summary:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Command  </th><th class="markdownTableHeadNone">Milliseconds  </th><th class="markdownTableHeadNone">CPU%  </th><th class="markdownTableHeadNone">Memory  </th><th class="markdownTableHeadNone">Faults  </th><th class="markdownTableHeadNone">Files  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">find /home/bill  </td><td class="markdownTableBodyNone">750  </td><td class="markdownTableBodyNone">99  </td><td class="markdownTableBodyNone">35,228  </td><td class="markdownTableBodyNone">12,004  </td><td class="markdownTableBodyNone">465,413  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">fd . -H -I /home/bill  </td><td class="markdownTableBodyNone">240  </td><td class="markdownTableBodyNone">586  </td><td class="markdownTableBodyNone">51,336  </td><td class="markdownTableBodyNone">13,531  </td><td class="markdownTableBodyNone">465,412  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">lf -H /home/bill  </td><td class="markdownTableBodyNone">70  </td><td class="markdownTableBodyNone">1069  </td><td class="markdownTableBodyNone">19,008  </td><td class="markdownTableBodyNone">872  </td><td class="markdownTableBodyNone">465,412  </td></tr>
+</table>
+<p>NOTE: find counts the root directory as a file, while fd and lf do not. This accounts for the one-file difference in the file counts. This is not necessarily an error. Just subtract 1 from the find count to get an accurate result.</p>
+<h3 class="doxsection"><a class="anchor" id="baseline-find-gnu-findutils-version-4110"></a>
+Baseline find (GNU findutils) version 4.11.0</h3>
+<div class="fragment"><div class="line">find /home/bill</div>
+<div class="line">0.33user 0.41system 0:00.75elapsed 99%CPU (0avgtext+0avgdata 35228maxresident)k</div>
+<div class="line">0inputs+0outputs (0major+12004minor)pagefaults 0swaps</div>
+<div class="line">found 465413 files</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="baseline-fd-version-1050"></a>
+Baseline fd version 10.5.0</h3>
+<div class="fragment"><div class="line">fd . -H -I /home/bill</div>
+<div class="line">0.85user 0.59system 0:00.24elapsed 597%CPU (0avgtext+0avgdata 51336maxresident)k</div>
+<div class="line">0inputs+0outputs (0major+13531minor)pagefaults 0swaps</div>
+<div class="line">expected 465412 files, found 465412 files</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="baseline-lf-version-033"></a>
+Baseline lf version 0.3.3</h3>
+<div class="fragment"><div class="line">./lf -H /home/bill</div>
+<div class="line">0.21user 0.62system 0:00.07elapsed 1069%CPU (0avgtext+0avgdata 19008maxresident)k</div>
+<div class="line">0inputs+0outputs (0major+872minor)pagefaults 0swaps</div>
+<div class="line">expected 465412 files, found 465412 files</div>
+</div><!-- fragment --><hr  />
+<p>By default, fd ignores errors, while find and lf report errors to stderr so that they do not get mixed in with normal output on stdout. A permission denied error, for example, means that the user running the command does not have permission to access the directory. This is helpful information for the user, as it indicates that there may be files in that directory that are not being counted.</p>
+<h2 class="doxsection"><a class="anchor" id="building-lf"></a>
+Building lf</h2>
+<hr  />
+<p>Initial build:</p>
+<p>Change to the source directory, lf/src, and:</p>
+<ol type="1">
+<li>Generate the Build system inside the "build" folder.</li>
+</ol>
+<div class="fragment"><div class="line">cmake -B build -DCMAKE_BUILD_TYPE=Release</div>
+</div><!-- fragment --><ol type="1">
+<li>Compile the project</li>
+</ol>
+<div class="fragment"><div class="line">cmake --build build</div>
+</div><!-- fragment --><ol type="1">
+<li>Install the binaries (Default prefix is /usr/local)</li>
+</ol>
+<div class="fragment"><div class="line">sudo cmake --install build</div>
+</div><!-- fragment --><hr  />
+<ul>
+<li>To install lf in a custom path (the PREFIX variable from your Makefile), swap step 1 with:</li>
+</ul>
+<div class="fragment"><div class="line">cmake -B build -DCMAKE_INSTALL_PREFIX=/your/custom/path \</div>
+<div class="line">      -DCMAKE_BUILD_TYPE=Release</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="for-advanced-developers-of-lf"></a>
+For Advanced Developers of lf</h2>
+<ul>
+<li>To build a Debug variant, toggle the build flag:</li>
+</ul>
+<div class="fragment"><div class="line">cmake -B build -DCMAKE_BUILD_TYPE=Debug</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="lf-quality-assurance"></a>
+lf Quality Assurance</h2>
+<p>If you want to contribute code to lf, you will need to certify that your patches have been applied to the appropriate lf branch, and that you have successfully tested the resulting code with valgrind and helgrind. This is to ensure that the code is free of memory leaks and race conditions, and that it meets the quality standards of the lf project.</p>
+<p>NOTE: You may also want to test your code with -fsanitize=thread and -fsanitize=address. The distribution releases of lf have been tested with -fsanitize=thread and -fsanitize=address and no errors were found.</p>
+<h3 class="doxsection"><a class="anchor" id="helgrind-output"></a>
+Helgrind output</h3>
+<div class="fragment"><div class="line">==792531== Helgrind, a thread error detector</div>
+<div class="line">==792531== Copyright (C) 2007-2026, and GNU GPL&#39;d, by OpenWorks LLP et al.</div>
+<div class="line">==792531== Using Valgrind-3.29.0.GIT and LibVEX; rerun with -h for copyright info</div>
+<div class="line">==792531== Command: ./lf -H</div>
+<div class="line">==792531== Parent PID: 792529</div>
+<div class="line">==792531== </div>
+<div class="line">==792531== </div>
+<div class="line">==792531== Use --history-level=approx or =none to gain increased speed, at</div>
+<div class="line">==792531== the cost of reduced accuracy of conflicting-access information</div>
+<div class="line">==792531== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 135 from 10)</div>
+<div class="line">--792531-- </div>
+<div class="line">--792531-- used_suppression:    135 helgrind-glibc2X-005 /usr/libexec/valgrind/default.supp:1022</div>
+<div class="line">==792531== </div>
+<div class="line">==792531== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 135 from 10)</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="valgrind-output"></a>
+Valgrind output</h3>
+<div class="fragment"><div class="line">==797634== Memcheck, a memory error detector</div>
+<div class="line">==797634== Copyright (C) 2002-2026, and GNU GPL&#39;d, by Julian Seward et al.</div>
+<div class="line">==797634== Using Valgrind-3.29.0.GIT- and LibVEX; rerun with -h for copyright info</div>
+<div class="line">==797634== Command: ./lf -H</div>
+<div class="line">==797634== Parent PID: 797632</div>
+<div class="line">==797634== ==797634== HEAP SUMMARY:</div>
+<div class="line">==797634==     in use at exit: 0 bytes in 0 blocks</div>
+<div class="line">==797634==   total heap usage: 60 allocs, 60 frees, 8,415,217 bytes allocated</div>
+<div class="line">==797634== </div>
+<div class="line">==797634== All heap blocks were freed -- no leaks are possible</div>
+<div class="line">==797634== </div>
+<div class="line">==797634== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)</div>
+</div><!-- fragment --> <hr  />
+ <hr  />
+<p>Before running valgrind or helgrind, you must build the Debug variant of lf. This is because valgrind and helgrind require debug symbols to be present in the binary in order to provide meaningful output. If you try to run valgrind or helgrind on a Release build, you will get a lot of warnings and errors that are not relevant to your code.</p>
+<h3 class="doxsection"><a class="anchor" id="valgrind-and-helgrind-how-to"></a>
+Valgrind and Helgrind How To</h3>
+<ul>
+<li>To run valgrind:</li>
+</ul>
+<div class="fragment"><div class="line">cmake --build build --target valgrind</div>
+</div><!-- fragment --><ul>
+<li>To run helgrind:</li>
+</ul>
+<div class="fragment"><div class="line">cmake --build build --target helgrind</div>
+</div><!-- fragment --><p>After running helgrind, you will find the output in src/helgrind/helgrind.out.</p>
+<h3 class="doxsection"><a class="anchor" id="helgrind-condensed-format"></a>
+Helgrind Condensed Format</h3>
+<p>Because the helgrind report is notoriously verbose, circuitous, and difficult to read, we provide our Condensed Format Helgrind report with lf. The native Helgrind output used as input for the following Helgrind Condensed Format was 26 pages long. The Condensed Format is less than 3 pages, and includes a summary of errors, conflicts, and relevant code lines. It is convenient, concise, easy to read, and provides more information than native Helgrind. It's everything you need to and nothing you don't. You get a clear picture of what is going on in the code. Here's how to use it:</p>
+<p>After running "make helgrind", change to the src/helgrind directory and run the following command:</p>
+<div class="fragment"><div class="line">./fmt_helgrind.sh</div>
+</div><!-- fragment --><p>This will create a file named helgrind_s1.out in the src/helgrind directory and make backup copies of <a class="el" href="../../d1/d1a/a02546.html" title="list files based on matching criteria">lf.c</a> and <a class="el" href="../../dc/de1/a02513.html" title="Headder for lf.">lf.h</a> as lf_1.c and lf_1.h respectively. The numbers appended to the files increment sequentially for each iteration of fmt_helgrind.sh. This will be helpful in the event that your modifications have broken lf and you need to revert to a previous iteration.</p>
+<div class="fragment"><div class="line">Helgrind, a thread error detector</div>
+<div class="line">Copyright (C) 2007-2026, and GNU GPL&#39;d, by OpenWorks LLP et al.</div>
+<div class="line">Using Valgrind-3.29.0.GIT and LibVEX; rerun with -h for copyright info</div>
+<div class="line">Command: ./lf4 -H</div>
+<div class="line">2026-11-26T23:17:34Z Condensed Format by Bill Waller</div>
+</div><!-- fragment --><div class="fragment"><div class="line">Helgrind Condensed Format - Errors by Context</div>
+<div class="line"> </div>
+<div class="line">cntxt errors action size  at_addr by_addr fn                          thread  line</div>
+<div class="line">----- ------ ------ ---- -------- ------- ------------------------------ --- -----</div>
+<div class="line">    1      1 read      4  56BD600  407D76 release_directory_chain          4  1268</div>
+<div class="line">    1        write                 40721E mpmc_bulk_enqueue                8  1078</div>
+<div class="line">    2      1 read      1  56BD65A  407BA4 worker                           4  1225</div>
+<div class="line">    2        write                 407231 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">    3      1 read      4  56BD300  407AE5 worker                           4  1214</div>
+<div class="line">    3        write                 40721E mpmc_bulk_enqueue                2  1078</div>
+<div class="line">    4      1 read      2  56BD458  407AB5 worker                           4  1213</div>
+<div class="line">    4        write                 4072A8 mpmc_bulk_enqueue                2  1078</div>
+<div class="line">    5      2 read      2  56BD4DC  407BA4 worker                          15  1225</div>
+<div class="line">    5        write                 407231 mpmc_bulk_enqueue                2  1078</div>
+<div class="line">    6      2 read      4  56BD600  407D76 release_directory_chain          4  1268</div>
+<div class="line">    6        write                 40721E mpmc_bulk_enqueue                8  1078</div>
+<div class="line">    7      2 read      4  56BD640  407D4E release_directory_chain          4  1261</div>
+<div class="line">    7        write                 407231 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">    8      2 write     8  56BD190  40721E mpmc_bulk_enqueue               15  1078</div>
+<div class="line">    8        write                 40721E mpmc_bulk_enqueue                8  1078</div>
+<div class="line">    9      2 read      4  56BD188  406D54 node_alloc                       8   995</div>
+<div class="line">    9        write                 406E15 node_free                        2  1011</div>
+<div class="line">   10      2 read      2  56BD358  407C82 worker                           4  1238</div>
+<div class="line">   10        write                 407231 mpmc_bulk_enqueue                2  1078</div>
+<div class="line">   11      3 read      4  56BD304  40843B finder                           8  1392</div>
+<div class="line">   11        write                 40721E mpmc_bulk_enqueue                2  1078</div>
+<div class="line">   12      3 write     4  56BD188  406E15 node_free                        8  1011</div>
+<div class="line">   12        write                 406E15 node_free                        2  1011</div>
+<div class="line">   13      3 write     8  56BD1C8  407231 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   13        write                 407231 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   14      3 write     4  56BD1C0  407231 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   14        read                  407D4E release_directory_chain          2  1261</div>
+<div class="line">   15      3 read      1  56BD658  407BA4 worker                           4  1225</div>
+<div class="line">   15        write                 407231 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   16      3 read      4  56BD300  407A93 worker                           8  1211</div>
+<div class="line">   16        write                 40721E mpmc_bulk_enqueue                2  1078</div>
+<div class="line">   17      3 read      2  56BD458  407A39 worker                           8  1206</div>
+<div class="line">   17        write                 4072A8 mpmc_bulk_enqueue                2  1078</div>
+<div class="line">   18      3 write     4  4AB2310  407705 mpmc_dequeue                     8  1135</div>
+<div class="line">   18        write                 407453 mpmc_bulk_enqueue                2  1093</div>
+<div class="line">   19      3 read      4  4AB2314  4076B0 mpmc_dequeue                     8  1134</div>
+<div class="line">   19        write                 407429 mpmc_bulk_enqueue                2  1092</div>
+<div class="line">   20      4 read      4  4AB2310  40761F mpmc_dequeue                     8  1123</div>
+<div class="line">   20        write                 407453 mpmc_bulk_enqueue                2  1093</div>
+<div class="line">   21      4 write     4  4AB2308  407453 mpmc_bulk_enqueue                2  1093</div>
+<div class="line">   21        read                  40761F mpmc_dequeue                    16  1123</div>
+<div class="line">   22      4 write     8  56BD2E0  4072B8 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   22        write                 4072B8 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   23      4 write     8  56BD2C0  4072A8 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   23        write                 4072A8 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   24      4 write     8  56BD2A0  407298 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   24        write                 407298 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   25      4 write     8  56BD280  407288 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   25        write                 407288 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   26      4 write     8  56BD260  407278 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   26        write                 407278 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   27      4 write     8  56BD240  407268 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   27        write                 407268 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   28      4 write     8  56BD220  407258 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   28        write                 407258 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   29      4 write     8  56BD200  407248 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   29        write                 407248 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   30      4 write     8  56BD1E0  40723B mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   30        write                 40723B mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   31      4 write     8  56BD1A0  407227 mpmc_bulk_enqueue               15  1078</div>
+<div class="line">   31        write                 407227 mpmc_bulk_enqueue                8  1078</div>
+<div class="line">   32      6 read      2  56BD358  407BA4 worker                           8  1225</div>
+<div class="line">   32        write                 407231 mpmc_bulk_enqueue                2  1078</div>
+<div class="line">      ------</div>
+<div class="line">          97 total errors</div>
+</div><!-- fragment --><div class="fragment"><div class="line">Helgrind Condensed Format - Line Number Cross Reference</div>
+<div class="line"> </div>
+<div class="line">line_no errors Conflicts</div>
+<div class="line">------- ------ -------------------------------------------------</div>
+<div class="line">   995r      2  1011w</div>
+<div class="line">  1011w      8  1011w  995r</div>
+<div class="line">  1078w    123  1078w 1206r 1211r 1213r 1214r 1225r 1238r 1261r 1268r 1392r</div>
+<div class="line">  1092w      3  1134r</div>
+<div class="line">  1093w     11  1123r 1135w</div>
+<div class="line">  1123r      8  1093w</div>
+<div class="line">  1134r      3  1092w</div>
+<div class="line">  1135w      3  1093w</div>
+<div class="line">  1206r      3  1078w</div>
+<div class="line">  1211r      3  1078w</div>
+<div class="line">  1213r      1  1078w</div>
+<div class="line">  1214r      1  1078w</div>
+<div class="line">  1225r     12  1078w</div>
+<div class="line">  1238r      2  1078w</div>
+<div class="line">  1261r      5  1078w</div>
+<div class="line">  1268r      3  1078w</div>
+<div class="line">  1392r      3  1078w</div>
+<div class="line">        ------ </div>
+<div class="line">total      194 (2 x 97) </div>
+</div><!-- fragment --><div class="fragment"><div class="line">Helgrind Condensed Format - Relevant Code Listing</div>
+<div class="line"> </div>
+<div class="line">   &gt;&gt;&gt; __G-&gt;queue[idx].next_free</div>
+<div class="line"> </div>
+<div class="line">       <span class="keyword">static</span> <span class="keyword">inline</span> uint32_t node_alloc(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G) {</div>
+<div class="line">   995          uint32_t next = __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[idx].next_free;</div>
+<div class="line"> </div>
+<div class="line">       <span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> node_free(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, uint32_t idx) {</div>
+<div class="line">  1011          __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[idx].next_free = (uint32_t)head;</div>
+<div class="ttc" id="aa02682_html"><div class="ttname"><a href="../../df/dad/a02682.html">GlobalContext</a></div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00379">lf.h:379</a></div></div>
+<div class="ttc" id="aa02682_html_ad282c749b1bbd5330bdbefe9d1210a8b"><div class="ttname"><a href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">GlobalContext::queue</a></div><div class="ttdeci">QueueNode * queue</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00381">lf.h:381</a></div></div>
+</div><!-- fragment --><div class="fragment"><div class="line"> &gt;&gt;&gt;  __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[pos &amp; <a class="code hl_define" href="../../dc/de1/a02513.html#a4abfa146858136dcdaa0d5555ea9e4ca">QUEUE_MASK</a>]</div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/d1a/a02546.html#abc09607a7d18f57a553eabce62b27a96">mpmc_bulk_enqueue</a>(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, <a class="code hl_struct" href="../../d5/dc3/a02674.html">ThreadLocal</a> *__tl) {</div>
+<div class="line">1078          *dst = __tl-&gt;stage[i];</div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">void</span> *<a class="code hl_function" href="../../d1/d1a/a02546.html#a15b16453216ed29570af03009e7c7c63">worker</a>(<span class="keywordtype">void</span> *arg) {</div>
+<div class="line">1206          uint32_t q_path_len = __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[q_pos].name_len;</div>
+<div class="line">1211          uint32_t parent_idx = __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[q_pos].<a class="code hl_variable" href="../../d1/d0c/a02666.html#a6eb4ba416c0e3e400ef870ef9f26d3e5">parent_idx</a>;</div>
+<div class="line">1213              cum_path_len += __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[parent_idx].name_len + 1;</div>
+<div class="line">1214              parent_idx = __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[parent_idx].<a class="code hl_variable" href="../../d1/d0c/a02666.html#a6eb4ba416c0e3e400ef870ef9f26d3e5">parent_idx</a>;</div>
+<div class="line">1225          memcpy(&amp;__tl.<a class="code hl_variable" href="../../d5/dc3/a02674.html#aeda320617b1e6b220ca104cbe973f8d5">path</a>[write_cursor],</div>
+<div class="line">1226                 &amp;__G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[q_pos].name, __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[q_pos].name_len);</div>
+<div class="line">1238              memcpy(&amp;__tl.<a class="code hl_variable" href="../../d5/dc3/a02674.html#aeda320617b1e6b220ca104cbe973f8d5">path</a>[write_cursor],</div>
+<div class="line">1239                     &amp;__G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[parent_idx].name,</div>
+<div class="line">1240                     __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[parent_idx].name_len);</div>
+<div class="line">1261          uint32_t prev = atomic_fetch_sub_explicit(</div>
+<div class="line">1262              &amp;__G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[curr].<a class="code hl_variable" href="../../d1/d0c/a02666.html#ad14ee7ef3ce5ae142fc2f9ea77e7c828">child_dirs_remaining</a>,</div>
+<div class="line">1263              1,</div>
+<div class="line">1264              memory_order_acq_rel);</div>
+<div class="line">1268              uint32_t parent = __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[curr].<a class="code hl_variable" href="../../d1/d0c/a02666.html#a6eb4ba416c0e3e400ef870ef9f26d3e5">parent_idx</a>;</div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">void</span> *<a class="code hl_function" href="../../d1/d1a/a02546.html#a6099d7b853455c1f6be1bd00d0b6cb10">finder</a>(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, <a class="code hl_struct" href="../../d5/dc3/a02674.html">ThreadLocal</a> *__tl) {</div>
+<div class="line">1392                  __tl-&gt;<a class="code hl_variable" href="../../d5/dc3/a02674.html#a268eeaee3db8d11fbb9b855b65bd2f9e">depth</a> = __G-&gt;<a class="code hl_variable" href="../../df/dad/a02682.html#ad282c749b1bbd5330bdbefe9d1210a8b">queue</a>[__tl-&gt;<a class="code hl_variable" href="../../d5/dc3/a02674.html#ab196d15dc95002d95439bbb21aca7db7">queue_idx</a>].<a class="code hl_variable" href="../../d1/d0c/a02666.html#a2176adba2bee40df618d97fbd438b341">depth</a> + 1;</div>
+<div class="ttc" id="aa02513_html_a4abfa146858136dcdaa0d5555ea9e4ca"><div class="ttname"><a href="../../dc/de1/a02513.html#a4abfa146858136dcdaa0d5555ea9e4ca">QUEUE_MASK</a></div><div class="ttdeci">#define QUEUE_MASK</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00053">lf.h:53</a></div></div>
+<div class="ttc" id="aa02546_html_a15b16453216ed29570af03009e7c7c63"><div class="ttname"><a href="../../d1/d1a/a02546.html#a15b16453216ed29570af03009e7c7c63">worker</a></div><div class="ttdeci">void * worker(void *arg)</div><div class="ttdoc">Worker thread function for processing directory nodes.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d1a/a02546_source.html#l01227">lf.c:1227</a></div></div>
+<div class="ttc" id="aa02546_html_a6099d7b853455c1f6be1bd00d0b6cb10"><div class="ttname"><a href="../../d1/d1a/a02546.html#a6099d7b853455c1f6be1bd00d0b6cb10">finder</a></div><div class="ttdeci">void * finder(GlobalContext *__G, ThreadLocal *__tl)</div><div class="ttdoc">Traverse a directory and process its entries.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d1a/a02546_source.html#l01335">lf.c:1335</a></div></div>
+<div class="ttc" id="aa02546_html_abc09607a7d18f57a553eabce62b27a96"><div class="ttname"><a href="../../d1/d1a/a02546.html#abc09607a7d18f57a553eabce62b27a96">mpmc_bulk_enqueue</a></div><div class="ttdeci">bool mpmc_bulk_enqueue(GlobalContext *__G, ThreadLocal *__tl)</div><div class="ttdoc">Bulk enqueue multiple nodes into the MPMC queue.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d1a/a02546_source.html#l01048">lf.c:1048</a></div></div>
+<div class="ttc" id="aa02666_html_a2176adba2bee40df618d97fbd438b341"><div class="ttname"><a href="../../d1/d0c/a02666.html#a2176adba2bee40df618d97fbd438b341">QueueNode::depth</a></div><div class="ttdeci">uint_fast32_t depth</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00313">lf.h:313</a></div></div>
+<div class="ttc" id="aa02666_html_a6eb4ba416c0e3e400ef870ef9f26d3e5"><div class="ttname"><a href="../../d1/d0c/a02666.html#a6eb4ba416c0e3e400ef870ef9f26d3e5">QueueNode::parent_idx</a></div><div class="ttdeci">uint_fast32_t parent_idx</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00309">lf.h:309</a></div></div>
+<div class="ttc" id="aa02666_html_ad14ee7ef3ce5ae142fc2f9ea77e7c828"><div class="ttname"><a href="../../d1/d0c/a02666.html#ad14ee7ef3ce5ae142fc2f9ea77e7c828">QueueNode::child_dirs_remaining</a></div><div class="ttdeci">uint_fast32_t child_dirs_remaining</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00312">lf.h:312</a></div></div>
+<div class="ttc" id="aa02674_html"><div class="ttname"><a href="../../d5/dc3/a02674.html">ThreadLocal</a></div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00327">lf.h:327</a></div></div>
+<div class="ttc" id="aa02674_html_a268eeaee3db8d11fbb9b855b65bd2f9e"><div class="ttname"><a href="../../d5/dc3/a02674.html#a268eeaee3db8d11fbb9b855b65bd2f9e">ThreadLocal::depth</a></div><div class="ttdeci">uint_fast32_t depth</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00339">lf.h:339</a></div></div>
+<div class="ttc" id="aa02674_html_ab196d15dc95002d95439bbb21aca7db7"><div class="ttname"><a href="../../d5/dc3/a02674.html#ab196d15dc95002d95439bbb21aca7db7">ThreadLocal::queue_idx</a></div><div class="ttdeci">uint_fast32_t queue_idx</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00343">lf.h:343</a></div></div>
+<div class="ttc" id="aa02674_html_aeda320617b1e6b220ca104cbe973f8d5"><div class="ttname"><a href="../../d5/dc3/a02674.html#aeda320617b1e6b220ca104cbe973f8d5">ThreadLocal::path</a></div><div class="ttdeci">char path[MAX_PATH_LEN]</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00349">lf.h:349</a></div></div>
+</div><!-- fragment --><div class="fragment"><div class="line"> &gt;&gt;&gt;  slot-&gt;node_idx</div>
+<div class="line"> &gt;&gt;&gt;  __G-&gt;ring[pos &amp; <a class="code hl_define" href="../../dc/de1/a02513.html#a4abfa146858136dcdaa0d5555ea9e4ca">QUEUE_MASK</a>].node_idx</div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/d1a/a02546.html#abc09607a7d18f57a553eabce62b27a96">mpmc_bulk_enqueue</a>(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, <a class="code hl_struct" href="../../d5/dc3/a02674.html">ThreadLocal</a> *__tl) {</div>
+<div class="line">1092                      slot-&gt;node_idx = allocated_indices[i];</div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/d1a/a02546.html#a8d51bf84da8dfa98ccb261e3fc292cb2">mpmc_dequeue</a>(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, uint32_t *out_node_idx) {</div>
+<div class="line">1134                  *out_node_idx = __G-&gt;ring[pos &amp; <a class="code hl_define" href="../../dc/de1/a02513.html#a4abfa146858136dcdaa0d5555ea9e4ca">QUEUE_MASK</a>].node_idx;allocated_indices</div>
+<div class="ttc" id="aa02546_html_a8d51bf84da8dfa98ccb261e3fc292cb2"><div class="ttname"><a href="../../d1/d1a/a02546.html#a8d51bf84da8dfa98ccb261e3fc292cb2">mpmc_dequeue</a></div><div class="ttdeci">bool mpmc_dequeue(GlobalContext *__G, uint_fast32_t *dequeue_pos)</div><div class="ttdoc">Dequeue a node from the MPMC queue.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d1a/a02546_source.html#l01144">lf.c:1144</a></div></div>
+</div><!-- fragment --><div class="fragment"><div class="line"> &gt;&gt;&gt; slot-&gt;sequence</div>
+<div class="line"> &gt;&gt;&gt; __G-&gt;ring[pos &amp; <a class="code hl_define" href="../../dc/de1/a02513.html#a4abfa146858136dcdaa0d5555ea9e4ca">QUEUE_MASK</a>].<a class="code hl_variable" href="../../df/dad/a02682.html#a75a6b5be8c1fc4cae31b67c8101427bb">sequence</a></div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/d1a/a02546.html#abc09607a7d18f57a553eabce62b27a96">mpmc_bulk_enqueue</a>(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, <a class="code hl_struct" href="../../d5/dc3/a02674.html">ThreadLocal</a> *__tl) {</div>
+<div class="line">1093                      atomic_store_explicit(&amp;slot-&gt;sequence, pos + 1, memory_order_release);</div>
+<div class="line"> </div>
+<div class="line">     <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d1/d1a/a02546.html#a8d51bf84da8dfa98ccb261e3fc292cb2">mpmc_dequeue</a>(<a class="code hl_struct" href="../../df/dad/a02682.html">GlobalContext</a> *__G, uint32_t *out_node_idx) {</div>
+<div class="line">1123          uint32_t seq = atomic_load_explicit(&amp;slot-&gt;sequence, memory_order_acquire);</div>
+<div class="line">1135                  atomic_store_explicit(&amp;__G-&gt;ring[pos &amp; <a class="code hl_define" href="../../dc/de1/a02513.html#a4abfa146858136dcdaa0d5555ea9e4ca">QUEUE_MASK</a>].<a class="code hl_variable" href="../../df/dad/a02682.html#a75a6b5be8c1fc4cae31b67c8101427bb">sequence</a>, pos + <a class="code hl_define" href="../../dc/de1/a02513.html#a3eec23156cd72269f5aa49499a345ca8">QUEUE_NODES</a>, memory_order_release);</div>
+<div class="ttc" id="aa02513_html_a3eec23156cd72269f5aa49499a345ca8"><div class="ttname"><a href="../../dc/de1/a02513.html#a3eec23156cd72269f5aa49499a345ca8">QUEUE_NODES</a></div><div class="ttdeci">#define QUEUE_NODES</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00048">lf.h:48</a></div></div>
+<div class="ttc" id="aa02682_html_a75a6b5be8c1fc4cae31b67c8101427bb"><div class="ttname"><a href="../../df/dad/a02682.html#a75a6b5be8c1fc4cae31b67c8101427bb">GlobalContext::sequence</a></div><div class="ttdeci">atomic_uint_fast32_t sequence[QUEUE_NODES]</div><div class="ttdef"><b>Definition</b> <a href="../../dc/de1/a02513_source.html#l00390">lf.h:390</a></div></div>
+</div><!-- fragment --><p>Of course, we wouldn't distribute lf with helgrind or valgrind errors. Here's what it looks like when you run lf with helgrind and no errors are found:</p>
+<div class="fragment"><div class="line">Helgrind, a thread error detector</div>
+<div class="line">Copyright (C) 2007-2026, and GNU GPL&#39;d, by OpenWorks LLP et al.</div>
+<div class="line">Using Valgrind-3.29.0.GIT and LibVEX; rerun with -h for copyright info</div>
+<div class="line">Command: ./lf -H</div>
+<div class="line">2026-11-21T20:56:49Z Condensed Format by Bill Waller</div>
+<div class="line"> </div>
+<div class="line">cntxt errors action size  at_addr by_addr fn                          thread  line</div>
+<div class="line">----- ------ ------ ---- -------- ------- ------------------------------ --- -----</div>
+<div class="line">      ------</div>
+<div class="line">           0 total errors</div>
+<div class="line"> </div>
+<div class="line">      0       0 Conflicts</div>
+<div class="line">         ------ -------------------------------------------------</div>
+<div class="line">total         0 (2 x 0) </div>
+<div class="line">---</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="logging"></a>
+Logging</h3>
+<div class="image">
+<img src="../../lf_log.png" alt=""/>
+<div class="caption">
+lf3 logging</div></div>
+    <p>Above is a screenshot of an lf debugging log in view. Notice that it uses a "Coders Timestamp" instead of the usual ISO_8601 timestamp. The Coders Timestamp is a pair of 64-bit integers that represent the number of milliseconds, microseconds, and nanoseconds elapsed since the program was started as well as an interval timer to track time between log entries. It is used for high-resolution timing and logging in lf, and it provides a far more precise measure of time than the standard ISO_8601 format. Most importantly, it contains meaningful information for developers who are debugging and profiling the performance of lf.</p>
+<p><em><b>NOTE:</b></em> Each thread has it's own interval timer, so the Coders Timestamp is not a global timer. It is a per-thread timer that is used to track the time between log entries for each thread. This allows developers to see how long each thread is taking to execute, and to identify any threads that are taking longer than expected. The Coders Timestamp is a valuable tool for debugging and profiling the performance of lf, and it can help developers optimize their code for maximum performance.</p>
+<h3 class="doxsection"><a class="anchor" id="build-shortcuts"></a>
+Build Shortcuts</h3>
+<p>Note: You can build lf with a simple compile command such as:</p>
+<div class="fragment"><div class="line">clang -std=c23 lf.c -o lf</div>
+</div><!-- fragment --><p>or</p>
+<div class="fragment"><div class="line">cc -std=gnu2y lf.c -o lf</div>
+</div><!-- fragment --><p>However, you wont get the benefits of the CMake build system, such as easy configuration, dependency management, cross-platform support, integrated valgrind and helgrind actions, and language support.</p>
+<p>The CMake build creates a file in the lf/src directory named compile_commands.json which is used by many IDEs and code editors to provide code completion, navigation, and other features. And, you can also use the CMake build system to generate project files for your IDE or code editor, so that you can use its built-in build and run features.</p>
+<p>Therefore, it is recommended to use CMake for building lf, at least initially. Once the compile_commands.json file is generated, you can use your favorite IDE or code editor to build and run lf, and to debug and profile it.</p>
+<h2 class="doxsection"><a class="anchor" id="limitations"></a>
+Limitations</h2>
+<p>lf currently supports 1024 * 1024 = 1,048,576 directories, which should be equivalent to about 10 million files, assuming an average of 10 files per directory. This was a temporary compromise, resulting in a 4 Mb ring buffer that would comfortably fit in stack space, even on legacy systems, without pruning exhausted nodes. To take full advantage of the ring buffer topology, it is essential to prune exhausted nodes as they are encountered. This will allow lf to traverse a virtually unlimited number of directories, reduce the sequence array size, and improve performance. This work is underway, and it is expected to be completed in the near future. Once this work is completed, lf will be able to handle virtually unlimited numbers of directories and files, making it an even more powerful tool for file discovery and filtering. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

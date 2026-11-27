@@ -1,10 +1,10 @@
 var a02862 =
 [
-    [ "sl_cc", "d3/dee/a02862.html#aa541bc013b4b808262ee26bf3382354a", null ],
-    [ "sl_cells", "d3/dee/a02862.html#ac36ec62b31c40714c75ad0ed7e445de3", null ],
-    [ "sl_cnt", "d3/dee/a02862.html#a1a85d5dca1c0f71f0214d1645a552807", null ],
-    [ "sl_cols", "d3/dee/a02862.html#a44a3e2f37d5fc3dab3ce807437d6cde1", null ],
-    [ "sl_idx", "d3/dee/a02862.html#a6a1eaaa11b23afec7fa7309fd1df251f", null ],
-    [ "sl_ln_no", "d3/dee/a02862.html#a060e1dfe836b0124c9aecbecd64433a3", null ],
-    [ "sl_s", "d3/dee/a02862.html#ae78ccff231c4252aa0b070e4c6a6ba62", null ]
+    [ "color_pairs", "d3/dee/a02862.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
+    [ "mouse", "d3/dee/a02862.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
+    [ "pad_relative_yx", "d3/dee/a02862.html#aa024c884cca2e3a3c12f794b9031b632", null ],
+    [ "palette256", "d3/dee/a02862.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
+    [ "resize", "d3/dee/a02862.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
+    [ "truecolor", "d3/dee/a02862.html#aba1f766c6d1357c46f2497099b61ec59", null ],
+    [ "unicode", "d3/dee/a02862.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
 ];

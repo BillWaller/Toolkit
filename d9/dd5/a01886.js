@@ -1,7 +1,7 @@
 var a01886 =
 [
-    [ "Line", "dc/d90/a02854.html", "dc/d90/a02854" ],
-    [ "Menu", "d7/de8/a02858.html", "d7/de8/a02858" ],
+    [ "Line", "d7/d94/a02702.html", "d7/d94/a02702" ],
+    [ "Menu", "d1/dc1/a02706.html", "d1/dc1/a02706" ],
     [ "MAX_MENU_LINES", "d9/dd5/a01886.html#ac4aac8afc8815b715cd68c7f4c31cde1", null ],
     [ "MenuAction", "d9/dd5/a01886.html#ab99074a1f6b7e8ff7730342913aae3a3", [
       [ "MA_NEW", "d9/dd5/a01886.html#ab99074a1f6b7e8ff7730342913aae3a3a5967abe3643398691f224c1af8cf764b", null ],

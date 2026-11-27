@@ -1,6 +1,6 @@
 var indexSectionsWithContent =
 {
-  0: "012349_abcdefghijklmnopqrstuvwxyz🐛🐸💡📜🚀🛠",
+  0: "0123459_abcdefghijklmnopqrstuvwxyz🐛🐸💡📜🚀🛠",
   1: "abcdefgilmopqrstuvw",
   2: "t",
   3: "abcdefgilmoprstuvw",
@@ -11,7 +11,7 @@ var indexSectionsWithContent =
   8: "abcefghilmnoprstuvwx",
   9: "_abcdefhklmnopqstuvwx",
   10: "bcdefhimnopstuv",
-  11: "012349abcdefghijklmnopqrstuvwy🐛🐸💡📜🚀🛠"
+  11: "0123459abcdefghijklmnopqrstuvwy🐛🐸💡📜🚀🛠"
 };
 
 var indexSectionNames =

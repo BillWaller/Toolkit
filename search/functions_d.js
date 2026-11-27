@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['pad_5frefresh_0',['pad_refresh',['../d1/d23/a02603.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *):&#160;view_engine.c'],['../d1/d23/a02603.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *view):&#160;view_engine.c']]],
-  ['page_5fnext_1',['page_next',['../d3/dce/a02602.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *):&#160;view_engine.c'],['../d3/dce/a02602.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *view):&#160;view_engine.c']]],
-  ['page_5fprev_2',['page_prev',['../d3/dce/a02602.html#ga79a3b99666f62774079c6b9ac43c3320',1,'view_engine.c']]],
+  ['pad_5frefresh_0',['pad_refresh',['../d3/dce/a02602.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *):&#160;view_engine.c'],['../d3/dce/a02602.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *view):&#160;view_engine.c']]],
+  ['page_5fnext_1',['page_next',['../dd/d05/a02601.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *):&#160;view_engine.c'],['../dd/d05/a02601.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *view):&#160;view_engine.c']]],
+  ['page_5fprev_2',['page_prev',['../dd/d05/a02601.html#ga79a3b99666f62774079c6b9ac43c3320',1,'view_engine.c']]],
   ['parse_5fand_5ftranslate_5fpo_3',['parse_and_translate_po',['../d2/dca/a02606.html#abd7bac3e2e57ab74dd649dbea094dcc7',1,'translate_po']]],
-  ['parse_5fansi_5fstr_4',['parse_ansi_str',['../d1/d23/a02603.html#ga629d3919a040f6deb3b539dfdc6a1cdd',1,'view_engine.c']]],
+  ['parse_5fansi_5fstr_4',['parse_ansi_str',['../d3/dce/a02602.html#ga629d3919a040f6deb3b539dfdc6a1cdd',1,'view_engine.c']]],
   ['parse_5flocal_5ftimestamp_5',['parse_local_timestamp',['../de/d48/a02589.html#ga1ee26caf58dfc798273ba095a394cde8',1,'parse_local_timestamp(const char *, time_t *):&#160;futil.c'],['../de/d48/a02589.html#ga1ee26caf58dfc798273ba095a394cde8',1,'parse_local_timestamp(const char *s, time_t *out):&#160;futil.c'],['../de/d48/a02589.html#ga1ee26caf58dfc798273ba095a394cde8',1,'parse_local_timestamp(const char *s, time_t *out):&#160;futil.c']]],
   ['parse_5fmenu_5fdescription_6',['parse_menu_description',['../df/d5d/a02596.html#gadd4bd5f0e9c89c717e460b2eb9952e6a',1,'parse_menu_description(Init *):&#160;parse_menu_desc.c'],['../df/d5d/a02596.html#gadd4bd5f0e9c89c717e460b2eb9952e6a',1,'parse_menu_description(Init *init):&#160;parse_menu_desc.c']]],
   ['parse_5fopt_5fargs_7',['parse_opt_args',['../d1/df5/a02592.html#ga11b56c5001e3ca95f4d0a28903b29609',1,'parse_opt_args(Init *init, int argc, char **argv):&#160;init.c'],['../d1/df5/a02592.html#ga11b56c5001e3ca95f4d0a28903b29609',1,'parse_opt_args(Init *, int, char **):&#160;init.c']]],

@@ -1,12 +1,14 @@
 var a02604 =
 [
-    [ "ui_action_disposition", "d7/d13/a02604.html#gaabe8ec14b4317a8a56e108f669c66f6b", null ],
-    [ "ui_answer_yn", "d7/d13/a02604.html#gac7fd4b218e7342ef9de8eddffd21ed47", null ],
-    [ "ui_display_error", "d7/d13/a02604.html#gadbb5af31188d993cc9346275116bc4ba", null ],
-    [ "ui_perror", "d7/d13/a02604.html#ga4116e1ddb027fa6ecdad8c438e1aa244", null ],
-    [ "ui_poll_reg_read_fd", "d7/d13/a02604.html#ga66622c3e35b1754ae68acf1e9bdb5052", null ],
-    [ "ui_register_read_fd", "d7/d13/a02604.html#ga5b9b71bee92b7cc52e2507e7c87e4133", null ],
-    [ "ui_timeout_prompt", "d7/d13/a02604.html#ga64d0564db26d9e4d658cef00f18af9d6", null ],
-    [ "ui_unregister_read_fd", "d7/d13/a02604.html#ga52443b2e0da110dbc68653a4f604d68d", null ],
-    [ "ui_update_timeout_prompt", "d7/d13/a02604.html#ga66041e79f31ee28ae671dbc05bcda525", null ]
+    [ "Ui_ncurses", "dd/d20/a02605.html", "dd/d20/a02605" ],
+    [ "ui_backend.h", "d9/d9b/a01889.html", null ],
+    [ "ui_conformance_test.c", "d1/db0/a01928.html", null ],
+    [ "ui_layout.c", "dd/d2e/a01949.html", null ],
+    [ "ui_layout.h", "d4/d0d/a01904.html", null ],
+    [ "UiFramedSurface", "d4/d57/a02882.html", [
+      [ "inner", "d4/d57/a02882.html#a9c4324332c5f305d3b5090023448b534", null ],
+      [ "outer", "d4/d57/a02882.html#ab9acd9902a56a8627117a5cd927af38f", null ]
+    ] ],
+    [ "ui_framed_surface_destroy", "d7/d13/a02604.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
+    [ "ui_framed_surface_new", "d7/d13/a02604.html#ga951fca51a2cf4181d2297fa985087536", null ]
 ];
