@@ -1,6 +1,4 @@
 var a02618 =
 [
-    [ "hh", "d7/df0/a02618.html#a0af4ad09c1ac0a32164a679aa24ba2b7", null ],
-    [ "mm", "d7/df0/a02618.html#abb1262fdb791db428832c331878c27de", null ],
-    [ "ss", "d7/df0/a02618.html#ae14cc11b9517d2db42f1438f1d2bce2b", null ]
+    [ "main", "d7/df0/a02618.html#a0ddf1224851353fc92bfbff6f499fa97", null ]
 ];

@@ -1,6 +1,6 @@
 var a02552 =
 [
-    [ "_GNU_SOURCE", "de/d48/a02552.html#a369266c24eacffb87046522897a570d5", null ],
-    [ "_XOPEN_SOURCE", "de/d48/a02552.html#a78c99ffd76a7bb3c8c74db76207e9ab4", null ],
-    [ "main", "de/d48/a02552.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
+    [ "ncurses_input", "de/d48/a02552.html#ac56572bda2ebdde565aa3597c3221e0e", null ],
+    [ "notcurses_input", "de/d48/a02552.html#a2eb73591d93778a59609052b2307f2e8", null ],
+    [ "popup_ckeys", "de/d48/a02552.html#a483e450445eab0cfdef426ba3f027c6f", null ]
 ];

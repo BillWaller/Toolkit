@@ -1,29 +1,12 @@
 var a01892 =
 [
-    [ "SplitLine", "d9/d6c/a02710.html", "d9/d6c/a02710" ],
-    [ "View", "d1/d3c/a02714.html", "d1/d3c/a02714" ],
-    [ "ViewStack", "d9/db1/a02718.html", "d9/db1/a02718" ],
-    [ "_GNU_SOURCE", "dc/d31/a01892.html#a369266c24eacffb87046522897a570d5", null ],
-    [ "BUFSIZ", "dc/d31/a01892.html#a72a591cf0a96cf23c63df5c78712dabe", null ],
-    [ "COLOR_LEN", "dc/d31/a01892.html#ab5557ed18d83facb69dd68b30629c37e", null ],
-    [ "LINE_TBL_INCR", "dc/d31/a01892.html#a19bdbce530a383c51614a22810676b3b", null ],
-    [ "MAXLEN", "dc/d31/a01892.html#ae6648cd71a8bd49d58ae8ed33ba910d1", null ],
-    [ "NCURSES_WIDECHAR", "dc/d31/a01892.html#aa16fa3d6aa4e0d8100f2919690417da7", null ],
-    [ "NMARKS", "dc/d31/a01892.html#a1c02ca83443513a6ab1c93dcb316ac7e", null ],
-    [ "NPOS", "dc/d31/a01892.html#a4da1373308859dfe96570032c5a3c6eb", null ],
-    [ "NULL_POSITION", "dc/d31/a01892.html#ae668ecfa1856b197ccc8bbd228836b70", null ],
-    [ "NULSL", "dc/d31/a01892.html#a3f15836bdfb0ecbf8ed781532654a435", null ],
-    [ "PAD_COLS", "dc/d31/a01892.html#adc3d88deb82e66426d66e559bba7ef1e", null ],
-    [ "VBUFSIZ", "dc/d31/a01892.html#a5259eafdce2c5489c29df7b44a782b88", null ],
-    [ "PromptType", "dc/d31/a01892.html#a311c8b4e7650091e39cc1fc7ca93808c", [
-      [ "PT_NONE", "dc/d31/a01892.html#a311c8b4e7650091e39cc1fc7ca93808ca5e8a3bf54d8aa3d0e50d59ef9b2f1398", null ],
-      [ "PT_SHORT", "dc/d31/a01892.html#a311c8b4e7650091e39cc1fc7ca93808caaa481826e984e7266a1f7c20896b2490", null ],
-      [ "PT_LONG", "dc/d31/a01892.html#a311c8b4e7650091e39cc1fc7ca93808cab5ab669b6988ceb66aac8500c3ccfa0a", null ],
-      [ "PT_STRING", "dc/d31/a01892.html#a311c8b4e7650091e39cc1fc7ca93808ca2bd50da1a59fe6894d91a88928bdcbef", null ]
-    ] ],
-    [ "cat_file", "d1/d88/a02600.html#ga6543444a87ef174a7b63fa3adcb16c58", null ],
-    [ "get_cmd_spec", "dc/d31/a01892.html#a92b33aa9664abadbfbf0a51737d68af2", null ],
-    [ "go_to_position", "dc/d31/a01892.html#abb914e12c6340c1b5a3d887cdf4ddc31", null ],
-    [ "view_accept_cmd", "dc/d31/a01892.html#a9afdff2eba36c5e25c79cdba8ffc25a7", null ],
-    [ "err_msg", "dc/d31/a01892.html#a2020a87ae37e9432d224e4902049e181", null ]
+    [ "cmenu_help_node_t", "dc/dc5/a02977.html", "dc/dc5/a02977" ],
+    [ "cmenu_ui_backend_t", "d7/d93/a02981.html", "d7/d93/a02981" ],
+    [ "CMENU_HELP_NONE", "dc/d31/a01892.html#ad47b5b65d2fb80e09a5b76fda3c75de8", null ],
+    [ "cmenu_help_id_t", "dc/d31/a01892.html#a37f94aab851d6b0fea2a8a6e6918c9d2", null ],
+    [ "cmenu_help_free", "dc/d31/a01892.html#a957dc24c8ccedc623160129d89f2a820", null ],
+    [ "cmenu_help_init", "dc/d31/a01892.html#ae59c2cb988ba8c57ccaaed35bf0296fd", null ],
+    [ "cmenu_help_lookup", "dc/d31/a01892.html#aa38489cd265fef95f4a4276b7646c39a", null ],
+    [ "cmenu_trigger_f1_help", "dc/d31/a01892.html#ac470fea192e8a5260708279c8d6c745a", null ],
+    [ "cmenu_trigger_hover_help", "dc/d31/a01892.html#a95b9136dd0192f87fdc6e5a2e5639f53", null ]
 ];

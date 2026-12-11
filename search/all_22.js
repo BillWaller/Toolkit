@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['🐛_20how_20to_20report_20a_20bug_0',['🐛 How to Report a Bug',['../d4/dbc/a03159.html#autotoc_md-how-to-report-a-bug',1,'']]]
+  ['│_0',['│ Safe rm - move deleted files to ~/trash │',['../d4/d9c/a03231.html#autotoc_md-safe-rm---move-deleted-files-to-trash-----------------------',1,'']]],
+  ['│_20safe_20rm_20move_20deleted_20files_20to_20trash_20│_1',['│ Safe rm - move deleted files to ~/trash │',['../d4/d9c/a03231.html#autotoc_md-safe-rm---move-deleted-files-to-trash-----------------------',1,'']]]
 ];

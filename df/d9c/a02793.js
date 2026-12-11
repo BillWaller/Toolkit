@@ -1,6 +1,7 @@
 var a02793 =
 [
-    [ "capacity", "df/d9c/a02793.html#a16664713f3a2d038c0c6f68ca9475886", null ],
-    [ "items", "df/d9c/a02793.html#a3fade253de43fe0175b33401f35f467a", null ],
-    [ "top", "df/d9c/a02793.html#a1dbe09fba72b4c6cb39d080682a800d3", null ]
+    [ "ext_fds", "df/d9c/a02793.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
+    [ "ext_nfds", "df/d9c/a02793.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
+    [ "input_fd", "df/d9c/a02793.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
+    [ "tty_fd", "df/d9c/a02793.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
 ];

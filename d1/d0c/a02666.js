@@ -1,10 +1,16 @@
 var a02666 =
 [
-    [ "child_dirs_remaining", "d1/d0c/a02666.html#ad14ee7ef3ce5ae142fc2f9ea77e7c828", null ],
-    [ "depth", "d1/d0c/a02666.html#a2176adba2bee40df618d97fbd438b341", null ],
-    [ "dev", "d1/d0c/a02666.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
-    [ "ino", "d1/d0c/a02666.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
-    [ "parent_idx", "d1/d0c/a02666.html#a6eb4ba416c0e3e400ef870ef9f26d3e5", null ],
-    [ "path_len", "d1/d0c/a02666.html#abc073312de038bb22e690aaeda3245e7", null ],
-    [ "path_offset", "d1/d0c/a02666.html#ad41ebc0afbf59064fa3fe2569e2f5d41", null ]
+    [ "display_line", "d1/d0c/a02666.html#ga16a4b855ead8402d4744e77a5504082a", null ],
+    [ "display_line_eod", "d1/d0c/a02666.html#ga1d9ab5876c745e7a0c1e30c99e1c0058", null ],
+    [ "display_prompt", "d1/d0c/a02666.html#ga3d81b9c4dd32748b26cd0fd94224d21c", null ],
+    [ "display_split_line", "d1/d0c/a02666.html#ga9cae659a86233460c31401a8f77ed861", null ],
+    [ "fmt_line", "d1/d0c/a02666.html#ga747411d59b020ad11d4567ab0b3db8c2", null ],
+    [ "log_cc_buf", "d1/d0c/a02666.html#ga03e19cccb4b31085554b27ba13e9b738", null ],
+    [ "log_split_lines", "d1/d0c/a02666.html#ga0f4cf79e1d0a01c04facb0738e0a679f", null ],
+    [ "log_stripped_line_out", "d1/d0c/a02666.html#gaf0953007a3c1b5a5eb695488e0ddddf5", null ],
+    [ "log_strnz", "d1/d0c/a02666.html#ga6e061fda16bfd8f35a0abdb70557a42a", null ],
+    [ "pad_refresh", "d1/d0c/a02666.html#ga1a2aaed7961f7ff0b171ee01801fcadf", null ],
+    [ "parse_ansi_str", "d1/d0c/a02666.html#ga629d3919a040f6deb3b539dfdc6a1cdd", null ],
+    [ "view_display_help", "d1/d0c/a02666.html#gad997ba9f8591568c77291fb1b44601b2", null ],
+    [ "view_display_page", "d1/d0c/a02666.html#gae6f141401cf9f104dbe14f09603d5178", null ]
 ];

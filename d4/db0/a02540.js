@@ -1,9 +1,23 @@
 var a02540 =
 [
-    [ "MAX_FRAMES", "d4/db0/a02540.html#a5b4055201d2d8170e179b1ceaa438b9c", null ],
-    [ "handle_signal", "df/df0/a02599.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
-    [ "sig_dfl_mode", "df/df0/a02599.html#ga06c1eb6cf3649dc187115565409f91af", null ],
-    [ "sig_prog_mode", "df/df0/a02599.html#gaca2de03f6d52d4b11237990e4e605177", null ],
-    [ "signal_handler", "df/df0/a02599.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ],
-    [ "sig_received", "d4/db0/a02540.html#a01a99fc32bd5b471123f6223503c9616", null ]
+    [ "destroy_form", "da/de8/a02657.html#ga8e0f566e6ae953068fec9e896ecb0123", null ],
+    [ "destroy_init", "da/de8/a02657.html#gaac196563b2f701fba2d1580ac8813de7", null ],
+    [ "destroy_menu", "da/de8/a02657.html#ga8708b20d5d31a2bd82d91d281236ce64", null ],
+    [ "destroy_pick", "da/de8/a02657.html#gaea01afdf2f6aa68b25d51a4b714ffec2", null ],
+    [ "destroy_view", "da/de8/a02657.html#ga519762bc6148577dc96caf851c3ebfe9", null ],
+    [ "init_form_files", "da/de8/a02657.html#ga4da25f98e58860d93b737cdc1997e9e9", null ],
+    [ "init_menu_files", "da/de8/a02657.html#ga6a3ca11276b38608f15cef7c3962143e", null ],
+    [ "init_pick_files", "da/de8/a02657.html#gab40bb77758b149f33cbde8063f341b00", null ],
+    [ "init_view_files", "da/de8/a02657.html#gac5213483d722f8f1bd5c28fbbb55369e", null ],
+    [ "new_form", "da/de8/a02657.html#gabea148e77436a6475ea63438e5c921b8", null ],
+    [ "new_init", "da/de8/a02657.html#ga75cffbfad8930c347fa9ae68b69f3bdf", null ],
+    [ "new_menu", "da/de8/a02657.html#ga53c1b7dfa61a627b874094a12da2d40e", null ],
+    [ "new_pick", "da/de8/a02657.html#ga2fe0f8ed8c8996826b6167aa109cd08a", null ],
+    [ "new_view", "da/de8/a02657.html#gaa46e79b1ded1c4de3bfabc5508c914c3", null ],
+    [ "verify_spec_arg", "da/de8/a02657.html#ga19e3bccd331a201ea6df17139be9b34c", null ],
+    [ "form", "d4/db0/a02540.html#a1d9b6214fb1f6074eac081a477f67f24", null ],
+    [ "init_cnt", "d4/db0/a02540.html#aebf4d07ed1f6b95d160f8a2f5a4d2e32", null ],
+    [ "menu", "d4/db0/a02540.html#a73c056324a819a5b45dd7ee410c0c992", null ],
+    [ "pick", "d4/db0/a02540.html#ab3af3b483170c93daaa938e5ef9c8b07", null ],
+    [ "view", "d4/db0/a02540.html#a0526d3d7efdca175914b95c2a86286de", null ]
 ];

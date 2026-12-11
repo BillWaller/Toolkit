@@ -1,16 +1,8 @@
 var a02579 =
 [
-    [ "display_field", "d4/d70/a02579.html#a8691b04c4e4f8baf832b05cf6b89df16", null ],
-    [ "field_editor", "d4/d9e/a02587.html#ga14cc8bd865f05bcd5b9e59edb5ddf18e", null ],
-    [ "form_display_accept_field", "d4/d70/a02579.html#ae2b27166cf72b7a8d45dffef9cba8a55", null ],
-    [ "form_display_field", "d4/d9e/a02587.html#gabd1710f59277202b0a58f840d4da322e", null ],
-    [ "form_display_field_n", "d4/d9e/a02587.html#ga807531da295fd09484bc01e5aa81d97e", null ],
-    [ "form_fmt_field", "d4/d9e/a02587.html#ga07a8d9311c88786e7310fef638d34a41", null ],
-    [ "form_validate_field", "d4/d9e/a02587.html#gad2a5cf5a784d70bcd15fcd82ecc13185", null ],
-    [ "is_valid_date", "d4/d9e/a02587.html#ga0a88f74830d629ed3304a68dc94349da", null ],
-    [ "is_valid_time", "d4/d9e/a02587.html#ga39f3d8e17547c1a92649f7909dcb3551", null ],
-    [ "left_justify", "d4/d9e/a02587.html#ga425021d4c87474159a36d395e4dcdf65", null ],
-    [ "numeric", "d4/d9e/a02587.html#ga18db59e4c79e823f79310378183ac25c", null ],
-    [ "right_justify", "d4/d9e/a02587.html#ga3e691d040bc1f3d91824295cc562820c", null ],
-    [ "ff_tbl", "d4/d70/a02579.html#ac367b59c32b05bc7a1a832832ddc1248", null ]
+    [ "translate_po.ask_ollama", "d6/dbb/a02669.html#aa4ba37bdee2e1c97dc1fee50af24ed98", null ],
+    [ "translate_po.parse_and_translate_po", "d6/dbb/a02669.html#abd7bac3e2e57ab74dd649dbea094dcc7", null ],
+    [ "translate_po.split_to_po_format", "d6/dbb/a02669.html#aa70609ac22677487c5db5ea077aa6973", null ],
+    [ "translate_po.MODEL_NAME", "d6/dbb/a02669.html#ae6836a4e8ebb61302b5322fe4ec527da", null ],
+    [ "translate_po.OLLAMA_API_URL", "d6/dbb/a02669.html#a4ed585d09e8732c05d1d5800a0021516", null ]
 ];

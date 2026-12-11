@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['initvariables_0',['InitVariables',['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994',1,'InitVariables:&#160;init.c'],['../d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994',1,'InitVariables:&#160;init.c']]]
+  ['globkind_0',['GlobKind',['../df/d23/a02558.html#a8061600765a50becdbc0d327b45a2c4d',1,'lf.h']]]
 ];

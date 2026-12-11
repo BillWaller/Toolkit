@@ -1,8 +1,37 @@
 var a02573 =
 [
-    [ "_", "d2/ddf/a02573.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
-    [ "bindtextdomain", "d2/ddf/a02573.html#a19d270d34b833dec51cd00fd788010da", null ],
-    [ "N_", "d2/ddf/a02573.html#a75278405e7f034d2b1af80bfd94675fe", null ],
-    [ "textdomain", "d2/ddf/a02573.html#a3adff4c69f0a5613a459ff23d749166c", null ],
-    [ "main", "d2/ddf/a02573.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
+    [ "_GNU_SOURCE", "d2/ddf/a02573.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "MAXARGS", "d2/ddf/a02573.html#a41101847771d39a4f0a7f9395061c629", null ],
+    [ "MAXLEN", "d2/ddf/a02573.html#ae6648cd71a8bd49d58ae8ed33ba910d1", null ],
+    [ "WhenceFlags", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1c", [
+      [ "WH_ALL", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1", null ],
+      [ "WH_VERBOSE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063", null ],
+      [ "WH_EXECUTABLE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe", null ],
+      [ "WH_SETUID", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a", null ],
+      [ "WH_ALL", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1", null ],
+      [ "WH_VERBOSE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063", null ],
+      [ "WH_EXECUTABLE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe", null ],
+      [ "WH_SETUID", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a", null ]
+    ] ],
+    [ "WhenceFlags", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1c", [
+      [ "WH_ALL", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1", null ],
+      [ "WH_VERBOSE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063", null ],
+      [ "WH_EXECUTABLE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe", null ],
+      [ "WH_SETUID", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a", null ],
+      [ "WH_ALL", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1", null ],
+      [ "WH_VERBOSE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063", null ],
+      [ "WH_EXECUTABLE", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe", null ],
+      [ "WH_SETUID", "d2/ddf/a02573.html#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a", null ]
+    ] ],
+    [ "ABEND", "d2/ddf/a02573.html#a4f226af0b5469cf62b0f04d52813c800", null ],
+    [ "file_spec_parts", "d2/ddf/a02573.html#ab7a6465a15ab53a9885da8d4db187066", null ],
+    [ "main", "d2/ddf/a02573.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
+    [ "next_path", "d2/ddf/a02573.html#a3ad751d49315b1fd623601a1cac6cb6b", null ],
+    [ "strnz__cat", "d2/d5a/a02652.html#gaa0145c044cfdde3a1c83323410a59f25", null ],
+    [ "strnz__cat", "d2/d5a/a02652.html#gaa0145c044cfdde3a1c83323410a59f25", null ],
+    [ "strnz__cpy", "d2/d5a/a02652.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6", null ],
+    [ "strnz__cpy", "d2/d5a/a02652.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6", null ],
+    [ "whence", "d2/ddf/a02573.html#aed90c2e2986558832dd4ea7d65b67221", null ],
+    [ "argp_program_bug_address", "d2/ddf/a02573.html#aaa037e59f26a80a8a2e35e6f2364004d", null ],
+    [ "argp_program_version", "d2/ddf/a02573.html#a62f73ea01c816f1996aed4c66f57c4fb", null ]
 ];

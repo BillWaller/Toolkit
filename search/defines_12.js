@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['vbufsiz_0',['VBUFSIZ',['../dc/d31/a01892.html#a5259eafdce2c5489c29df7b44a782b88',1,'view.h']]],
-  ['view_5fhelp_5ffile_1',['VIEW_HELP_FILE',['../da/d8b/a01871.html#ad204138a3f2767514dbe0dfe548a28f9',1,'common.h']]],
-  ['view_5fprt_5ffile_2',['VIEW_PRT_FILE',['../da/d8b/a01871.html#a262b9132ae6d68fe411d5b72f0e499ab',1,'common.h']]]
+  ['textdomain_0',['textdomain',['../d0/d3f/a02630.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;amort.c'],['../d8/d09/a02624.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;detach.c'],['../dd/d32/a02636.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;enterchr.c'],['../d1/d1a/a02546.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;iloan.c'],['../df/d23/a02558.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;lf.h'],['../db/d8b/a02594.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;lf2.h'],['../d0/df5/a02549.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;rsh.c'],['../d4/d0d/a01904.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;cm.h'],['../d4/d93/a01955.html#a3adff4c69f0a5613a459ff23d749166c',1,'textdomain:&#160;ui_notcurses_img.c']]],
+  ['timestamp_5fstyle_1',['TIMESTAMP_STYLE',['../df/d23/a02558.html#a9364c93caaa07cf77d3221eb557ee559',1,'TIMESTAMP_STYLE:&#160;lf.h'],['../db/d8b/a02594.html#a9364c93caaa07cf77d3221eb557ee559',1,'TIMESTAMP_STYLE:&#160;lf2.h']]],
+  ['to_5flowercase_2',['to_lowercase',['../df/d23/a02558.html#ae8adfe777bf037477b137885824c5168',1,'to_lowercase:&#160;lf.h'],['../db/d8b/a02594.html#ae8adfe777bf037477b137885824c5168',1,'to_lowercase:&#160;lf2.h'],['../d4/d0d/a01904.html#ae8adfe777bf037477b137885824c5168',1,'to_lowercase:&#160;cm.h']]],
+  ['to_5fuppercase_3',['to_uppercase',['../df/d23/a02558.html#a635f0d7398213c4a7d8b94a700c1aa40',1,'to_uppercase:&#160;lf.h'],['../db/d8b/a02594.html#a635f0d7398213c4a7d8b94a700c1aa40',1,'to_uppercase:&#160;lf2.h'],['../d4/d0d/a01904.html#a635f0d7398213c4a7d8b94a700c1aa40',1,'to_uppercase:&#160;cm.h'],['../d4/d0d/a01904.html#a9c062568a8a722c7f1e8d7d710bf55b6',1,'to_uppercase:&#160;cm.h']]],
+  ['true_4',['TRUE',['../d1/d1a/a02546.html#aa8cecfc5c5c054d2875c03e77b7be15d',1,'TRUE:&#160;iloan.c'],['../db/d29/a01895.html#aa8cecfc5c5c054d2875c03e77b7be15d',1,'TRUE:&#160;common.h']]]
 ];

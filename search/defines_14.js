@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['xlen_0',['XLEN',['../de/dca/a01907.html#a72d8ee9cacfc10194a32f9af09d2e47e',1,'ui_notcurses_internal.h']]],
-  ['xterm_5f256color_1',['XTERM_256COLOR',['../d9/d9b/a01889.html#a7f3d823d96cd8f54e859ad7afe014c17',1,'ui_backend.h']]]
+  ['vbufsiz_0',['VBUFSIZ',['../d0/d36/a01916.html#a5259eafdce2c5489c29df7b44a782b88',1,'view.h']]],
+  ['view_5fhelp_5ffile_1',['VIEW_HELP_FILE',['../db/d29/a01895.html#ad204138a3f2767514dbe0dfe548a28f9',1,'common.h']]],
+  ['view_5fprt_5ffile_2',['VIEW_PRT_FILE',['../db/d29/a01895.html#a262b9132ae6d68fe411d5b72f0e499ab',1,'common.h']]]
 ];

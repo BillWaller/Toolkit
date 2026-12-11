@@ -1,10 +1,9 @@
 var a02656 =
 [
-    [ "sl_cc", "d2/d7d/a02656.html#aa541bc013b4b808262ee26bf3382354a", null ],
-    [ "sl_cells", "d2/d7d/a02656.html#ac36ec62b31c40714c75ad0ed7e445de3", null ],
-    [ "sl_cnt", "d2/d7d/a02656.html#a1a85d5dca1c0f71f0214d1645a552807", null ],
-    [ "sl_cols", "d2/d7d/a02656.html#a44a3e2f37d5fc3dab3ce807437d6cde1", null ],
-    [ "sl_idx", "d2/d7d/a02656.html#a6a1eaaa11b23afec7fa7309fd1df251f", null ],
-    [ "sl_ln_no", "d2/d7d/a02656.html#a060e1dfe836b0124c9aecbecd64433a3", null ],
-    [ "sl_s", "d2/d7d/a02656.html#ae78ccff231c4252aa0b070e4c6a6ba62", null ]
+    [ "init_view.c", "d1/d57/a02543.html", null ],
+    [ "init_view_boxwin", "d2/d7d/a02656.html#ga5f2cb12614d84281e8141fb66153240c", null ],
+    [ "init_view_full_screen", "d2/d7d/a02656.html#ga5d69ccbd704b60891cdc788693d436d4", null ],
+    [ "view_calc_boxwin_dimensions", "d2/d7d/a02656.html#ga3995fd111304871f3379610fc4efed3c", null ],
+    [ "view_calc_full_screen_dimensions", "d2/d7d/a02656.html#gaa64cfaf51c250788f093130763495ac4", null ],
+    [ "view_init_input", "d2/d7d/a02656.html#gaf5c0f5ce53c064b0017d3de1d1d649ad", null ]
 ];

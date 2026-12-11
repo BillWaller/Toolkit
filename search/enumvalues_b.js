@@ -1,14 +1,19 @@
 var searchData=
 [
-  ['og_5fcol_0',['OG_COL',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2baecce67e7c270c27504ddb432a7299225',1,'common.h']]],
-  ['og_5fdirs_1',['OG_DIRS',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2ba4971d3fbdb21a264329759054eb84002',1,'common.h']]],
-  ['og_5ffiles_2',['OG_FILES',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2ba08fcbc8e3e88dd046292cff9c21a6c96',1,'common.h']]],
-  ['og_5fflags_3',['OG_FLAGS',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2bab527a75110a2beaeabfb2f5628b893d7',1,'common.h']]],
-  ['og_5fmisc_4',['OG_MISC',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2ba5d203c76a8476bf010288cbf8171e274',1,'common.h']]],
-  ['og_5fparms_5',['OG_PARMS',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2bac2d9cbf298ccb263c457b59df5c436e3',1,'common.h']]],
-  ['og_5fspecs_6',['OG_SPECS',['../da/d8b/a01871.html#a87b22b8c9213bcf6c0fae14e67950b2ba5c89fc31a5847c678eecc7e0a440981b',1,'common.h']]],
-  ['ot_5fbool_7',['OT_BOOL',['../da/d8b/a01871.html#a2809124eff04ad302ca62f63f9408f1ea30473fa5899c093415cef07c8b24446e',1,'common.h']]],
-  ['ot_5fhex_8',['OT_HEX',['../da/d8b/a01871.html#a2809124eff04ad302ca62f63f9408f1ea4ac37d9404063befbfa42c1e147dbc81',1,'common.h']]],
-  ['ot_5fint_9',['OT_INT',['../da/d8b/a01871.html#a2809124eff04ad302ca62f63f9408f1ea1de8b1decd952e86b118da732e540127',1,'common.h']]],
-  ['ot_5fstring_10',['OT_STRING',['../da/d8b/a01871.html#a2809124eff04ad302ca62f63f9408f1eab0e3a540885bf86d020346911e3764b6',1,'common.h']]]
+  ['og_5fcol_0',['OG_COL',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2baecce67e7c270c27504ddb432a7299225',1,'common.h']]],
+  ['og_5fdirs_1',['OG_DIRS',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2ba4971d3fbdb21a264329759054eb84002',1,'common.h']]],
+  ['og_5ffiles_2',['OG_FILES',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2ba08fcbc8e3e88dd046292cff9c21a6c96',1,'common.h']]],
+  ['og_5fflags_3',['OG_FLAGS',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2bab527a75110a2beaeabfb2f5628b893d7',1,'common.h']]],
+  ['og_5fmisc_4',['OG_MISC',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2ba5d203c76a8476bf010288cbf8171e274',1,'common.h']]],
+  ['og_5fparms_5',['OG_PARMS',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2bac2d9cbf298ccb263c457b59df5c436e3',1,'common.h']]],
+  ['og_5fspecs_6',['OG_SPECS',['../db/d29/a01895.html#a87b22b8c9213bcf6c0fae14e67950b2ba5c89fc31a5847c678eecc7e0a440981b',1,'common.h']]],
+  ['ot_5fbool_7',['OT_BOOL',['../db/d29/a01895.html#a2809124eff04ad302ca62f63f9408f1ea30473fa5899c093415cef07c8b24446e',1,'common.h']]],
+  ['ot_5fhex_8',['OT_HEX',['../db/d29/a01895.html#a2809124eff04ad302ca62f63f9408f1ea4ac37d9404063befbfa42c1e147dbc81',1,'common.h']]],
+  ['ot_5fint_9',['OT_INT',['../db/d29/a01895.html#a2809124eff04ad302ca62f63f9408f1ea1de8b1decd952e86b118da732e540127',1,'common.h']]],
+  ['ot_5fnot_5fdetermined_10',['OT_NOT_DETERMINED',['../df/d23/a02558.html#a2f71086163da97acd7df453843971904aed0cca85d0c19fbcc5f622519bf920e5',1,'lf.h']]],
+  ['ot_5fpipe_11',['OT_PIPE',['../df/d23/a02558.html#a2f71086163da97acd7df453843971904afc72bb5cd241230dffaaecd50bc08773',1,'lf.h']]],
+  ['ot_5freg_12',['OT_REG',['../df/d23/a02558.html#a2f71086163da97acd7df453843971904a65612a4423f429142f415c1ab5bcf79b',1,'lf.h']]],
+  ['ot_5fsock_13',['OT_SOCK',['../df/d23/a02558.html#a2f71086163da97acd7df453843971904a51b3cd2bd78fad7e6e125d3aa5afe6f0',1,'lf.h']]],
+  ['ot_5fstring_14',['OT_STRING',['../db/d29/a01895.html#a2809124eff04ad302ca62f63f9408f1eab0e3a540885bf86d020346911e3764b6',1,'common.h']]],
+  ['ot_5fterminal_15',['OT_TERMINAL',['../df/d23/a02558.html#a2f71086163da97acd7df453843971904aefaaac1f2f94d020a0b14481a99af997',1,'lf.h']]]
 ];

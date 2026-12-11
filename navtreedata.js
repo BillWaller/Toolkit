@@ -25,19 +25,19 @@
 var NAVTREE =
 [
   [ "C-Menu", "index.html", [
-    [ "API", "d5/d1f/a03147.html", [
+    [ "API", "df/dc9/a03230.html", [
+      [ "lf - File Finder", "index.html#lf---file-finder", null ],
       [ "Uniform Abstraction Layer User Interface", "index.html#uniform-abstraction-layer-user-interface", null ],
       [ "Uniform Abstraction Layer (UAL) API", "index.html#uniform-abstraction-layer-ual-api", null ],
       [ "To Build C-Menu", "index.html#to-build-c-menu", [
-        [ "autotoc_md248", "index.html#autotoc_md248", null ],
-        [ "Troubleshooting", "index.html#troubleshooting-1", null ],
+        [ "Troubleshooting", "index.html#troubleshooting-2", null ],
         [ "Modification", "index.html#modification", null ]
       ] ],
       [ "Why C-Menu?", "index.html#why-c-menu-1", null ],
       [ "Components", "index.html#components-2", null ],
       [ "Quick Start", "index.html#quick-start-1", null ],
       [ "Core Concepts", "index.html#core-concepts-1", null ],
-      [ "Examples", "index.html#examples-8", [
+      [ "Examples", "index.html#examples-10", [
         [ "Menu", "index.html#menu-3", null ],
         [ "Form", "index.html#form-3", null ],
         [ "Pick", "index.html#pick-2", null ],
@@ -51,716 +51,758 @@ var NAVTREE =
       [ "Security Notes", "index.html#security-notes-1", null ],
       [ "Why the Design Works", "index.html#why-the-design-works-1", null ],
       [ "Contributing", "index.html#contributing-1", null ],
-      [ "See also", "index.html#see-also-8", null ],
-      [ "How to get C-Menu", "d5/d1f/a03147.html#how-to-get-c-menu", [
-        [ "Get C-Menu on Github", "d5/d1f/a03147.html#get-c-menu-on-github", null ],
-        [ "Introduction", "d5/d1f/a03147.html#introduction-2", null ],
-        [ "API Organization", "d5/d1f/a03147.html#api-organization", [
-          [ "C-Menu Header Files", "d5/d1f/a03147.html#c-menu-header-files", [
-            [ "include/cm.h", "d5/d1f/a03147.html#includecmh", null ],
-            [ "include/common.h", "d5/d1f/a03147.html#includecommonh", null ],
-            [ "include/menu.h, form.h, pick.h, and view.h", "d5/d1f/a03147.html#includemenuh-formh-pickh-and-viewh", null ],
-            [ "include/version.h and version.h", "d5/d1f/a03147.html#includeversionh-and-versionh", null ],
-            [ "Version Compatibility", "d5/d1f/a03147.html#version-compatibility", null ],
-            [ "Roadmap for API Documentation and User Guide", "d5/d1f/a03147.html#roadmap-for-api-documentation-and-user-guide", null ],
-            [ "Documentation", "d5/d1f/a03147.html#documentation", null ]
+      [ "See also", "index.html#see-also-10", null ],
+      [ "How to get C-Menu", "df/dc9/a03230.html#how-to-get-c-menu", [
+        [ "Get C-Menu on Github", "df/dc9/a03230.html#get-c-menu-on-github", null ],
+        [ "Introduction", "df/dc9/a03230.html#introduction", null ],
+        [ "API Organization", "df/dc9/a03230.html#api-organization", [
+          [ "C-Menu Header Files", "df/dc9/a03230.html#c-menu-header-files", [
+            [ "include/cm.h", "df/dc9/a03230.html#includecmh", null ],
+            [ "include/common.h", "df/dc9/a03230.html#includecommonh", null ],
+            [ "include/menu.h, form.h, pick.h, and view.h", "df/dc9/a03230.html#includemenuh-formh-pickh-and-viewh", null ],
+            [ "include/version.h and version.h", "df/dc9/a03230.html#includeversionh-and-versionh", null ],
+            [ "Version Compatibility", "df/dc9/a03230.html#version-compatibility", null ],
+            [ "Roadmap for API Documentation and User Guide", "df/dc9/a03230.html#roadmap-for-api-documentation-and-user-guide", null ],
+            [ "Documentation", "df/dc9/a03230.html#documentation", null ]
           ] ]
         ] ],
-        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d5/d1f/a03147.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository", null ]
+        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "df/dc9/a03230.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository", null ]
       ] ]
     ] ],
-    [ "Augmentation_Guide", "d0/dcc/a03148.html", [
-      [ "How to get C-Menu", "d0/dcc/a03148.html#how-to-get-c-menu-2", [
-        [ "Get C-Menu on Github", "d0/dcc/a03148.html#get-c-menu-on-github-2", null ],
-        [ "Table of Contents", "d0/dcc/a03148.html#table-of-contents-3", null ],
-        [ "Introduction", "d0/dcc/a03148.html#introduction-4", null ],
-        [ "Installing Rust", "d0/dcc/a03148.html#installing-rust", [
-          [ "Installing Rust On Linux and macOS", "d0/dcc/a03148.html#installing-rust-on-linux-and-macos", null ]
+    [ "Augmentation_Guide", "d4/d9c/a03231.html", [
+      [ "How to get C-Menu", "d4/d9c/a03231.html#how-to-get-c-menu-1", [
+        [ "Get C-Menu on Github", "d4/d9c/a03231.html#get-c-menu-on-github-1", null ],
+        [ "Table of Contents", "d4/d9c/a03231.html#table-of-contents-1", null ],
+        [ "Introduction", "d4/d9c/a03231.html#introduction-3", null ],
+        [ "Installing Rust", "d4/d9c/a03231.html#installing-rust", [
+          [ "Installing Rust On Linux and macOS", "d4/d9c/a03231.html#installing-rust-on-linux-and-macos", null ]
         ] ],
-        [ "About C-Menu and R-Menu", "d0/dcc/a03148.html#about-c-menu-and-r-menu", null ],
-        [ "Installing Bat", "d0/dcc/a03148.html#installing-bat", [
-          [ "Bat On Linux", "d0/dcc/a03148.html#bat-on-linux", null ],
-          [ "Bat On macOS", "d0/dcc/a03148.html#bat-on-macos", null ],
-          [ "Bat On Windows", "d0/dcc/a03148.html#bat-on-windows", null ]
+        [ "Installing Bat", "d4/d9c/a03231.html#installing-bat", [
+          [ "Bat On Linux", "d4/d9c/a03231.html#bat-on-linux", null ],
+          [ "Bat On macOS", "d4/d9c/a03231.html#bat-on-macos", null ],
+          [ "Bat On Windows", "d4/d9c/a03231.html#bat-on-windows", null ]
         ] ],
-        [ "Installing Ripgrep", "d0/dcc/a03148.html#installing-ripgrep", [
-          [ "Ripgrep On Linux", "d0/dcc/a03148.html#ripgrep-on-linux", null ],
-          [ "Ripgrep On macOS", "d0/dcc/a03148.html#ripgrep-on-macos", null ],
-          [ "Ripgrep On Windows", "d0/dcc/a03148.html#ripgrep-on-windows", null ]
+        [ "Installing Ripgrep", "d4/d9c/a03231.html#installing-ripgrep", [
+          [ "Ripgrep On Linux", "d4/d9c/a03231.html#ripgrep-on-linux", null ],
+          [ "Ripgrep On macOS", "d4/d9c/a03231.html#ripgrep-on-macos", null ],
+          [ "Ripgrep On Windows", "d4/d9c/a03231.html#ripgrep-on-windows", null ]
         ] ],
-        [ "lsd", "d0/dcc/a03148.html#lsd", [
-          [ "lsd On Linux", "d0/dcc/a03148.html#lsd-on-linux", null ],
-          [ "lsd On macOS", "d0/dcc/a03148.html#lsd-on-macos", null ],
-          [ "lsd On Windows", "d0/dcc/a03148.html#lsd-on-windows", null ]
+        [ "lsd", "d4/d9c/a03231.html#lsd", [
+          [ "lsd On Linux", "d4/d9c/a03231.html#lsd-on-linux", null ],
+          [ "lsd On macOS", "d4/d9c/a03231.html#lsd-on-macos", null ],
+          [ "lsd On Windows", "d4/d9c/a03231.html#lsd-on-windows", null ]
         ] ],
-        [ "Highlighting", "d0/dcc/a03148.html#highlighting-1", null ],
-        [ "Tree-Sitter", "d0/dcc/a03148.html#tree-sitter-1", [
-          [ "Tree-Sitter On Linux", "d0/dcc/a03148.html#tree-sitter-on-linux-1", null ],
-          [ "Tree-Sitter On macOS", "d0/dcc/a03148.html#tree-sitter-on-macos", null ],
-          [ "Tree-Sitter On Windows", "d0/dcc/a03148.html#tree-sitter-on-windows-1", null ]
+        [ "Highlighting", "d4/d9c/a03231.html#highlighting", null ],
+        [ "LS_COLORS", "d4/d9c/a03231.html#ls_colors", null ]
+      ] ],
+      [ "╭───────────────────────────────────────────────────────────────╮", "d4/d9c/a03231.html#autotoc_md106", null ],
+      [ "│ Safe rm - move deleted files to ~/trash │", "d4/d9c/a03231.html#autotoc_md-safe-rm---move-deleted-files-to-trash-----------------------", null ],
+      [ "╰───────────────────────────────────────────────────────────────╯", "d4/d9c/a03231.html#autotoc_md113", null ],
+      [ "Ensure the trash directory exists", "d4/d9c/a03231.html#ensure-the-trash-directory-exists", null ],
+      [ "Loop through all arguments passed to the function", "d4/d9c/a03231.html#loop-through-all-arguments-passed-to-the-function", null ],
+      [ "Ignore options/flags (like -rf) to prevent errors", "d4/d9c/a03231.html#ignore-optionsflags-like--rf-to-prevent-errors", null ],
+      [ "Check if the file or directory actually exists", "d4/d9c/a03231.html#check-if-the-file-or-directory-actually-exists", null ],
+      [ "If a duplicate exists, find the next available sequence number", "d4/d9c/a03231.html#if-a-duplicate-exists-find-the-next-available-sequence-number", null ],
+      [ "Handle files without extensions", "d4/d9c/a03231.html#handle-files-without-extensions", null ],
+      [ "Move the file to the trash folder", "d4/d9c/a03231.html#move-the-file-to-the-trash-folder", null ],
+      [ "Alias rm to use the trash function instead", "d4/d9c/a03231.html#alias-rm-to-use-the-trash-function-instead", [
+        [ "Additional Resources", "d4/d9c/a03231.html#additional-resources", [
+          [ "Let's Get Rusty", "d4/d9c/a03231.html#lets-get-rusty", null ],
+          [ "Folke", "d4/d9c/a03231.html#folke", null ],
+          [ "Other Resources", "d4/d9c/a03231.html#other-resources", null ]
         ] ],
-        [ "Tree-Sitter-CLI", "d0/dcc/a03148.html#tree-sitter-cli-1", [
-          [ "Tree-Sitter-CLI On Linux", "d0/dcc/a03148.html#tree-sitter-cli-on-linux-1", null ],
-          [ "Tree-Sitter-CLI On macOS", "d0/dcc/a03148.html#tree-sitter-cli-on-macos-1", null ],
-          [ "Tree-Sitter-CLI On Windows", "d0/dcc/a03148.html#tree-sitter-cli-on-windows", null ]
+        [ "Conclusion", "d4/d9c/a03231.html#conclusion-1", null ],
+        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d4/d9c/a03231.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-1", null ]
+      ] ]
+    ] ],
+    [ "Bill Waller's Life Story", "d0/d77/a03232.html", [
+      [ "Disclaimer:", "d0/d77/a03232.html#disclaimer", null ],
+      [ "Early Life", "d0/d77/a03232.html#early-life", null ],
+      [ "Adulthood", "d0/d77/a03232.html#adulthood", null ],
+      [ "Mission", "d0/d77/a03232.html#mission", null ],
+      [ "Details:", "d0/d77/a03232.html#details", null ]
+    ] ],
+    [ "BUILD", "dd/d07/a03233.html", null ],
+    [ "C-Menu-Addendum", "d5/de7/a03234.html", [
+      [ "How to get C-Menu", "d5/de7/a03234.html#how-to-get-c-menu-3", [
+        [ "Get C-Menu on Github", "d5/de7/a03234.html#get-c-menu-on-github-3", null ],
+        [ "Table of Contents", "d5/de7/a03234.html#table-of-contents-4", null ],
+        [ "Introduction", "d5/de7/a03234.html#introduction-5", null ],
+        [ "Prerequisites", "d5/de7/a03234.html#prerequisites-2", [
+          [ "Not Required, But Recommended", "d5/de7/a03234.html#not-required-but-recommended", null ]
         ] ],
-        [ "Tree-Sitter Parsers", "d0/dcc/a03148.html#tree-sitter-parsers", [
-          [ "Tree-Sitter Parsers On Linux", "d0/dcc/a03148.html#tree-sitter-parsers-on-linux-1", null ],
-          [ "Tree-Sitter Parsers On macOS", "d0/dcc/a03148.html#tree-sitter-parsers-on-macos-1", null ],
-          [ "Tree-Sitter Parsers On Windows", "d0/dcc/a03148.html#tree-sitter-parsers-on-windows-1", null ],
-          [ "Testing Tree-Sitter", "d0/dcc/a03148.html#testing-tree-sitter-1", null ]
+        [ "Getting Started", "d5/de7/a03234.html#getting-started", [
+          [ "C-Menu Environment Variables", "d5/de7/a03234.html#c-menu-environment-variables", null ],
+          [ "C-Menu File Layout", "d5/de7/a03234.html#c-menu-file-layout", null ],
+          [ "RSH Safety Features", "d5/de7/a03234.html#rsh-safety-features", null ],
+          [ "Using RSH", "d5/de7/a03234.html#using-rsh", null ],
+          [ "RSH - A Use Case", "d5/de7/a03234.html#rsh---a-use-case", null ]
         ] ],
-        [ "Rustlings", "d0/dcc/a03148.html#rustlings-1", null ],
-        [ "Neovim", "d0/dcc/a03148.html#neovim-1", null ],
-        [ "Neovim Configuration", "d0/dcc/a03148.html#neovim-configuration-1", [
-          [ "Custom Highlights", "d0/dcc/a03148.html#custom-highlights-1", null ],
-          [ "Norcalli Colorizer", "d0/dcc/a03148.html#norcalli-colorizer-1", [
-            [ "AI Overview of Developer Norcalli", "d0/dcc/a03148.html#ai-overview-of-developer-norcalli-1", null ]
+        [ "Starting C-Menu", "d5/de7/a03234.html#starting-c-menu-1", null ],
+        [ "C-Menu configuration", "d5/de7/a03234.html#c-menu-configuration", null ],
+        [ "How C-Menu Menu Works", "d5/de7/a03234.html#how-c-menu-menu-works", [
+          [ "C-Menu Example Applications Menu", "d5/de7/a03234.html#c-menu-example-applications-menu", null ],
+          [ "Menu Description File Format", "d5/de7/a03234.html#menu-description-file-format", null ],
+          [ "Form field editor", "d5/de7/a03234.html#form-field-editor", [
+            [ "Form Line Type Specifiers", "d5/de7/a03234.html#form-line-type-specifiers", null ],
+            [ "Form Field Delimiters", "d5/de7/a03234.html#form-field-delimiters", null ],
+            [ "Form Data Types", "d5/de7/a03234.html#form-data-types-2", null ],
+            [ "Form Line Syntax", "d5/de7/a03234.html#form-line-syntax", null ],
+            [ "Form Options", "d5/de7/a03234.html#form-options", null ]
+          ] ]
+        ] ],
+        [ "C-Menu Pick", "d5/de7/a03234.html#c-menu-pick", [
+          [ "Pick Usage", "d5/de7/a03234.html#pick-usage", [
+            [ "Selecting Items", "d5/de7/a03234.html#selecting-items", null ]
           ] ],
-          [ "To Install Norcalli's nvim-colorizer.lua", "d0/dcc/a03148.html#to-install-norcallis-nvim-colorizerlua-1", null ]
+          [ "Pick Options", "d5/de7/a03234.html#pick-options", null ]
         ] ],
-        [ "Folke's Snacks.nvim", "d0/dcc/a03148.html#folkes-snacksnvim-1", null ],
-        [ "Neovim Linkage to the C-Menu API", "d0/dcc/a03148.html#neovim-linkage-to-the-c-menu-api-1", null ],
-        [ "Ghostty", "d0/dcc/a03148.html#ghostty-1", [
-          [ "Ghostty On Linux", "d0/dcc/a03148.html#ghostty-on-linux-1", null ],
-          [ "Ghostty On macOS", "d0/dcc/a03148.html#ghostty-on-macos-1", null ],
-          [ "Ghostty On Windows", "d0/dcc/a03148.html#ghostty-on-windows-1", null ]
+        [ "C-Menu View", "d5/de7/a03234.html#c-menu-view", [
+          [ "View Options", "d5/de7/a03234.html#view-options", [
+            [ "View Navigation", "d5/de7/a03234.html#view-navigation", null ],
+            [ "Searching Forward", "d5/de7/a03234.html#searching-forward", null ],
+            [ "Searching Backward", "d5/de7/a03234.html#searching-backward", null ],
+            [ "Horizontal Scrolling", "d5/de7/a03234.html#horizontal-scrolling", null ],
+            [ "Motion Keys", "d5/de7/a03234.html#motion-keys", null ]
+          ] ],
+          [ "C-Menu Options", "d5/de7/a03234.html#c-menu-options", null ],
+          [ "C-Menu configuration file example", "d5/de7/a03234.html#c-menu-configuration-file-example", null ],
+          [ "lf", "d5/de7/a03234.html#lf-2", null ],
+          [ "whence", "d5/de7/a03234.html#whence-1", null ]
         ] ],
-        [ "Useful Configurations", "d0/dcc/a03148.html#useful-configurations-1", [
-          [ "Alternate Bash Executable", "d0/dcc/a03148.html#alternate-bash-executable-1", null ],
-          [ "Shell Configuration", "d0/dcc/a03148.html#shell-configuration-1", null ],
-          [ "Safe File Deletion", "d0/dcc/a03148.html#safe-file-deletion", null ],
-          [ "Customize Your Terminal Emulator", "d0/dcc/a03148.html#customize-your-terminal-emulator-1", [
-            [ "Fonts", "d0/dcc/a03148.html#fonts-1", null ],
-            [ "Example Terminal Configurations", "d0/dcc/a03148.html#example-terminal-configurations-1", [
-              [ "Ghostty Configuration", "d0/dcc/a03148.html#ghostty-configuration-2", null ],
-              [ "Kitty Configuration", "d0/dcc/a03148.html#kitty-configuration-1", null ],
-              [ "Alacritty Configuration", "d0/dcc/a03148.html#alacritty-configuration-1", null ]
+        [ "Troubleshooting", "d5/de7/a03234.html#troubleshooting-1", null ],
+        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository", "d5/de7/a03234.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-2", null ]
+      ] ]
+    ] ],
+    [ "C-Menu Command Line Interface", "dd/d87/a03235.html", [
+      [ "C-Menu Main Suite", "dd/d87/a03235.html#c-menu-main-suite", [
+        [ "form - Form", "dd/d87/a03235.html#form---form", null ],
+        [ "menu - Menu", "dd/d87/a03235.html#menu---menu", null ],
+        [ "pick - Picker", "dd/d87/a03235.html#pick---picker", null ],
+        [ "view - Viewer/Pager", "dd/d87/a03235.html#view---viewerpager", null ]
+      ] ],
+      [ "Command Line Utilities", "dd/d87/a03235.html#command-line-utilities", [
+        [ "lf - High Performance File Finder", "dd/d87/a03235.html#lf---high-performance-file-finder", null ],
+        [ "rsh - Root Shell Helper", "dd/d87/a03235.html#rsh---root-shell-helper", null ],
+        [ "rsh_pam", "dd/d87/a03235.html#rsh_pam", null ],
+        [ "rsh_static", "dd/d87/a03235.html#rsh_static", null ],
+        [ "stripansi", "dd/d87/a03235.html#stripansi", null ],
+        [ "detach", "dd/d87/a03235.html#detach", null ],
+        [ "whence", "dd/d87/a03235.html#whence", null ],
+        [ "enterchr", "dd/d87/a03235.html#enterchr", null ],
+        [ "enterstr", "dd/d87/a03235.html#enterstr", null ]
+      ] ],
+      [ "C-Menu Build Scripts", "dd/d87/a03235.html#c-menu-build-scripts", [
+        [ "chkui", "dd/d87/a03235.html#chkui", null ],
+        [ "cmake.sh", "dd/d87/a03235.html#cmakesh", null ]
+      ] ],
+      [ "C-Menu Trivial Example Programs", "dd/d87/a03235.html#c-menu-trivial-example-programs", [
+        [ "amort", "dd/d87/a03235.html#amort", null ],
+        [ "iloan", "dd/d87/a03235.html#iloan", null ],
+        [ "ui_hello", "dd/d87/a03235.html#ui_hello", null ],
+        [ "ui_visual", "dd/d87/a03235.html#ui_visual", null ]
+      ] ]
+    ] ],
+    [ "C-Menu-UG", "d5/de9/a03236.html", [
+      [ "C-Menu - How to Make Menus", "d5/de9/a03236.html#c-menu---how-to-make-menus", [
+        [ "See Also", "d5/de9/a03236.html#see-also-1", null ],
+        [ "cmenu_chk", "d5/de9/a03236.html#cmenu_chk", null ],
+        [ "Starting C-Menu", "d5/de9/a03236.html#starting-c-menu", null ],
+        [ "C-Menu Start-up Options", "d5/de9/a03236.html#c-menu-start-up-options", null ],
+        [ "Menu Description File", "d5/de9/a03236.html#menu-description-file", null ],
+        [ "Menu Title", "d5/de9/a03236.html#menu-title", null ],
+        [ "Menu Selections", "d5/de9/a03236.html#menu-selections", null ],
+        [ "Full Screen (Root) Shell", "d5/de9/a03236.html#full-screen-root-shell", null ],
+        [ "Youtube (in Firefox)", "d5/de9/a03236.html#youtube-in-firefox", null ],
+        [ "C-Menu (in Ghostty)", "d5/de9/a03236.html#c-menu-in-ghostty", null ],
+        [ "HTOP (in Kitty)", "d5/de9/a03236.html#htop-in-kitty", null ],
+        [ "HTOP (in Ghostty)", "d5/de9/a03236.html#htop-in-ghostty", null ],
+        [ "Issue RSH Certificate", "d5/de9/a03236.html#issue-rsh-certificate", null ],
+        [ "Workstation Configuration", "d5/de9/a03236.html#workstation-configuration", null ],
+        [ "C-Menu Themes", "d5/de9/a03236.html#c-menu-themes", null ],
+        [ "Diagnostic Utilities", "d5/de9/a03236.html#diagnostic-utilities", null ],
+        [ "Installment Loan Calculations", "d5/de9/a03236.html#installment-loan-calculations-1", null ],
+        [ "Cash Receipts", "d5/de9/a03236.html#cash-receipts-1", null ],
+        [ "Rustlings Source", "d5/de9/a03236.html#rustlings-source", null ],
+        [ "View Manual Pages", "d5/de9/a03236.html#view-manual-pages", null ],
+        [ "Edit C-Menu Description Files", "d5/de9/a03236.html#edit-c-menu-description-files", null ],
+        [ "View C-Menu Source with Tree-Sitter", "d5/de9/a03236.html#view-c-menu-source-with-tree-sitter", null ],
+        [ "View Source with Tree-sitter", "d5/de9/a03236.html#view-source-with-tree-sitter", null ],
+        [ "- In addition to tree-sitter-cli, you will also need to have the tree-sitter grammars for the languages you want to highlight installed. You can find the grammars on the tree-sitter GitHub page: <a href=\"https://github.com/tree-sitter-grammars\">Tree-Sitter Grammars</a>", "d5/de9/a03236.html#autotoc_md--in-addition-to-tree-sitter-cli-you-will-also-need-to-have-the-tree-sitter-grammars-for-the-languages-you-want-to-highlight-installed-you-can-find-the-grammars-on-the-tree-sitter-github-page-tree-sitter-grammarshttpsgithubcomtree-sitter-grammars", [
+          [ "View LSP Log", "d5/de9/a03236.html#view-lsp-log", null ]
+        ] ],
+        [ "C-Menu View - Smart Word Wrapping", "d5/de9/a03236.html#c-menu-view---smart-word-wrapping", null ],
+        [ "A search term, \"transport\" was entered and the file was highlighted with Tudyx's tree-sitter-log grammar, which is available at <a href=\"https://github.com/Tudyx/tree-sitter-log.git\">Tudyx's log grammar</a>", "d5/de9/a03236.html#a-search-term-transport-was-entered-and-the-file-was-highlighted-with-tudyxs-tree-sitter-log-grammar-which-is-available-at-tudyxs-log-grammarhttpsgithubcomtudyxtree-sitter-loggit", null ],
+        [ "Help Menu", "d5/de9/a03236.html#help-menu", null ],
+        [ "Menu Description With Bat Syntax Highlighting", "d5/de9/a03236.html#menu-description-with-bat-syntax-highlighting", null ],
+        [ "View C-Menu Command Line Options", "d5/de9/a03236.html#view-c-menu-command-line-options", null ],
+        [ "View Highlighted view_engine", "d5/de9/a03236.html#view-highlighted-view_engine", null ],
+        [ "Exit Applications", "d5/de9/a03236.html#exit-applications", null ],
+        [ "C-Menu Features", "d5/de9/a03236.html#c-menu-features", [
+          [ "Lightweight Finder (lf)", "d5/de9/a03236.html#lightweight-finder-lf", null ],
+          [ "File Browser Pick, LF, and View", "d5/de9/a03236.html#file-browser-pick-lf-and-view", null ],
+          [ "Detached Execution", "d5/de9/a03236.html#detached-execution", null ],
+          [ "Neovim Integration", "d5/de9/a03236.html#neovim-integration", null ]
+        ] ]
+      ] ]
+    ] ],
+    [ "C-Menu_bashrc", "da/d34/a03237.html", null ],
+    [ "CHANGELOG", "df/ddd/a03238.html", [
+      [ "C-Menu-0.2.9", "df/ddd/a03238.html#c-menu-029", null ]
+    ] ],
+    [ "cmenu", "db/d5f/a03239.html", [
+      [ "NAME C-Menu Application Builder", "db/d5f/a03239.html#name-c-menu-application-builder-1", null ],
+      [ "SYNOPSIS", "db/d5f/a03239.html#synopsis-2", null ],
+      [ "DESCRIPTION", "db/d5f/a03239.html#description-2", null ],
+      [ "ANCILLARY COMPONENTS", "db/d5f/a03239.html#ancillary-components-1", null ],
+      [ "COMPONENTS", "db/d5f/a03239.html#components", null ],
+      [ "OPTIONS", "db/d5f/a03239.html#options-1", [
+        [ "ianchor-autotoc_md14ilinebr", "db/d5f/a03239.html#ianchor-autotoc_md14ilinebr", null ],
+        [ "date: June 2026", "db/d5f/a03239.html#date-june-2026-2", null ],
+        [ "THEME", "db/d5f/a03239.html#theme-1", null ],
+        [ "GAMMA", "db/d5f/a03239.html#gamma-1", null ],
+        [ "STANDARD COLORS", "db/d5f/a03239.html#standard-colors-1", null ]
+      ] ],
+      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "db/d5f/a03239.html#function-call-vs-direct-execution-vs-shell-1", null ],
+      [ "EXAMPLES", "db/d5f/a03239.html#examples-3", null ],
+      [ "CMENU MENU COMMAND SYNTAX", "db/d5f/a03239.html#cmenu-menu-command-syntax-1", null ],
+      [ "EXAMPLES", "db/d5f/a03239.html#examples-4", null ],
+      [ "COPYRIGHT", "db/d5f/a03239.html#copyright-2", null ],
+      [ "LICENSE", "db/d5f/a03239.html#license-2", null ],
+      [ "SEE ALSO", "db/d5f/a03239.html#see-also-3", null ]
+    ] ],
+    [ "cmenu_manpage", "d9/de5/a03240.html", [
+      [ "NAME C-Menu Application Builder", "d9/de5/a03240.html#name-c-menu-application-builder", null ],
+      [ "SYNOPSIS", "d9/de5/a03240.html#synopsis-1", null ],
+      [ "DESCRIPTION", "d9/de5/a03240.html#description-1", null ],
+      [ "ANCILLARY COMPONENTS", "d9/de5/a03240.html#ancillary-components", null ],
+      [ "OPTIONS", "d9/de5/a03240.html#options", [
+        [ "ianchor-autotoc_md13ilinebr", "d9/de5/a03240.html#ianchor-autotoc_md13ilinebr", null ],
+        [ "date: June 2026", "d9/de5/a03240.html#date-june-2026-1", null ],
+        [ "THEME", "d9/de5/a03240.html#theme", null ],
+        [ "GAMMA", "d9/de5/a03240.html#gamma", null ],
+        [ "STANDARD COLORS", "d9/de5/a03240.html#standard-colors", null ]
+      ] ],
+      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "d9/de5/a03240.html#function-call-vs-direct-execution-vs-shell", null ],
+      [ "EXAMPLES", "d9/de5/a03240.html#examples-1", null ],
+      [ "CMENU MENU COMMAND SYNTAX", "d9/de5/a03240.html#cmenu-menu-command-syntax", null ],
+      [ "COPYRIGHT", "d9/de5/a03240.html#copyright-1", null ],
+      [ "LICENSE", "d9/de5/a03240.html#license-1", null ],
+      [ "EXAMPLES", "d9/de5/a03240.html#examples-2", null ],
+      [ "SEE ALSO", "d9/de5/a03240.html#see-also-2", null ]
+    ] ],
+    [ "Community Code of Conduct", "dc/dc7/a03241.html", [
+      [ "Our Pledge", "dc/dc7/a03241.html#our-pledge", null ],
+      [ "Our Standards", "dc/dc7/a03241.html#our-standards", null ],
+      [ "Enforcement", "dc/dc7/a03241.html#enforcement", null ],
+      [ "Scope", "dc/dc7/a03241.html#scope", null ],
+      [ "Reporting", "dc/dc7/a03241.html#reporting", null ]
+    ] ],
+    [ "Contributing to C-Menu", "d6/d19/a03242.html", [
+      [ "📜 Code of Conduct", "d6/d19/a03242.html#autotoc_md-code-of-conduct", null ],
+      [ "🐛 How to Report a Bug", "d6/d19/a03242.html#autotoc_md-how-to-report-a-bug", null ],
+      [ "💡 How to Suggest a Feature", "d6/d19/a03242.html#autotoc_md-how-to-suggest-a-feature", null ],
+      [ "🛠️ How to Submit Code (Pull Request Process)", "d6/d19/a03242.html#️-how-to-submit-code-pull-request-process", [
+        [ "1. Set Up Your Environment", "d6/d19/a03242.html#autotoc_md1-set-up-your-environment", null ],
+        [ "2. Make Your Changes", "d6/d19/a03242.html#autotoc_md2-make-your-changes", null ],
+        [ "3. Commit and Push", "d6/d19/a03242.html#autotoc_md3-commit-and-push", null ],
+        [ "4. Open a Pull Request", "d6/d19/a03242.html#autotoc_md4-open-a-pull-request", null ]
+      ] ],
+      [ "🚀 Recognition", "d6/d19/a03242.html#autotoc_md-recognition", null ]
+    ] ],
+    [ "exercises", "db/d36/a03243.html", [
+      [ "Table of Contents", "db/d36/a03243.html#table-of-contents", [
+        [ "Introduction", "db/d36/a03243.html#introduction-2", null ],
+        [ "Exercise 1: System Configurations", "db/d36/a03243.html#exercise-1-system-configurations", [
+          [ "SDDM Background Configuration", "db/d36/a03243.html#sddm-background-configuration", [
+            [ "Requisites", "db/d36/a03243.html#requisites", null ]
+          ] ],
+          [ "Ghostty Configuration", "db/d36/a03243.html#ghostty-configuration", null ],
+          [ "Alacritty and Kitty", "db/d36/a03243.html#alacritty-and-kitty", null ],
+          [ "Rustlings Exercises", "db/d36/a03243.html#rustlings-exercises", null ]
+        ] ]
+      ] ]
+    ] ],
+    [ "extras", "d1/dfa/a03244.html", [
+      [ "How to get C-Menu", "d1/dfa/a03244.html#how-to-get-c-menu-2", [
+        [ "Get C-Menu on Github", "d1/dfa/a03244.html#get-c-menu-on-github-2", null ],
+        [ "Table of Contents", "d1/dfa/a03244.html#table-of-contents-3", null ],
+        [ "Introduction", "d1/dfa/a03244.html#introduction-4", null ],
+        [ "Installing Rust", "d1/dfa/a03244.html#installing-rust-1", [
+          [ "Installing Rust On Linux and macOS", "d1/dfa/a03244.html#installing-rust-on-linux-and-macos-1", null ]
+        ] ],
+        [ "About C-Menu and R-Menu", "d1/dfa/a03244.html#about-c-menu-and-r-menu", null ],
+        [ "Installing Bat", "d1/dfa/a03244.html#installing-bat-1", [
+          [ "Bat On Linux", "d1/dfa/a03244.html#bat-on-linux-1", null ],
+          [ "Bat On macOS", "d1/dfa/a03244.html#bat-on-macos-1", null ],
+          [ "Bat On Windows", "d1/dfa/a03244.html#bat-on-windows-1", null ]
+        ] ],
+        [ "Installing Ripgrep", "d1/dfa/a03244.html#installing-ripgrep-1", [
+          [ "Ripgrep On Linux", "d1/dfa/a03244.html#ripgrep-on-linux-1", null ],
+          [ "Ripgrep On macOS", "d1/dfa/a03244.html#ripgrep-on-macos-1", null ],
+          [ "Ripgrep On Windows", "d1/dfa/a03244.html#ripgrep-on-windows-1", null ]
+        ] ],
+        [ "lsd", "d1/dfa/a03244.html#lsd-1", [
+          [ "lsd On Linux", "d1/dfa/a03244.html#lsd-on-linux-1", null ],
+          [ "lsd On macOS", "d1/dfa/a03244.html#lsd-on-macos-1", null ],
+          [ "lsd On Windows", "d1/dfa/a03244.html#lsd-on-windows-1", null ]
+        ] ],
+        [ "Highlighting", "d1/dfa/a03244.html#highlighting-1", null ],
+        [ "Tree-Sitter", "d1/dfa/a03244.html#tree-sitter", [
+          [ "Tree-Sitter On Linux", "d1/dfa/a03244.html#tree-sitter-on-linux", null ],
+          [ "Tree-Sitter On macOS", "d1/dfa/a03244.html#tree-sitter-on-macos", null ],
+          [ "Tree-Sitter On Windows", "d1/dfa/a03244.html#tree-sitter-on-windows", null ]
+        ] ],
+        [ "Tree-Sitter-CLI", "d1/dfa/a03244.html#tree-sitter-cli", [
+          [ "Tree-Sitter-CLI On Linux", "d1/dfa/a03244.html#tree-sitter-cli-on-linux", null ],
+          [ "Tree-Sitter-CLI On macOS", "d1/dfa/a03244.html#tree-sitter-cli-on-macos", null ],
+          [ "Tree-Sitter-CLI On Windows", "d1/dfa/a03244.html#tree-sitter-cli-on-windows", null ]
+        ] ],
+        [ "Tree-Sitter Parsers", "d1/dfa/a03244.html#tree-sitter-parsers", [
+          [ "Tree-Sitter Parsers On Linux", "d1/dfa/a03244.html#tree-sitter-parsers-on-linux", null ],
+          [ "Tree-Sitter Parsers On macOS", "d1/dfa/a03244.html#tree-sitter-parsers-on-macos", null ],
+          [ "Tree-Sitter Parsers On Windows", "d1/dfa/a03244.html#tree-sitter-parsers-on-windows", null ],
+          [ "Testing Tree-Sitter", "d1/dfa/a03244.html#testing-tree-sitter", null ]
+        ] ],
+        [ "Rustlings", "d1/dfa/a03244.html#rustlings", null ],
+        [ "Neovim", "d1/dfa/a03244.html#neovim", null ],
+        [ "Neovim Configuration", "d1/dfa/a03244.html#neovim-configuration", [
+          [ "Custom Highlights", "d1/dfa/a03244.html#custom-highlights", null ],
+          [ "Norcalli Colorizer", "d1/dfa/a03244.html#norcalli-colorizer", [
+            [ "AI Overview of Developer Norcalli", "d1/dfa/a03244.html#ai-overview-of-developer-norcalli", null ]
+          ] ],
+          [ "To Install Norcalli's nvim-colorizer.lua", "d1/dfa/a03244.html#to-install-norcallis-nvim-colorizerlua", null ]
+        ] ],
+        [ "Folke's Snacks.nvim", "d1/dfa/a03244.html#folkes-snacksnvim", null ],
+        [ "Neovim Linkage to the C-Menu API", "d1/dfa/a03244.html#neovim-linkage-to-the-c-menu-api", null ],
+        [ "Ghostty", "d1/dfa/a03244.html#ghostty", [
+          [ "Ghostty On Linux", "d1/dfa/a03244.html#ghostty-on-linux", null ],
+          [ "Ghostty On macOS", "d1/dfa/a03244.html#ghostty-on-macos", null ],
+          [ "Ghostty On Windows", "d1/dfa/a03244.html#ghostty-on-windows", null ]
+        ] ],
+        [ "Useful Configurations", "d1/dfa/a03244.html#useful-configurations", [
+          [ "Alternate Bash Executable", "d1/dfa/a03244.html#alternate-bash-executable", null ],
+          [ "Shell Configuration", "d1/dfa/a03244.html#shell-configuration", null ],
+          [ "Customize Your Terminal Emulator", "d1/dfa/a03244.html#customize-your-terminal-emulator", [
+            [ "Fonts", "d1/dfa/a03244.html#fonts-1", null ],
+            [ "Example Terminal Configurations", "d1/dfa/a03244.html#example-terminal-configurations-1", [
+              [ "Ghostty Configuration", "d1/dfa/a03244.html#ghostty-configuration-2", null ],
+              [ "Kitty Configuration", "d1/dfa/a03244.html#kitty-configuration-1", null ],
+              [ "Alacritty Configuration", "d1/dfa/a03244.html#alacritty-configuration-1", null ]
             ] ]
           ] ]
         ] ],
-        [ "Additional Resources", "d0/dcc/a03148.html#additional-resources-1", [
-          [ "Let's Get Rusty", "d0/dcc/a03148.html#lets-get-rusty-1", null ],
-          [ "Folke", "d0/dcc/a03148.html#folke-1", null ],
-          [ "Other Resources", "d0/dcc/a03148.html#other-resources-1", null ]
+        [ "Additional Resources", "d1/dfa/a03244.html#additional-resources-1", [
+          [ "Let's Get Rusty", "d1/dfa/a03244.html#lets-get-rusty-1", null ],
+          [ "Folke", "d1/dfa/a03244.html#folke-1", null ],
+          [ "Other Resources", "d1/dfa/a03244.html#other-resources-1", null ]
         ] ],
-        [ "Conclusion", "d0/dcc/a03148.html#conclusion-3", null ],
-        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d0/dcc/a03148.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-3", null ]
+        [ "Conclusion", "d1/dfa/a03244.html#conclusion-3", null ],
+        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d1/dfa/a03244.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-3", null ]
       ] ]
     ] ],
-    [ "Bill Waller's Life Story", "d0/d74/a03149.html", [
-      [ "Disclaimer:", "d0/d74/a03149.html#disclaimer", null ],
-      [ "Early Life", "d0/d74/a03149.html#early-life", null ],
-      [ "Adulthood", "d0/d74/a03149.html#adulthood", null ],
-      [ "Mission", "d0/d74/a03149.html#mission", null ],
-      [ "Details:", "d0/d74/a03149.html#details", null ]
+    [ "FAQ", "d2/daf/a03245.html", [
+      [ "Table of Contents", "d2/daf/a03245.html#table-of-contents-2", [
+        [ "", "d2/daf/a03245.html#autotoc_md---mtoc-end---", null ],
+        [ "Clipboard in View", "d2/daf/a03245.html#clipboard-in-view", null ],
+        [ "Where am I?", "d2/daf/a03245.html#where-am-i", null ],
+        [ "Pick search not accepting certain letters", "d2/daf/a03245.html#pick-search-not-accepting-certain-letters", null ],
+        [ "Menu Selections Not Working", "d2/daf/a03245.html#menu-selections-not-working", null ],
+        [ "How do I get a list of hidden files in lf?", "d2/daf/a03245.html#how-do-i-get-a-list-of-hidden-files-in-lf", null ],
+        [ "lf is fast, but I rely on find's features", "d2/daf/a03245.html#lf-is-fast-but-i-rely-on-finds-features", null ],
+        [ "Drop-down and Pop-up Menus, Forms, Pickers, Views, Ckeys, etc", "d2/daf/a03245.html#drop-down-and-pop-up-menus-forms-pickers-views-ckeys-etc", null ],
+        [ "Can lf match files with multiple suffixes", "d2/daf/a03245.html#can-lf-match-files-with-multiple-suffixes", null ],
+        [ "Static Executables", "d2/daf/a03245.html#static-executables", null ],
+        [ "What's the Icon?", "d2/daf/a03245.html#whats-the-icon", null ],
+        [ "C-Menu's File Structure", "d2/daf/a03245.html#c-menus-file-structure", null ],
+        [ "Some Menu Selections Don't work", "d2/daf/a03245.html#some-menu-selections-dont-work", null ],
+        [ "Visual Aids Soap-box", "d2/daf/a03245.html#visual-aids-soap-box", null ],
+        [ "High Precision Math With C-Menu and Gawk", "d2/daf/a03245.html#high-precision-math-with-c-menu-and-gawk", null ],
+        [ "TrueColor Support", "d2/daf/a03245.html#truecolor-support", null ],
+        [ "Why View Displays Question Marks", "d2/daf/a03245.html#why-view-displays-question-marks", null ],
+        [ "View - How to Colorize Manual Pages", "d2/daf/a03245.html#view---how-to-colorize-manual-pages", null ],
+        [ "View - How to Colorize HTML Color Codes", "d2/daf/a03245.html#view---how-to-colorize-html-color-codes", null ],
+        [ "View - How to Customize Colors", "d2/daf/a03245.html#view---how-to-customize-colors", null ],
+        [ "Menu, Form, Pick, and View API", "d2/daf/a03245.html#menu-form-pick-and-view-api", null ],
+        [ "View - How to Use Tree-Sitter with View", "d2/daf/a03245.html#view---how-to-use-tree-sitter-with-view", [
+          [ "Install Tree-Sitter-CLI", "d2/daf/a03245.html#install-tree-sitter-cli", null ],
+          [ "Download From Github", "d2/daf/a03245.html#download-from-github", null ]
+        ] ],
+        [ "Menu Form - Integrating External Executables", "d2/daf/a03245.html#menu-form---integrating-external-executables", null ],
+        [ "Menu - Using the Installment Loan Calculator", "d2/daf/a03245.html#menu---using-the-installment-loan-calculator", null ],
+        [ "Menu Form - Line Type Speecifiers (H, T, F, and ?)", "d2/daf/a03245.html#menu-form---line-type-speecifiers-h-t-f-and-", null ],
+        [ "Menu Form - Field Delimiters", "d2/daf/a03245.html#menu-form---field-delimiters", null ],
+        [ "Menu Form - Data Types", "d2/daf/a03245.html#menu-form---data-types", null ],
+        [ "Menu - Interprocess Communications", "d2/daf/a03245.html#menu---interprocess-communications", null ],
+        [ "Menu - What Happened to Delete by Inode", "d2/daf/a03245.html#menu---what-happened-to-delete-by-inode", null ],
+        [ "Pick - Selecting Multiple Files", "d2/daf/a03245.html#pick---selecting-multiple-files", null ],
+        [ "Menu lf - Where Are My Header Files?", "d2/daf/a03245.html#menu-lf---where-are-my-header-files", null ],
+        [ "View In a Box Window", "d2/daf/a03245.html#view-in-a-box-window", null ]
+      ] ]
     ] ],
-    [ "BUILD", "db/d7f/a03150.html", null ],
-    [ "C-Menu-Addendum", "d3/dd4/a03151.html", [
-      [ "How to get C-Menu", "d3/dd4/a03151.html#how-to-get-c-menu-1", [
-        [ "Get C-Menu on Github", "d3/dd4/a03151.html#get-c-menu-on-github-1", null ],
-        [ "Table of Contents", "d3/dd4/a03151.html#table-of-contents-2", null ],
-        [ "Introduction", "d3/dd4/a03151.html#introduction-3", null ],
-        [ "Prerequisites", "d3/dd4/a03151.html#prerequisites-2", [
-          [ "Not Required, But Recommended", "d3/dd4/a03151.html#not-required-but-recommended", null ]
+    [ "form", "d8/deb/a03246.html", [
+      [ "NAME", "d8/deb/a03246.html#name", null ],
+      [ "SYNOPSIS", "d8/deb/a03246.html#synopsis", null ],
+      [ "DESCRIPTION", "d8/deb/a03246.html#description", null ],
+      [ "Form Description File", "d8/deb/a03246.html#form-description-file", null ],
+      [ "Text", "d8/deb/a03246.html#text", null ],
+      [ "Fields", "d8/deb/a03246.html#fields", null ],
+      [ "Directives", "d8/deb/a03246.html#directives", null ],
+      [ "Form Data Types", "d8/deb/a03246.html#form-data-types", null ],
+      [ "Examples", "d8/deb/a03246.html#examples", null ],
+      [ "Installment Loan Calculations", "d8/deb/a03246.html#installment-loan-calculations", null ],
+      [ "Cash Receipts", "d8/deb/a03246.html#cash-receipts", null ],
+      [ "COPYRIGHT", "d8/deb/a03246.html#copyright", null ],
+      [ "LICENSE", "d8/deb/a03246.html#license", null ],
+      [ "SEE ALSO", "d8/deb/a03246.html#see-also", null ]
+    ] ],
+    [ "DATE/TIME CONUNDRUM", "dd/dc3/a03247.html", [
+      [ "Overview", "dd/dc3/a03247.html#overview", null ],
+      [ "Correct workaround", "dd/dc3/a03247.html#correct-workaround", null ],
+      [ "Why the previous results looked contradictory", "dd/dc3/a03247.html#why-the-previous-results-looked-contradictory", null ],
+      [ "Important note about <span class=\"tt\">gmtime_r()</span>", "dd/dc3/a03247.html#important-note-about-gmtime_r", null ],
+      [ "Recommended helper", "dd/dc3/a03247.html#recommended-helper", null ],
+      [ "Revised interpretation of the original test cases", "dd/dc3/a03247.html#revised-interpretation-of-the-original-test-cases", null ],
+      [ "Original demonstration code", "dd/dc3/a03247.html#original-demonstration-code", null ]
+    ] ],
+    [ "C-Menu - A User Interface Toolkit", "d9/d01/a03248.html", [
+      [ "C-Menu INSTALLATION", "d9/d01/a03248.html#c-menu-installation", null ],
+      [ "Environment Configuration", "d9/d01/a03248.html#environment-configuration", [
+        [ "Download and Install C-Menu Source", "d9/d01/a03248.html#download-and-install-c-menu-source", [
+          [ "Prerequisites", "d9/d01/a03248.html#prerequisites-1", null ]
+        ] ]
+      ] ],
+      [ "To Build the C-Menu Binaries and Libraries", "d9/d01/a03248.html#to-build-the-c-menu-binaries-and-libraries", [
+        [ "Finish the installation", "d9/d01/a03248.html#finish-the-installation", null ]
+      ] ]
+    ] ],
+    [ "lf.1", "d6/d24/a03249.html", [
+      [ "NAME", "d6/d24/a03249.html#name-1", null ],
+      [ "SYNOPSIS", "d6/d24/a03249.html#synopsis-3", null ],
+      [ "DESCRIPTION", "d6/d24/a03249.html#description-3", null ],
+      [ "OPTIONS", "d6/d24/a03249.html#options-2", null ],
+      [ "OPTIONS", "d6/d24/a03249.html#options-3", [
+        [ "ianchor-autotoc_md27ilinebr", "d6/d24/a03249.html#ianchor-autotoc_md27ilinebr", null ],
+        [ "date: June 2026", "d6/d24/a03249.html#date-june-2026-3", null ],
+        [ "lfmp lf multi-path", "d6/d24/a03249.html#lfmp-lf-multi-path", null ]
+      ] ],
+      [ "OUTPUT", "d6/d24/a03249.html#output", null ],
+      [ "USAGE TIPS", "d6/d24/a03249.html#usage-tips", null ],
+      [ "EXAMPLES", "d6/d24/a03249.html#examples-5", null ],
+      [ "TROUBLESHOOTING", "d6/d24/a03249.html#troubleshooting", null ],
+      [ "REPORTING BUGS", "d6/d24/a03249.html#reporting-bugs", null ],
+      [ "COPYRIGHT", "d6/d24/a03249.html#copyright-3", null ],
+      [ "LICENSE", "d6/d24/a03249.html#license-3", null ],
+      [ "SEE ALSO", "d6/d24/a03249.html#see-also-4", null ]
+    ] ],
+    [ "lf", "dc/d45/a03250.html", [
+      [ "lf", "dc/d45/a03250.html#lf", [
+        [ "File Finders - The Contenders", "dc/d45/a03250.html#file-finders---the-contenders", [
+          [ "find (GNU findutils) version 4.11.0", "dc/d45/a03250.html#find-gnu-findutils-version-4110", null ],
+          [ "fd version 10.5.0", "dc/d45/a03250.html#fd-version-1050", null ],
+          [ "lf version 0.3.3", "dc/d45/a03250.html#lf-version-033", null ],
+          [ "How can lf be so fast?", "dc/d45/a03250.html#how-can-lf-be-so-fast", null ]
         ] ],
-        [ "Getting Started", "d3/dd4/a03151.html#getting-started", [
-          [ "C-Menu Environment Variables", "d3/dd4/a03151.html#c-menu-environment-variables", null ],
-          [ "C-Menu File Layout", "d3/dd4/a03151.html#c-menu-file-layout", null ],
-          [ "RSH Safety Features", "d3/dd4/a03151.html#rsh-safety-features", null ],
-          [ "Using RSH", "d3/dd4/a03151.html#using-rsh", null ],
-          [ "RSH - A Use Case", "d3/dd4/a03151.html#rsh---a-use-case", null ]
+        [ "Benchmark Comparison", "dc/d45/a03250.html#benchmark-comparison", null ],
+        [ "Benchmark Details", "dc/d45/a03250.html#benchmark-details", [
+          [ "find /home/bill", "dc/d45/a03250.html#find-homebill", null ],
+          [ "./lf -F -H /home/bill", "dc/d45/a03250.html#lf--f--h-homebill", null ],
+          [ "fd . -H -I /home/bill", "dc/d45/a03250.html#fd---h--i-homebill", null ]
         ] ],
-        [ "Starting C-Menu", "d3/dd4/a03151.html#starting-c-menu-1", null ],
-        [ "C-Menu configuration", "d3/dd4/a03151.html#c-menu-configuration", null ],
-        [ "How C-Menu Menu Works", "d3/dd4/a03151.html#how-c-menu-menu-works", [
-          [ "C-Menu Example Applications Menu", "d3/dd4/a03151.html#c-menu-example-applications-menu", null ],
-          [ "Menu Description File Format", "d3/dd4/a03151.html#menu-description-file-format", null ],
-          [ "Form field editor", "d3/dd4/a03151.html#form-field-editor", [
-            [ "Form Line Type Specifiers", "d3/dd4/a03151.html#form-line-type-specifiers", null ],
-            [ "Form Field Delimiters", "d3/dd4/a03151.html#form-field-delimiters", null ],
-            [ "Form Data Types", "d3/dd4/a03151.html#form-data-types-1", null ],
-            [ "Form Line Syntax", "d3/dd4/a03151.html#form-line-syntax", null ],
-            [ "Form Options", "d3/dd4/a03151.html#form-options", null ]
+        [ "Benchmark Notes", "dc/d45/a03250.html#benchmark-notes", null ],
+        [ "Comparative Executable Sizes", "dc/d45/a03250.html#comparative-executable-sizes", [
+          [ "Find", "dc/d45/a03250.html#find", null ],
+          [ "fd", "dc/d45/a03250.html#fd", null ]
+        ] ],
+        [ "lf Help", "dc/d45/a03250.html#lf-help", null ],
+        [ "What Does lf Stand For?", "dc/d45/a03250.html#what-does-lf-stand-for", null ],
+        [ "Building lf", "dc/d45/a03250.html#building-lf", null ],
+        [ "Augmentation", "dc/d45/a03250.html#augmentation", null ],
+        [ "lf Examples:", "dc/d45/a03250.html#lf-examples", [
+          [ "Short format sorted", "dc/d45/a03250.html#short-format-sorted", null ],
+          [ "Long format sorted", "dc/d45/a03250.html#long-format-sorted", null ],
+          [ "lf as Pick input", "dc/d45/a03250.html#lf-as-pick-input", null ],
+          [ "lf with C-Menu Pick", "dc/d45/a03250.html#lf-with-c-menu-pick", [
+            [ "lf and Pick with Rustlings Exercises", "dc/d45/a03250.html#lf-and-pick-with-rustlings-exercises", null ],
+            [ "lf and Pick with Gimp", "dc/d45/a03250.html#lf-and-pick-with-gimp", null ]
           ] ]
         ] ],
-        [ "C-Menu Pick", "d3/dd4/a03151.html#c-menu-pick", [
-          [ "Pick Usage", "d3/dd4/a03151.html#pick-usage", [
-            [ "Selecting Items", "d3/dd4/a03151.html#selecting-items", null ]
-          ] ],
-          [ "Pick Options", "d3/dd4/a03151.html#pick-options", null ]
+        [ "For Advanced Developers", "dc/d45/a03250.html#for-advanced-developers", [
+          [ "lf Memory and Thread Safety", "dc/d45/a03250.html#lf-memory-and-thread-safety", null ],
+          [ "-fsanitize=thread and -fsanitize=address", "dc/d45/a03250.html#autotoc_md-fsanitizethread-and--fsanitizeaddress", null ],
+          [ "Valgrind and Helgrind", "dc/d45/a03250.html#valgrind-and-helgrind", null ],
+          [ "Helgrind Condensed Format", "dc/d45/a03250.html#helgrind-condensed-format", null ],
+          [ "Logging", "dc/d45/a03250.html#logging", null ],
+          [ "Build Shortcuts", "dc/d45/a03250.html#build-shortcuts", null ]
         ] ],
-        [ "C-Menu View", "d3/dd4/a03151.html#c-menu-view", [
-          [ "View Options", "d3/dd4/a03151.html#view-options", [
-            [ "View Navigation", "d3/dd4/a03151.html#view-navigation", null ],
-            [ "Searching Forward", "d3/dd4/a03151.html#searching-forward", null ],
-            [ "Searching Backward", "d3/dd4/a03151.html#searching-backward", null ],
-            [ "Horizontal Scrolling", "d3/dd4/a03151.html#horizontal-scrolling", null ],
-            [ "Motion Keys", "d3/dd4/a03151.html#motion-keys", null ]
-          ] ],
-          [ "C-Menu Options", "d3/dd4/a03151.html#c-menu-options", null ],
-          [ "C-Menu configuration file example", "d3/dd4/a03151.html#c-menu-configuration-file-example", null ],
-          [ "lf", "d3/dd4/a03151.html#lf-1", null ],
-          [ "whence", "d3/dd4/a03151.html#whence-1", null ]
-        ] ],
-        [ "Troubleshooting", "d3/dd4/a03151.html#troubleshooting", null ],
-        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository", "d3/dd4/a03151.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-1", null ]
+        [ "Limitations", "dc/d45/a03250.html#limitations", null ]
       ] ]
     ] ],
-    [ "C-Menu Command Line Interface", "d0/d9f/a03152.html", [
-      [ "C-Menu Main Suite", "d0/d9f/a03152.html#c-menu-main-suite", [
-        [ "form - Form", "d0/d9f/a03152.html#form---form", null ],
-        [ "menu - Menu", "d0/d9f/a03152.html#menu---menu", null ],
-        [ "pick - Picker", "d0/d9f/a03152.html#pick---picker", null ],
-        [ "view - Viewer/Pager", "d0/d9f/a03152.html#view---viewerpager", null ]
+    [ "man_template", "db/dd3/a03251.html", [
+      [ "NAME", "db/dd3/a03251.html#name-2", null ],
+      [ "SYNOPSIS", "db/dd3/a03251.html#synopsis-4", null ],
+      [ "DESCRIPTION", "db/dd3/a03251.html#description-4", null ],
+      [ "OPTIONS", "db/dd3/a03251.html#options-4", [
+        [ "ianchor-autotoc_md37ilinebr", "db/dd3/a03251.html#ianchor-autotoc_md37ilinebr", null ],
+        [ "date: June 2026", "db/dd3/a03251.html#date-june-2026-4", null ],
+        [ "GEOMETRY", "db/dd3/a03251.html#geometry", null ],
+        [ "CONFIGURATION", "db/dd3/a03251.html#configuration", null ],
+        [ "INPUT/OUTPUT", "db/dd3/a03251.html#inputoutput", [
+          [ "FILES", "db/dd3/a03251.html#files", null ]
+        ] ],
+        [ "DIRECTORIES", "db/dd3/a03251.html#directories", null ],
+        [ "COMMANDS", "db/dd3/a03251.html#commands", null ],
+        [ "THEME", "db/dd3/a03251.html#theme-2", null ],
+        [ "GAMMA", "db/dd3/a03251.html#gamma-2", null ],
+        [ "STANDARD COLORS", "db/dd3/a03251.html#standard-colors-2", null ]
       ] ],
-      [ "Command Line Utilities", "d0/d9f/a03152.html#command-line-utilities", [
-        [ "lf - High Performance File Finder", "d0/d9f/a03152.html#lf---high-performance-file-finder", null ],
-        [ "rsh - Root Shell Helper", "d0/d9f/a03152.html#rsh---root-shell-helper", null ],
-        [ "rsh_pam", "d0/d9f/a03152.html#rsh_pam", null ],
-        [ "rsh_static", "d0/d9f/a03152.html#rsh_static", null ],
-        [ "stripansi", "d0/d9f/a03152.html#stripansi", null ],
-        [ "detach", "d0/d9f/a03152.html#detach", null ],
-        [ "whence", "d0/d9f/a03152.html#whence", null ],
-        [ "enterchr", "d0/d9f/a03152.html#enterchr", null ],
-        [ "enterstr", "d0/d9f/a03152.html#enterstr", null ]
-      ] ],
-      [ "C-Menu Build Scripts", "d0/d9f/a03152.html#c-menu-build-scripts", [
-        [ "chkui", "d0/d9f/a03152.html#chkui", null ],
-        [ "cmake.sh", "d0/d9f/a03152.html#cmakesh", null ]
-      ] ],
-      [ "C-Menu Trivial Example Programs", "d0/d9f/a03152.html#c-menu-trivial-example-programs", [
-        [ "amort", "d0/d9f/a03152.html#amort", null ],
-        [ "iloan", "d0/d9f/a03152.html#iloan", null ],
-        [ "ui_hello", "d0/d9f/a03152.html#ui_hello", null ],
-        [ "ui_visual", "d0/d9f/a03152.html#ui_visual", null ]
+      [ "EXAMPLES", "db/dd3/a03251.html#examples-6", null ],
+      [ "REPORTING BUGS", "db/dd3/a03251.html#reporting-bugs-1", null ],
+      [ "COPYRIGHT", "db/dd3/a03251.html#copyright-4", null ],
+      [ "LICENSE", "db/dd3/a03251.html#license-4", null ],
+      [ "SEE ALSO", "db/dd3/a03251.html#see-also-6", null ]
+    ] ],
+    [ "C-Menu Start-up Options", "d7/d44/a03252.html", null ],
+    [ "OVERVIEW", "d9/d56/a03253.html", [
+      [ "Table of Contents", "d9/d56/a03253.html#table-of-contents-6", [
+        [ "Other C-Menu Documents", "d9/d56/a03253.html#other-c-menu-documents", null ],
+        [ "Get C-Menu on Github", "d9/d56/a03253.html#get-c-menu-on-github-4", [
+          [ "C-Menu Introduction", "d9/d56/a03253.html#c-menu-introduction", null ],
+          [ "View Line Numbering", "d9/d56/a03253.html#view-line-numbering", null ],
+          [ "Large Log File in View", "d9/d56/a03253.html#large-log-file-in-view", null ],
+          [ "<b><em>New API Integration With Neovim</em></b>", "d9/d56/a03253.html#_new-api-integration-with-neovim_", null ],
+          [ "<b><em>New Options for lf</em></b>", "d9/d56/a03253.html#_new-options-for-lf_", null ]
+        ] ],
+        [ "C-Menu Exercises", "d9/d56/a03253.html#c-menu-exercises", null ],
+        [ "Menu, Form, Pick, View, C-Keys, RSH, and lf", "d9/d56/a03253.html#menu-form-pick-view-c-keys-rsh-and-lf", [
+          [ "C-Menu API", "d9/d56/a03253.html#c-menu-api", null ],
+          [ "Elements of C-Menu", "d9/d56/a03253.html#elements-of-c-menu", null ],
+          [ "Key Features", "d9/d56/a03253.html#key-features", null ],
+          [ "Highlights (Pun Intended)", "d9/d56/a03253.html#highlights-pun-intended", null ],
+          [ "Just Do It", "d9/d56/a03253.html#just-do-it", null ],
+          [ "Menu", "d9/d56/a03253.html#menu-2", null ],
+          [ "C-Keys - Diagnose Keyboard/Mouse Input", "d9/d56/a03253.html#c-keys---diagnose-keyboardmouse-input", null ],
+          [ "Pick - A Picker", "d9/d56/a03253.html#pick---a-picker", null ],
+          [ "Form for Data Entry and Editing", "d9/d56/a03253.html#form-for-data-entry-and-editing", null ],
+          [ "Form Key Features", "d9/d56/a03253.html#form-key-features", null ],
+          [ "Form Data Types", "d9/d56/a03253.html#form-data-types-3", null ],
+          [ "Sample Menu Description File", "d9/d56/a03253.html#sample-menu-description-file", null ],
+          [ "View", "d9/d56/a03253.html#view-2", [
+            [ "Log File With Editor", "d9/d56/a03253.html#log-file-with-editor", null ],
+            [ "Screenshot of the Same File With View", "d9/d56/a03253.html#screenshot-of-the-same-file-with-view", null ]
+          ] ],
+          [ "View and Color Manual Pages", "d9/d56/a03253.html#view-and-color-manual-pages", null ],
+          [ "Example Manual Page Using Editor", "d9/d56/a03253.html#example-manual-page-using-editor", null ],
+          [ "Example Manual Page", "d9/d56/a03253.html#example-manual-page", null ],
+          [ "Demand Paged Virtual Address Space", "d9/d56/a03253.html#demand-paged-virtual-address-space", null ],
+          [ "View - Other Features", "d9/d56/a03253.html#view---other-features", null ],
+          [ "3-Channel Gamma Correction", "d9/d56/a03253.html#autotoc_md3-channel-gamma-correction", null ],
+          [ "Gray Gamma", "d9/d56/a03253.html#gray-gamma", null ],
+          [ "RSH", "d9/d56/a03253.html#rsh-1", null ],
+          [ "Maintaining Security with RSH", "d9/d56/a03253.html#maintaining-security-with-rsh", null ],
+          [ "lf - List Files Using Regular Expressions", "d9/d56/a03253.html#lf---list-files-using-regular-expressions", null ]
+        ] ],
+        [ "Features", "d9/d56/a03253.html#features", null ],
+        [ "Configuration", "d9/d56/a03253.html#configuration-2", null ],
+        [ "MIT License", "d9/d56/a03253.html#mit-license", null ]
       ] ]
     ] ],
-    [ "C-Menu-UG", "db/d44/a03153.html", [
-      [ "C-Menu - How to Make Menus", "db/d44/a03153.html#c-menu---how-to-make-menus", [
-        [ "See Also", "db/d44/a03153.html#see-also-1", null ],
-        [ "cmenu_chk", "db/d44/a03153.html#cmenu_chk", null ],
-        [ "Starting C-Menu", "db/d44/a03153.html#starting-c-menu", null ],
-        [ "C-Menu Start-up Options", "db/d44/a03153.html#c-menu-start-up-options", null ],
-        [ "Menu Description File", "db/d44/a03153.html#menu-description-file", null ],
-        [ "Menu Title", "db/d44/a03153.html#menu-title", null ],
-        [ "Menu Selections", "db/d44/a03153.html#menu-selections", null ],
-        [ "Full Screen (Root) Shell", "db/d44/a03153.html#full-screen-root-shell", null ],
-        [ "Youtube (in Firefox)", "db/d44/a03153.html#youtube-in-firefox", null ],
-        [ "C-Menu (in Ghostty)", "db/d44/a03153.html#c-menu-in-ghostty", null ],
-        [ "HTOP (in Kitty)", "db/d44/a03153.html#htop-in-kitty", null ],
-        [ "HTOP (in Ghostty)", "db/d44/a03153.html#htop-in-ghostty", null ],
-        [ "Issue RSH Certificate", "db/d44/a03153.html#issue-rsh-certificate", null ],
-        [ "Workstation Configuration", "db/d44/a03153.html#workstation-configuration", null ],
-        [ "C-Menu Themes", "db/d44/a03153.html#c-menu-themes", null ],
-        [ "Diagnostic Utilities", "db/d44/a03153.html#diagnostic-utilities", null ],
-        [ "Installment Loan Calculations", "db/d44/a03153.html#installment-loan-calculations-1", null ],
-        [ "Cash Receipts", "db/d44/a03153.html#cash-receipts-1", null ],
-        [ "Rustlings Source", "db/d44/a03153.html#rustlings-source", null ],
-        [ "View Manual Pages", "db/d44/a03153.html#view-manual-pages", null ],
-        [ "Edit C-Menu Description Files", "db/d44/a03153.html#edit-c-menu-description-files", null ],
-        [ "View C-Menu Source with Tree-Sitter", "db/d44/a03153.html#view-c-menu-source-with-tree-sitter", null ],
-        [ "View Source with Tree-sitter", "db/d44/a03153.html#view-source-with-tree-sitter", null ],
-        [ "- In addition to tree-sitter-cli, you will also need to have the tree-sitter grammars for the languages you want to highlight installed. You can find the grammars on the tree-sitter GitHub page: <a href=\"https://github.com/tree-sitter-grammars\">Tree-Sitter Grammars</a>", "db/d44/a03153.html#autotoc_md--in-addition-to-tree-sitter-cli-you-will-also-need-to-have-the-tree-sitter-grammars-for-the-languages-you-want-to-highlight-installed-you-can-find-the-grammars-on-the-tree-sitter-github-page-tree-sitter-grammarshttpsgithubcomtree-sitter-grammars", [
-          [ "View LSP Log", "db/d44/a03153.html#view-lsp-log", null ]
+    [ "Performance", "d5/d08/a03254.html", [
+      [ "Design Philosophy and Optimizations", "d5/d08/a03254.html#design-philosophy-and-optimizations", null ],
+      [ "lf4 test - using find and fd for baseline comparison", "d5/d08/a03254.html#lf4-test---using-find-and-fd-for-baseline-comparison", [
+        [ "Performance Comparison - File Finders", "d5/d08/a03254.html#performance-comparison---file-finders", [
+          [ "Summary", "d5/d08/a03254.html#summary", null ]
         ] ],
-        [ "C-Menu View - Smart Word Wrapping", "db/d44/a03153.html#c-menu-view---smart-word-wrapping", null ],
-        [ "A search term, \"transport\" was entered and the file was highlighted with Tudyx's tree-sitter-log grammar, which is available at <a href=\"https://github.com/Tudyx/tree-sitter-log.git\">Tudyx's log grammar</a>", "db/d44/a03153.html#a-search-term-transport-was-entered-and-the-file-was-highlighted-with-tudyxs-tree-sitter-log-grammar-which-is-available-at-tudyxs-log-grammarhttpsgithubcomtudyxtree-sitter-loggit", null ],
-        [ "Help Menu", "db/d44/a03153.html#help-menu", null ],
-        [ "Menu Description With Bat Syntax Highlighting", "db/d44/a03153.html#menu-description-with-bat-syntax-highlighting", null ],
-        [ "View C-Menu Command Line Options", "db/d44/a03153.html#view-c-menu-command-line-options", null ],
-        [ "View Highlighted view_engine", "db/d44/a03153.html#view-highlighted-view_engine", null ],
-        [ "Exit Applications", "db/d44/a03153.html#exit-applications", null ],
-        [ "C-Menu Features", "db/d44/a03153.html#c-menu-features", [
-          [ "Lightweight Finder (lf)", "db/d44/a03153.html#lightweight-finder-lf", null ],
-          [ "File Browser Pick, LF, and View", "db/d44/a03153.html#file-browser-pick-lf-and-view", null ],
-          [ "Detached Execution", "db/d44/a03153.html#detached-execution", null ],
-          [ "Neovim Integration", "db/d44/a03153.html#neovim-integration", null ]
+        [ "C-Menu Launcher", "d5/d08/a03254.html#c-menu-launcher", null ]
+      ] ],
+      [ "Why RSH?", "d5/d08/a03254.html#why-rsh", [
+        [ "Part 1 - Su", "d5/d08/a03254.html#part-1---su", null ],
+        [ "Part 2 - Rsh", "d5/d08/a03254.html#part-2---rsh", null ]
+      ] ]
+    ] ],
+    [ "pick", "d5/d8f/a03255.html", [
+      [ "NAME", "d5/d8f/a03255.html#name-3", null ],
+      [ "SYNOPSIS", "d5/d8f/a03255.html#synopsis-5", null ],
+      [ "DESCRIPTION", "d5/d8f/a03255.html#description-5", null ],
+      [ "COPYRIGHT", "d5/d8f/a03255.html#copyright-5", null ],
+      [ "LICENSE", "d5/d8f/a03255.html#license-5", null ],
+      [ "SEE ALSO", "d5/d8f/a03255.html#see-also-5", null ]
+    ] ],
+    [ "C-Menu - A User Interface Toolkit", "d3/d55/a03256.html", [
+      [ "Table of Contents", "d3/d55/a03256.html#table-of-contents-5", null ],
+      [ "Introduction", "d3/d55/a03256.html#introduction-6", null ],
+      [ "C-Menu Previews", "d3/d55/a03256.html#c-menu-previews", [
+        [ "Pick and View", "d3/d55/a03256.html#pick-and-view", null ],
+        [ "Menu", "d3/d55/a03256.html#menu", null ],
+        [ "Form", "d3/d55/a03256.html#form", null ],
+        [ "View - A pager for viewing files", "d3/d55/a03256.html#view---a-pager-for-viewing-files", null ],
+        [ "RSH - A Root Shell Alternative", "d3/d55/a03256.html#rsh---a-root-shell-alternative", null ],
+        [ "lf - A Regular Expression File Finder", "d3/d55/a03256.html#lf---a-regular-expression-file-finder", null ]
+      ] ],
+      [ "API", "d3/d55/a03256.html#api", [
+        [ "Completions in Neovim", "d3/d55/a03256.html#completions-in-neovim", null ],
+        [ "Performance and Footprint", "d3/d55/a03256.html#performance-and-footprint", null ]
+      ] ]
+    ] ],
+    [ "README", "df/d62/a03257.html", null ],
+    [ "C-Menu ROADMAP", "d6/d13/a03258.html", [
+      [ "0.2.9 Tasks to Complete before 0.3.0", "d6/d13/a03258.html#autotoc_md029-tasks-to-complete-before-030", null ],
+      [ "0.3.0 On the Horizon", "d6/d13/a03258.html#autotoc_md030-on-the-horizon", [
+        [ "Asynchronous Communication and Serialization", "d6/d13/a03258.html#asynchronous-communication-and-serialization", null ]
+      ] ],
+      [ "0.2.9 Wrap-Up", "d6/d13/a03258.html#autotoc_md029-wrap-up", null ],
+      [ "0.2.9 - Pre-Release", "d6/d13/a03258.html#autotoc_md029---pre-release", [
+        [ "Form", "d6/d13/a03258.html#form-1", null ],
+        [ "Pick", "d6/d13/a03258.html#pick-1", null ],
+        [ "Exercises - Example Use Cases", "d6/d13/a03258.html#exercises---example-use-cases", null ],
+        [ "View", "d6/d13/a03258.html#view-1", null ]
+      ] ],
+      [ "1.0.0 - Initial Release", "d6/d13/a03258.html#autotoc_md100---initial-release", [
+        [ "General", "d6/d13/a03258.html#general", null ]
+      ] ],
+      [ "1.1.0 - Feature Enhancements", "d6/d13/a03258.html#autotoc_md110---feature-enhancements", [
+        [ "General", "d6/d13/a03258.html#general-1", null ]
+      ] ]
+    ] ],
+    [ "rsh", "d6/d38/a03259.html", [
+      [ "NAME", "d6/d38/a03259.html#name-4", null ],
+      [ "SYNOPSIS", "d6/d38/a03259.html#synopsis-6", null ],
+      [ "DESCRIPTION", "d6/d38/a03259.html#description-6", null ],
+      [ "NOTE", "d6/d38/a03259.html#note", null ],
+      [ "ROOT SHELL", "d6/d38/a03259.html#root-shell", null ],
+      [ "SHELL MODE", "d6/d38/a03259.html#shell-mode", null ],
+      [ "ROOT AUTHORITY", "d6/d38/a03259.html#root-authority", null ],
+      [ "USER ENVIRONMENT VARIABLE", "d6/d38/a03259.html#user-environment-variable", null ],
+      [ "RED ROOT PROMPT", "d6/d38/a03259.html#red-root-prompt", null ],
+      [ "RESTRICT ACCESS TO RSH", "d6/d38/a03259.html#restrict-access-to-rsh", null ],
+      [ "MONITOR RSH USAGE", "d6/d38/a03259.html#monitor-rsh-usage", null ],
+      [ "PAM", "d6/d38/a03259.html#pam", null ],
+      [ "USAGE", "d6/d38/a03259.html#usage", null ],
+      [ "OPTIONS", "d6/d38/a03259.html#options-5", null ],
+      [ "EXAMPLES", "d6/d38/a03259.html#examples-8", null ],
+      [ "REPORTING BUGS", "d6/d38/a03259.html#reporting-bugs-2", null ],
+      [ "COPYRIGHT", "d6/d38/a03259.html#copyright-6", null ],
+      [ "LICENSE", "d6/d38/a03259.html#license-6", null ],
+      [ "SEE ALSO", "d6/d38/a03259.html#see-also-8", null ]
+    ] ],
+    [ "snippets", "d1/dda/a03260.html", [
+      [ "Table of Contents", "d1/dda/a03260.html#table-of-contents-7", [
+        [ "C-Menu Desktop Files", "d1/dda/a03260.html#c-menu-desktop-files", null ],
+        [ "C-Menu bashrc Configuration", "d1/dda/a03260.html#c-menu-bashrc-configuration", [
+          [ "Shell Logging", "d1/dda/a03260.html#shell-logging", null ],
+          [ "Prepend Path", "d1/dda/a03260.html#prepend-path", null ],
+          [ "Helpful C-Menu Environment Variables", "d1/dda/a03260.html#helpful-c-menu-environment-variables", null ],
+          [ "Security Through Obscurity", "d1/dda/a03260.html#security-through-obscurity", null ],
+          [ "RSH Helpers", "d1/dda/a03260.html#rsh-helpers", null ],
+          [ "Privilege Indicator Shell Prompts", "d1/dda/a03260.html#privilege-indicator-shell-prompts", null ],
+          [ "Terminal and Editor Settings", "d1/dda/a03260.html#terminal-and-editor-settings", null ],
+          [ "GDB Debugging Setup", "d1/dda/a03260.html#gdb-debugging-setup", null ],
+          [ "If You Can't Stop Typing \"vi\"", "d1/dda/a03260.html#if-you-cant-stop-typing-vi", null ],
+          [ "C-Menu Startup with \"mm\"", "d1/dda/a03260.html#c-menu-startup-with-mm", null ],
+          [ "Curses Escape Delay", "d1/dda/a03260.html#curses-escape-delay", null ],
+          [ "Use lsd or eza instead of ls", "d1/dda/a03260.html#use-lsd-or-eza-instead-of-ls", null ],
+          [ "Locale Settings", "d1/dda/a03260.html#locale-settings", null ],
+          [ "System Specific Environment Variables", "d1/dda/a03260.html#system-specific-environment-variables", null ]
+        ] ],
+        [ "C-Menu Configuration", "d1/dda/a03260.html#c-menu-configuration-1", null ],
+        [ "Terminal Configurations", "d1/dda/a03260.html#terminal-configurations", [
+          [ "Ghostty", "d1/dda/a03260.html#ghostty-1", null ],
+          [ "Kitty", "d1/dda/a03260.html#kitty", null ],
+          [ "Alacritty", "d1/dda/a03260.html#alacritty", null ]
+        ] ],
+        [ "Tree-Sitter", "d1/dda/a03260.html#tree-sitter-1", [
+          [ "Tree-Sitter config.json", "d1/dda/a03260.html#tree-sitter-configjson", null ]
         ] ]
       ] ]
     ] ],
-    [ "C-Menu_bashrc", "d4/d1a/a03154.html", null ],
-    [ "CHANGELOG", "dc/d9b/a03155.html", [
-      [ "C-Menu-0.2.9", "dc/d9b/a03155.html#c-menu-029", null ]
+    [ "themes", "dc/df1/a03261.html", [
+      [ "C-Menu Themes", "dc/df1/a03261.html#c-menu-themes-1", [
+        [ "Selecting Themes", "dc/df1/a03261.html#selecting-themes", null ],
+        [ "Creating New Themes", "dc/df1/a03261.html#creating-new-themes", null ],
+        [ "C-Menu Configuration Files", "dc/df1/a03261.html#c-menu-configuration-files", null ],
+        [ "Theme Files", "dc/df1/a03261.html#theme-files", null ],
+        [ "Key Value Pairs", "dc/df1/a03261.html#key-value-pairs", [
+          [ "Colors", "dc/df1/a03261.html#colors", null ],
+          [ "Comments", "dc/df1/a03261.html#comments", null ]
+        ] ],
+        [ "Saving the Theme File", "dc/df1/a03261.html#saving-the-theme-file", null ],
+        [ "Setting the New Theme as the Default", "dc/df1/a03261.html#setting-the-new-theme-as-the-default", [
+          [ "Parsing Rules", "dc/df1/a03261.html#parsing-rules", null ]
+        ] ],
+        [ "Conclusion", "dc/df1/a03261.html#conclusion-2", null ]
+      ] ]
     ] ],
-    [ "cmenu", "d7/da0/a03156.html", [
-      [ "NAME C-Menu Application Builder", "d7/da0/a03156.html#name-c-menu-application-builder-1", null ],
-      [ "SYNOPSIS", "d7/da0/a03156.html#synopsis-2", null ],
-      [ "DESCRIPTION", "d7/da0/a03156.html#description-2", null ],
-      [ "ANCILLARY COMPONENTS", "d7/da0/a03156.html#ancillary-components-1", null ],
-      [ "COMPONENTS", "d7/da0/a03156.html#components", null ],
-      [ "OPTIONS", "d7/da0/a03156.html#options-1", [
-        [ "ianchor-autotoc_md21ilinebr", "d7/da0/a03156.html#ianchor-autotoc_md21ilinebr", null ],
-        [ "date: June 2026", "d7/da0/a03156.html#date-june-2026-2", null ],
-        [ "THEME", "d7/da0/a03156.html#theme-1", null ],
-        [ "GAMMA", "d7/da0/a03156.html#gamma-1", null ],
-        [ "STANDARD COLORS", "d7/da0/a03156.html#standard-colors-1", null ]
-      ] ],
-      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "d7/da0/a03156.html#function-call-vs-direct-execution-vs-shell-1", null ],
-      [ "EXAMPLES", "d7/da0/a03156.html#examples-2", null ],
-      [ "CMENU MENU COMMAND SYNTAX", "d7/da0/a03156.html#cmenu-menu-command-syntax-1", null ],
-      [ "EXAMPLES", "d7/da0/a03156.html#examples-3", null ],
-      [ "COPYRIGHT", "d7/da0/a03156.html#copyright-1", null ],
-      [ "LICENSE", "d7/da0/a03156.html#license-1", null ],
-      [ "SEE ALSO", "d7/da0/a03156.html#see-also-2", null ]
-    ] ],
-    [ "cmenu_manpage", "d5/d27/a03157.html", [
-      [ "NAME C-Menu Application Builder", "d5/d27/a03157.html#name-c-menu-application-builder", null ],
-      [ "SYNOPSIS", "d5/d27/a03157.html#synopsis-1", null ],
-      [ "DESCRIPTION", "d5/d27/a03157.html#description-1", null ],
-      [ "ANCILLARY COMPONENTS", "d5/d27/a03157.html#ancillary-components", null ],
-      [ "OPTIONS", "d5/d27/a03157.html#options", [
-        [ "ianchor-autotoc_md19ilinebr", "d5/d27/a03157.html#ianchor-autotoc_md19ilinebr", null ],
-        [ "date: June 2026", "d5/d27/a03157.html#date-june-2026-1", null ],
-        [ "THEME", "d5/d27/a03157.html#theme", null ],
-        [ "GAMMA", "d5/d27/a03157.html#gamma", null ],
-        [ "STANDARD COLORS", "d5/d27/a03157.html#standard-colors", null ]
-      ] ],
-      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "d5/d27/a03157.html#function-call-vs-direct-execution-vs-shell", null ],
-      [ "EXAMPLES", "d5/d27/a03157.html#examples-1", null ],
-      [ "CMENU MENU COMMAND SYNTAX", "d5/d27/a03157.html#cmenu-menu-command-syntax", null ],
-      [ "COPYRIGHT", "d5/d27/a03157.html#copyright-2", null ],
-      [ "LICENSE", "d5/d27/a03157.html#license-2", null ],
-      [ "EXAMPLES", "d5/d27/a03157.html#examples-4", null ],
-      [ "SEE ALSO", "d5/d27/a03157.html#see-also-3", null ]
-    ] ],
-    [ "Community Code of Conduct", "da/d8d/a03158.html", [
-      [ "Our Pledge", "da/d8d/a03158.html#our-pledge", null ],
-      [ "Our Standards", "da/d8d/a03158.html#our-standards", null ],
-      [ "Enforcement", "da/d8d/a03158.html#enforcement", null ],
-      [ "Scope", "da/d8d/a03158.html#scope", null ],
-      [ "Reporting", "da/d8d/a03158.html#reporting", null ]
-    ] ],
-    [ "Contributing to C-Menu", "d4/dbc/a03159.html", [
-      [ "📜 Code of Conduct", "d4/dbc/a03159.html#autotoc_md-code-of-conduct", null ],
-      [ "🐛 How to Report a Bug", "d4/dbc/a03159.html#autotoc_md-how-to-report-a-bug", null ],
-      [ "💡 How to Suggest a Feature", "d4/dbc/a03159.html#autotoc_md-how-to-suggest-a-feature", null ],
-      [ "🛠️ How to Submit Code (Pull Request Process)", "d4/dbc/a03159.html#️-how-to-submit-code-pull-request-process", [
-        [ "1. Set Up Your Environment", "d4/dbc/a03159.html#autotoc_md1-set-up-your-environment", null ],
-        [ "2. Make Your Changes", "d4/dbc/a03159.html#autotoc_md2-make-your-changes", null ],
-        [ "3. Commit and Push", "d4/dbc/a03159.html#autotoc_md3-commit-and-push", null ],
-        [ "4. Open a Pull Request", "d4/dbc/a03159.html#autotoc_md4-open-a-pull-request", null ]
-      ] ],
-      [ "🚀 Recognition", "d4/dbc/a03159.html#autotoc_md-recognition", null ]
-    ] ],
-    [ "exercises", "d8/d08/a03160.html", [
-      [ "Table of Contents", "d8/d08/a03160.html#table-of-contents", [
-        [ "Introduction", "d8/d08/a03160.html#introduction-1", null ],
-        [ "Exercise 1: System Configurations", "d8/d08/a03160.html#exercise-1-system-configurations", [
-          [ "SDDM Background Configuration", "d8/d08/a03160.html#sddm-background-configuration", [
-            [ "Requisites", "d8/d08/a03160.html#requisites", null ]
-          ] ],
-          [ "Ghostty Configuration", "d8/d08/a03160.html#ghostty-configuration", null ],
-          [ "Alacritty and Kitty", "d8/d08/a03160.html#alacritty-and-kitty", null ],
-          [ "Rustlings Exercises", "d8/d08/a03160.html#rustlings-exercises", null ]
+    [ "UAL_UI", "dc/dbb/a03262.html", [
+      [ "Uniform Abstraction Layer for User Interfaces (UAL_UI)", "dc/dbb/a03262.html#uniform-abstraction-layer-for-user-interfaces-ual_ui", [
+        [ "Introduction", "dc/dbb/a03262.html#introduction-7", null ],
+        [ "Functions", "dc/dbb/a03262.html#functions", [
+          [ "ui_common.c", "dc/dbb/a03262.html#ui_commonc", null ],
+          [ "ui_ncurses.c", "dc/dbb/a03262.html#ui_ncursesc", null ],
+          [ "ui_ncurses_draw.c", "dc/dbb/a03262.html#ui_ncurses_drawc", null ],
+          [ "ui_ncurses_input.c", "dc/dbb/a03262.html#ui_ncurses_inputc", null ],
+          [ "ui_notcurses.c", "dc/dbb/a03262.html#ui_notcursesc", null ],
+          [ "ui_notcurses_draw.c", "dc/dbb/a03262.html#ui_notcurses_drawc", null ],
+          [ "ui_notcurses_input.c", "dc/dbb/a03262.html#ui_notcurses_inputc", null ]
         ] ]
       ] ]
     ] ],
-    [ "extras", "d0/d04/a03161.html", [
-      [ "How to get C-Menu", "d0/d04/a03161.html#how-to-get-c-menu-3", [
-        [ "Get C-Menu on Github", "d0/d04/a03161.html#get-c-menu-on-github-3", null ],
-        [ "Table of Contents", "d0/d04/a03161.html#table-of-contents-4", null ],
-        [ "Introduction", "d0/d04/a03161.html#introduction-5", null ],
-        [ "Installing Rust", "d0/d04/a03161.html#installing-rust-1", [
-          [ "Installing Rust On Linux and macOS", "d0/d04/a03161.html#installing-rust-on-linux-and-macos-1", null ]
-        ] ],
-        [ "About C-Menu and R-Menu", "d0/d04/a03161.html#about-c-menu-and-r-menu-1", null ],
-        [ "Installing Bat", "d0/d04/a03161.html#installing-bat-1", [
-          [ "Bat On Linux", "d0/d04/a03161.html#bat-on-linux-1", null ],
-          [ "Bat On macOS", "d0/d04/a03161.html#bat-on-macos-1", null ],
-          [ "Bat On Windows", "d0/d04/a03161.html#bat-on-windows-1", null ]
-        ] ],
-        [ "Installing Ripgrep", "d0/d04/a03161.html#installing-ripgrep-1", [
-          [ "Ripgrep On Linux", "d0/d04/a03161.html#ripgrep-on-linux-1", null ],
-          [ "Ripgrep On macOS", "d0/d04/a03161.html#ripgrep-on-macos-1", null ],
-          [ "Ripgrep On Windows", "d0/d04/a03161.html#ripgrep-on-windows-1", null ]
-        ] ],
-        [ "lsd", "d0/d04/a03161.html#lsd-1", [
-          [ "lsd On Linux", "d0/d04/a03161.html#lsd-on-linux-1", null ],
-          [ "lsd On macOS", "d0/d04/a03161.html#lsd-on-macos-1", null ],
-          [ "lsd On Windows", "d0/d04/a03161.html#lsd-on-windows-1", null ]
-        ] ],
-        [ "Highlighting", "d0/d04/a03161.html#highlighting", null ],
-        [ "Tree-Sitter", "d0/d04/a03161.html#tree-sitter", [
-          [ "Tree-Sitter On Linux", "d0/d04/a03161.html#tree-sitter-on-linux", null ],
-          [ "Tree-Sitter On macOS", "d0/d04/a03161.html#tree-sitter-on-macos-1", null ],
-          [ "Tree-Sitter On Windows", "d0/d04/a03161.html#tree-sitter-on-windows", null ]
-        ] ],
-        [ "Tree-Sitter-CLI", "d0/d04/a03161.html#tree-sitter-cli", [
-          [ "Tree-Sitter-CLI On Linux", "d0/d04/a03161.html#tree-sitter-cli-on-linux", null ],
-          [ "Tree-Sitter-CLI On macOS", "d0/d04/a03161.html#tree-sitter-cli-on-macos", null ],
-          [ "Tree-Sitter-CLI On Windows", "d0/d04/a03161.html#tree-sitter-cli-on-windows-1", null ]
-        ] ],
-        [ "Tree-Sitter Parsers", "d0/d04/a03161.html#tree-sitter-parsers-1", [
-          [ "Tree-Sitter Parsers On Linux", "d0/d04/a03161.html#tree-sitter-parsers-on-linux", null ],
-          [ "Tree-Sitter Parsers On macOS", "d0/d04/a03161.html#tree-sitter-parsers-on-macos", null ],
-          [ "Tree-Sitter Parsers On Windows", "d0/d04/a03161.html#tree-sitter-parsers-on-windows", null ],
-          [ "Testing Tree-Sitter", "d0/d04/a03161.html#testing-tree-sitter", null ]
-        ] ],
-        [ "Rustlings", "d0/d04/a03161.html#rustlings", null ],
-        [ "Neovim", "d0/d04/a03161.html#neovim", null ],
-        [ "Neovim Configuration", "d0/d04/a03161.html#neovim-configuration", [
-          [ "Custom Highlights", "d0/d04/a03161.html#custom-highlights", null ],
-          [ "Norcalli Colorizer", "d0/d04/a03161.html#norcalli-colorizer", [
-            [ "AI Overview of Developer Norcalli", "d0/d04/a03161.html#ai-overview-of-developer-norcalli", null ]
-          ] ],
-          [ "To Install Norcalli's nvim-colorizer.lua", "d0/d04/a03161.html#to-install-norcallis-nvim-colorizerlua", null ]
-        ] ],
-        [ "Folke's Snacks.nvim", "d0/d04/a03161.html#folkes-snacksnvim", null ],
-        [ "Neovim Linkage to the C-Menu API", "d0/d04/a03161.html#neovim-linkage-to-the-c-menu-api", null ],
-        [ "Ghostty", "d0/d04/a03161.html#ghostty", [
-          [ "Ghostty On Linux", "d0/d04/a03161.html#ghostty-on-linux", null ],
-          [ "Ghostty On macOS", "d0/d04/a03161.html#ghostty-on-macos", null ],
-          [ "Ghostty On Windows", "d0/d04/a03161.html#ghostty-on-windows", null ]
-        ] ],
-        [ "Useful Configurations", "d0/d04/a03161.html#useful-configurations", [
-          [ "Alternate Bash Executable", "d0/d04/a03161.html#alternate-bash-executable", null ],
-          [ "Shell Configuration", "d0/d04/a03161.html#shell-configuration", null ],
-          [ "Customize Your Terminal Emulator", "d0/d04/a03161.html#customize-your-terminal-emulator", [
-            [ "Fonts", "d0/d04/a03161.html#fonts", null ],
-            [ "Example Terminal Configurations", "d0/d04/a03161.html#example-terminal-configurations", [
-              [ "Ghostty Configuration", "d0/d04/a03161.html#ghostty-configuration-1", null ],
-              [ "Kitty Configuration", "d0/d04/a03161.html#kitty-configuration", null ],
-              [ "Alacritty Configuration", "d0/d04/a03161.html#alacritty-configuration", null ]
-            ] ]
-          ] ]
-        ] ],
-        [ "Additional Resources", "d0/d04/a03161.html#additional-resources", [
-          [ "Let's Get Rusty", "d0/d04/a03161.html#lets-get-rusty", null ],
-          [ "Folke", "d0/d04/a03161.html#folke", null ],
-          [ "Other Resources", "d0/d04/a03161.html#other-resources", null ]
-        ] ],
-        [ "Conclusion", "d0/d04/a03161.html#conclusion-2", null ],
-        [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d0/d04/a03161.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-2", null ]
-      ] ]
-    ] ],
-    [ "FAQ", "d8/d29/a03162.html", [
-      [ "Table of Contents", "d8/d29/a03162.html#table-of-contents-1", [
-        [ "", "d8/d29/a03162.html#autotoc_md---mtoc-end---", null ],
-        [ "Clipboard in View", "d8/d29/a03162.html#clipboard-in-view", null ],
-        [ "Where am I?", "d8/d29/a03162.html#where-am-i", null ],
-        [ "Pick search not accepting certain letters", "d8/d29/a03162.html#pick-search-not-accepting-certain-letters", null ],
-        [ "Menu Selections Not Working", "d8/d29/a03162.html#menu-selections-not-working", null ],
-        [ "How do I get a list of hidden files in lf?", "d8/d29/a03162.html#how-do-i-get-a-list-of-hidden-files-in-lf", null ],
-        [ "lf is fast, but I rely on find's features", "d8/d29/a03162.html#lf-is-fast-but-i-rely-on-finds-features", null ],
-        [ "Drop-down and Pop-up Menus, Forms, Pickers, Views, Ckeys, etc", "d8/d29/a03162.html#drop-down-and-pop-up-menus-forms-pickers-views-ckeys-etc", null ],
-        [ "Can lf match files with multiple suffixes", "d8/d29/a03162.html#can-lf-match-files-with-multiple-suffixes", null ],
-        [ "Static Executables", "d8/d29/a03162.html#static-executables", null ],
-        [ "What's the Icon?", "d8/d29/a03162.html#whats-the-icon", null ],
-        [ "C-Menu's File Structure", "d8/d29/a03162.html#c-menus-file-structure", null ],
-        [ "Some Menu Selections Don't work", "d8/d29/a03162.html#some-menu-selections-dont-work", null ],
-        [ "Visual Aids Soap-box", "d8/d29/a03162.html#visual-aids-soap-box", null ],
-        [ "High Precision Math With C-Menu and Gawk", "d8/d29/a03162.html#high-precision-math-with-c-menu-and-gawk", null ],
-        [ "TrueColor Support", "d8/d29/a03162.html#truecolor-support", null ],
-        [ "Why View Displays Question Marks", "d8/d29/a03162.html#why-view-displays-question-marks", null ],
-        [ "View - How to Colorize Manual Pages", "d8/d29/a03162.html#view---how-to-colorize-manual-pages", null ],
-        [ "View - How to Colorize HTML Color Codes", "d8/d29/a03162.html#view---how-to-colorize-html-color-codes", null ],
-        [ "View - How to Customize Colors", "d8/d29/a03162.html#view---how-to-customize-colors", null ],
-        [ "Menu, Form, Pick, and View API", "d8/d29/a03162.html#menu-form-pick-and-view-api", null ],
-        [ "View - How to Use Tree-Sitter with View", "d8/d29/a03162.html#view---how-to-use-tree-sitter-with-view", [
-          [ "Install Tree-Sitter-CLI", "d8/d29/a03162.html#install-tree-sitter-cli", null ],
-          [ "Download From Github", "d8/d29/a03162.html#download-from-github", null ]
-        ] ],
-        [ "Menu Form - Integrating External Executables", "d8/d29/a03162.html#menu-form---integrating-external-executables", null ],
-        [ "Menu - Using the Installment Loan Calculator", "d8/d29/a03162.html#menu---using-the-installment-loan-calculator", null ],
-        [ "Menu Form - Line Type Speecifiers (H, T, F, and ?)", "d8/d29/a03162.html#menu-form---line-type-speecifiers-h-t-f-and-", null ],
-        [ "Menu Form - Field Delimiters", "d8/d29/a03162.html#menu-form---field-delimiters", null ],
-        [ "Menu Form - Data Types", "d8/d29/a03162.html#menu-form---data-types", null ],
-        [ "Menu - Interprocess Communications", "d8/d29/a03162.html#menu---interprocess-communications", null ],
-        [ "Menu - What Happened to Delete by Inode", "d8/d29/a03162.html#menu---what-happened-to-delete-by-inode", null ],
-        [ "Pick - Selecting Multiple Files", "d8/d29/a03162.html#pick---selecting-multiple-files", null ],
-        [ "Menu lf - Where Are My Header Files?", "d8/d29/a03162.html#menu-lf---where-are-my-header-files", null ],
-        [ "View In a Box Window", "d8/d29/a03162.html#view-in-a-box-window", null ]
-      ] ]
-    ] ],
-    [ "form", "d0/da2/a03163.html", [
-      [ "NAME", "d0/da2/a03163.html#name", null ],
-      [ "SYNOPSIS", "d0/da2/a03163.html#synopsis", null ],
-      [ "DESCRIPTION", "d0/da2/a03163.html#description", null ],
-      [ "Form Description File", "d0/da2/a03163.html#form-description-file", null ],
-      [ "Text", "d0/da2/a03163.html#text", null ],
-      [ "Fields", "d0/da2/a03163.html#fields", null ],
-      [ "Directives", "d0/da2/a03163.html#directives", null ],
-      [ "Form Data Types", "d0/da2/a03163.html#form-data-types", null ],
-      [ "Examples", "d0/da2/a03163.html#examples", null ],
-      [ "Installment Loan Calculations", "d0/da2/a03163.html#installment-loan-calculations", null ],
-      [ "Cash Receipts", "d0/da2/a03163.html#cash-receipts", null ],
-      [ "COPYRIGHT", "d0/da2/a03163.html#copyright", null ],
-      [ "LICENSE", "d0/da2/a03163.html#license", null ],
-      [ "SEE ALSO", "d0/da2/a03163.html#see-also", null ]
-    ] ],
-    [ "DATE/TIME CONUNDRUM", "d8/dec/a03164.html", [
-      [ "Overview", "d8/dec/a03164.html#overview", null ],
-      [ "Correct workaround", "d8/dec/a03164.html#correct-workaround", null ],
-      [ "Why the previous results looked contradictory", "d8/dec/a03164.html#why-the-previous-results-looked-contradictory", null ],
-      [ "Important note about <span class=\"tt\">gmtime_r()</span>", "d8/dec/a03164.html#important-note-about-gmtime_r", null ],
-      [ "Recommended helper", "d8/dec/a03164.html#recommended-helper", null ],
-      [ "Revised interpretation of the original test cases", "d8/dec/a03164.html#revised-interpretation-of-the-original-test-cases", null ],
-      [ "Original demonstration code", "d8/dec/a03164.html#original-demonstration-code", null ]
-    ] ],
-    [ "C-Menu - A User Interface Toolkit", "d5/d1d/a03165.html", [
-      [ "C-Menu INSTALLATION", "d5/d1d/a03165.html#c-menu-installation", null ],
-      [ "Environment Configuration", "d5/d1d/a03165.html#environment-configuration", [
-        [ "Download and Install C-Menu Source", "d5/d1d/a03165.html#download-and-install-c-menu-source", [
-          [ "Prerequisites", "d5/d1d/a03165.html#prerequisites", null ]
-        ] ]
+    [ "Running Valgrind Against C-Menu", "dc/dc1/a03263.html", [
+      [ "Background", "dc/dc1/a03263.html#background", null ],
+      [ "Suppression File", "dc/dc1/a03263.html#suppression-file", null ],
+      [ "How to Run", "dc/dc1/a03263.html#how-to-run", [
+        [ "Using the Makefile target (recommended)", "dc/dc1/a03263.html#using-the-makefile-target-recommended", null ],
+        [ "Running manually", "dc/dc1/a03263.html#running-manually", null ]
       ] ],
-      [ "To Build the C-Menu Binaries and Libraries", "d5/d1d/a03165.html#to-build-the-c-menu-binaries-and-libraries", [
-        [ "Finish the installation", "d5/d1d/a03165.html#finish-the-installation", null ]
+      [ "Expected Output", "dc/dc1/a03263.html#expected-output", null ],
+      [ "Reference", "dc/dc1/a03263.html#reference", null ]
+    ] ],
+    [ "view.1", "d4/d1a/a03264.html", [
+      [ "NAME", "d4/d1a/a03264.html#name-5", null ],
+      [ "SYNOPSIS", "d4/d1a/a03264.html#synopsis-7", null ],
+      [ "DESCRIPTION", "d4/d1a/a03264.html#description-7", null ],
+      [ "OPTIONS", "d4/d1a/a03264.html#options-6", null ],
+      [ "TIPS", "d4/d1a/a03264.html#tips", null ],
+      [ "GEOMETRY", "d4/d1a/a03264.html#geometry-1", null ],
+      [ "COMMANDS", "d4/d1a/a03264.html#commands-1", null ],
+      [ "GENERAL", "d4/d1a/a03264.html#general-2", null ],
+      [ "COLOR", "d4/d1a/a03264.html#color", null ],
+      [ "MISCELLANEOUS", "d4/d1a/a03264.html#miscellaneous", null ],
+      [ "Overview of View", "d4/d1a/a03264.html#overview-of-view", null ]
+    ] ],
+    [ "view", "d8/d81/a03265.html", [
+      [ "NAME", "d8/d81/a03265.html#name-7", null ],
+      [ "SYNOPSIS", "d8/d81/a03265.html#synopsis-9", null ],
+      [ "DESCRIPTION", "d8/d81/a03265.html#description-9", null ],
+      [ "OPTIONS", "d8/d81/a03265.html#options-8", null ],
+      [ "TIPS", "d8/d81/a03265.html#tips-1", null ],
+      [ "GEOMETRY", "d8/d81/a03265.html#geometry-2", null ],
+      [ "COMMANDS", "d8/d81/a03265.html#commands-2", null ],
+      [ "GENERAL", "d8/d81/a03265.html#general-3", null ],
+      [ "COLOR", "d8/d81/a03265.html#color-1", null ],
+      [ "MISCELLANEOUS", "d8/d81/a03265.html#miscellaneous-1", null ],
+      [ "Overview of View", "d8/d81/a03265.html#overview-of-view-1", null ]
+    ] ],
+    [ "whence.1", "d6/d8d/a03266.html", [
+      [ "NAME", "d6/d8d/a03266.html#name-6", null ],
+      [ "SYNOPSIS", "d6/d8d/a03266.html#synopsis-8", null ],
+      [ "DESCRIPTION", "d6/d8d/a03266.html#description-8", null ],
+      [ "OPTIONS", "d6/d8d/a03266.html#options-7", null ],
+      [ "OUTPUT", "d6/d8d/a03266.html#output-1", null ],
+      [ "EXAMPLES", "d6/d8d/a03266.html#examples-9", null ],
+      [ "REPORTING BUGS", "d6/d8d/a03266.html#reporting-bugs-3", null ],
+      [ "COPYRIGHT", "d6/d8d/a03266.html#copyright-7", null ],
+      [ "LICENSE", "d6/d8d/a03266.html#license-7", null ],
+      [ "SEE ALSO", "d6/d8d/a03266.html#see-also-9", null ]
+    ] ],
+    [ "File Finder Benchmarks - The Contenders", "de/d11/a03267.html", [
+      [ "lf Benchmarks", "de/d11/a03267.html#lf-benchmarks", [
+        [ "GNU find - Considered to be the Gold standard of file finders. It is the", "de/d11/a03267.html#gnu-find---considered-to-be-the-gold-standard-of-file-finders-it-is-the", null ],
+        [ "fd - A modern alternative to find. It is written in Rust and is designed to be fast and user-friendly. It has a simpler syntax and is easier to use than find. fd is renowned for its incredible speed and efficiency, making it a popular choice for developers and system administrators.", "de/d11/a03267.html#fd---a-modern-alternative-to-find-it-is-written-in-rust-and-is-designed-to-be-fast-and-user-friendly-it-has-a-simpler-syntax-and-is-easier-to-use-than-find-fd-is-renowned-for-its-incredible-speed-and-efficiency-making-it-a-popular-choice-for-developers-and-system-administrators", null ],
+        [ "lf - A new and modern file finder. It is written in C23 and is designed to be ridiculously fast and efficient. It has a simple syntax and is easy to use with many powerful features. lf is designed to be a drop-in replacement for find and fd, and it is compatible with both, probably borrowing more from fd than find. lf is designed to be the fastest file finder available, nearing the absolute capability of the machine. Ten times faster than find and three times faster than fd, lf is the fastest file finder available.", "de/d11/a03267.html#lf---a-new-and-modern-file-finder-it-is-written-in-c23-and-is-designed-to-be-ridiculously-fast-and-efficient-it-has-a-simple-syntax-and-is-easy-to-use-with-many-powerful-features-lf-is-designed-to-be-a-drop-in-replacement-for-find-and-fd-and-it-is-compatible-with-both-probably-borrowing-more-from-fd-than-find-lf-is-designed-to-be-the-fastest-file-finder-available-nearing-the-absolute-capability-of-the-machine-ten-times-faster-than-find-and-three-times-faster-than-fd-lf-is-the-fastest-file-finder-available", null ],
+        [ "find /home/bill", "de/d11/a03267.html#find-homebill-1", null ],
+        [ "./lf -F -H /home/bill", "de/d11/a03267.html#lf--f--h-homebill-1", null ],
+        [ "fd . -H -I /home/bill", "de/d11/a03267.html#fd---h--i-homebill-1", null ]
       ] ]
-    ] ],
-    [ "lf", "d7/d19/a03166.html", [
-      [ "lf", "d7/d19/a03166.html#lf", [
-        [ "What Does lf Stand For?", "d7/d19/a03166.html#what-does-lf-stand-for", null ],
-        [ "File Finder Comparative Benchmark", "d7/d19/a03166.html#file-finder-comparative-benchmark", null ]
-      ] ],
-      [ "File Finder Benchmarks - November 22, 2026", "d7/d19/a03166.html#file-finder-benchmarks---november-22-2026", [
-        [ "Building lf", "d7/d19/a03166.html#building-lf", null ],
-        [ "For Advanced Developers of lf", "d7/d19/a03166.html#for-advanced-developers-of-lf", null ],
-        [ "lf Quality Assurance", "d7/d19/a03166.html#lf-quality-assurance", [
-          [ "Baseline find (GNU findutils) version 4.11.0", "d7/d19/a03166.html#baseline-find-gnu-findutils-version-4110", null ],
-          [ "Baseline fd version 10.5.0", "d7/d19/a03166.html#baseline-fd-version-1050", null ],
-          [ "Baseline lf version 0.3.3", "d7/d19/a03166.html#baseline-lf-version-033", null ],
-          [ "Helgrind output", "d7/d19/a03166.html#helgrind-output", null ],
-          [ "Valgrind output", "d7/d19/a03166.html#valgrind-output", null ],
-          [ "Valgrind and Helgrind How To", "d7/d19/a03166.html#valgrind-and-helgrind-how-to", null ],
-          [ "Helgrind Condensed Format", "d7/d19/a03166.html#helgrind-condensed-format", null ],
-          [ "Logging", "d7/d19/a03166.html#logging", null ],
-          [ "Build Shortcuts", "d7/d19/a03166.html#build-shortcuts", null ]
-        ] ],
-        [ "Limitations", "d7/d19/a03166.html#limitations", null ]
-      ] ]
-    ] ],
-    [ "man_template", "d2/d94/a03167.html", [
-      [ "NAME", "d2/d94/a03167.html#name-1", null ],
-      [ "SYNOPSIS", "d2/d94/a03167.html#synopsis-3", null ],
-      [ "DESCRIPTION", "d2/d94/a03167.html#description-3", null ],
-      [ "OPTIONS", "d2/d94/a03167.html#options-2", [
-        [ "ianchor-autotoc_md69ilinebr", "d2/d94/a03167.html#ianchor-autotoc_md69ilinebr", null ],
-        [ "date: June 2026", "d2/d94/a03167.html#date-june-2026-3", null ],
-        [ "GEOMETRY", "d2/d94/a03167.html#geometry", null ],
-        [ "CONFIGURATION", "d2/d94/a03167.html#configuration", null ],
-        [ "INPUT/OUTPUT", "d2/d94/a03167.html#inputoutput", [
-          [ "FILES", "d2/d94/a03167.html#files", null ]
-        ] ],
-        [ "DIRECTORIES", "d2/d94/a03167.html#directories", null ],
-        [ "COMMANDS", "d2/d94/a03167.html#commands", null ],
-        [ "THEME", "d2/d94/a03167.html#theme-2", null ],
-        [ "GAMMA", "d2/d94/a03167.html#gamma-2", null ],
-        [ "STANDARD COLORS", "d2/d94/a03167.html#standard-colors-2", null ]
-      ] ],
-      [ "EXAMPLES", "d2/d94/a03167.html#examples-5", null ],
-      [ "REPORTING BUGS", "d2/d94/a03167.html#reporting-bugs", null ],
-      [ "COPYRIGHT", "d2/d94/a03167.html#copyright-4", null ],
-      [ "LICENSE", "d2/d94/a03167.html#license-4", null ],
-      [ "SEE ALSO", "d2/d94/a03167.html#see-also-5", null ]
-    ] ],
-    [ "C-Menu Start-up Options", "d8/d87/a03168.html", null ],
-    [ "OVERVIEW", "dc/d10/a03169.html", [
-      [ "Table of Contents", "dc/d10/a03169.html#table-of-contents-6", [
-        [ "Other C-Menu Documents", "dc/d10/a03169.html#other-c-menu-documents", null ],
-        [ "Get C-Menu on Github", "dc/d10/a03169.html#get-c-menu-on-github-4", [
-          [ "C-Menu Introduction", "dc/d10/a03169.html#c-menu-introduction", null ],
-          [ "View Line Numbering", "dc/d10/a03169.html#view-line-numbering", null ],
-          [ "Large Log File in View", "dc/d10/a03169.html#large-log-file-in-view", null ],
-          [ "<b><em>New API Integration With Neovim</em></b>", "dc/d10/a03169.html#_new-api-integration-with-neovim_", null ],
-          [ "<b><em>New Options for lf</em></b>", "dc/d10/a03169.html#_new-options-for-lf_", null ]
-        ] ],
-        [ "C-Menu Exercises", "dc/d10/a03169.html#c-menu-exercises", null ],
-        [ "Menu, Form, Pick, View, C-Keys, RSH, and lf", "dc/d10/a03169.html#menu-form-pick-view-c-keys-rsh-and-lf", [
-          [ "C-Menu API", "dc/d10/a03169.html#c-menu-api", null ],
-          [ "Elements of C-Menu", "dc/d10/a03169.html#elements-of-c-menu", null ],
-          [ "Key Features", "dc/d10/a03169.html#key-features", null ],
-          [ "Highlights (Pun Intended)", "dc/d10/a03169.html#highlights-pun-intended", null ],
-          [ "Just Do It", "dc/d10/a03169.html#just-do-it", null ],
-          [ "Menu", "dc/d10/a03169.html#menu-2", null ],
-          [ "C-Keys - Diagnose Keyboard/Mouse Input", "dc/d10/a03169.html#c-keys---diagnose-keyboardmouse-input", null ],
-          [ "Pick - A Picker", "dc/d10/a03169.html#pick---a-picker", null ],
-          [ "Form for Data Entry and Editing", "dc/d10/a03169.html#form-for-data-entry-and-editing", null ],
-          [ "Form Key Features", "dc/d10/a03169.html#form-key-features", null ],
-          [ "Form Data Types", "dc/d10/a03169.html#form-data-types-3", null ],
-          [ "Sample Menu Description File", "dc/d10/a03169.html#sample-menu-description-file", null ],
-          [ "View", "dc/d10/a03169.html#view-2", [
-            [ "Log File With Editor", "dc/d10/a03169.html#log-file-with-editor", null ],
-            [ "Screenshot of the Same File With View", "dc/d10/a03169.html#screenshot-of-the-same-file-with-view", null ]
-          ] ],
-          [ "View and Color Manual Pages", "dc/d10/a03169.html#view-and-color-manual-pages", null ],
-          [ "Example Manual Page Using Editor", "dc/d10/a03169.html#example-manual-page-using-editor", null ],
-          [ "Example Manual Page", "dc/d10/a03169.html#example-manual-page", null ],
-          [ "Demand Paged Virtual Address Space", "dc/d10/a03169.html#demand-paged-virtual-address-space", null ],
-          [ "View - Other Features", "dc/d10/a03169.html#view---other-features", null ],
-          [ "3-Channel Gamma Correction", "dc/d10/a03169.html#autotoc_md3-channel-gamma-correction", null ],
-          [ "Gray Gamma", "dc/d10/a03169.html#gray-gamma", null ],
-          [ "RSH", "dc/d10/a03169.html#rsh-1", null ],
-          [ "Maintaining Security with RSH", "dc/d10/a03169.html#maintaining-security-with-rsh", null ],
-          [ "lf - List Files Using Regular Expressions", "dc/d10/a03169.html#lf---list-files-using-regular-expressions", null ]
-        ] ],
-        [ "Features", "dc/d10/a03169.html#features", null ],
-        [ "Configuration", "dc/d10/a03169.html#configuration-2", null ],
-        [ "MIT License", "dc/d10/a03169.html#mit-license", null ]
-      ] ]
-    ] ],
-    [ "Performance", "da/de5/a03170.html", [
-      [ "Design Philosophy and Optimizations", "da/de5/a03170.html#design-philosophy-and-optimizations", null ],
-      [ "lf4 test - using find and fd for baseline comparison", "da/de5/a03170.html#lf4-test---using-find-and-fd-for-baseline-comparison", [
-        [ "Performance Comparison - File Finders", "da/de5/a03170.html#performance-comparison---file-finders", [
-          [ "Summary", "da/de5/a03170.html#summary", null ]
-        ] ],
-        [ "C-Menu Launcher", "da/de5/a03170.html#c-menu-launcher", null ]
-      ] ],
-      [ "Why RSH?", "da/de5/a03170.html#why-rsh", [
-        [ "Part 1 - Su", "da/de5/a03170.html#part-1---su", null ],
-        [ "Part 2 - Rsh", "da/de5/a03170.html#part-2---rsh", null ]
-      ] ]
-    ] ],
-    [ "pick", "d3/dca/a03171.html", [
-      [ "NAME", "d3/dca/a03171.html#name-2", null ],
-      [ "SYNOPSIS", "d3/dca/a03171.html#synopsis-4", null ],
-      [ "DESCRIPTION", "d3/dca/a03171.html#description-4", null ],
-      [ "COPYRIGHT", "d3/dca/a03171.html#copyright-3", null ],
-      [ "LICENSE", "d3/dca/a03171.html#license-3", null ],
-      [ "SEE ALSO", "d3/dca/a03171.html#see-also-4", null ]
-    ] ],
-    [ "C-Menu - A User Interface Toolkit", "db/dc1/a03172.html", [
-      [ "Table of Contents", "db/dc1/a03172.html#table-of-contents-5", null ],
-      [ "Introduction", "db/dc1/a03172.html#introduction-6", null ],
-      [ "C-Menu Previews", "db/dc1/a03172.html#c-menu-previews", [
-        [ "Pick and View", "db/dc1/a03172.html#pick-and-view", null ],
-        [ "Menu", "db/dc1/a03172.html#menu", null ],
-        [ "Form", "db/dc1/a03172.html#form", null ],
-        [ "View - A pager for viewing files", "db/dc1/a03172.html#view---a-pager-for-viewing-files", null ],
-        [ "RSH - A Root Shell Alternative", "db/dc1/a03172.html#rsh---a-root-shell-alternative", null ],
-        [ "lf - A Regular Expression File Finder", "db/dc1/a03172.html#lf---a-regular-expression-file-finder", null ]
-      ] ],
-      [ "API", "db/dc1/a03172.html#api", [
-        [ "Completions in Neovim", "db/dc1/a03172.html#completions-in-neovim", null ],
-        [ "Performance and Footprint", "db/dc1/a03172.html#performance-and-footprint", null ]
-      ] ]
-    ] ],
-    [ "README", "d3/dcf/a03173.html", null ],
-    [ "C-Menu ROADMAP", "d1/db4/a03174.html", [
-      [ "0.2.9 Tasks to Complete before 0.3.0", "d1/db4/a03174.html#autotoc_md029-tasks-to-complete-before-030", null ],
-      [ "0.3.0 On the Horizon", "d1/db4/a03174.html#autotoc_md030-on-the-horizon", [
-        [ "Asynchronous Communication and Serialization", "d1/db4/a03174.html#asynchronous-communication-and-serialization", null ]
-      ] ],
-      [ "0.2.9 Wrap-Up", "d1/db4/a03174.html#autotoc_md029-wrap-up", null ],
-      [ "0.2.9 - Pre-Release", "d1/db4/a03174.html#autotoc_md029---pre-release", [
-        [ "Form", "d1/db4/a03174.html#form-2", null ],
-        [ "Pick", "d1/db4/a03174.html#pick-1", null ],
-        [ "Exercises - Example Use Cases", "d1/db4/a03174.html#exercises---example-use-cases", null ],
-        [ "View", "d1/db4/a03174.html#view-1", null ]
-      ] ],
-      [ "1.0.0 - Initial Release", "d1/db4/a03174.html#autotoc_md100---initial-release", [
-        [ "General", "d1/db4/a03174.html#general", null ]
-      ] ],
-      [ "1.1.0 - Feature Enhancements", "d1/db4/a03174.html#autotoc_md110---feature-enhancements", [
-        [ "General", "d1/db4/a03174.html#general-1", null ]
-      ] ]
-    ] ],
-    [ "rsh", "d7/d45/a03175.html", [
-      [ "NAME", "d7/d45/a03175.html#name-3", null ],
-      [ "SYNOPSIS", "d7/d45/a03175.html#synopsis-5", null ],
-      [ "DESCRIPTION", "d7/d45/a03175.html#description-5", null ],
-      [ "NOTE", "d7/d45/a03175.html#note", null ],
-      [ "ROOT SHELL", "d7/d45/a03175.html#root-shell", null ],
-      [ "SHELL MODE", "d7/d45/a03175.html#shell-mode", null ],
-      [ "ROOT AUTHORITY", "d7/d45/a03175.html#root-authority", null ],
-      [ "USER ENVIRONMENT VARIABLE", "d7/d45/a03175.html#user-environment-variable", null ],
-      [ "RED ROOT PROMPT", "d7/d45/a03175.html#red-root-prompt", null ],
-      [ "RESTRICT ACCESS TO RSH", "d7/d45/a03175.html#restrict-access-to-rsh", null ],
-      [ "MONITOR RSH USAGE", "d7/d45/a03175.html#monitor-rsh-usage", null ],
-      [ "PAM", "d7/d45/a03175.html#pam", null ],
-      [ "USAGE", "d7/d45/a03175.html#usage", null ],
-      [ "OPTIONS", "d7/d45/a03175.html#options-3", null ],
-      [ "EXAMPLES", "d7/d45/a03175.html#examples-7", null ],
-      [ "REPORTING BUGS", "d7/d45/a03175.html#reporting-bugs-1", null ],
-      [ "COPYRIGHT", "d7/d45/a03175.html#copyright-5", null ],
-      [ "LICENSE", "d7/d45/a03175.html#license-5", null ],
-      [ "SEE ALSO", "d7/d45/a03175.html#see-also-7", null ]
-    ] ],
-    [ "snippets", "df/d0d/a03176.html", [
-      [ "Table of Contents", "df/d0d/a03176.html#table-of-contents-7", [
-        [ "C-Menu Desktop Files", "df/d0d/a03176.html#c-menu-desktop-files", null ],
-        [ "C-Menu bashrc Configuration", "df/d0d/a03176.html#c-menu-bashrc-configuration", [
-          [ "Shell Logging", "df/d0d/a03176.html#shell-logging", null ],
-          [ "Prepend Path", "df/d0d/a03176.html#prepend-path", null ],
-          [ "Helpful C-Menu Environment Variables", "df/d0d/a03176.html#helpful-c-menu-environment-variables", null ],
-          [ "Security Through Obscurity", "df/d0d/a03176.html#security-through-obscurity", null ],
-          [ "RSH Helpers", "df/d0d/a03176.html#rsh-helpers", null ],
-          [ "Privilege Indicator Shell Prompts", "df/d0d/a03176.html#privilege-indicator-shell-prompts", null ],
-          [ "Terminal and Editor Settings", "df/d0d/a03176.html#terminal-and-editor-settings", null ],
-          [ "GDB Debugging Setup", "df/d0d/a03176.html#gdb-debugging-setup", null ],
-          [ "If You Can't Stop Typing \"vi\"", "df/d0d/a03176.html#if-you-cant-stop-typing-vi", null ],
-          [ "C-Menu Startup with \"mm\"", "df/d0d/a03176.html#c-menu-startup-with-mm", null ],
-          [ "Curses Escape Delay", "df/d0d/a03176.html#curses-escape-delay", null ],
-          [ "Use lsd or eza instead of ls", "df/d0d/a03176.html#use-lsd-or-eza-instead-of-ls", null ],
-          [ "Locale Settings", "df/d0d/a03176.html#locale-settings", null ],
-          [ "System Specific Environment Variables", "df/d0d/a03176.html#system-specific-environment-variables", null ]
-        ] ],
-        [ "C-Menu Configuration", "df/d0d/a03176.html#c-menu-configuration-1", null ],
-        [ "Terminal Configurations", "df/d0d/a03176.html#terminal-configurations", [
-          [ "Ghostty", "df/d0d/a03176.html#ghostty-2", null ],
-          [ "Kitty", "df/d0d/a03176.html#kitty", null ],
-          [ "Alacritty", "df/d0d/a03176.html#alacritty", null ]
-        ] ],
-        [ "Tree-Sitter", "df/d0d/a03176.html#tree-sitter-2", [
-          [ "Tree-Sitter config.json", "df/d0d/a03176.html#tree-sitter-configjson", null ]
-        ] ]
-      ] ]
-    ] ],
-    [ "themes", "d7/d90/a03177.html", [
-      [ "C-Menu Themes", "d7/d90/a03177.html#c-menu-themes-1", [
-        [ "Selecting Themes", "d7/d90/a03177.html#selecting-themes", null ],
-        [ "Creating New Themes", "d7/d90/a03177.html#creating-new-themes", null ],
-        [ "C-Menu Configuration Files", "d7/d90/a03177.html#c-menu-configuration-files", null ],
-        [ "Theme Files", "d7/d90/a03177.html#theme-files", null ],
-        [ "Key Value Pairs", "d7/d90/a03177.html#key-value-pairs", [
-          [ "Colors", "d7/d90/a03177.html#colors", null ],
-          [ "Comments", "d7/d90/a03177.html#comments", null ]
-        ] ],
-        [ "Saving the Theme File", "d7/d90/a03177.html#saving-the-theme-file", null ],
-        [ "Setting the New Theme as the Default", "d7/d90/a03177.html#setting-the-new-theme-as-the-default", [
-          [ "Parsing Rules", "d7/d90/a03177.html#parsing-rules", null ]
-        ] ],
-        [ "Conclusion", "d7/d90/a03177.html#conclusion-1", null ]
-      ] ]
-    ] ],
-    [ "UAL_UI", "d8/dde/a03178.html", [
-      [ "Uniform Abstraction Layer for User Interfaces (UAL_UI)", "d8/dde/a03178.html#uniform-abstraction-layer-for-user-interfaces-ual_ui", [
-        [ "Introduction", "d8/dde/a03178.html#introduction-7", null ],
-        [ "Functions", "d8/dde/a03178.html#functions", [
-          [ "ui_common.c", "d8/dde/a03178.html#ui_commonc", null ],
-          [ "ui_ncurses.c", "d8/dde/a03178.html#ui_ncursesc", null ],
-          [ "ui_ncurses_draw.c", "d8/dde/a03178.html#ui_ncurses_drawc", null ],
-          [ "ui_ncurses_input.c", "d8/dde/a03178.html#ui_ncurses_inputc", null ],
-          [ "ui_notcurses.c", "d8/dde/a03178.html#ui_notcursesc", null ],
-          [ "ui_notcurses_draw.c", "d8/dde/a03178.html#ui_notcurses_drawc", null ],
-          [ "ui_notcurses_input.c", "d8/dde/a03178.html#ui_notcurses_inputc", null ]
-        ] ]
-      ] ]
-    ] ],
-    [ "Running Valgrind Against C-Menu", "db/d65/a03179.html", [
-      [ "Background", "db/d65/a03179.html#background", null ],
-      [ "Suppression File", "db/d65/a03179.html#suppression-file", null ],
-      [ "How to Run", "db/d65/a03179.html#how-to-run", [
-        [ "Using the Makefile target (recommended)", "db/d65/a03179.html#using-the-makefile-target-recommended", null ],
-        [ "Running manually", "db/d65/a03179.html#running-manually", null ]
-      ] ],
-      [ "Expected Output", "db/d65/a03179.html#expected-output", null ],
-      [ "Reference", "db/d65/a03179.html#reference", null ]
-    ] ],
-    [ "view", "d6/da1/a03180.html", [
-      [ "NAME", "d6/da1/a03180.html#name-4", null ],
-      [ "SYNOPSIS", "d6/da1/a03180.html#synopsis-6", null ],
-      [ "DESCRIPTION", "d6/da1/a03180.html#description-6", null ],
-      [ "OPTIONS", "d6/da1/a03180.html#options-4", null ],
-      [ "TIPS", "d6/da1/a03180.html#tips", null ],
-      [ "GEOMETRY", "d6/da1/a03180.html#geometry-1", null ],
-      [ "COMMANDS", "d6/da1/a03180.html#commands-1", null ],
-      [ "GENERAL", "d6/da1/a03180.html#general-2", null ],
-      [ "COLOR", "d6/da1/a03180.html#color", null ],
-      [ "MISCELLANEOUS", "d6/da1/a03180.html#miscellaneous", null ],
-      [ "Overview of View", "d6/da1/a03180.html#overview-of-view", null ]
     ] ],
     [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
@@ -798,18 +840,20 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d0/dcc/a03148.html#tree-sitter-on-windows-1",
-"d1/d3c/a02714.html#ae4753a48a33dc5d3cbfe74e6d3995743",
-"d1/d67/a02561.html#a964fa61be5e30597c14ae6b1e24a7994af2b306d879f0cd6bdf97d196cecefd6d",
-"d3/dce/a02602.html#ga0f4cf79e1d0a01c04facb0738e0a679f",
-"d5/dc3/a02674.html#a7cf014e2ae19fcabc006d0f26821e65a",
-"d8/dde/a03178.html#ui_ncurses_drawc",
-"da/d22/a02698.html#a65d6a670da6dcc8b30d046fab75f4c22",
-"db/d84/a02686.html#a9138287ab15a5bca72401f5d04aba830",
-"dc/de1/a02513.html#a3545ca84131d798fedbdd02b7eb0bc8ca266ba9bb65b54c205379b9892077b0b6",
-"dd/d19/a01922.html#ad7b578b8cfd8382b73e44272d1a5ca8c",
-"de/dca/a01907.html#a8a79c152a495884bac2b478d95a6644f",
-"df/dad/a02682.html#ae9642ea6e74c5fb48b104c2a8f94f3b5"
+"d1/d03/a02582_source.html",
+"d2/d46/a02937.html#a1a0328f7f4f00116bc87aa796b935058",
+"d4/d0d/a01904.html#a1dd1169f478ae9c30a3f3d9314452bf5",
+"d5/d31/a01931.html#a0ef121fb8ad55dd42f3e4ce12f6f804a",
+"d5/dba/a01940.html#abfda5a0a0772a2f5dc0baf9d9a196232",
+"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a6763f60832f9fb38f6891bc11ca82f8f",
+"d6/d6a/a02633.html#abee6bb472179eda34f888dd556d60f1cae23bd68e4d62f8cc68ca70a39af337fb",
+"d9/d56/a03253.html#large-log-file-in-view",
+"db/d29/a01895.html#a37015012ec8e5fa8eda98b5c5ba5de66",
+"db/dd3/a03251.html",
+"dd/d08/a02957.html#a11b649a7bd5e1ac51943e2e57691b0a8",
+"dd/d8e/a01898.html",
+"df/d27/a02921.html#a5c477164be31d8ce6bc6aa92e13ae8f2",
+"globals_eval_m.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -1,10 +1,9 @@
 var a02701 =
 [
-    [ "cmplx_buf", "da/dd2/a02701.html#ab42bda1c6ac5f1d2740d936710f5d733", null ],
-    [ "key", "da/dd2/a02701.html#afae4703fe8eb6cfce07372508666dea6", null ],
-    [ "l", "da/dd2/a02701.html#afe09755642bf73c3537db250852a2b23", null ],
-    [ "s", "da/dd2/a02701.html#ad9e5bdc4bce57a1bbf514562bbb35988", null ],
-    [ "sfc", "da/dd2/a02701.html#a553ca1b4a57a5105da0025e5506e1acf", null ],
-    [ "win", "da/dd2/a02701.html#abab5de13d717558296be06eb3f198a01", null ],
-    [ "y", "da/dd2/a02701.html#a2c71d4a603208669232c7447fba09889", null ]
+    [ "cf_erase_remainder", "da/dd2/a02701.html#ad46407b34b3e180d31105c789593daba", null ],
+    [ "fcol", "da/dd2/a02701.html#ab6ba6e8afebf444396b0a7f4988e3711", null ],
+    [ "ff", "da/dd2/a02701.html#a39a4146c3bedeaae9059d8439bdbbbc2", null ],
+    [ "fill_char", "da/dd2/a02701.html#a352e44d275e8fbd5c382587b98ad7c4e", null ],
+    [ "flen", "da/dd2/a02701.html#a7c8228aab898dc1e5f020d55e5f710ee", null ],
+    [ "flin", "da/dd2/a02701.html#acde6b745653faf70be6d8a91c34bed46", null ]
 ];
