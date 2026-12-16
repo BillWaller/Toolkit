@@ -1,7 +1,7 @@
 var a01910 =
 [
-    [ "Line", "dd/d0d/a02929.html", "dd/d0d/a02929" ],
-    [ "Menu", "df/d5c/a02933.html", "df/d5c/a02933" ],
+    [ "Line", "de/db0/a02940.html", "de/db0/a02940" ],
+    [ "Menu", "d3/d8d/a02944.html", "d3/d8d/a02944" ],
     [ "MAX_MENU_LINES", "d4/dff/a01910.html#ac4aac8afc8815b715cd68c7f4c31cde1", null ],
     [ "MenuAction", "d4/dff/a01910.html#ab99074a1f6b7e8ff7730342913aae3a3", [
       [ "MA_NEW", "d4/dff/a01910.html#ab99074a1f6b7e8ff7730342913aae3a3a5967abe3643398691f224c1af8cf764b", null ],
@@ -34,5 +34,5 @@ var a01910 =
       [ "MT_CHOICE", "d4/dff/a01910.html#a76a655b009bde19236e4bbc30df8ceeca95865ba7b6fd4876e243bffae44a5761", null ]
     ] ],
     [ "free_menu_line", "d4/dff/a01910.html#a9751cef6e3e322c8aac50c78e4f70089", null ],
-    [ "get_command_type", "d3/d59/a02659.html#ga1989771e09ef0e00c4cec786094d1d26", null ]
+    [ "get_command_type", "d5/d9a/a02650.html#ga1989771e09ef0e00c4cec786094d1d26", null ]
 ];

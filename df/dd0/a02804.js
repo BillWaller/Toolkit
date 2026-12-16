@@ -1,7 +1,8 @@
 var a02804 =
 [
-    [ "col", "df/dd0/a02804.html#a402c5571abf450a7da3695700b51245f", null ],
-    [ "len", "df/dd0/a02804.html#aa831aa70015df13f1fbd635612d920c3", null ],
-    [ "line", "df/dd0/a02804.html#add5c9525f6c0aed76cc433fba0951890", null ],
-    [ "str", "df/dd0/a02804.html#a639b26c7f0903f268998f88470840ba0", null ]
+    [ "a", "df/dd0/a02804.html#a7680d17785b0c02981806e549f2981cb", null ],
+    [ "b", "df/dd0/a02804.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
+    [ "color", "df/dd0/a02804.html#a73312f771c3256312d5f03c11f1b7af9", null ],
+    [ "g", "df/dd0/a02804.html#af970a72243681add6fdab6f215568b05", null ],
+    [ "r", "df/dd0/a02804.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
 ];

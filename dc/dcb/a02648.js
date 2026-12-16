@@ -1,7 +1,18 @@
 var a02648 =
 [
-    [ "cols", "dc/dcb/a02648.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
-    [ "lines", "dc/dcb/a02648.html#ae745796aba96efedaa20c80f08e16ab4", null ],
-    [ "x", "dc/dcb/a02648.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
-    [ "y", "dc/dcb/a02648.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
+    [ "destroy_form", "dc/dcb/a02648.html#ga8e0f566e6ae953068fec9e896ecb0123", null ],
+    [ "destroy_init", "dc/dcb/a02648.html#gaac196563b2f701fba2d1580ac8813de7", null ],
+    [ "destroy_menu", "dc/dcb/a02648.html#ga8708b20d5d31a2bd82d91d281236ce64", null ],
+    [ "destroy_pick", "dc/dcb/a02648.html#gaea01afdf2f6aa68b25d51a4b714ffec2", null ],
+    [ "destroy_view", "dc/dcb/a02648.html#ga519762bc6148577dc96caf851c3ebfe9", null ],
+    [ "init_form_files", "dc/dcb/a02648.html#ga4da25f98e58860d93b737cdc1997e9e9", null ],
+    [ "init_menu_files", "dc/dcb/a02648.html#ga6a3ca11276b38608f15cef7c3962143e", null ],
+    [ "init_pick_files", "dc/dcb/a02648.html#gab40bb77758b149f33cbde8063f341b00", null ],
+    [ "init_view_files", "dc/dcb/a02648.html#gac5213483d722f8f1bd5c28fbbb55369e", null ],
+    [ "new_form", "dc/dcb/a02648.html#gabea148e77436a6475ea63438e5c921b8", null ],
+    [ "new_init", "dc/dcb/a02648.html#ga75cffbfad8930c347fa9ae68b69f3bdf", null ],
+    [ "new_menu", "dc/dcb/a02648.html#ga53c1b7dfa61a627b874094a12da2d40e", null ],
+    [ "new_pick", "dc/dcb/a02648.html#ga2fe0f8ed8c8996826b6167aa109cd08a", null ],
+    [ "new_view", "dc/dcb/a02648.html#gaa46e79b1ded1c4de3bfabc5508c914c3", null ],
+    [ "verify_spec_arg", "dc/dcb/a02648.html#ga19e3bccd331a201ea6df17139be9b34c", null ]
 ];

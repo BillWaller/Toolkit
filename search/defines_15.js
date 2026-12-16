@@ -1,19 +1,6 @@
 var searchData=
 [
-  ['wa_5faltcharset_0',['WA_ALTCHARSET',['../d5/d31/a01931.html#afe93b1ac53631ce66e968c78ab861d18',1,'ui_notcurses_internal.h']]],
-  ['wa_5fattributes_1',['WA_ATTRIBUTES',['../d5/d31/a01931.html#a1054f0530a27325bb478b9c69af933d0',1,'ui_notcurses_internal.h']]],
-  ['wa_5fblink_2',['WA_BLINK',['../d5/d31/a01931.html#a1bddfe168a9ee1ce2eec0ddb150c542d',1,'ui_notcurses_internal.h']]],
-  ['wa_5fbold_3',['WA_BOLD',['../d5/d31/a01931.html#a52139d39aa56c0da8ab4ef2b98d4acb5',1,'ui_notcurses_internal.h']]],
-  ['wa_5fdim_4',['WA_DIM',['../d5/d31/a01931.html#a419d274063ad6fb81ebfb2c0e9ac624c',1,'ui_notcurses_internal.h']]],
-  ['wa_5finvis_5',['WA_INVIS',['../d5/d31/a01931.html#a4a662d02b636d7498478e303c9fcbffb',1,'ui_notcurses_internal.h']]],
-  ['wa_5fitalic_6',['WA_ITALIC',['../d5/d31/a01931.html#a365748f9e897a63a7d676a1d1ba60bd9',1,'ui_notcurses_internal.h']]],
-  ['wa_5fnone_7',['WA_NONE',['../d5/d31/a01931.html#a585455418728b3ef79239a2ddcb95511',1,'ui_notcurses_internal.h']]],
-  ['wa_5fnormal_8',['WA_NORMAL',['../d5/d31/a01931.html#a0fff23e979f8a43bdcff7ea22fa13c9d',1,'ui_notcurses_internal.h']]],
-  ['wa_5fprotect_9',['WA_PROTECT',['../d5/d31/a01931.html#a21557ab4ca2d6d57a65124b3ace495e0',1,'ui_notcurses_internal.h']]],
-  ['wa_5freverse_10',['WA_REVERSE',['../d5/d31/a01931.html#a8c4efd3d51191f49afaa7df9715934b2',1,'ui_notcurses_internal.h']]],
-  ['wa_5fstandout_11',['WA_STANDOUT',['../d5/d31/a01931.html#aaa4c09b55974713c5cbf0f17caf3ad71',1,'ui_notcurses_internal.h']]],
-  ['wa_5fstruck_12',['WA_STRUCK',['../d5/d31/a01931.html#aa992456c6967552c0f2fc5fca9130c18',1,'ui_notcurses_internal.h']]],
-  ['wa_5fundercurl_13',['WA_UNDERCURL',['../d5/d31/a01931.html#a7318f7ee06b564790740a9e9ed7d1c91',1,'ui_notcurses_internal.h']]],
-  ['wa_5funderline_14',['WA_UNDERLINE',['../d5/d31/a01931.html#ad05ab8d518b6621db95c3dd1157a24df',1,'ui_notcurses_internal.h']]],
-  ['write_5fstr_15',['WRITE_STR',['../d1/d88/a02600.html#a4261187b0256224f6ebb796be6632683',1,'WRITE_STR:&#160;lf.c'],['../d6/dfc/a02612.html#a4261187b0256224f6ebb796be6632683',1,'WRITE_STR:&#160;lf2.c']]]
+  ['vbufsiz_0',['VBUFSIZ',['../d0/d36/a01916.html#a5259eafdce2c5489c29df7b44a782b88',1,'view.h']]],
+  ['view_5fhelp_5ffile_1',['VIEW_HELP_FILE',['../db/d29/a01895.html#ad204138a3f2767514dbe0dfe548a28f9',1,'common.h']]],
+  ['view_5fprt_5ffile_2',['VIEW_PRT_FILE',['../db/d29/a01895.html#a262b9132ae6d68fe411d5b72f0e499ab',1,'common.h']]]
 ];

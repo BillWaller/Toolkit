@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: lf.1</title>
+<title>C-Menu: UAL_UI</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,347 +110,642 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d6/d24/a03249.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">lf.1 </div></div>
+  <div class="headertitle"><div class="title">UAL_UI </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h2 class="doxsection"><a class="anchor" id="ianchor-autotoc_md27ilinebr"></a>
-ianchor-autotoc_md27ilinebr</h2>
-<p>title: "lf" section: 1 header: User Manuals footer: C-Menu Version 0.2.9 author: Bill Waller </p>
-<h2 class="doxsection"><a class="anchor" id="date-june-2026-3"></a>
-date: June 2026</h2>
-<h1 class="doxsection"><a class="anchor" id="name-1"></a>
-NAME</h1>
-<p>lf - lightning find</p>
-<h1 class="doxsection"><a class="anchor" id="synopsis-3"></a>
-SYNOPSIS</h1>
-<p>lf [-iLRS?V] [-a time] [-b time] [-c[s]] [-d number] [-D 123456789] [-e regex] [-E file_spec] [-H[o]] [-p sgrwx] [-r regex] [-s size] [-t pcdbflsu] [-T threads] [-u user name] [&ndash;after=time] [&ndash;before=time] [&ndash;count[=s]] [&ndash;max_depth=number] [&ndash;debug=123456789] [&ndash;ere=regex] [&ndash;error_file_spec=file_spec] [&ndash;include_hidden[=o]] [&ndash;ignore_case] [&ndash;follow_links] [&ndash;include_perms=sgrwx] [&ndash;re=regex] [&ndash;sort_reverse] [&ndash;file_size_min=size] [&ndash;sort] [&ndash;include_types=pcdbflsu] [&ndash;nthreads=threads] [&ndash;user=user name] [&ndash;help] [&ndash;usage] [&ndash;version] [DIRECTORY] [REGULAR_EXPRESSION]</p>
-<h1 class="doxsection"><a class="anchor" id="description-3"></a>
-DESCRIPTION</h1>
-<pre class="fragment">lf recursively reads directories, listing files that match the specified criteria.
-
-Processing is concurrent on systems with multi-threading support, resulting in
-significant performance improvements when searching large directory trees.
-
-lf is easy to use, with a simple and intuitive command-line interface,
-providing a variety of options for customizing the search criteria.
-</pre><h1 class="doxsection"><a class="anchor" id="options-2"></a>
-OPTIONS</h1>
-<p>A space after short options is optional. For example, -s10M and -s 10M are both valid.</p>
-<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
-<p>lf options are letters or words preceded by a single or double dash, respectively. Some options have arguments, such as:</p>
-<div class="fragment"><div class="line">lf -a 2026-10-08T22:35:00</div>
-</div><!-- fragment --><p>Letter options without arguments may be ganged together, while option arguments must be followed by a delimiting space. For example, -H -S -R may be specified as:</p>
-<div class="fragment"><div class="line">lf -HSR,</div>
-</div><!-- fragment --><p>If the "o" argument to "H" is specified, it must be followed by a space</p>
-<div class="fragment"><div class="line">lf -Ho -SR</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="options-3"></a>
-OPTIONS</h1>
-<p>For the purpose of this document, the term date-time will refer to a date, a time, or a date and time specified in standard ISO 8601 format:</p>
-<p>A user may specify only the date, only the time, or both the date and time.</p>
-<div class="fragment"><div class="line">#   YYYY-MM-DDTHH:MM:SS, YYYY-MM-DD, or HH:MM:SS</div>
+<div class="textblock"><p><a class="anchor" id="autotoc_md189"></a> <img src="../../UAL_UI.png" alt="" class="inline" title="UAL_UI"/>    </p>
+<h1 class="doxsection"><a class="anchor" id="uniform-abstraction-layer-for-user-interfaces-ual_ui"></a>
+Uniform Abstraction Layer for User Interfaces (UAL_UI)</h1>
+<h2 class="doxsection"><a class="anchor" id="introduction-7"></a>
+Introduction</h2>
+<p>The UAL_UI provides a Uniform Abstraction Layer that allows interactive programs to choose from multiple user interface backends without changing the program code. Currently, the UAL_UI supports NCurses and Notcurses, which are both terminal-based user interface libraries. In the future, additional backends may be added to support graphical user interfaces, such as GTK or Qt.</p>
+<p>The UAL_UI uses NCurses-style function names, with "ui_" prepended. The abstraction layer provides NCurses-style functionality while obscuring the more complicated details of the underlying implementation. This allows developers to write portable code that works in an identical manner across different user interface backends.</p>
+<p>The programmer can use ASCII text, UTF-8 encoded text, Unicode Code Points, or ANSI SGR (Select Graphic Rendition) escape sequences, which the UAL_UI will transform into NCurses complex character strings or Notcurses extended grapheme clusters. The UAL_UI provides extremely advanced input handling capabilities, returning a data structure that contains chyron zone, surface, and window identification for mouse events, as well as character and keypress information for keyboard events.</p>
+<p>Often, the hardest part of learning NCurses, and to a greater degree Notcurses, is getting past the particular implementation details of each library. For example, Notcurses nccells are robust, but they don't support Unicode Code Points. The UAL_UI silently and automatically intercepts Unicode Code Points and encodes them as UTF-8 before handing them off to Notcurses. That's something the developer doesn't have to worry about. NCurses uses color pairs extensively, and stores colors as a closed interval [0,1000] while Notcurses uses a closed interval [0,255]. Accordingly, NCurses and Notcurses colors are not compatible and their data types aren't compatible. Notcurses uses the standard uint8_t type for color values, while NCurses uses int (32-bits). No need to worry, the UAL_UI takes care of all that for you. NCurses has functions to output strings of complex characters to the screen, but Notcurses doesn't have a function to display strings of nccells. No worries, the UAL_UI takes care of that too. We could go on all day about the intricate differences between NCurses and Notcurses, but why bother. The UAL_UI abstracts away the intricate details of each library, allowing you to create professional applications without having to learn the ins and outs of each user interface library. By providing a consistent and uniform API, the UAL_UI simplifies development and enhances code maintainability.</p>
+<p>You may be one of the many developers who have used NCurses for years and you have seen what Notcurses has to offer. You may have even tried to use Notcurses, but found it difficult to learn and use. The UAL_UI is designed to help you transition from NCurses to Notcurses without having to learn the intricacies of Notcurses. The UAL_UI provides a consistent and uniform API that allows you to write code that works with both NCurses and Notcurses, without having to worry about the differences between the two libraries. Just prepend "ui_" to your NCurses function calls, compile and link. Viola! You now have a program that works with both NCurses and Notcurses.</p>
+<h2 class="doxsection"><a class="anchor" id="functions"></a>
+Functions</h2>
+<p>Functions are documented in their respective source files:</p>
+<h3 class="doxsection"><a class="anchor" id="ui_commonc"></a>
+ui_common.c</h3>
+<div class="fragment"><div class="line">uint <a class="code hl_function" href="../../d5/dba/a01940.html#a2f94337a08d97f0e203d850352ab28ce">ui__mbstr_to_cellstr</a>(<a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cmplx_buf, <span class="keyword">const</span> <span class="keywordtype">char</span> *str, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell_base, </div>
+<div class="line">                          uint *p, <span class="keyword">const</span> uint atmost)</div>
 <div class="line"> </div>
-<div class="line">    lf -a 2026-10-08T22:35:00</div>
-<div class="line">    lf -a 2026-10-08</div>
-<div class="line">    lf -a 22:35:00</div>
-</div><!-- fragment --><pre class="fragment">-a list files modified after the specified date-time
--b list files modified before the specified date-time
-</pre><p>If the date and time are specified, they should be separated by the letter "T". The "-" is used to separate year, month, and day, and the ":" is used to separate hours, minutes, and seconds.</p>
-<p>AFTER and BEFORE options may be specified in any order. If both options are specified, lf will list files modified after the AFTER date-time and before the BEFORE date-time. It is an error to specify a BEFORE date-time that is earlier than the AFTER date-time.</p>
-<p>AFTER and BEFORE options may be specified as either short or long options. For example, the following commands are equivalent: </p><pre class="fragment">lf -a 2026-10-08T22:35:00 -b 2026-10-08T22:50:00 /tmp
-lf --after=2026-10-08T22:35:00 --before=2026-10-08T22:50:00 /tmp
-</pre><p>To list all files in the /tmp directory that were modified after 1:35 PM on the current date, use the following command: </p><pre class="fragment">lf -a 13:35:00 /tmp
-</pre><p>To list all files in the /tmp directory that were modified after 1:35 PM on October 8, 2026, use the following command: </p><pre class="fragment">lf -a 2026-10-08T13:35:00 /tmp
-</pre><p>To list all files in the /tmp directory that were modified in July, 2026, use the following command: </p><pre class="fragment">lf /tmp -a 2026-07-01 -b 2026-08-01
-</pre><p>-C &ndash;colors </p><pre class="fragment">Use -C to enable colorized output. By default, lf colorizes output to a terminal device, and does not colorize output to non-terminal devices.
-
-If you want to embed ANSI SGR color codes in output to a file or pipe, specify
--CA.
-
-If output is to a terminal device, and you don't want colorized output,
-specify -CN.
-
-The arguments to the -C option are:
-
-A always use colorized output.
-N never use colorized output
-T use colorized output only when output is to a terminal (default)
-</pre><p>-d, &ndash;max_depth=Depth into directory tree </p><pre class="fragment">The default maximum depth is 0, which means no limit. A depth of 1 means only the specified directory, 2 means the specified directory and its immediate subdirectories, and so on.
-</pre><p>-D, &ndash;debug=12345678 </p><pre class="fragment">The debug option can be used to print various levels of debugging
-information. The levels are as follows:
-
-1-config        Print the configuration settings.
-
-2-info          Print informational messages about the program execution.
-
-3-warnings      Print warning messages about potential issues.
-
-4-errors        Print error messages about problems encountered during
-                execution.
-
-5-badlinks      Print messages about broken symbolic links.
-
-6-trace         Trace ancestor scans for cyclic links.
-
-7-all           Print all debugging information (config, info, warnings,
-                errors and badlinks).
-
-8-only_errors:  Print only error messages. This is useful for
-                examining a directory tree for errors.
-
-Debug option arguments may be combined in any order. For example, if
-you want to examine a directory tree for bad and problem links, you
-would use -D5 or -D58.
-</pre><p>-e, &ndash;ere=Exclude regular expression </p><pre class="fragment">The regular expression should be a properly formatted regular expression
-for which matching files will be excluded from the results.
-</pre><p>-F &ndash;when_fast_output </p><pre class="fragment">By default, lf uses fast output when connected to a terminal or file,
-and disables fast output when connected to pipes or sockets. This option
-allows the user to override the default behavior.
-
-Piping fast output to /usr/bin/wc is generally safe and will not result in
-lost or corrupted output. When piping lf output into /usr/bin/wc, the user may
-want to use the following command:
-
-lf -F | /usr/bin/wc
-
-This typically results in a marginal performance improvement.
-
-Conversely, wwhen connected to a slow terminal, the user may want
-to disable fast output to avoid lost or corrupted output.
-
-lf -FN /tmp
-
-A - always use fast output, even when connected to a slow terminal or pipe.
-N - never use fast output, even when connected to a fast terminal or pipe.
-</pre><p>-H, &ndash;include_hidden Include hidden files </p><pre class="fragment">Use -H to include hidden files and directories, which lf excludes
-by default.
-</pre><p>-i, &ndash;ignore_case ignore case in search </p><pre class="fragment">Use -i to ignore case when searching for files that match the regular
-expression. By default, lf is case-sensitive.
-</pre><p>-L, &ndash;follow_links Follow symbolic links </p><pre class="fragment">Use -L to follow symbolic links. By default, lf does not follow symbolic
-links.
-</pre><p>-p, &ndash;include_perms=sgrwx </p><pre class="fragment">Use -p to include only files with the specified permissions.
-
-x-execute
-
-w-write
-
-r-read
-
-s-setuid
-
-g-setgid
-
-For example, if you want to include only files that have read and write
-permissions you would use -prw.
-
-To list all files with the setuid bit, you would use -ps.
-</pre><p>-r, &ndash;re=Regular expression to search for </p><pre class="fragment">The regular expression should be a properly formatted regular expression
-for which matching files will be listed in the results. By default, lf
-lists all files that match the other criteria specified by the options.
-If you specify a regular expression, only files that match the regular
-expression will be listed. A regular expression may be specified
-as the second non-option positional argument on the command line or
-as an argument to the -r option.
-</pre><p>-R, &ndash;sort_reverse Sort in Reverse order </p><pre class="fragment">Use -R to sort the results in reverse order. By default, results
-are not sorted.
-</pre><p>-s, &ndash;file_size_min=minimum size </p><pre class="fragment">  bytes (no suffix)
-
-K-kilobytes
-
-M-Megabytes, or
-
-G-Gigabytes
-
-Use -s to include only files that are at least the specified size. A
-suffix may be used to specify the size in bytes, kilobytes, megabytes or
-gigabytes. For example, -s10M would include only files that are at least
-10 megabytes in size.
-</pre><p>-S, &ndash;sort Sort in Ascending order </p><pre class="fragment">By default, results are not sorted. Use the -S option to sort the results in
-ascending order.
-
-Example: lf -H -S /tmp
-
-If the user requires a specialized sort command, ie. specifying a different
-colating sequence or more threads, the output of lf may be piped through
-a custom sort command tailored to the specific needs of the application.
-
-Example: lf -H | LC_ALL="C" sort --parallel=4 --buffer_size=4G
-</pre><p>-t, &ndash;include_types=pcdbflsu </p><pre class="fragment">p-pipe
-
-c-character_dev
-
-d-directory
-
-b-block_dev
-
-f-regular_file
-
-l-link
-
-s-socket
-
-u-unknown
-
-Use -t to include only files of the specified types. To include only
-regular files and directories, you would use -tdf.
-</pre><p>-T, &ndash;nthreads=Number of threads to use for searching </p><pre class="fragment">By default, lf queries the operating system to determine the number of
-threads available and uses a reasonable value, reserving a percentage,
-typically 40% if the "-S" (sort) option has been specified, or 25%
-otherwise.
-
-The user may also specify the number of threads to use with the -T option.
-For example, if your system has 16 threads available, and you want to use
-8 threads, you would use -T8. That would leave 8 threads available for
-other processes. On larger system, the user may want to use a smaller
-percentage of threads. For example, on a system with 64 threads, the user
-may want to use only 16 threads, leaving 48 threads available for other
-processes. That's because there is a point of diminishing returns when using more threads, and the user may want to reserve threads for other processes. The user may also want to use the -T option to limit the number of threads when using lf in a pipeline, thus reserving threads for the downstream commands.
-</pre><p>-u, &ndash;user=User Name of file owner </p><pre class="fragment">Use -u to include only files owned by the specified user. The user name
-should be the login name of the user, not the user ID number.
-</pre><p>-?, &ndash;help </p><pre class="fragment">Give this help list
-</pre><p>&ndash;usage </p><pre class="fragment">Give a short usage message
-</pre><p>-V, &ndash;version </p><pre class="fragment">Print program version
-</pre><h2 class="doxsection"><a class="anchor" id="lfmp-lf-multi-path"></a>
-lfmp lf multi-path</h2>
-<p>lfmp is a shell script that executes lf on each path specified in a colon separated string of paths. The script will be installed in the same directory as lf.</p>
-<p>A helper script, libs, is also provided to print the system library search path, which it constructs from /etc/ld.so.conf using ldconfig. This script will be installed in the same directory as lf.</p>
-<ul>
-<li>Listing system files:</li>
-</ul>
-<p>To list all locations of libcm.so in the system library search path:</p>
-<div class="fragment"><div class="line">lfmp $(libs) &#39;\/libcm\.so&#39;</div>
-<div class="line">/home/bill/menuapp/lib64/libcm.so.0.2.9</div>
-<div class="line">/home/bill/menuapp/lib64/libcm.so</div>
-<div class="line">/home/bill/menuapp/lib64/libcm.so.0</div>
-<div class="line">/lib64/libcm.so.0.2.9</div>
-</div><!-- fragment --><ul>
-<li><p class="startli">To List all man pages that begin with "view":</p>
-<p class="startli">First, check if the MANPATH environment variable is set.</p>
-</li>
-</ul>
-<div class="fragment"><div class="line">echo MANPATH</div>
-</div><!-- fragment --><p>If MANPATH is set, use the following command:</p>
-<div class="fragment"><div class="line">lfmp &quot;$MANPATH&quot; &#39;\/view.*$&#39;</div>
-</div><!-- fragment --><p>If MANPATH is not set, use the following command:</p>
-<div class="fragment"><div class="line">lfmp &quot;$(manpath)&quot; &#39;\/view.*$&#39;</div>
-</div><!-- fragment --><p>The output follows:</p>
-<div class="fragment"><div class="line">/home/bill/menuapp/man/man1/view.1.gz</div>
-<div class="line">/usr/share/man/de/man1/view.1.gz</div>
-<div class="line">/usr/share/man/da/man1/view.1.gz</div>
-<div class="line">/usr/share/man/ru/man1/view.1.gz</div>
-<div class="line">/usr/share/man/ja/man1/view.1.gz</div>
-<div class="line">/usr/share/man/tr/man1/view.1.gz</div>
-<div class="line">/usr/share/man/fr/man1/view.1.gz</div>
-<div class="line">/usr/share/man/pl/man1/view.1.gz</div>
-<div class="line">/usr/share/man/sv/man1/view.1.gz</div>
-<div class="line">/usr/share/man/it/man1/view.1.gz</div>
-<div class="line">/usr/share/man/man1/view.1.gz</div>
-</div><!-- fragment --> <pre class="fragment">NOTE: Only the first file listed is C-Menu view's manual page. The remainder are symbolic links to the vim manual page.
-
-This can be verified with the two following commands:
-</pre><div class="fragment"><div class="line">lfmp $PATH &#39;\/view$&#39;</div>
-<div class="line">/home/bill/menuapp/bin/view</div>
-<div class="line">/usr/bin/view</div>
-<div class="line">/bin/view</div>
-</div><!-- fragment --><div class="fragment"><div class="line">/bin/view --version | head -1</div>
-<div class="line">VIM - Vi IMproved 9.2 (2026 Feb 14)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="output"></a>
-OUTPUT</h1>
-<ul>
-<li><p class="startli">Errors: lf prints error messages to standard error. If you want to redirect error messages to a file, you can use the following command:</p>
-<p class="startli">lf -H 2&gt;error.log</p>
-</li>
-<li><p class="startli">Standard output: lf prints the list of files that match the specified criteria to standard output. If you want to redirect the output to a file, you can use the following command:</p>
-<p class="startli">lf -H &gt;output.log</p>
-</li>
-<li>Format: lf prints the list of files in a simple format, one file per line. If the user provides a full path to the base path directory, lf will print the full path to each file. If no base path is provided, lf prints files in the current directory without the leading "./".</li>
-<li>Identifying directories: lf indicates directories by appending "/" to the end of the directory name. For example, if the directory "mydir" is found, lf will print "mydir/".</li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="usage-tips"></a>
-USAGE TIPS</h1>
-<p>If specified, DIRECTORY is the top-level directory to search. REGULAR_EXPRESSION is a properly formatted regular expression for which matching files will be listed.</p>
-<p>lf does not have an "-exec" option like find. Whether you use find, fd, or lf, there is a much better option. That is to pipe the output of find, fd, or lf through xargs. Benchmarks have demonstrated that using xargs with find is significantly faster and easier to use find's -exec option.</p>
-<p>Unlike find, but like fd and lf, xargs is a highly optimized, multi-threaded command to execute commands on files found.</p>
-<p>The preferred method for executing commands on files found is to pipe the output lf through xargs. For example, to delete all files found, you can use: </p><pre class="fragment">lf -r '.*\.tmp$' | xargs rm -f
-</pre><p>CAUTION: Using xargs with commands that modify or delete files must be done with great care. Always verify the output of lf before executing any commands that modify or delete files.</p>
-<p>xargs is a standard unix command that reads items from standard input and executes a command with those items as arguments. xargs is a powerful and highly optimized tool for processing large numbers of files. xargs may also be used with find and lf. In fact, we found that passing the output of find through xargs was significantly faster than using the exec option of find.</p>
-<p>SUBTLE DIFFERENCES BETWEEN FIND, FD, AND LF: If you are replacing find with lf or fd in a script, you should be aware that lf and fd omit hidden files and directories by default. You must use the "-H" option with either lf or fd to include hidden files and directories. Also, both lf and fd omit the top-level base path from the output, don't prefix file paths with "./", and indicate directories by appending a "/".</p>
-<h1 class="doxsection"><a class="anchor" id="examples-5"></a>
-EXAMPLES</h1>
-<p>To list the bill_ui_*.log files in the /tmp directory: </p><pre class="fragment">ls -l /tmp/bill_ui_*.log
--rw-r--r-- 1 bill bill 1758 Oct  8 22:34 /tmp/bill_ui_20261008223442.log
--rw-r--r-- 1 bill bill 1758 Oct  8 22:43 /tmp/bill_ui_20261008224347.log
--rw-r--r-- 1 bill bill 1240 Oct  8 22:44 /tmp/bill_ui_20261008224350.log
--rw-r--r-- 1 bill bill 1242 Oct  8 22:48 /tmp/bill_ui_20261008224854.log
--rw-r--r-- 1 bill bill 1242 Oct  8 22:51 /tmp/bill_ui_20261008225104.log
-</pre><p>List all files in the /tmp directory that have a modification time between 22:35 and 22:50 on October 8, 2026 using lf: </p><pre class="fragment">lf /tmp -a 2026-10-08T22:35:00 -b 2026-10-08T22:50:00 | sort
-/tmp/bill_ui_20261008224347.log
-/tmp/bill_ui_20261008224350.log
-/tmp/bill_ui_20261008224854.log
-</pre><p>This handy capability is especially useful for freeing up disk space by deleting temporary files, log files, and installation artifacts that are no longer needed. </p><pre class="fragment">lf /var/log -b 2026-07-31T00:00:00 | xargs rm -f
-
-NOTE: It is highly recommended that you have "safe rm" installed on your
-system. Safe rm copies files to your trash directory before deleting them.
-Once you are comfortable that the files are no longer needed, you can empty
-your trash directory. See C-Menu Augmentation.
-</pre><p>List all files in the current directory and its subdirectories that have a .txt extension: </p><pre class="fragment">lf -r '.*\.txt$'
-</pre><p>List all C source files in the /usr/src directory that were modified after January 1, 2025: </p><pre class="fragment">lf -r '.*\.[ch]$' -a 2025-01-01T00:00:00 /usr/src
-</pre><p>List all files in the /var/log directory that are larger than 100 megabytes: </p><pre class="fragment">lf -s 100M /var/log
-</pre><p>List all files in the /home directory that were modified after January 1, 2025: </p><pre class="fragment">lf -a 2025-01-01T00:00:00 /home
-</pre><p>List all files in the /usr directory that are owned by the user "bill": </p><pre class="fragment">lf -u bill /usr
-</pre><p>List only broken or cyclic symbolic links: </p><pre class="fragment">-D5 tells lf to print messages about broken symbolic links.
--DO tells lf to print only error messages.
-Option arguments may be combined in any order. For example:
-
-lf -L -DO5 /path/to/directory
-
-Sample output:
-
-STAT_FAIL,XXXX,No such file or directory
-CYCLIC LINK:./FlameGraph/test/TEST_CYCLIC_LINK==&gt;../../FlameGraph
-Errors: 2
-
-Always delete the link listed on the left, not the target on the right.
--D5O is the preferred way to find broken or cyclic symbolic links.
-The 5 tells lf to report bad links and 8 to only report errors.
-</pre><p>List all files in the /tmp directory that are symbolic links: </p><pre class="fragment">lf -t l /tmp
-</pre><p>List all files in the /var directory that have read and write permissions for the owner: </p><pre class="fragment">lf -p rw /var
-</pre><p>List all files in the /home directory that have a .log extension and were modified before June 1, 2025: </p><pre class="fragment">lf -r '.*\.log$' -b 2025-06-01T00:00:00 /home
-</pre><p>Count the number of files in a directory tree using only 2 threads: </p><pre class="fragment">lf -L -H -T2 /path/to/directory | wc -l
-
-If you don't specify the number of threads, lf will use a reasonable value.
-</pre><p>Compare number of files found in the current working directory by find, fd, and lf: </p><pre class="fragment">find . | wc -l
-581
-
-fd . -H -I | wc -l
-580
-
-lf -H | wc -l
-580
-
-Note: Subtract 1 from the count reported by find as it includes the top-level
-base path. fd and lf exclude the top-level base path as it would be tautological.
-</pre><h1 class="doxsection"><a class="anchor" id="troubleshooting"></a>
-TROUBLESHOOTING</h1>
-<p>The following error description provided by the operating system may be misleading.</p>
-<div class="fragment"><div class="line">lf /bin</div>
-<div class="line">OPEN_FAIL,/bin,40:Too many levels of symbolic links</div>
-</div><!-- fragment --><p>A better description might be:</p>
-<div class="fragment"><div class="line">/bin is a symbolic link. Use the lf -L option to follow links.</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="reporting-bugs"></a>
-REPORTING BUGS</h1>
-<p>Report bugs to <a href="#" onclick="location.href='mai'+'lto:'+'bil'+'lx'+'wal'+'le'+'r@g'+'ma'+'il.'+'co'+'m'; return false;">billx<span class="obfuscator">.nosp@m.</span>wall<span class="obfuscator">.nosp@m.</span>er@gm<span class="obfuscator">.nosp@m.</span>ail.<span class="obfuscator">.nosp@m.</span>com</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="copyright-3"></a>
-COPYRIGHT</h1>
-<p>Copyright © 2026 Bill Waller.</p>
-<h1 class="doxsection"><a class="anchor" id="license-3"></a>
-LICENSE</h1>
-<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-<h1 class="doxsection"><a class="anchor" id="see-also-4"></a>
-SEE ALSO</h1>
-<p>C-Menu <a class="el" href="../../df/d5c/a02933.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../dd/d4c/a02949.html">Form</a>, <a class="el" href="../../d2/d46/a02937.html" title="Pick data structure.">Pick</a>, <a class="el" href="../../dd/d08/a02957.html">View</a>, RSH, C-Keys </p>
-</div></div><!-- contents -->
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#aa5b858d9eb6bf3eed86c22684ea27a62">ui_abend</a>(<span class="keywordtype">int</span> ec, <span class="keywordtype">char</span> *s)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="../../df/d14/a02658.html#gaabe8ec14b4317a8a56e108f669c66f6b">ui_action_disposition</a>(<span class="keywordtype">char</span> *title, <span class="keywordtype">char</span> *action_str)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#ad7b578b8cfd8382b73e44272d1a5ca8c">ui_activate_all_chyron_keys</a>(UiChyron *chyron)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a5ba4973dff975f729781f23a06cfa6eb">ui_activate_chyron_key</a>(UiChyron *chyron, uint k)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../df/d14/a02658.html#gac7fd4b218e7342ef9de8eddffd21ed47">ui_answer_yn</a>(<span class="keywordtype">char</span> *msg0, <span class="keywordtype">char</span> *msg1, <span class="keywordtype">char</span> *msg2, <span class="keywordtype">char</span> *msg3)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#ad517a462fd1094a3bb4c1a5458ed2582">ui_apply_gamma</a>(<a class="code hl_struct" href="../../df/dd0/a02804.html">RGB</a> *rgb)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a8091f5fa0ddb889ed2a0c6ba6d291579">ui_assign_chyron_win</a>(UiChyron *chyron, <a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">char</span> *y)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_border_draw(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#aae491f75e56f2b79c127e4365df17c67">ui_border_title</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <span class="keyword">const</span> <span class="keywordtype">char</span> *title)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab3d8aea92d157da64a5af1c0b4d21bde">ui_border_ysplit</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, uint y)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a934cdb99a91b55e4129c2e827aace877">ui_border_ysplit_text</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <span class="keywordtype">char</span> *text, uint separator_line)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a5fedc2905d6f4eac2a0d98584c3e8809">ui_cm_surface_destroy</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#ae7e998534ea17601ca473206547f1c15">ui_compile_chyron</a>(UiChyron *chyron)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a16193415f78c4cc0366884f318729e0b">ui_deactivate_all_chyron_keys</a>(UiChyron *chyron)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#acc5aab6e3f9d56b328535ebdae8913a8">ui_deactivate_chyron_key</a>(UiChyron *chyron, uint k)</div>
+<div class="line"> </div>
+<div class="line">UiChyron *<a class="code hl_function" href="../../d9/d17/a01937.html#ac1c60440992fcf0d19a88aa52303625b">ui_destroy_chyron</a>(UiChyron *chyron)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a6b49882bc95f73a3465cbab9252bb1ab">ui_display_chyron</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, UiChyron *chyron, uint line, uint col)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../df/d14/a02658.html#gadbb5af31188d993cc9346275116bc4ba">ui_display_error</a>(<span class="keywordtype">char</span> *msg0, <span class="keywordtype">char</span> *msg1, <span class="keywordtype">char</span> *msg2, <span class="keywordtype">char</span> *msg3)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dba/a01940.html#aad29c13406ec216ae96e73229f1ee22b">ui_destroy_curses</a>()</div>
+<div class="line"> </div>
+<div class="line">int <a class="code hl_function" href="../../d9/d17/a01937.html#ac50923021890fb1a1895392312872150">ui_get_chyron_key</a>(UiChyron *chyron, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a8480330c3e91aeedebeb32d2756faf9e">ui_init_clr_palette</a>(<a class="code hl_struct" href="../../dd/d3f/a02912.html">SIO</a> *sio)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#aac6710be4b09e91557943595f8d1ce00">ui_initialize_sio</a>(<a class="code hl_struct" href="../../dd/d3f/a02912.html">SIO</a> *sio)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a879ae56b99e81720ce08cb1bb92982ed">ui_is_set_chyron_key</a>(UiChyron *chyron, uint k)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">char</span> *<a class="code hl_function" href="../../d9/d17/a01937.html#a4c0f914aa0e24fe38b3abfe689662f9c">ui_iso8601_timestamp</a>(<span class="keywordtype">char</span> *buf, <span class="keywordtype">size_t</span> n, <span class="keywordtype">bool</span> local)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#ac5aaf90a1adb250529989f426dc75858">ui_mbc_to_wc</a>(<span class="keywordtype">wchar_t</span> wc[2], const <span class="keywordtype">char</span> mbc)</div>
+<div class="line"> </div>
+<div class="line">uint <a class="code hl_function" href="../../d4/d07/a01913.html#a29d6b8e1189a3424003dec6107d6001f">ui_mbstr_to_cellstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cmplx_buf, const <span class="keywordtype">char</span> *str, </div>
+<div class="line">                         const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell_base, uint *p, const uint atmost)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">wchar_t</span> *<a class="code hl_function" href="../../d9/d17/a01937.html#a3a720409e4f66975b8c97d4da40b612a">ui_mbstr_to_wcstr</a>(const <span class="keywordtype">char</span> *mb_str)</div>
+<div class="line"> </div>
+<div class="line">UiChyron *<a class="code hl_function" href="../../d9/d17/a01937.html#a3c26ced65607d420aeca166b6b33ae47">ui_new_chyron</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line">FILE *<a class="code hl_function" href="../../d9/d17/a01937.html#aeeb45a687c9c4df445e6092e81d75d1e">ui_open_log</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#aa2bde81cfbb62e0cdcb595a6255aeff0">ui_parse_ansi</a>(<span class="keywordtype">char</span> *ansi_str, <a class="code hl_typedef" href="../../d4/d07/a01913.html#a4e0d5999f05d5d98291245accf2bd6b9">attr_t</a> *attr, uint *cpx)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../df/d14/a02658.html#ga4116e1ddb027fa6ecdad8c438e1aa244">ui_perror</a>(<span class="keywordtype">char</span> *emsg_str)</div>
+<div class="line"> </div>
+<div class="line">uint <a class="code hl_function" href="../../d9/d17/a01937.html#ae6d44dd6cc453b6121d412499ae3556b">ui_rgb_to_xterm256_idx</a>(<a class="code hl_struct" href="../../df/dd0/a02804.html">RGB</a> *rgb)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(UiChyron *chyron, uint k, <span class="keywordtype">char</span> *s, uint kc)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a7cb9d1a305e5c62b5288043905293521">ui_set_chyron_key_cb</a>(UiChyron *chyron, uint k, <span class="keywordtype">char</span> *s, uint kc, <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> cell_base)</div>
+<div class="line"> </div>
+<div class="line">const <span class="keywordtype">char</span> *<a class="code hl_function" href="../../d4/d07/a01913.html#a456d784c19c4f4cd8dbb68a3cd8d994b">ui_sub_surface_str</a>(<a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#abfde9af99a2bcc7affc911c289cd752f">ui_tracked_sfc_box</a>(uint wlines, uint wcols, uint wbegy, uint wbegx, const <span class="keywordtype">char</span> *</div>
+<div class="line">                       wtitle)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a1e2b4505fa2ecccaffb8d06d65935c3b">ui_tracked_sfc_split_box</a>(uint wlines, uint wcols, uint split_y, uint split_x, uint </div>
+<div class="line">                             wbegy, uint wbegx, const <span class="keywordtype">char</span> *wtitle)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d9/d17/a01937.html#a08a24c759382063bd3cf217d63dcf080">ui_unset_chyron_key</a>(UiChyron *chyron, uint k)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../df/dd0/a02804.html">RGB</a> <a class="code hl_function" href="../../d9/d17/a01937.html#a59dc02fd167c03eed717ed399a2ba2c6">ui_xterm256_idx_to_rgb</a>(uint idx)</div>
+<div class="ttc" id="aa01913_html_a1e2b4505fa2ecccaffb8d06d65935c3b"><div class="ttname"><a href="../../d4/d07/a01913.html#a1e2b4505fa2ecccaffb8d06d65935c3b">ui_tracked_sfc_split_box</a></div><div class="ttdeci">int ui_tracked_sfc_split_box(uint wlines, uint wcols, uint split_y, uint split_x, uint wbegy, uint wbegx, const char *wtitle)</div><div class="ttdoc">Create a new surface with a split box window.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00493">ui_common.c:493</a></div></div>
+<div class="ttc" id="aa01913_html_a29d6b8e1189a3424003dec6107d6001f"><div class="ttname"><a href="../../d4/d07/a01913.html#a29d6b8e1189a3424003dec6107d6001f">ui_mbstr_to_cellstr</a></div><div class="ttdeci">uint ui_mbstr_to_cellstr(UiSurface *sfc, ss_t w, UiCell *cmplx_buf, const char *str, const UiCell *cell_base, uint *pos, const uint atmost)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d31/a01931_source.html#l01815">ui_notcurses.c:1815</a></div></div>
+<div class="ttc" id="aa01913_html_a456d784c19c4f4cd8dbb68a3cd8d994b"><div class="ttname"><a href="../../d4/d07/a01913.html#a456d784c19c4f4cd8dbb68a3cd8d994b">ui_sub_surface_str</a></div><div class="ttdeci">const char * ui_sub_surface_str(ss_t w)</div><div class="ttdoc">Get string representation of sub-surface type.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01547">ui_common.c:1547</a></div></div>
+<div class="ttc" id="aa01913_html_a4e0d5999f05d5d98291245accf2bd6b9"><div class="ttname"><a href="../../d4/d07/a01913.html#a4e0d5999f05d5d98291245accf2bd6b9">attr_t</a></div><div class="ttdeci">uint16_t attr_t</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00485">ui_backend.h:485</a></div></div>
+<div class="ttc" id="aa01913_html_a5fedc2905d6f4eac2a0d98584c3e8809"><div class="ttname"><a href="../../d4/d07/a01913.html#a5fedc2905d6f4eac2a0d98584c3e8809">ui_cm_surface_destroy</a></div><div class="ttdeci">int ui_cm_surface_destroy(UiSurface *sfc)</div><div class="ttdoc">Destroy the most recently created surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00539">ui_common.c:539</a></div></div>
+<div class="ttc" id="aa01913_html_a6dc60e77356ba69cd41021c3f937f693"><div class="ttname"><a href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a></div><div class="ttdeci">ss_t</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00103">ui_backend.h:103</a></div></div>
+<div class="ttc" id="aa01913_html_a934cdb99a91b55e4129c2e827aace877"><div class="ttname"><a href="../../d4/d07/a01913.html#a934cdb99a91b55e4129c2e827aace877">ui_border_ysplit_text</a></div><div class="ttdeci">int ui_border_ysplit_text(UiSurface *sfc, char *text, uint separator_line)</div><div class="ttdoc">Display a box with a separator line and text around the specified window.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00616">ui_common.c:616</a></div></div>
+<div class="ttc" id="aa01913_html_aac6710be4b09e91557943595f8d1ce00"><div class="ttname"><a href="../../d4/d07/a01913.html#aac6710be4b09e91557943595f8d1ce00">ui_initialize_sio</a></div><div class="ttdeci">void ui_initialize_sio(SIO *sio)</div><div class="ttdoc">Initialize the SIO structure and set up color pairs and UiCells.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00237">ui_common.c:237</a></div></div>
+<div class="ttc" id="aa01913_html_aae491f75e56f2b79c127e4365df17c67"><div class="ttname"><a href="../../d4/d07/a01913.html#aae491f75e56f2b79c127e4365df17c67">ui_border_title</a></div><div class="ttdeci">int ui_border_title(UiSurface *sfc, ss_t w, const char *title)</div><div class="ttdoc">Display a box with a title around the specified window.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00661">ui_common.c:661</a></div></div>
+<div class="ttc" id="aa01913_html_ab3d8aea92d157da64a5af1c0b4d21bde"><div class="ttname"><a href="../../d4/d07/a01913.html#ab3d8aea92d157da64a5af1c0b4d21bde">ui_border_ysplit</a></div><div class="ttdeci">int ui_border_ysplit(UiSurface *sfc, ss_t w, uint y)</div><div class="ttdoc">Display a box with a separator line around the specified window.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00590">ui_common.c:590</a></div></div>
+<div class="ttc" id="aa01913_html_abfde9af99a2bcc7affc911c289cd752f"><div class="ttname"><a href="../../d4/d07/a01913.html#abfde9af99a2bcc7affc911c289cd752f">ui_tracked_sfc_box</a></div><div class="ttdeci">int ui_tracked_sfc_box(uint wlines, uint wcols, uint wbegy, uint wbegx, const char *wtitle)</div><div class="ttdoc">Create a new surface with a box window.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00456">ui_common.c:456</a></div></div>
+<div class="ttc" id="aa01937_html_a08a24c759382063bd3cf217d63dcf080"><div class="ttname"><a href="../../d9/d17/a01937.html#a08a24c759382063bd3cf217d63dcf080">ui_unset_chyron_key</a></div><div class="ttdeci">void ui_unset_chyron_key(UiChyron *chyron, uint k)</div><div class="ttdoc">Unset chyron key.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00850">ui_common.c:850</a></div></div>
+<div class="ttc" id="aa01937_html_a0b2193e0b21a5c8d5952b4783c239b3c"><div class="ttname"><a href="../../d9/d17/a01937.html#a0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a></div><div class="ttdeci">void ui_set_chyron_key(UiChyron *chyron, uint k, char *s, uint kc)</div><div class="ttdoc">Set chyron key with default color pair (cp_nt_rev).</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00832">ui_common.c:832</a></div></div>
+<div class="ttc" id="aa01937_html_a16193415f78c4cc0366884f318729e0b"><div class="ttname"><a href="../../d9/d17/a01937.html#a16193415f78c4cc0366884f318729e0b">ui_deactivate_all_chyron_keys</a></div><div class="ttdeci">void ui_deactivate_all_chyron_keys(UiChyron *chyron)</div><div class="ttdoc">Deactivate all chyron keys.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00898">ui_common.c:898</a></div></div>
+<div class="ttc" id="aa01937_html_a3a720409e4f66975b8c97d4da40b612a"><div class="ttname"><a href="../../d9/d17/a01937.html#a3a720409e4f66975b8c97d4da40b612a">ui_mbstr_to_wcstr</a></div><div class="ttdeci">wchar_t * ui_mbstr_to_wcstr(const char *mb_str)</div><div class="ttdoc">Convert a multibyte string to a wide character string.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00405">ui_common.c:405</a></div></div>
+<div class="ttc" id="aa01937_html_a3c26ced65607d420aeca166b6b33ae47"><div class="ttname"><a href="../../d9/d17/a01937.html#a3c26ced65607d420aeca166b6b33ae47">ui_new_chyron</a></div><div class="ttdeci">UiChyron * ui_new_chyron(UiSurface *sfc, ss_t w)</div><div class="ttdoc">Create new chyron structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00702">ui_common.c:702</a></div></div>
+<div class="ttc" id="aa01937_html_a4c0f914aa0e24fe38b3abfe689662f9c"><div class="ttname"><a href="../../d9/d17/a01937.html#a4c0f914aa0e24fe38b3abfe689662f9c">ui_iso8601_timestamp</a></div><div class="ttdeci">char * ui_iso8601_timestamp(char *buf, size_t n, bool local)</div><div class="ttdoc">Generate an ISO 8601 timestamp string.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01527">ui_common.c:1527</a></div></div>
+<div class="ttc" id="aa01937_html_a59dc02fd167c03eed717ed399a2ba2c6"><div class="ttname"><a href="../../d9/d17/a01937.html#a59dc02fd167c03eed717ed399a2ba2c6">ui_xterm256_idx_to_rgb</a></div><div class="ttdeci">RGB ui_xterm256_idx_to_rgb(uint idx)</div><div class="ttdoc">Convert XTerm 256 color index to RGB.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01050">ui_common.c:1050</a></div></div>
+<div class="ttc" id="aa01937_html_a5ba4973dff975f729781f23a06cfa6eb"><div class="ttname"><a href="../../d9/d17/a01937.html#a5ba4973dff975f729781f23a06cfa6eb">ui_activate_chyron_key</a></div><div class="ttdeci">void ui_activate_chyron_key(UiChyron *chyron, uint k)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00862">ui_common.c:862</a></div></div>
+<div class="ttc" id="aa01937_html_a6b49882bc95f73a3465cbab9252bb1ab"><div class="ttname"><a href="../../d9/d17/a01937.html#a6b49882bc95f73a3465cbab9252bb1ab">ui_display_chyron</a></div><div class="ttdeci">void ui_display_chyron(UiSurface *sfc, ss_t w, UiChyron *chyron, uint line, uint col)</div><div class="ttdoc">Display chyron on the specified line and column of the surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00973">ui_common.c:973</a></div></div>
+<div class="ttc" id="aa01937_html_a7cb9d1a305e5c62b5288043905293521"><div class="ttname"><a href="../../d9/d17/a01937.html#a7cb9d1a305e5c62b5288043905293521">ui_set_chyron_key_cb</a></div><div class="ttdeci">void ui_set_chyron_key_cb(UiChyron *chyron, uint k, char *s, uint kc, UiCell cell_base)</div><div class="ttdoc">Set chyron key with color pair (cp).</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00805">ui_common.c:805</a></div></div>
+<div class="ttc" id="aa01937_html_a8091f5fa0ddb889ed2a0c6ba6d291579"><div class="ttname"><a href="../../d9/d17/a01937.html#a8091f5fa0ddb889ed2a0c6ba6d291579">ui_assign_chyron_win</a></div><div class="ttdeci">int ui_assign_chyron_win(UiChyron *chyron, UiSurface *sfc, ss_t w, char *y)</div><div class="ttdoc">Assign surface and window to chyron structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00738">ui_common.c:738</a></div></div>
+<div class="ttc" id="aa01937_html_a8480330c3e91aeedebeb32d2756faf9e"><div class="ttname"><a href="../../d9/d17/a01937.html#a8480330c3e91aeedebeb32d2756faf9e">ui_init_clr_palette</a></div><div class="ttdeci">bool ui_init_clr_palette(SIO *sio)</div><div class="ttdoc">Initialize the color palette for the UI.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00328">ui_common.c:328</a></div></div>
+<div class="ttc" id="aa01937_html_a879ae56b99e81720ce08cb1bb92982ed"><div class="ttname"><a href="../../d9/d17/a01937.html#a879ae56b99e81720ce08cb1bb92982ed">ui_is_set_chyron_key</a></div><div class="ttdeci">bool ui_is_set_chyron_key(UiChyron *chyron, uint k)</div><div class="ttdoc">Check if function key label is set.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00786">ui_common.c:786</a></div></div>
+<div class="ttc" id="aa01937_html_aa2bde81cfbb62e0cdcb595a6255aeff0"><div class="ttname"><a href="../../d9/d17/a01937.html#aa2bde81cfbb62e0cdcb595a6255aeff0">ui_parse_ansi</a></div><div class="ttdeci">void ui_parse_ansi(char *ansi_str, attr_t *attrs, uint *cpx)</div><div class="ttdoc">Parse ANSI escape sequences for color and attributes.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01665">ui_common.c:1665</a></div></div>
+<div class="ttc" id="aa01937_html_aa5b858d9eb6bf3eed86c22684ea27a62"><div class="ttname"><a href="../../d9/d17/a01937.html#aa5b858d9eb6bf3eed86c22684ea27a62">ui_abend</a></div><div class="ttdeci">void ui_abend(int ec, char *s)</div><div class="ttdoc">Handle abnormal termination of the program.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00431">ui_common.c:431</a></div></div>
+<div class="ttc" id="aa01937_html_ac1c60440992fcf0d19a88aa52303625b"><div class="ttname"><a href="../../d9/d17/a01937.html#ac1c60440992fcf0d19a88aa52303625b">ui_destroy_chyron</a></div><div class="ttdeci">UiChyron * ui_destroy_chyron(UiChyron *chyron)</div><div class="ttdoc">Destroy UiChyron structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00762">ui_common.c:762</a></div></div>
+<div class="ttc" id="aa01937_html_ac50923021890fb1a1895392312872150"><div class="ttname"><a href="../../d9/d17/a01937.html#ac50923021890fb1a1895392312872150">ui_get_chyron_key</a></div><div class="ttdeci">int ui_get_chyron_key(UiChyron *chyron, uint x)</div><div class="ttdoc">Get keycode from chyron.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01000">ui_common.c:1000</a></div></div>
+<div class="ttc" id="aa01937_html_ac5aaf90a1adb250529989f426dc75858"><div class="ttname"><a href="../../d9/d17/a01937.html#ac5aaf90a1adb250529989f426dc75858">ui_mbc_to_wc</a></div><div class="ttdeci">void ui_mbc_to_wc(wchar_t wc[2], const char mbc)</div><div class="ttdoc">Convert a multibyte character to a wide character.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00382">ui_common.c:382</a></div></div>
+<div class="ttc" id="aa01937_html_acc5aab6e3f9d56b328535ebdae8913a8"><div class="ttname"><a href="../../d9/d17/a01937.html#acc5aab6e3f9d56b328535ebdae8913a8">ui_deactivate_chyron_key</a></div><div class="ttdeci">void ui_deactivate_chyron_key(UiChyron *chyron, uint k)</div><div class="ttdoc">Deactivate chyron key.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00887">ui_common.c:887</a></div></div>
+<div class="ttc" id="aa01937_html_ad517a462fd1094a3bb4c1a5458ed2582"><div class="ttname"><a href="../../d9/d17/a01937.html#ad517a462fd1094a3bb4c1a5458ed2582">ui_apply_gamma</a></div><div class="ttdeci">void ui_apply_gamma(RGB *rgb)</div><div class="ttdoc">Apply gamma correction to RGB color.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01085">ui_common.c:1085</a></div></div>
+<div class="ttc" id="aa01937_html_ad7b578b8cfd8382b73e44272d1a5ca8c"><div class="ttname"><a href="../../d9/d17/a01937.html#ad7b578b8cfd8382b73e44272d1a5ca8c">ui_activate_all_chyron_keys</a></div><div class="ttdeci">void ui_activate_all_chyron_keys(UiChyron *chyron)</div><div class="ttdoc">Deactivate chyron key.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00874">ui_common.c:874</a></div></div>
+<div class="ttc" id="aa01937_html_ae6d44dd6cc453b6121d412499ae3556b"><div class="ttname"><a href="../../d9/d17/a01937.html#ae6d44dd6cc453b6121d412499ae3556b">ui_rgb_to_xterm256_idx</a></div><div class="ttdeci">uint ui_rgb_to_xterm256_idx(RGB *rgb)</div><div class="ttdoc">Convert RGB color to XTerm 256 color index.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01025">ui_common.c:1025</a></div></div>
+<div class="ttc" id="aa01937_html_ae7e998534ea17601ca473206547f1c15"><div class="ttname"><a href="../../d9/d17/a01937.html#ae7e998534ea17601ca473206547f1c15">ui_compile_chyron</a></div><div class="ttdeci">void ui_compile_chyron(UiChyron *chyron)</div><div class="ttdoc">construct the chyron string from the chyron structure</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l00915">ui_common.c:915</a></div></div>
+<div class="ttc" id="aa01937_html_aeeb45a687c9c4df445e6092e81d75d1e"><div class="ttname"><a href="../../d9/d17/a01937.html#aeeb45a687c9c4df445e6092e81d75d1e">ui_open_log</a></div><div class="ttdeci">int ui_open_log()</div><div class="ttdoc">Open the log file for writing.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01559">ui_common.c:1559</a></div></div>
+<div class="ttc" id="aa01940_html_a2f94337a08d97f0e203d850352ab28ce"><div class="ttname"><a href="../../d5/dba/a01940.html#a2f94337a08d97f0e203d850352ab28ce">ui__mbstr_to_cellstr</a></div><div class="ttdeci">uint ui__mbstr_to_cellstr(UiCell *cmplx_buf, const char *str, const UiCell *cell_base, uint *p, const uint atmost)</div><div class="ttdoc">Convert a multibyte string to an array of UiCell structures.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01503">ui_ncurses.c:1503</a></div></div>
+<div class="ttc" id="aa01940_html_aad29c13406ec216ae96e73229f1ee22b"><div class="ttname"><a href="../../d5/dba/a01940.html#aad29c13406ec216ae96e73229f1ee22b">ui_destroy_curses</a></div><div class="ttdeci">void ui_destroy_curses()</div><div class="ttdoc">Destroy the curses UI and restore the terminal to its original state.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01482">ui_ncurses.c:1482</a></div></div>
+<div class="ttc" id="aa02658_html_ga4116e1ddb027fa6ecdad8c438e1aa244"><div class="ttname"><a href="../../df/d14/a02658.html#ga4116e1ddb027fa6ecdad8c438e1aa244">ui_perror</a></div><div class="ttdeci">int ui_perror(char *emsg_str)</div><div class="ttdoc">Display a simple error message window or print to stderr.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01424">ui_common.c:1424</a></div></div>
+<div class="ttc" id="aa02658_html_gaabe8ec14b4317a8a56e108f669c66f6b"><div class="ttname"><a href="../../df/d14/a02658.html#gaabe8ec14b4317a8a56e108f669c66f6b">ui_action_disposition</a></div><div class="ttdeci">bool ui_action_disposition(char *title, char *action_str)</div><div class="ttdoc">Display a simple action disposition message window or print to stderr.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01482">ui_common.c:1482</a></div></div>
+<div class="ttc" id="aa02658_html_gac7fd4b218e7342ef9de8eddffd21ed47"><div class="ttname"><a href="../../df/d14/a02658.html#gac7fd4b218e7342ef9de8eddffd21ed47">ui_answer_yn</a></div><div class="ttdeci">int ui_answer_yn(char *msg0, char *msg1, char *msg2, char *msg3)</div><div class="ttdoc">Accept a single letter answer.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01119">ui_common.c:1119</a></div></div>
+<div class="ttc" id="aa02658_html_gadbb5af31188d993cc9346275116bc4ba"><div class="ttname"><a href="../../df/d14/a02658.html#gadbb5af31188d993cc9346275116bc4ba">ui_display_error</a></div><div class="ttdeci">int ui_display_error(char *msg0, char *msg1, char *msg2, char *msg3)</div><div class="ttdoc">Display an error message window or print to stderr.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01359">ui_common.c:1359</a></div></div>
+<div class="ttc" id="aa02804_html"><div class="ttname"><a href="../../df/dd0/a02804.html">RGB</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00376">ui_backend.h:376</a></div></div>
+<div class="ttc" id="aa02824_html"><div class="ttname"><a href="../../dd/dfa/a02824.html">UiSurface</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00412">ui_backend.h:412</a></div></div>
+<div class="ttc" id="aa02864_html"><div class="ttname"><a href="../../da/d47/a02864.html">UiCell</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00455">ui_backend.h:455</a></div></div>
+<div class="ttc" id="aa02912_html"><div class="ttname"><a href="../../dd/d3f/a02912.html">SIO</a></div><div class="ttdoc">Shared Internal Objects (SIO) structure for terminal UI library.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00795">ui_backend.h:795</a></div></div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="ui_ncursesc"></a>
+ui_ncurses.c</h3>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a9bdd6decf7baf81956762eba1368b7c6">fast_exit</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s)</div>
+<div class="line"> </div>
+<div class="line">uint <a class="code hl_function" href="../../d5/dba/a01940.html#a79f44b36b1028e6f250584768221cd77">ui_add_pair</a>(uint fg, uint bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a735246250c367d2d9a24e618d934eead">ui_bkgd</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#add25c2e9b07739569639a3e9263cb71c">ui_bkgdset</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad1183f087034d40c76d9f1b105365ae5">ui_bkgrnd</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab42e8e5fddcb195896ceb4bd6ab45a76">ui_bkgrndset</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> <a class="code hl_function" href="../../d5/dba/a01940.html#aaf806806a17bc78be95924bbbabe27f1">ui_cell_from_ucp</a>(<span class="keyword">const</span> <span class="keywordtype">wchar_t</span> *ucp, <span class="keyword">const</span> uint32_t *fg, <span class="keyword">const</span> uint32_t *bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#afcfa5b5d4c8ed515933470a86d2f03c5">ui_chg_color</a>(uint16_t color_idx, uint32_t *color)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a30e0e8531b5ee64d4bb7ee0855a7adf6">ui_chg_pair</a>(uint pair, uint fg, uint bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#acbb959fd2b7b5fe354a86f4bc5b8e88f">ui_clear</a>()</div>
+<div class="line"> </div>
+<div class="line">int <a class="code hl_function" href="../../d5/dba/a01940.html#a96940748623734b71151bd2a5dc62682">ui_color_content</a>(uint color, uint *r, uint *g, uint *b)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#aeaf369c7b27355fe86354c6b22ba75e2">ui_color_from_rgb</a>(<a class="code hl_struct" href="../../df/dd0/a02804.html">RGB</a> *rgb)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab0bf57230becfbf85aeb2cfeac8db81b">ui_curs_set</a>(<span class="keywordtype">int</span> visibility)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ac0a99012519beef99d32e695e564c9ab">ui_cursor_enable</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> visible)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a39facb01e96e2fee14862c7e4864fe92">ui_cursor_enable_yx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keywordtype">bool</span> visible)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dba/a01940.html#adf7c5584066b9eff13ffead0469df309">ui_def_prog_mode</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ade5b2a2690427e9de8ac3451088b2868">ui_doupdate</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#abfda5a0a0772a2f5dc0baf9d9a196232">ui_endwin</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9ebc52f9edce95d47a2b8d5c959b9a86">ui_erase</a>()</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_enumeration" href="../../d4/d07/a01913.html#ae2619ca413d40178cb364e1d4a8e3fff">UiBackend</a> <a class="code hl_function" href="../../d3/d59/a02659.html#gaea30042448fa943f23f9579a20524823">ui_get_backend</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#adc95c7b7abdcda7ad1d360cee1104ab3">ui_get_caps</a>(<a class="code hl_struct" href="../../d3/d5d/a02900.html">UiCaps</a> *caps)</div>
+<div class="line"> </div>
+<div class="line">uint32_t <a class="code hl_function" href="../../d5/dba/a01940.html#a8b8a07f9d26ad75035fbdaed281c1e5d">ui_get_color</a>(uint16_t color_idx)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a995c30e2a903c8a14657cce90c4356b6">ui_get_screen_size</a>(uint *lines, uint *cols)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a4e21e3063d9b27ca42d8dfe37cd197bc">ui_getcchar</a>(const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell, <span class="keywordtype">wchar_t</span> *wstr, <a class="code hl_typedef" href="../../d4/d07/a01913.html#a4e0d5999f05d5d98291245accf2bd6b9">attr_t</a> *attrs, <span class="keywordtype">short</span> *pair, const </div>
+<div class="line">                <span class="keywordtype">void</span> *opts)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#acc71c2e38659307a59e623231333c6e2">ui_getmaxx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a7af68559ec8a06ee9dd0ea473736e9b1">ui_getmaxy</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3891e147fbc00cfaf93f3fbf59ce37aa">ui_getmaxyx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint *lines, uint *cols)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a0a905d39dee89e115ab7960f54c34614">ui_getyx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint *lines, uint *cols)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../df/dd0/a02804.html">RGB</a> <a class="code hl_function" href="../../d5/dba/a01940.html#a9ed25a112cfd4b57e3cadae55d7dbd72">ui_hex_to_rgb</a>(<span class="keywordtype">char</span> *s)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3fec4323d4ec5f6160bcf599833bb458">ui_idcok</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a750f894d93bab3b4e32bc90aa6b7367a">ui_idlok</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line">struct <a class="code hl_struct" href="../../d4/d97/a02816.html">UiRuntime</a> *<a class="code hl_function" href="../../d4/d07/a01913.html#a0920e209768a0b50547cce0149c27063">ui_init</a>(const <a class="code hl_struct" href="../../de/dd8/a02896.html">UiConfig</a> *cfg, <a class="code hl_struct" href="../../dd/d3f/a02912.html">SIO</a> *sio)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a641b9fccffa39c16dcae7009d7ded260">ui_init_color</a>(uint color, uint r, uint g, uint b)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a75669951e3f9cac60ae533a99d5a682a">ui_init_pair</a>(uint pair, uint fg, uint bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#afcd0cba0c62f0fee4adb4d081e728797">ui_keypad</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line">SCREEN *<a class="code hl_function" href="../../d5/dba/a01940.html#a4640d1e9431f88dc64e9bef05c6e9b1e">ui_ncurses_get_screen</a>()</div>
+<div class="line"> </div>
+<div class="line">PANEL *<a class="code hl_function" href="../../d4/dec/a01952.html#ab87387927bda06e308f66f371d33bc69">ui_ncurses_surface_get_panel</a>(const <a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line">WINDOW *<a class="code hl_function" href="../../d4/dec/a01952.html#aa4de9531b6434fd09d2fd8a9d5d2ad58">ui_ncurses_surface_get_win</a>(const <a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a41612d49c797485729667d4695c5285d">ui_pair_content</a>(uint pair, uint *fg, uint *bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a9f31dc110648c19566cbd7f48f1bf5a5">ui_pair_from_hex</a>(const <span class="keywordtype">char</span> *fg, const <span class="keywordtype">char</span> *bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab2915980ebb97d29b671ba10fc50aff9">ui_resume</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad1cd7e4b0fdb0aa358ee36081fba2331">ui_scrollok</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/dba/a01940.html#a0c20f1bd830816d5acd5edc9317f644c">ui_setcchar</a>(<a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell, const <span class="keywordtype">wchar_t</span> *wstr, const <a class="code hl_typedef" href="../../d4/d07/a01913.html#a4e0d5999f05d5d98291245accf2bd6b9">attr_t</a> attrs, <span class="keywordtype">short</span> pair, </div>
+<div class="line">                const <span class="keywordtype">void</span> *opts)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a26405767c81d97ce8cd4c5e5d08f3bfb">ui_setscrreg</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint top, uint bottom)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9f373a36df0aacd2a265eca144b6a713">ui_shutdown</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a6b56b1a380fe5e9070c956a86844d3b4">ui_surface_addpad</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint view_win, uint lines, uint cols, uint </div>
+<div class="line">                      begy, uint begx)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a59f710dd663278f02a42ae2ee47c02bd">ui_surface_addwin</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint p, uint lines, uint cols, uint y, </div>
+<div class="line">                      uint x)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *<a class="code hl_function" href="../../d4/d07/a01913.html#a001e815c687b7fb50f1e801e92876413">ui_surface_box</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *parent, uint p, uint lines, uint cols, uint y, </div>
+<div class="line">                          uint x, const <span class="keywordtype">char</span> *wtitle)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a6af7c6c514535d5998f7a762374bc370">ui_surface_destroy</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#acdc985efa2030225e6fc9e9db4c7742b">ui_surface_hide</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a797708806fb944173371787337d2f71b">ui_surface_move</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *<a class="code hl_function" href="../../d4/d07/a01913.html#a0c1f9d38551fc02e2e3355061ff95537">ui_surface_new</a>(<a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *parent, uint p, uint lines, uint cols, </div>
+<div class="line">                          uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a017a169953fa433a4a4e843d74500e4c">ui_surface_resize</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint lines, uint cols)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9dba888149199697ff4a676544cef6d7">ui_surface_show</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a65b97a620fe23b0d0391f6e8da5dd1c0">ui_suspend</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab4ee1eb4669c0ffcdd8e43d0a5aada9c">ui_top_surface</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a720053f15c17c9663d6740b07600d7ad">ui_update_panels</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab8180dfddcbd9e0249edffa19919bc3b">ui_wclear</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ae0d4092f365a70e5dd9db14fcb0ba4ab">ui_werase</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3872087d678ed8f3e85e1cef41da598a">ui_wmove</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad7fc8f7e8d5b2048a9b518b8d5ca12bf">ui_wnoutrefresh</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3cfd067fa080cbecb363f7cd439682d5">ui_wscrl</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">int</span> n)</div>
+<div class="ttc" id="aa01913_html_a001e815c687b7fb50f1e801e92876413"><div class="ttname"><a href="../../d4/d07/a01913.html#a001e815c687b7fb50f1e801e92876413">ui_surface_box</a></div><div class="ttdeci">UiSurface * ui_surface_box(UiSurface *parent, ss_t p, uint lines, uint cols, uint y, uint x, const char *title)</div><div class="ttdoc">Create a new UI surface with a border box and optional title.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00306">ui_ncurses.c:306</a></div></div>
+<div class="ttc" id="aa01913_html_a017a169953fa433a4a4e843d74500e4c"><div class="ttname"><a href="../../d4/d07/a01913.html#a017a169953fa433a4a4e843d74500e4c">ui_surface_resize</a></div><div class="ttdeci">int ui_surface_resize(UiSurface *s, ss_t w, uint lines, uint cols)</div><div class="ttdoc">Resize a UiSurface to new dimensions.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00613">ui_ncurses.c:613</a></div></div>
+<div class="ttc" id="aa01913_html_a0920e209768a0b50547cce0149c27063"><div class="ttname"><a href="../../d4/d07/a01913.html#a0920e209768a0b50547cce0149c27063">ui_init</a></div><div class="ttdeci">UiRuntime * ui_init(const UiConfig *config, SIO *sio)</div><div class="ttdoc">Initialize the UI runtime with the given configuration and SIO.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00138">ui_ncurses.c:138</a></div></div>
+<div class="ttc" id="aa01913_html_a0a06ae7bae8563b699ce712ec266fe6f"><div class="ttname"><a href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a></div><div class="ttdeci">void ui_render()</div><div class="ttdoc">Render the UI by updating panels and refreshing the display.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01077">ui_ncurses.c:1077</a></div></div>
+<div class="ttc" id="aa01913_html_a0a905d39dee89e115ab7960f54c34614"><div class="ttname"><a href="../../d4/d07/a01913.html#a0a905d39dee89e115ab7960f54c34614">ui_getyx</a></div><div class="ttdeci">void ui_getyx(UiSurface *s, ss_t w, uint *lines, uint *cols)</div><div class="ttdoc">Get the current cursor position (y, x) of a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00788">ui_ncurses.c:788</a></div></div>
+<div class="ttc" id="aa01913_html_a0c1f9d38551fc02e2e3355061ff95537"><div class="ttname"><a href="../../d4/d07/a01913.html#a0c1f9d38551fc02e2e3355061ff95537">ui_surface_new</a></div><div class="ttdeci">UiSurface * ui_surface_new(ss_t w, UiSurface *parent, ss_t p, uint lines, uint cols, uint y, uint x)</div><div class="ttdoc">Create a new UI surface with the specified parameters.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00239">ui_ncurses.c:239</a></div></div>
+<div class="ttc" id="aa01913_html_a26405767c81d97ce8cd4c5e5d08f3bfb"><div class="ttname"><a href="../../d4/d07/a01913.html#a26405767c81d97ce8cd4c5e5d08f3bfb">ui_setscrreg</a></div><div class="ttdeci">int ui_setscrreg(UiSurface *s, ss_t w, uint top, uint bottom)</div><div class="ttdoc">Set the scrolling region for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00986">ui_ncurses.c:986</a></div></div>
+<div class="ttc" id="aa01913_html_a3872087d678ed8f3e85e1cef41da598a"><div class="ttname"><a href="../../d4/d07/a01913.html#a3872087d678ed8f3e85e1cef41da598a">ui_wmove</a></div><div class="ttdeci">int ui_wmove(UiSurface *s, ss_t w, uint y, uint x)</div><div class="ttdoc">Move the cursor to a specified position within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00757">ui_ncurses.c:757</a></div></div>
+<div class="ttc" id="aa01913_html_a3891e147fbc00cfaf93f3fbf59ce37aa"><div class="ttname"><a href="../../d4/d07/a01913.html#a3891e147fbc00cfaf93f3fbf59ce37aa">ui_getmaxyx</a></div><div class="ttdeci">void ui_getmaxyx(UiSurface *s, ss_t w, uint *lines, uint *cols)</div><div class="ttdoc">Get the maximum dimensions of a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00807">ui_ncurses.c:807</a></div></div>
+<div class="ttc" id="aa01913_html_a39facb01e96e2fee14862c7e4864fe92"><div class="ttname"><a href="../../d4/d07/a01913.html#a39facb01e96e2fee14862c7e4864fe92">ui_cursor_enable_yx</a></div><div class="ttdeci">int ui_cursor_enable_yx(UiSurface *s, ss_t w, uint y, uint x, bool visible)</div><div class="ttdoc">Enable or disable the cursor at a specific position within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01024">ui_ncurses.c:1024</a></div></div>
+<div class="ttc" id="aa01913_html_a3cfd067fa080cbecb363f7cd439682d5"><div class="ttname"><a href="../../d4/d07/a01913.html#a3cfd067fa080cbecb363f7cd439682d5">ui_wscrl</a></div><div class="ttdeci">int ui_wscrl(UiSurface *s, ss_t w, int rows)</div><div class="ttdoc">Scroll the contents of a UiSurface by a specified number of lines.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00868">ui_ncurses.c:868</a></div></div>
+<div class="ttc" id="aa01913_html_a3fec4323d4ec5f6160bcf599833bb458"><div class="ttname"><a href="../../d4/d07/a01913.html#a3fec4323d4ec5f6160bcf599833bb458">ui_idcok</a></div><div class="ttdeci">int ui_idcok(UiSurface *s, ss_t w, bool enable)</div><div class="ttdoc">Enable or disable the use of the insert/delete character capabilities for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00966">ui_ncurses.c:966</a></div></div>
+<div class="ttc" id="aa01913_html_a59231dfa736bd1b8d43c716a22a75a47"><div class="ttname"><a href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a></div><div class="ttdeci">int ui_cursor_move(UiSurface *s, ss_t w, uint y, uint x)</div><div class="ttdoc">Move the cursor to a specified position within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00773">ui_ncurses.c:773</a></div></div>
+<div class="ttc" id="aa01913_html_a59f710dd663278f02a42ae2ee47c02bd"><div class="ttname"><a href="../../d4/d07/a01913.html#a59f710dd663278f02a42ae2ee47c02bd">ui_surface_addwin</a></div><div class="ttdeci">int ui_surface_addwin(UiSurface *s, ss_t w, ss_t p, uint lines, uint cols, uint y, uint x)</div><div class="ttdoc">Add a new window to the specified UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00445">ui_ncurses.c:445</a></div></div>
+<div class="ttc" id="aa01913_html_a65b97a620fe23b0d0391f6e8da5dd1c0"><div class="ttname"><a href="../../d4/d07/a01913.html#a65b97a620fe23b0d0391f6e8da5dd1c0">ui_suspend</a></div><div class="ttdeci">int ui_suspend()</div><div class="ttdoc">Suspend the UI, saving the current program state and ending the window session.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00562">ui_ncurses.c:562</a></div></div>
+<div class="ttc" id="aa01913_html_a6af7c6c514535d5998f7a762374bc370"><div class="ttname"><a href="../../d4/d07/a01913.html#a6af7c6c514535d5998f7a762374bc370">ui_surface_destroy</a></div><div class="ttdeci">void ui_surface_destroy(UiSurface *s)</div><div class="ttdoc">Destroy a UiSurface, cleaning up its windows and panels.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00531">ui_ncurses.c:531</a></div></div>
+<div class="ttc" id="aa01913_html_a6b56b1a380fe5e9070c956a86844d3b4"><div class="ttname"><a href="../../d4/d07/a01913.html#a6b56b1a380fe5e9070c956a86844d3b4">ui_surface_addpad</a></div><div class="ttdeci">int ui_surface_addpad(UiSurface *s, ss_t w, ss_t view_win, uint lines, uint cols, uint y, uint x, bool hidden)</div><div class="ttdoc">Add a new pad to the specified UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00400">ui_ncurses.c:400</a></div></div>
+<div class="ttc" id="aa01913_html_a720053f15c17c9663d6740b07600d7ad"><div class="ttname"><a href="../../d4/d07/a01913.html#a720053f15c17c9663d6740b07600d7ad">ui_update_panels</a></div><div class="ttdeci">void ui_update_panels()</div><div class="ttdoc">Update the panels in the UI.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01086">ui_ncurses.c:1086</a></div></div>
+<div class="ttc" id="aa01913_html_a735246250c367d2d9a24e618d934eead"><div class="ttname"><a href="../../d4/d07/a01913.html#a735246250c367d2d9a24e618d934eead">ui_bkgd</a></div><div class="ttdeci">int ui_bkgd(UiSurface *s, ss_t w, const UiCell *cell)</div><div class="ttdoc">Set the background of a specific window within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01122">ui_ncurses.c:1122</a></div></div>
+<div class="ttc" id="aa01913_html_a750f894d93bab3b4e32bc90aa6b7367a"><div class="ttname"><a href="../../d4/d07/a01913.html#a750f894d93bab3b4e32bc90aa6b7367a">ui_idlok</a></div><div class="ttdeci">int ui_idlok(UiSurface *s, ss_t w, bool enable)</div><div class="ttdoc">Enable or disable the use of the insert/delete line capabilities for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00945">ui_ncurses.c:945</a></div></div>
+<div class="ttc" id="aa01913_html_a797708806fb944173371787337d2f71b"><div class="ttname"><a href="../../d4/d07/a01913.html#a797708806fb944173371787337d2f71b">ui_surface_move</a></div><div class="ttdeci">int ui_surface_move(UiSurface *s, ss_t w, uint y, uint x)</div><div class="ttdoc">Move a UiSurface to a new position on the screen.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00595">ui_ncurses.c:595</a></div></div>
+<div class="ttc" id="aa01913_html_a7af68559ec8a06ee9dd0ea473736e9b1"><div class="ttname"><a href="../../d4/d07/a01913.html#a7af68559ec8a06ee9dd0ea473736e9b1">ui_getmaxy</a></div><div class="ttdeci">int ui_getmaxy(UiSurface *s, ss_t w)</div><div class="ttdoc">Get the maximum number of lines (rows) of a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00821">ui_ncurses.c:821</a></div></div>
+<div class="ttc" id="aa01913_html_a995c30e2a903c8a14657cce90c4356b6"><div class="ttname"><a href="../../d4/d07/a01913.html#a995c30e2a903c8a14657cce90c4356b6">ui_get_screen_size</a></div><div class="ttdeci">void ui_get_screen_size(uint *lines, uint *cols)</div><div class="ttdoc">Get the current screen size (number of lines and columns).</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00849">ui_ncurses.c:849</a></div></div>
+<div class="ttc" id="aa01913_html_a9dba888149199697ff4a676544cef6d7"><div class="ttname"><a href="../../d4/d07/a01913.html#a9dba888149199697ff4a676544cef6d7">ui_surface_show</a></div><div class="ttdeci">int ui_surface_show(UiSurface *s, ss_t w)</div><div class="ttdoc">Show a UiSurface, making it visible on the screen.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00703">ui_ncurses.c:703</a></div></div>
+<div class="ttc" id="aa01913_html_a9ebc52f9edce95d47a2b8d5c959b9a86"><div class="ttname"><a href="../../d4/d07/a01913.html#a9ebc52f9edce95d47a2b8d5c959b9a86">ui_erase</a></div><div class="ttdeci">int ui_erase()</div><div class="ttdoc">Erase the entire screen.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00679">ui_ncurses.c:679</a></div></div>
+<div class="ttc" id="aa01913_html_a9f373a36df0aacd2a265eca144b6a713"><div class="ttname"><a href="../../d4/d07/a01913.html#a9f373a36df0aacd2a265eca144b6a713">ui_shutdown</a></div><div class="ttdeci">void ui_shutdown()</div><div class="ttdoc">Shutdown the UI runtime, cleaning up resources and freeing memory.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00477">ui_ncurses.c:477</a></div></div>
+<div class="ttc" id="aa01913_html_ab0bf57230becfbf85aeb2cfeac8db81b"><div class="ttname"><a href="../../d4/d07/a01913.html#ab0bf57230becfbf85aeb2cfeac8db81b">ui_curs_set</a></div><div class="ttdeci">int ui_curs_set(int visibility)</div><div class="ttdoc">Set the visibility of the cursor.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01006">ui_ncurses.c:1006</a></div></div>
+<div class="ttc" id="aa01913_html_ab2915980ebb97d29b671ba10fc50aff9"><div class="ttname"><a href="../../d4/d07/a01913.html#ab2915980ebb97d29b671ba10fc50aff9">ui_resume</a></div><div class="ttdeci">int ui_resume()</div><div class="ttdoc">Resume the UI, restoring the previous program state and updating the display.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00576">ui_ncurses.c:576</a></div></div>
+<div class="ttc" id="aa01913_html_ab42e8e5fddcb195896ceb4bd6ab45a76"><div class="ttname"><a href="../../d4/d07/a01913.html#ab42e8e5fddcb195896ceb4bd6ab45a76">ui_bkgrndset</a></div><div class="ttdeci">int ui_bkgrndset(UiSurface *s, ss_t w, const UiCell *cell)</div><div class="ttdoc">Set the background for new content to be written to a specific window within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01173">ui_ncurses.c:1173</a></div></div>
+<div class="ttc" id="aa01913_html_ab4ee1eb4669c0ffcdd8e43d0a5aada9c"><div class="ttname"><a href="../../d4/d07/a01913.html#ab4ee1eb4669c0ffcdd8e43d0a5aada9c">ui_top_surface</a></div><div class="ttdeci">int ui_top_surface(UiSurface *s, ss_t w)</div><div class="ttdoc">Bring a UiSurface to the top of the panel stack, making it the topmost visible surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00721">ui_ncurses.c:721</a></div></div>
+<div class="ttc" id="aa01913_html_ab8180dfddcbd9e0249edffa19919bc3b"><div class="ttname"><a href="../../d4/d07/a01913.html#ab8180dfddcbd9e0249edffa19919bc3b">ui_wclear</a></div><div class="ttdeci">int ui_wclear(UiSurface *s, ss_t w)</div><div class="ttdoc">Clear the contents of a UiSurface or all surfaces.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00656">ui_ncurses.c:656</a></div></div>
+<div class="ttc" id="aa01913_html_abfda5a0a0772a2f5dc0baf9d9a196232"><div class="ttname"><a href="../../d4/d07/a01913.html#abfda5a0a0772a2f5dc0baf9d9a196232">ui_endwin</a></div><div class="ttdeci">void ui_endwin()</div><div class="ttdoc">End the UI application, cleaning up resources and shutting down the UI runtime.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00468">ui_ncurses.c:468</a></div></div>
+<div class="ttc" id="aa01913_html_ac0a99012519beef99d32e695e564c9ab"><div class="ttname"><a href="../../d4/d07/a01913.html#ac0a99012519beef99d32e695e564c9ab">ui_cursor_enable</a></div><div class="ttdeci">int ui_cursor_enable(UiSurface *s, ss_t w, bool visible)</div><div class="ttdoc">Enable or disable the cursor for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01042">ui_ncurses.c:1042</a></div></div>
+<div class="ttc" id="aa01913_html_acbb959fd2b7b5fe354a86f4bc5b8e88f"><div class="ttname"><a href="../../d4/d07/a01913.html#acbb959fd2b7b5fe354a86f4bc5b8e88f">ui_clear</a></div><div class="ttdeci">int ui_clear()</div><div class="ttdoc">Clear the entire screen.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00690">ui_ncurses.c:690</a></div></div>
+<div class="ttc" id="aa01913_html_acc71c2e38659307a59e623231333c6e2"><div class="ttname"><a href="../../d4/d07/a01913.html#acc71c2e38659307a59e623231333c6e2">ui_getmaxx</a></div><div class="ttdeci">int ui_getmaxx(UiSurface *s, ss_t w)</div><div class="ttdoc">Get the maximum number of columns of a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00836">ui_ncurses.c:836</a></div></div>
+<div class="ttc" id="aa01913_html_acdc985efa2030225e6fc9e9db4c7742b"><div class="ttname"><a href="../../d4/d07/a01913.html#acdc985efa2030225e6fc9e9db4c7742b">ui_surface_hide</a></div><div class="ttdeci">int ui_surface_hide(UiSurface *s, ss_t w)</div><div class="ttdoc">Hide a UiSurface, making it invisible on the screen.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00736">ui_ncurses.c:736</a></div></div>
+<div class="ttc" id="aa01913_html_ad1183f087034d40c76d9f1b105365ae5"><div class="ttname"><a href="../../d4/d07/a01913.html#ad1183f087034d40c76d9f1b105365ae5">ui_bkgrnd</a></div><div class="ttdeci">int ui_bkgrnd(UiSurface *s, ss_t w, const UiCell *cell)</div><div class="ttdoc">Set the background of a specific window within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01156">ui_ncurses.c:1156</a></div></div>
+<div class="ttc" id="aa01913_html_ad1cd7e4b0fdb0aa358ee36081fba2331"><div class="ttname"><a href="../../d4/d07/a01913.html#ad1cd7e4b0fdb0aa358ee36081fba2331">ui_scrollok</a></div><div class="ttdeci">int ui_scrollok(UiSurface *s, ss_t w, bool enable)</div><div class="ttdoc">Enable or disable scrolling for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00905">ui_ncurses.c:905</a></div></div>
+<div class="ttc" id="aa01913_html_ad7fc8f7e8d5b2048a9b518b8d5ca12bf"><div class="ttname"><a href="../../d4/d07/a01913.html#ad7fc8f7e8d5b2048a9b518b8d5ca12bf">ui_wnoutrefresh</a></div><div class="ttdeci">int ui_wnoutrefresh(UiSurface *s, ss_t w)</div><div class="ttdoc">Refresh a specific window within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01105">ui_ncurses.c:1105</a></div></div>
+<div class="ttc" id="aa01913_html_adc95c7b7abdcda7ad1d360cee1104ab3"><div class="ttname"><a href="../../d4/d07/a01913.html#adc95c7b7abdcda7ad1d360cee1104ab3">ui_get_caps</a></div><div class="ttdeci">void ui_get_caps(UiCaps *caps)</div><div class="ttdoc">Get the UI backend capabilities.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00067">ui_ncurses.c:67</a></div></div>
+<div class="ttc" id="aa01913_html_add25c2e9b07739569639a3e9263cb71c"><div class="ttname"><a href="../../d4/d07/a01913.html#add25c2e9b07739569639a3e9263cb71c">ui_bkgdset</a></div><div class="ttdeci">int ui_bkgdset(UiSurface *s, ss_t w, const UiCell *cell)</div><div class="ttdoc">Set the background for new content to be written to a specific window within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01139">ui_ncurses.c:1139</a></div></div>
+<div class="ttc" id="aa01913_html_ade5b2a2690427e9de8ac3451088b2868"><div class="ttname"><a href="../../d4/d07/a01913.html#ade5b2a2690427e9de8ac3451088b2868">ui_doupdate</a></div><div class="ttdeci">int ui_doupdate()</div><div class="ttdoc">Refresh the display by updating the screen.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01094">ui_ncurses.c:1094</a></div></div>
+<div class="ttc" id="aa01913_html_ae0d4092f365a70e5dd9db14fcb0ba4ab"><div class="ttname"><a href="../../d4/d07/a01913.html#ae0d4092f365a70e5dd9db14fcb0ba4ab">ui_werase</a></div><div class="ttdeci">int ui_werase(UiSurface *s, ss_t w)</div><div class="ttdoc">Erase the contents of a UiSurface or all surfaces.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00632">ui_ncurses.c:632</a></div></div>
+<div class="ttc" id="aa01913_html_ae2619ca413d40178cb364e1d4a8e3fff"><div class="ttname"><a href="../../d4/d07/a01913.html#ae2619ca413d40178cb364e1d4a8e3fff">UiBackend</a></div><div class="ttdeci">UiBackend</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00527">ui_backend.h:527</a></div></div>
+<div class="ttc" id="aa01913_html_afcd0cba0c62f0fee4adb4d081e728797"><div class="ttname"><a href="../../d4/d07/a01913.html#afcd0cba0c62f0fee4adb4d081e728797">ui_keypad</a></div><div class="ttdeci">int ui_keypad(UiSurface *s, ss_t w, bool enable)</div><div class="ttdoc">Enable or disable the keypad for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00924">ui_ncurses.c:924</a></div></div>
+<div class="ttc" id="aa01940_html_a0c20f1bd830816d5acd5edc9317f644c"><div class="ttname"><a href="../../d5/dba/a01940.html#a0c20f1bd830816d5acd5edc9317f644c">ui_setcchar</a></div><div class="ttdeci">int ui_setcchar(UiCell *cell, const wchar_t *wstr, const attr_t attrs, short pair, const void *opts)</div><div class="ttdoc">Set the character and attributes of a UiCell.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01208">ui_ncurses.c:1208</a></div></div>
+<div class="ttc" id="aa01940_html_a30e0e8531b5ee64d4bb7ee0855a7adf6"><div class="ttname"><a href="../../d5/dba/a01940.html#a30e0e8531b5ee64d4bb7ee0855a7adf6">ui_chg_pair</a></div><div class="ttdeci">int ui_chg_pair(uint pair, uint fg, uint bg)</div><div class="ttdoc">Change the foreground and background colors of an existing color pair.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01258">ui_ncurses.c:1258</a></div></div>
+<div class="ttc" id="aa01940_html_a41612d49c797485729667d4695c5285d"><div class="ttname"><a href="../../d5/dba/a01940.html#a41612d49c797485729667d4695c5285d">ui_pair_content</a></div><div class="ttdeci">int ui_pair_content(uint pair, uint *fg, uint *bg)</div><div class="ttdoc">Get the foreground and background colors of a specified color pair.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01384">ui_ncurses.c:1384</a></div></div>
+<div class="ttc" id="aa01940_html_a4640d1e9431f88dc64e9bef05c6e9b1e"><div class="ttname"><a href="../../d5/dba/a01940.html#a4640d1e9431f88dc64e9bef05c6e9b1e">ui_ncurses_get_screen</a></div><div class="ttdeci">SCREEN * ui_ncurses_get_screen()</div><div class="ttdoc">Get the current SCREEN pointer used by the UI.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01441">ui_ncurses.c:1441</a></div></div>
+<div class="ttc" id="aa01940_html_a4e21e3063d9b27ca42d8dfe37cd197bc"><div class="ttname"><a href="../../d5/dba/a01940.html#a4e21e3063d9b27ca42d8dfe37cd197bc">ui_getcchar</a></div><div class="ttdeci">int ui_getcchar(const UiCell *cell, wchar_t *wstr, attr_t *attrs, short *pair, const void *opts)</div><div class="ttdoc">Get the character and attributes from a UiCell.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01191">ui_ncurses.c:1191</a></div></div>
+<div class="ttc" id="aa01940_html_a641b9fccffa39c16dcae7009d7ded260"><div class="ttname"><a href="../../d5/dba/a01940.html#a641b9fccffa39c16dcae7009d7ded260">ui_init_color</a></div><div class="ttdeci">int ui_init_color(uint color, uint r, uint g, uint b)</div><div class="ttdoc">Initialize a color in the curses color table with specified RGB values.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01370">ui_ncurses.c:1370</a></div></div>
+<div class="ttc" id="aa01940_html_a75669951e3f9cac60ae533a99d5a682a"><div class="ttname"><a href="../../d5/dba/a01940.html#a75669951e3f9cac60ae533a99d5a682a">ui_init_pair</a></div><div class="ttdeci">int ui_init_pair(uint pair, uint fg, uint bg)</div><div class="ttdoc">Initialize a color pair in the curses color table with specified foreground and background colors.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01402">ui_ncurses.c:1402</a></div></div>
+<div class="ttc" id="aa01940_html_a79f44b36b1028e6f250584768221cd77"><div class="ttname"><a href="../../d5/dba/a01940.html#a79f44b36b1028e6f250584768221cd77">ui_add_pair</a></div><div class="ttdeci">uint ui_add_pair(uint fg, uint bg)</div><div class="ttdoc">Add a new color pair to the UI, or retrieve the index of an existing pair.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01221">ui_ncurses.c:1221</a></div></div>
+<div class="ttc" id="aa01940_html_a8b8a07f9d26ad75035fbdaed281c1e5d"><div class="ttname"><a href="../../d5/dba/a01940.html#a8b8a07f9d26ad75035fbdaed281c1e5d">ui_get_color</a></div><div class="ttdeci">uint32_t ui_get_color(uint16_t color_idx)</div><div class="ttdoc">Get the RGB color value for a given color index.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01316">ui_ncurses.c:1316</a></div></div>
+<div class="ttc" id="aa01940_html_a96940748623734b71151bd2a5dc62682"><div class="ttname"><a href="../../d5/dba/a01940.html#a96940748623734b71151bd2a5dc62682">ui_color_content</a></div><div class="ttdeci">int ui_color_content(uint color, uint *r, uint *g, uint *b)</div><div class="ttdoc">Get the RGB color components for a given color index.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01350">ui_ncurses.c:1350</a></div></div>
+<div class="ttc" id="aa01940_html_a9bdd6decf7baf81956762eba1368b7c6"><div class="ttname"><a href="../../d5/dba/a01940.html#a9bdd6decf7baf81956762eba1368b7c6">fast_exit</a></div><div class="ttdeci">void fast_exit(UiSurface *s)</div><div class="ttdoc">Exit the UI application quickly, cleaning up resources.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00366">ui_ncurses.c:366</a></div></div>
+<div class="ttc" id="aa01940_html_a9ed25a112cfd4b57e3cadae55d7dbd72"><div class="ttname"><a href="../../d5/dba/a01940.html#a9ed25a112cfd4b57e3cadae55d7dbd72">ui_hex_to_rgb</a></div><div class="ttdeci">RGB ui_hex_to_rgb(char *s)</div><div class="ttdoc">Convert a hexadecimal color string to an RGB struct.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01334">ui_ncurses.c:1334</a></div></div>
+<div class="ttc" id="aa01940_html_a9f31dc110648c19566cbd7f48f1bf5a5"><div class="ttname"><a href="../../d5/dba/a01940.html#a9f31dc110648c19566cbd7f48f1bf5a5">ui_pair_from_hex</a></div><div class="ttdeci">int ui_pair_from_hex(const char *fg, const char *bg)</div><div class="ttdoc">Convert hex color strings to a curses color pair index.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00092">ui_ncurses.c:92</a></div></div>
+<div class="ttc" id="aa01940_html_aaf806806a17bc78be95924bbbabe27f1"><div class="ttname"><a href="../../d5/dba/a01940.html#aaf806806a17bc78be95924bbbabe27f1">ui_cell_from_ucp</a></div><div class="ttdeci">UiCell ui_cell_from_ucp(const wchar_t *ucp, const uint32_t *fg, const uint32_t *bg)</div><div class="ttdoc">Convert a Unicode code point to a curses UiCell with specified foreground and background colors.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00110">ui_ncurses.c:110</a></div></div>
+<div class="ttc" id="aa01940_html_adf7c5584066b9eff13ffead0469df309"><div class="ttname"><a href="../../d5/dba/a01940.html#adf7c5584066b9eff13ffead0469df309">ui_def_prog_mode</a></div><div class="ttdeci">void ui_def_prog_mode()</div><div class="ttdoc">Set the terminal to its default program mode.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00992">ui_ncurses.c:992</a></div></div>
+<div class="ttc" id="aa01940_html_aeaf369c7b27355fe86354c6b22ba75e2"><div class="ttname"><a href="../../d5/dba/a01940.html#aeaf369c7b27355fe86354c6b22ba75e2">ui_color_from_rgb</a></div><div class="ttdeci">int ui_color_from_rgb(RGB *rgb)</div><div class="ttdoc">Convert RGB to curses color index, adding new color if necessary.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01272">ui_ncurses.c:1272</a></div></div>
+<div class="ttc" id="aa01940_html_afcfa5b5d4c8ed515933470a86d2f03c5"><div class="ttname"><a href="../../d5/dba/a01940.html#afcfa5b5d4c8ed515933470a86d2f03c5">ui_chg_color</a></div><div class="ttdeci">int ui_chg_color(uint16_t color_idx, uint32_t *color)</div><div class="ttdoc">Change the RGB color value for a given color index.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01415">ui_ncurses.c:1415</a></div></div>
+<div class="ttc" id="aa01952_html_aa4de9531b6434fd09d2fd8a9d5d2ad58"><div class="ttname"><a href="../../d4/dec/a01952.html#aa4de9531b6434fd09d2fd8a9d5d2ad58">ui_ncurses_surface_get_win</a></div><div class="ttdeci">WINDOW * ui_ncurses_surface_get_win(const UiSurface *s, ss_t w)</div><div class="ttdoc">Return the raw NCurses WINDOW* underlying a surface.</div></div>
+<div class="ttc" id="aa01952_html_ab87387927bda06e308f66f371d33bc69"><div class="ttname"><a href="../../d4/dec/a01952.html#ab87387927bda06e308f66f371d33bc69">ui_ncurses_surface_get_panel</a></div><div class="ttdeci">PANEL * ui_ncurses_surface_get_panel(const UiSurface *s, ss_t w)</div><div class="ttdoc">Return the raw NCurses PANEL* underlying a surface.</div></div>
+<div class="ttc" id="aa02659_html_gaea30042448fa943f23f9579a20524823"><div class="ttname"><a href="../../d3/d59/a02659.html#gaea30042448fa943f23f9579a20524823">ui_get_backend</a></div><div class="ttdeci">UiBackend ui_get_backend()</div><div class="ttdoc">Get the UI backend type.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00056">ui_ncurses.c:56</a></div></div>
+<div class="ttc" id="aa02816_html"><div class="ttname"><a href="../../d4/d97/a02816.html">UiRuntime</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00386">ui_backend.h:386</a></div></div>
+<div class="ttc" id="aa02896_html"><div class="ttname"><a href="../../de/dd8/a02896.html">UiConfig</a></div><div class="ttdoc">Structure representing the configuration options for the UI library.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00516">ui_backend.h:516</a></div></div>
+<div class="ttc" id="aa02900_html"><div class="ttname"><a href="../../d3/d5d/a02900.html">UiCaps</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00532">ui_backend.h:532</a></div></div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="ui_ncurses_drawc"></a>
+ui_ncurses_draw.c</h3>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> ui_draw_ch(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_ch_yx(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_text(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_text_fill(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> n)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_text_n(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> n)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a9017feda04eb4cf15f615177ba0c8d0c">ui_mvwadd_wch</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a006027addada2f643f4d240d153b5d30">ui_mvwadd_wchnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cmplx_buf, </div>
+<div class="line">                      uint n)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a49b5c7162723a248fa8191d291d8103c">ui_mvwadd_wchstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cmplx_buf)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_mvwaddch(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a42880f1f9d6e3a6011e9a8243057c2e9">ui_mvwaddnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a1a71b5cc78bcadc07f8d40ec959ce969">ui_mvwaddnwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">wchar_t</span> *wstr, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#ab454ade9f74c87c5b53b67c8559c51c3">ui_mvwaddstr_fill</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *str, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a834814d38610b774657bf45e4ba6a01a">ui_mvwaddwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">wchar_t</span> *wstr)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a73d0d8cf6bc75336815ecb41fa28ce53">ui_restore_wins</a>()</div>
+<div class="line"> </div>
+<div class="line">int <a class="code hl_function" href="../../dd/d19/a01922.html#ad3465de218c61320615de6790eebcfa8">ui_wadd_wch</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#afe1b0259c13d846636a65f86721d6918">ui_wadd_wchnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cmplx_buf, uint n)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#aedffbf110d620f0bc9a0ee4532a1382d">ui_wadd_wchstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cmplx_buf)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a42693be9627906ef280785d843c11cc1">ui_waddnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#ae1ebd63ac77fbbad0fe9d78475e6f8d2">ui_waddnwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">wchar_t</span> *wstr, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a05b2fa115f67a3258f234ba44dbfed1c">ui_waddstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">char</span> *text)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a22957b30a82d9e2209e86442fc406e63">ui_waddwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">wchar_t</span> *wstr)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#aadd3e1f3bd3d5ce37c70e8336c977681">ui_wclrtobot</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="ttc" id="aa01913_html_a73d0d8cf6bc75336815ecb41fa28ce53"><div class="ttname"><a href="../../d4/d07/a01913.html#a73d0d8cf6bc75336815ecb41fa28ce53">ui_restore_wins</a></div><div class="ttdeci">void ui_restore_wins()</div><div class="ttdoc">Restore the state of all windows in the UI. This function refreshes the standard screen and all surfa...</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00453">ui_ncurses_display.c:453</a></div></div>
+<div class="ttc" id="aa01913_html_aadd3e1f3bd3d5ce37c70e8336c977681"><div class="ttname"><a href="../../d4/d07/a01913.html#aadd3e1f3bd3d5ce37c70e8336c977681">ui_wclrtobot</a></div><div class="ttdeci">int ui_wclrtobot(UiSurface *s, ss_t w)</div><div class="ttdoc">Clear to the bottom of the window in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00026">ui_ncurses_display.c:26</a></div></div>
+<div class="ttc" id="aa01913_html_ad6aa95dfbb37afc2abaca3f46248c5af"><div class="ttname"><a href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a></div><div class="ttdeci">int ui_wclrtoeol(UiSurface *s, ss_t w)</div><div class="ttdoc">Clear to the end of the line in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00040">ui_ncurses_display.c:40</a></div></div>
+<div class="ttc" id="aa01922_html_a006027addada2f643f4d240d153b5d30"><div class="ttname"><a href="../../dd/d19/a01922.html#a006027addada2f643f4d240d153b5d30">ui_mvwadd_wchnstr</a></div><div class="ttdeci">int ui_mvwadd_wchnstr(UiSurface *s, ss_t w, uint y, uint x, const UiCell *cmplx_buf, uint n)</div><div class="ttdoc">Display a complex character string at a specific position in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00427">ui_ncurses_display.c:427</a></div></div>
+<div class="ttc" id="aa01922_html_a05b2fa115f67a3258f234ba44dbfed1c"><div class="ttname"><a href="../../dd/d19/a01922.html#a05b2fa115f67a3258f234ba44dbfed1c">ui_waddstr</a></div><div class="ttdeci">int ui_waddstr(UiSurface *s, ss_t w, const char *text)</div><div class="ttdoc">Display a text string in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00175">ui_ncurses_display.c:175</a></div></div>
+<div class="ttc" id="aa01922_html_a1a71b5cc78bcadc07f8d40ec959ce969"><div class="ttname"><a href="../../dd/d19/a01922.html#a1a71b5cc78bcadc07f8d40ec959ce969">ui_mvwaddnwstr</a></div><div class="ttdeci">int ui_mvwaddnwstr(UiSurface *s, ss_t w, uint y, uint x, const wchar_t *wstr, int m)</div><div class="ttdoc">Display a wide-character string at a specific position in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00325">ui_ncurses_display.c:325</a></div></div>
+<div class="ttc" id="aa01922_html_a22957b30a82d9e2209e86442fc406e63"><div class="ttname"><a href="../../dd/d19/a01922.html#a22957b30a82d9e2209e86442fc406e63">ui_waddwstr</a></div><div class="ttdeci">int ui_waddwstr(UiSurface *s, ss_t w, const wchar_t *wstr)</div><div class="ttdoc">Display a wide-character string in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00274">ui_ncurses_display.c:274</a></div></div>
+<div class="ttc" id="aa01922_html_a42693be9627906ef280785d843c11cc1"><div class="ttname"><a href="../../dd/d19/a01922.html#a42693be9627906ef280785d843c11cc1">ui_waddnstr</a></div><div class="ttdeci">int ui_waddnstr(UiSurface *s, ss_t w, const char *text, int m)</div><div class="ttdoc">Display a text string in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00191">ui_ncurses_display.c:191</a></div></div>
+<div class="ttc" id="aa01922_html_a42880f1f9d6e3a6011e9a8243057c2e9"><div class="ttname"><a href="../../dd/d19/a01922.html#a42880f1f9d6e3a6011e9a8243057c2e9">ui_mvwaddnstr</a></div><div class="ttdeci">int ui_mvwaddnstr(UiSurface *s, ss_t w, uint y, uint x, const char *text, int m)</div><div class="ttdoc">Display a text string at a specific position in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00226">ui_ncurses_display.c:226</a></div></div>
+<div class="ttc" id="aa01922_html_a49b5c7162723a248fa8191d291d8103c"><div class="ttname"><a href="../../dd/d19/a01922.html#a49b5c7162723a248fa8191d291d8103c">ui_mvwadd_wchstr</a></div><div class="ttdeci">int ui_mvwadd_wchstr(UiSurface *s, ss_t w, uint y, uint x, const UiCell *cmplx_buf)</div><div class="ttdoc">Display a complex character string at a specific position in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00393">ui_ncurses_display.c:393</a></div></div>
+<div class="ttc" id="aa01922_html_a834814d38610b774657bf45e4ba6a01a"><div class="ttname"><a href="../../dd/d19/a01922.html#a834814d38610b774657bf45e4ba6a01a">ui_mvwaddwstr</a></div><div class="ttdeci">int ui_mvwaddwstr(UiSurface *s, ss_t w, uint y, uint x, const wchar_t *wstr)</div><div class="ttdoc">Display a wide-character string at a specific position in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00291">ui_ncurses_display.c:291</a></div></div>
+<div class="ttc" id="aa01922_html_a86f4a553274bdacdf7e4cd98d6dc3e17"><div class="ttname"><a href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a></div><div class="ttdeci">int ui_mvwaddstr(UiSurface *s, ss_t w, uint y, uint x, const char *text)</div><div class="ttdoc">Display a text string at a specific position in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00208">ui_ncurses_display.c:208</a></div></div>
+<div class="ttc" id="aa01922_html_a9017feda04eb4cf15f615177ba0c8d0c"><div class="ttname"><a href="../../dd/d19/a01922.html#a9017feda04eb4cf15f615177ba0c8d0c">ui_mvwadd_wch</a></div><div class="ttdeci">int ui_mvwadd_wch(UiSurface *s, ss_t w, uint y, uint x, const UiCell *cell)</div><div class="ttdoc">Display a complex character at a specific position in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00361">ui_ncurses_display.c:361</a></div></div>
+<div class="ttc" id="aa01922_html_ab454ade9f74c87c5b53b67c8559c51c3"><div class="ttname"><a href="../../dd/d19/a01922.html#ab454ade9f74c87c5b53b67c8559c51c3">ui_mvwaddstr_fill</a></div><div class="ttdeci">int ui_mvwaddstr_fill(UiSurface *s, ss_t w, uint y, uint x, const char *str, int m)</div><div class="ttdoc">Display a text string at a specific position in a surface window, filling the remaining space with sp...</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00244">ui_ncurses_display.c:244</a></div></div>
+<div class="ttc" id="aa01922_html_ad3465de218c61320615de6790eebcfa8"><div class="ttname"><a href="../../dd/d19/a01922.html#ad3465de218c61320615de6790eebcfa8">ui_wadd_wch</a></div><div class="ttdeci">int ui_wadd_wch(UiSurface *s, ss_t w, const UiCell *cell)</div><div class="ttdoc">Display a complex character in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00344">ui_ncurses_display.c:344</a></div></div>
+<div class="ttc" id="aa01922_html_ae1ebd63ac77fbbad0fe9d78475e6f8d2"><div class="ttname"><a href="../../dd/d19/a01922.html#ae1ebd63ac77fbbad0fe9d78475e6f8d2">ui_waddnwstr</a></div><div class="ttdeci">int ui_waddnwstr(UiSurface *s, ss_t w, const wchar_t *wstr, int m)</div><div class="ttdoc">Display a wide-character string in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00307">ui_ncurses_display.c:307</a></div></div>
+<div class="ttc" id="aa01922_html_aedffbf110d620f0bc9a0ee4532a1382d"><div class="ttname"><a href="../../dd/d19/a01922.html#aedffbf110d620f0bc9a0ee4532a1382d">ui_wadd_wchstr</a></div><div class="ttdeci">int ui_wadd_wchstr(UiSurface *s, ss_t w, const UiCell *cmplx_buf)</div><div class="ttdoc">Display a complex character string in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00376">ui_ncurses_display.c:376</a></div></div>
+<div class="ttc" id="aa01922_html_afe1b0259c13d846636a65f86721d6918"><div class="ttname"><a href="../../dd/d19/a01922.html#afe1b0259c13d846636a65f86721d6918">ui_wadd_wchnstr</a></div><div class="ttdeci">int ui_wadd_wchnstr(UiSurface *s, ss_t w, const UiCell *cmplx_buf, uint n)</div><div class="ttdoc">Display a complex character string in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00409">ui_ncurses_display.c:409</a></div></div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="ui_ncurses_inputc"></a>
+ui_ncurses_input.c</h3>
+<div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_typedef" href="../../d4/d07/a01913.html#af0b96f7165ab0920a512682a52f49249">UiKey</a> translate_key(<span class="keywordtype">int</span> ch)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../de/da9/a01934.html#aad0095bc404840ab14e69eb07615819a">ui_get_event</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, UiChyron *chyron, <a class="code hl_struct" href="../../d3/d7e/a02768.html">UiEvent</a> *ev, <span class="keywordtype">int</span> timeout_ms)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a8fad55bba02435ac992a803daffac736">ui_get_event_no_mouse</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="code hl_struct" href="../../d3/d7e/a02768.html">UiEvent</a> *ev)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a25b4acfd10ea4adf8584b7e9cc547c60">ui_mice_enable</a>(<span class="keywordtype">int</span> mask)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#aa98dc9d036d3178b9cd4dd81e167d474">ui_mousemask</a>(<span class="keywordtype">int</span> mask)</div>
+<div class="ttc" id="aa01913_html_a25b4acfd10ea4adf8584b7e9cc547c60"><div class="ttname"><a href="../../d4/d07/a01913.html#a25b4acfd10ea4adf8584b7e9cc547c60">ui_mice_enable</a></div><div class="ttdeci">int ui_mice_enable(int mask)</div><div class="ttdoc">Enable or disable mouse support.</div><div class="ttdef"><b>Definition</b> <a href="../../de/da9/a01934_source.html#l00286">ui_ncurses_input.c:286</a></div></div>
+<div class="ttc" id="aa01913_html_a8fad55bba02435ac992a803daffac736"><div class="ttname"><a href="../../d4/d07/a01913.html#a8fad55bba02435ac992a803daffac736">ui_get_event_no_mouse</a></div><div class="ttdeci">int ui_get_event_no_mouse(UiSurface *surface, ss_t w, UiEvent *ev)</div><div class="ttdoc">Wait for an input event on target (or stdscr if NULL) without mouse support.</div><div class="ttdef"><b>Definition</b> <a href="../../de/da9/a01934_source.html#l00243">ui_ncurses_input.c:243</a></div></div>
+<div class="ttc" id="aa01913_html_aa98dc9d036d3178b9cd4dd81e167d474"><div class="ttname"><a href="../../d4/d07/a01913.html#aa98dc9d036d3178b9cd4dd81e167d474">ui_mousemask</a></div><div class="ttdeci">int ui_mousemask(int mask)</div><div class="ttdoc">Enable or disable mouse support.</div><div class="ttdef"><b>Definition</b> <a href="../../de/da9/a01934_source.html#l00270">ui_ncurses_input.c:270</a></div></div>
+<div class="ttc" id="aa01913_html_af0b96f7165ab0920a512682a52f49249"><div class="ttname"><a href="../../d4/d07/a01913.html#af0b96f7165ab0920a512682a52f49249">UiKey</a></div><div class="ttdeci">uint32_t UiKey</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00128">ui_backend.h:128</a></div></div>
+<div class="ttc" id="aa01934_html_aad0095bc404840ab14e69eb07615819a"><div class="ttname"><a href="../../de/da9/a01934.html#aad0095bc404840ab14e69eb07615819a">ui_get_event</a></div><div class="ttdeci">int ui_get_event(UiSurface *s, ss_t w, UiChyron *chyron, UiEvent *ev, int timeout_ms)</div><div class="ttdoc">Read input events.</div><div class="ttdef"><b>Definition</b> <a href="../../de/da9/a01934_source.html#l00122">ui_ncurses_input.c:122</a></div></div>
+<div class="ttc" id="aa02768_html"><div class="ttname"><a href="../../d3/d7e/a02768.html">UiEvent</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00148">ui_backend.h:148</a></div></div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="ui_notcursesc"></a>
+ui_notcurses.c</h3>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/d31/a01931.html#a26910965ca3b549b018452211817aff1">ui_abs_yx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">int</span> *y, <span class="keywordtype">int</span> *x)</div>
+<div class="line"> </div>
+<div class="line">uint <a class="code hl_function" href="../../d5/dba/a01940.html#a79f44b36b1028e6f250584768221cd77">ui_add_pair</a>(uint fg, uint bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a735246250c367d2d9a24e618d934eead">ui_bkgd</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#add25c2e9b07739569639a3e9263cb71c">ui_bkgdset</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad1183f087034d40c76d9f1b105365ae5">ui_bkgrnd</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab42e8e5fddcb195896ceb4bd6ab45a76">ui_bkgrndset</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> <a class="code hl_function" href="../../d5/dba/a01940.html#aaf806806a17bc78be95924bbbabe27f1">ui_cell_from_ucp</a>(<span class="keyword">const</span> <span class="keywordtype">wchar_t</span> *ucp, <span class="keyword">const</span> uint32_t *fg, <span class="keyword">const</span> uint32_t *bg)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#acbb959fd2b7b5fe354a86f4bc5b8e88f">ui_clear</a>()</div>
+<div class="line"> </div>
+<div class="line">uint <a class="code hl_function" href="../../d5/dba/a01940.html#aeaf369c7b27355fe86354c6b22ba75e2">ui_color_from_rgb</a>(<a class="code hl_struct" href="../../df/dd0/a02804.html">RGB</a> *rgb)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab0bf57230becfbf85aeb2cfeac8db81b">ui_curs_set</a>(<span class="keywordtype">int</span> visible)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ac0a99012519beef99d32e695e564c9ab">ui_cursor_enable</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> visible)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a39facb01e96e2fee14862c7e4864fe92">ui_cursor_enable_yx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keywordtype">bool</span> visible)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/d31/a01931.html#ae85d84d8ebaa078f65db4c1fc923abc8">ui_cursor_yx</a>(<span class="keywordtype">int</span> *y, <span class="keywordtype">int</span> *x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/dba/a01940.html#adf7c5584066b9eff13ffead0469df309">ui_def_prog_mode</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#abfda5a0a0772a2f5dc0baf9d9a196232">ui_endwin</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9ebc52f9edce95d47a2b8d5c959b9a86">ui_erase</a>()</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_enumeration" href="../../d4/d07/a01913.html#ae2619ca413d40178cb364e1d4a8e3fff">UiBackend</a> <a class="code hl_function" href="../../d3/d59/a02659.html#gaea30042448fa943f23f9579a20524823">ui_get_backend</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#adc95c7b7abdcda7ad1d360cee1104ab3">ui_get_caps</a>(<a class="code hl_struct" href="../../d3/d5d/a02900.html">UiCaps</a> *caps)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/d31/a01931.html#a9d37807a03927fa745711391551c7243">ui_get_nccell</a>(</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a995c30e2a903c8a14657cce90c4356b6">ui_get_screen_size</a>(uint *lines, uint *cols)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#acc71c2e38659307a59e623231333c6e2">ui_getmaxx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a7af68559ec8a06ee9dd0ea473736e9b1">ui_getmaxy</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3891e147fbc00cfaf93f3fbf59ce37aa">ui_getmaxyx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint *y, uint *x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a0a905d39dee89e115ab7960f54c34614">ui_getyx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint *y, uint *x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3fec4323d4ec5f6160bcf599833bb458">ui_idcok</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a750f894d93bab3b4e32bc90aa6b7367a">ui_idlok</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../d4/d97/a02816.html">UiRuntime</a> *<a class="code hl_function" href="../../d4/d07/a01913.html#a0920e209768a0b50547cce0149c27063">ui_init</a>(const <a class="code hl_struct" href="../../de/dd8/a02896.html">UiConfig</a> *cfg, <a class="code hl_struct" href="../../dd/d3f/a02912.html">SIO</a> *sio)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#afcd0cba0c62f0fee4adb4d081e728797">ui_keypad</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab2915980ebb97d29b671ba10fc50aff9">ui_resume</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad1cd7e4b0fdb0aa358ee36081fba2331">ui_scrollok</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">bool</span> enable)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d5/d31/a01931.html#acf93f252ac5aeb6806e0bb56e86be249">ui_set_nccell</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *sfc, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell, const <span class="keywordtype">wchar_t</span> *wstr,</div>
+<div class="line">    const <a class="code hl_typedef" href="../../d4/d07/a01913.html#ada875d72699c95b20fb525345a71dc9f">UiStyle</a> style, <span class="keywordtype">short</span> pair)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a26405767c81d97ce8cd4c5e5d08f3bfb">ui_setscrreg</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint top, uint bottom)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9f373a36df0aacd2a265eca144b6a713">ui_shutdown</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a6b56b1a380fe5e9070c956a86844d3b4">ui_surface_addpad</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint p, uint lines, uint cols, uint y, </div>
+<div class="line">                      uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a59f710dd663278f02a42ae2ee47c02bd">ui_surface_addwin</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint p, uint lines, uint cols, uint y, </div>
+<div class="line">                      uint x)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *<a class="code hl_function" href="../../d4/d07/a01913.html#a001e815c687b7fb50f1e801e92876413">ui_surface_box</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *parent, uint p, uint lines, uint cols, uint y, </div>
+<div class="line">                          uint x, const <span class="keywordtype">char</span> *wtitle)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a6af7c6c514535d5998f7a762374bc370">ui_surface_destroy</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#acdc985efa2030225e6fc9e9db4c7742b">ui_surface_hide</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a797708806fb944173371787337d2f71b">ui_surface_move</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *<a class="code hl_function" href="../../d4/d07/a01913.html#a0c1f9d38551fc02e2e3355061ff95537">ui_surface_new</a>(<a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *parent, uint p, uint lines, uint cols, </div>
+<div class="line">                          uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a017a169953fa433a4a4e843d74500e4c">ui_surface_resize</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint lines, uint cols)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9dba888149199697ff4a676544cef6d7">ui_surface_show</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a65b97a620fe23b0d0391f6e8da5dd1c0">ui_suspend</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab4ee1eb4669c0ffcdd8e43d0a5aada9c">ui_top_surface</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a720053f15c17c9663d6740b07600d7ad">ui_update_panels</a>()</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ab8180dfddcbd9e0249edffa19919bc3b">ui_wclear</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ae0d4092f365a70e5dd9db14fcb0ba4ab">ui_werase</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3872087d678ed8f3e85e1cef41da598a">ui_wmove</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a3cfd067fa080cbecb363f7cd439682d5">ui_wscrl</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">int</span> r)</div>
+<div class="ttc" id="aa01913_html_ada875d72699c95b20fb525345a71dc9f"><div class="ttname"><a href="../../d4/d07/a01913.html#ada875d72699c95b20fb525345a71dc9f">UiStyle</a></div><div class="ttdeci">uint16_t UiStyle</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00200">ui_backend.h:200</a></div></div>
+<div class="ttc" id="aa01931_html_a26910965ca3b549b018452211817aff1"><div class="ttname"><a href="../../d5/d31/a01931.html#a26910965ca3b549b018452211817aff1">ui_abs_yx</a></div><div class="ttdeci">void ui_abs_yx(UiSurface *s, ss_t w, int *y, int *x)</div><div class="ttdoc">Get the absolute cursor position within a window of a UI surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d31/a01931_source.html#l00777">ui_notcurses.c:777</a></div></div>
+<div class="ttc" id="aa01931_html_a9d37807a03927fa745711391551c7243"><div class="ttname"><a href="../../d5/d31/a01931.html#a9d37807a03927fa745711391551c7243">ui_get_nccell</a></div><div class="ttdeci">int ui_get_nccell(UiSurface *sfc, ss_t w, const UiCell *cell, wchar_t *wstr, UiStyle *style, short *pair)</div><div class="ttdoc">Get the properties of a cell at the current cursor position in a window of a UI surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d31/a01931_source.html#l01374">ui_notcurses.c:1374</a></div></div>
+<div class="ttc" id="aa01931_html_acf93f252ac5aeb6806e0bb56e86be249"><div class="ttname"><a href="../../d5/d31/a01931.html#acf93f252ac5aeb6806e0bb56e86be249">ui_set_nccell</a></div><div class="ttdeci">int ui_set_nccell(UiSurface *sfc, ss_t w, UiCell *cell, const wchar_t *wstr, const UiStyle style, short pair)</div><div class="ttdoc">Set the properties of a cell at the current cursor position in a window of a UI surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d31/a01931_source.html#l01424">ui_notcurses.c:1424</a></div></div>
+<div class="ttc" id="aa01931_html_ae85d84d8ebaa078f65db4c1fc923abc8"><div class="ttname"><a href="../../d5/d31/a01931.html#ae85d84d8ebaa078f65db4c1fc923abc8">ui_cursor_yx</a></div><div class="ttdeci">void ui_cursor_yx(int *y, int *x)</div><div class="ttdoc">Get the current cursor position within a window of a UI surface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d31/a01931_source.html#l00762">ui_notcurses.c:762</a></div></div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="ui_notcurses_drawc"></a>
+ui_notcurses_draw.c</h3>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d6/d90/a01964.html#a4c22515d7a71486fbc576bdff6baf6b5">mk_chimera</a>(<a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell, <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>ncvisual *<a class="code hl_function" href="../../d4/d07/a01913.html#a8de873d7be59bc5929aa2de6aa13e8f9">ui_display_image</a>(<span class="keyword">struct</span> notcurses *nc, <a class="code hl_struct" href="../../d6/dd2/a02916.html">UiMultiMedia</a> *<a class="code hl_variable" href="../../d1/d88/a02600.html#a759cce9f8218d1860d667ca4ba410f2c">mm</a>, <span class="keyword">const</span> <span class="keywordtype">char</span> *</div>
+<div class="line">                                  image_file, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> x, <span class="keywordtype">int</span> begy, <span class="keywordtype">int</span> begx)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_ch(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_ch_yx(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_text(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_text_fill(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_draw_text_n(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a9017feda04eb4cf15f615177ba0c8d0c">ui_mvwadd_wch</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a006027addada2f643f4d240d153b5d30">ui_mvwadd_wchnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell, uint m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a49b5c7162723a248fa8191d291d8103c">ui_mvwadd_wchstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_mvwaddch(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a42880f1f9d6e3a6011e9a8243057c2e9">ui_mvwaddnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a1a71b5cc78bcadc07f8d40ec959ce969">ui_mvwaddnwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">wchar_t</span> *wstr, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#ab454ade9f74c87c5b53b67c8559c51c3">ui_mvwaddstr_fill</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a834814d38610b774657bf45e4ba6a01a">ui_mvwaddwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, uint y, uint x, <span class="keyword">const</span> <span class="keywordtype">wchar_t</span> *wstr)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a73d0d8cf6bc75336815ecb41fa28ce53">ui_restore_wins</a>()</div>
+<div class="line"> </div>
+<div class="line">int <a class="code hl_function" href="../../dd/d19/a01922.html#ad3465de218c61320615de6790eebcfa8">ui_wadd_wch</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#afe1b0259c13d846636a65f86721d6918">ui_wadd_wchnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell, uint m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#aedffbf110d620f0bc9a0ee4532a1382d">ui_wadd_wchstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <a class="code hl_struct" href="../../da/d47/a02864.html">UiCell</a> *cell)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> ui_waddch(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">char</span> c)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a42693be9627906ef280785d843c11cc1">ui_waddnstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#ae1ebd63ac77fbbad0fe9d78475e6f8d2">ui_waddnwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">wchar_t</span> *wstr, <span class="keywordtype">int</span> m)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a05b2fa115f67a3258f234ba44dbfed1c">ui_waddstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">char</span> *text)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../dd/d19/a01922.html#a22957b30a82d9e2209e86442fc406e63">ui_waddwstr</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, const <span class="keywordtype">wchar_t</span> *wstr)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#aadd3e1f3bd3d5ce37c70e8336c977681">ui_wclrtobot</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w)</div>
+<div class="ttc" id="aa01913_html_a8de873d7be59bc5929aa2de6aa13e8f9"><div class="ttname"><a href="../../d4/d07/a01913.html#a8de873d7be59bc5929aa2de6aa13e8f9">ui_display_image</a></div><div class="ttdeci">void * ui_display_image(UiMultiMedia *mm, const char *image_file, int y, int x, int begy, int begx)</div><div class="ttdoc">display an image on the terminal using NotCurses</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00433">ui_ncurses_display.c:433</a></div></div>
+<div class="ttc" id="aa01964_html_a4c22515d7a71486fbc576bdff6baf6b5"><div class="ttname"><a href="../../d6/d90/a01964.html#a4c22515d7a71486fbc576bdff6baf6b5">mk_chimera</a></div><div class="ttdeci">int mk_chimera(UiCell *cell, char c)</div><div class="ttdoc">create a cell with specified character, using background cell style and channels</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d90/a01964_source.html#l00069">ui_notcurses_display.c:69</a></div></div>
+<div class="ttc" id="aa02600_html_a759cce9f8218d1860d667ca4ba410f2c"><div class="ttname"><a href="../../d1/d88/a02600.html#a759cce9f8218d1860d667ca4ba410f2c">mm</a></div><div class="ttdeci">MemMetrics mm</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00043">lf.c:43</a></div></div>
+<div class="ttc" id="aa02916_html"><div class="ttname"><a href="../../d6/dd2/a02916.html">UiMultiMedia</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00879">ui_backend.h:879</a></div></div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="ui_notcurses_inputc"></a>
+ui_notcurses_input.c</h3>
+<div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_typedef" href="../../d4/d07/a01913.html#af0b96f7165ab0920a512682a52f49249">UiKey</a> translate_nckey(uint32_t <span class="keywordtype">id</span>, <span class="keyword">const</span> ncinput *ni)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../de/da9/a01934.html#aad0095bc404840ab14e69eb07615819a">ui_get_event</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, UiChyron *chyron, <a class="code hl_struct" href="../../d3/d7e/a02768.html">UiEvent</a> *ev, <span class="keywordtype">int</span> timeout_ms)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a8fad55bba02435ac992a803daffac736">ui_get_event_no_mouse</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *target, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="code hl_struct" href="../../d3/d7e/a02768.html">UiEvent</a> *ev)</div>
+<div class="line"> </div>
+<div class="line">uint <a class="code hl_function" href="../../d2/d23/a01961.html#ab45ba8f124fbe34ff19d140f36898545">ui_get_plane_idx</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <span class="keyword">struct</span> ncplane *plane)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#a9e28b00f7c6be0aeae4d1625e4f73abd">ui_getch</a>()</div>
+<div class="line"> </div>
+<div class="line">int <a class="code hl_function" href="../../d4/d07/a01913.html#a25b4acfd10ea4adf8584b7e9cc547c60">ui_mice_enable</a>(<span class="keywordtype">int</span> mask)</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/d07/a01913.html#aa98dc9d036d3178b9cd4dd81e167d474">ui_mousemask</a>(<span class="keywordtype">int</span> mask)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_typedef" href="../../d4/d07/a01913.html#ab31594aa8700b9bacbac1fabcd416565">NcPlane</a> *<a class="code hl_function" href="../../d2/d23/a01961.html#a77acc85600a7606b6ad1fb69491ed719">ui_ncplane_clicked</a>(<a class="code hl_struct" href="../../dd/dfa/a02824.html">UiSurface</a> *s, <a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, ncinput *ni)</div>
+<div class="ttc" id="aa01913_html_a9e28b00f7c6be0aeae4d1625e4f73abd"><div class="ttname"><a href="../../d4/d07/a01913.html#a9e28b00f7c6be0aeae4d1625e4f73abd">ui_getch</a></div><div class="ttdeci">int ui_getch()</div><div class="ttdoc">Wait for a single input character from the NotCurses context.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d23/a01961_source.html#l00222">ui_notcurses_input.c:222</a></div></div>
+<div class="ttc" id="aa01913_html_ab31594aa8700b9bacbac1fabcd416565"><div class="ttname"><a href="../../d4/d07/a01913.html#ab31594aa8700b9bacbac1fabcd416565">NcPlane</a></div><div class="ttdeci">struct ncplane NcPlane</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00205">ui_backend.h:205</a></div></div>
+<div class="ttc" id="aa01961_html_a77acc85600a7606b6ad1fb69491ed719"><div class="ttname"><a href="../../d2/d23/a01961.html#a77acc85600a7606b6ad1fb69491ed719">ui_ncplane_clicked</a></div><div class="ttdeci">NcPlane * ui_ncplane_clicked(UiSurface *s, ss_t w, ncinput *ni)</div><div class="ttdoc">Determine which ncplane was clicked based on the mouse event coordinates.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d23/a01961_source.html#l00285">ui_notcurses_input.c:285</a></div></div>
+<div class="ttc" id="aa01961_html_ab45ba8f124fbe34ff19d140f36898545"><div class="ttname"><a href="../../d2/d23/a01961.html#ab45ba8f124fbe34ff19d140f36898545">ui_get_plane_idx</a></div><div class="ttdeci">uint ui_get_plane_idx(UiSurface *s, struct ncplane *plane)</div><div class="ttdoc">Get the index of a given ncplane in the UiSurface&#39;s plane array.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d23/a01961_source.html#l00269">ui_notcurses_input.c:269</a></div></div>
+</div><!-- fragment --><hr  />
+ </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

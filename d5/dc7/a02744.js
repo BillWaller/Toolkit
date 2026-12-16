@@ -1,5 +1,7 @@
 var a02744 =
 [
-    [ "n", "d5/dc7/a02744.html#ac4631c83bda44884c03470b9ed22cf7e", null ],
-    [ "v", "d5/dc7/a02744.html#aa044ab06de65e1e9ecc89b07f3d71f71", null ]
+    [ "code", "d5/dc7/a02744.html#af31ef35f85ce548c0d9e08473be3f1a4", null ],
+    [ "kind", "d5/dc7/a02744.html#a56e09ae245aa92039a7f1fd3ad7e6355", null ],
+    [ "len", "d5/dc7/a02744.html#a9c82af714b447a6eff0bbfe047fc7a30", null ],
+    [ "pattern", "d5/dc7/a02744.html#aa3b57e92fd2ee84d8bb068923badb867", null ]
 ];

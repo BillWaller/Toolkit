@@ -1,9 +1,6 @@
 var a02668 =
 [
-    [ "ui_ncurses.c", "dd/d2e/a01949.html", null ],
-    [ "ui_ncurses_compat.h", "d6/d90/a01964.html", null ],
-    [ "ui_ncurses_draw.c", "d3/d67/a01958.html", null ],
-    [ "ui_ncurses_input.c", "df/dd8/a01943.html", null ],
-    [ "ui_ncurses_internal.h", "dd/d19/a01922.html", null ],
-    [ "ui_get_backend", "d9/d5b/a02668.html#gaea30042448fa943f23f9579a20524823", null ]
+    [ "dd", "d9/d5b/a02668.html#a4cf82071cf577ce863eb708c733e8f88", null ],
+    [ "mm", "d9/d5b/a02668.html#a440ee701d2e2715c6034893d47f06a6a", null ],
+    [ "yyyy", "d9/d5b/a02668.html#ae1211f3e54dfb60f12092c58ff86f344", null ]
 ];

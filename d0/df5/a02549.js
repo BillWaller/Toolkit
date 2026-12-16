@@ -1,13 +1,11 @@
 var a02549 =
 [
-    [ "_", "d0/df5/a02549.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
-    [ "_GNU_SOURCE", "d0/df5/a02549.html#a369266c24eacffb87046522897a570d5", null ],
-    [ "bindtextdomain", "d0/df5/a02549.html#a19d270d34b833dec51cd00fd788010da", null ],
-    [ "HOST", "d0/df5/a02549.html#abbbcf3c42c997889127cc676754a6fea", null ],
-    [ "MAXLEN", "d0/df5/a02549.html#ae6648cd71a8bd49d58ae8ed33ba910d1", null ],
-    [ "N_", "d0/df5/a02549.html#a75278405e7f034d2b1af80bfd94675fe", null ],
-    [ "textdomain", "d0/df5/a02549.html#a3adff4c69f0a5613a459ff23d749166c", null ],
-    [ "ABEND", "d0/df5/a02549.html#a1a86fc228ccdbf7d9cd46d250ecf9bd4", null ],
-    [ "main", "d0/df5/a02549.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
-    [ "F_VERBOSE", "d0/df5/a02549.html#a9ea122171989176bc07376ae1eefc5c7", null ]
+    [ "init_view_boxwin", "d2/d11/a02647.html#ga5f2cb12614d84281e8141fb66153240c", null ],
+    [ "init_view_full_screen", "d2/d11/a02647.html#ga5d69ccbd704b60891cdc788693d436d4", null ],
+    [ "view_boxwin_resize", "d0/df5/a02549.html#a6a25dfdf332647ee271a731fd6556459", null ],
+    [ "view_calc_boxwin_dimensions", "d2/d11/a02647.html#ga3995fd111304871f3379610fc4efed3c", null ],
+    [ "view_calc_full_screen_dimensions", "d2/d11/a02647.html#gaa64cfaf51c250788f093130763495ac4", null ],
+    [ "view_full_screen_resize", "d0/df5/a02549.html#a62d3266bd187c1e3cc267b6cbb60982e", null ],
+    [ "view_init_input", "d2/d11/a02647.html#gaf5c0f5ce53c064b0017d3de1d1d649ad", null ],
+    [ "view_stack", "d0/df5/a02549.html#ac7f5b6614c7f476026767c4f3e1bde23", null ]
 ];

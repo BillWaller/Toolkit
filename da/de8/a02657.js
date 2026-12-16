@@ -1,18 +1,16 @@
 var a02657 =
 [
-    [ "destroy_form", "da/de8/a02657.html#ga8e0f566e6ae953068fec9e896ecb0123", null ],
-    [ "destroy_init", "da/de8/a02657.html#gaac196563b2f701fba2d1580ac8813de7", null ],
-    [ "destroy_menu", "da/de8/a02657.html#ga8708b20d5d31a2bd82d91d281236ce64", null ],
-    [ "destroy_pick", "da/de8/a02657.html#gaea01afdf2f6aa68b25d51a4b714ffec2", null ],
-    [ "destroy_view", "da/de8/a02657.html#ga519762bc6148577dc96caf851c3ebfe9", null ],
-    [ "init_form_files", "da/de8/a02657.html#ga4da25f98e58860d93b737cdc1997e9e9", null ],
-    [ "init_menu_files", "da/de8/a02657.html#ga6a3ca11276b38608f15cef7c3962143e", null ],
-    [ "init_pick_files", "da/de8/a02657.html#gab40bb77758b149f33cbde8063f341b00", null ],
-    [ "init_view_files", "da/de8/a02657.html#gac5213483d722f8f1bd5c28fbbb55369e", null ],
-    [ "new_form", "da/de8/a02657.html#gabea148e77436a6475ea63438e5c921b8", null ],
-    [ "new_init", "da/de8/a02657.html#ga75cffbfad8930c347fa9ae68b69f3bdf", null ],
-    [ "new_menu", "da/de8/a02657.html#ga53c1b7dfa61a627b874094a12da2d40e", null ],
-    [ "new_pick", "da/de8/a02657.html#ga2fe0f8ed8c8996826b6167aa109cd08a", null ],
-    [ "new_view", "da/de8/a02657.html#gaa46e79b1ded1c4de3bfabc5508c914c3", null ],
-    [ "verify_spec_arg", "da/de8/a02657.html#ga19e3bccd331a201ea6df17139be9b34c", null ]
+    [ "display_line", "da/de8/a02657.html#ga16a4b855ead8402d4744e77a5504082a", null ],
+    [ "display_line_eod", "da/de8/a02657.html#ga1d9ab5876c745e7a0c1e30c99e1c0058", null ],
+    [ "display_prompt", "da/de8/a02657.html#ga3d81b9c4dd32748b26cd0fd94224d21c", null ],
+    [ "display_split_line", "da/de8/a02657.html#ga9cae659a86233460c31401a8f77ed861", null ],
+    [ "fmt_line", "da/de8/a02657.html#ga747411d59b020ad11d4567ab0b3db8c2", null ],
+    [ "log_cc_buf", "da/de8/a02657.html#ga03e19cccb4b31085554b27ba13e9b738", null ],
+    [ "log_split_lines", "da/de8/a02657.html#ga0f4cf79e1d0a01c04facb0738e0a679f", null ],
+    [ "log_stripped_line_out", "da/de8/a02657.html#gaf0953007a3c1b5a5eb695488e0ddddf5", null ],
+    [ "log_strnz", "da/de8/a02657.html#ga6e061fda16bfd8f35a0abdb70557a42a", null ],
+    [ "pad_refresh", "da/de8/a02657.html#ga1a2aaed7961f7ff0b171ee01801fcadf", null ],
+    [ "parse_ansi_str", "da/de8/a02657.html#ga629d3919a040f6deb3b539dfdc6a1cdd", null ],
+    [ "view_display_help", "da/de8/a02657.html#gad997ba9f8591568c77291fb1b44601b2", null ],
+    [ "view_display_page", "da/de8/a02657.html#gae6f141401cf9f104dbe14f09603d5178", null ]
 ];

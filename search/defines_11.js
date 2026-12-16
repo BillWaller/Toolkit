@@ -1,12 +1,9 @@
 var searchData=
 [
-  ['s_5fquiet_0',['S_QUIET',['../df/d23/a02558.html#ac0d28426799e4da770644952ec858461',1,'S_QUIET:&#160;lf.h'],['../db/d8b/a02594.html#ac0d28426799e4da770644952ec858461',1,'S_QUIET:&#160;lf2.h'],['../d4/d0d/a01904.html#ac0d28426799e4da770644952ec858461',1,'S_QUIET:&#160;cm.h']]],
-  ['s_5ftolower_1',['S_TOLOWER',['../df/d23/a02558.html#a6f55fbf6943d17be0f72c169fa757419',1,'S_TOLOWER:&#160;lf.h'],['../db/d8b/a02594.html#a6f55fbf6943d17be0f72c169fa757419',1,'S_TOLOWER:&#160;lf2.h'],['../d4/d0d/a01904.html#a6f55fbf6943d17be0f72c169fa757419',1,'S_TOLOWER:&#160;cm.h']]],
-  ['s_5ftoupper_2',['S_TOUPPER',['../df/d23/a02558.html#ad7551b5d8dfe11045160026bd97f8c1d',1,'S_TOUPPER:&#160;lf.h'],['../db/d8b/a02594.html#ad7551b5d8dfe11045160026bd97f8c1d',1,'S_TOUPPER:&#160;lf2.h'],['../d4/d0d/a01904.html#ad7551b5d8dfe11045160026bd97f8c1d',1,'S_TOUPPER:&#160;cm.h']]],
-  ['s_5fwcok_3',['S_WCOK',['../df/d23/a02558.html#ad34d5090eb39a3e2f33d4af2a44653a2',1,'S_WCOK:&#160;lf.h'],['../db/d8b/a02594.html#ad34d5090eb39a3e2f33d4af2a44653a2',1,'S_WCOK:&#160;lf2.h'],['../d4/d0d/a01904.html#ad34d5090eb39a3e2f33d4af2a44653a2',1,'S_WCOK:&#160;cm.h']]],
-  ['scr_5fcols_4',['SCR_COLS',['../d4/d0d/a01904.html#a9bef510e4a49836ed133025bcdba8a5c',1,'cm.h']]],
-  ['screen_5fmax_5flines_5',['SCREEN_MAX_LINES',['../d4/d0d/a01904.html#aa761e98d3778d1759c049dcdcdac02bf',1,'cm.h']]],
-  ['sfc_5fmax_6',['SFC_MAX',['../d4/d07/a01913.html#aee04c2c856b4010c4f4ad3f3f49483af',1,'ui_backend.h']]],
-  ['stage_5fnodes_7',['STAGE_NODES',['../df/d23/a02558.html#aa628c0e7568b8e786bbf49f4a34e4b03',1,'STAGE_NODES:&#160;lf.h'],['../db/d8b/a02594.html#aa628c0e7568b8e786bbf49f4a34e4b03',1,'STAGE_NODES:&#160;lf2.h']]],
-  ['sub_5fsurface_5flist_8',['SUB_SURFACE_LIST',['../d4/d07/a01913.html#a0737d900b359af59ce82ca3d567ab9c6',1,'ui_backend.h']]]
+  ['red_0',['RED',['../db/d44/a02564.html#a81d3c1453a84fba19b2e3a2097f5ca31',1,'lf.h']]],
+  ['reset_1',['RESET',['../db/d44/a02564.html#a3e275231ac49ffacbb23a5c248a9daec',1,'lf.h']]],
+  ['reverse_2',['REVERSE',['../db/d44/a02564.html#a141f0de4f779f523df93a5c3aa1c9f17',1,'lf.h']]],
+  ['rmet_5flog_3',['rmet_log',['../db/d44/a02564.html#a333d2878d97ca7530efad8e439e499e1',1,'lf.h']]],
+  ['round_5fdown_5fto_5fpower_5fof_5ftwo_4',['ROUND_DOWN_TO_POWER_OF_TWO',['../db/d44/a02564.html#a7f6be27437ec2463d65ab65579d8e37e',1,'lf.h']]],
+  ['round_5fup_5fto_5fpower_5fof_5ftwo_5',['ROUND_UP_TO_POWER_OF_TWO',['../db/d44/a02564.html#a93303ad69f4aab7d7addd6bff145269d',1,'lf.h']]]
 ];

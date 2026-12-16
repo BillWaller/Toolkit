@@ -1,6 +1,30 @@
 var searchData=
 [
-  ['obj_5fmaxcnt_0',['OBJ_MAXCNT',['../d5/d99/a01901.html#ae04e50d4714ce988daf1bc039f71645c',1,'pick.h']]],
-  ['obj_5fmaxlen_1',['OBJ_MAXLEN',['../d5/d99/a01901.html#accac3a7809030905e72fcbd31156ffd8',1,'pick.h']]],
-  ['output_5fbuf_5fsize_2',['OUTPUT_BUF_SIZE',['../df/d23/a02558.html#a8acf94def2dcba72a4fce097981e0aa7',1,'OUTPUT_BUF_SIZE:&#160;lf.h'],['../db/d8b/a02594.html#a8acf94def2dcba72a4fce097981e0aa7',1,'OUTPUT_BUF_SIZE:&#160;lf2.h']]]
+  ['n_5f_0',['N_',['../dc/d34/a02627.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;amort.c'],['../d6/d10/a02621.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;detach.c'],['../d0/d3f/a02630.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;enterchr.c'],['../de/d48/a02552.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;iloan.c'],['../db/d44/a02564.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;lf.h'],['../d8/d1b/a02555.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;rsh.c'],['../d4/d0d/a01904.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;cm.h'],['../d0/dce/a01946.html#a75278405e7f034d2b1af80bfd94675fe',1,'N_:&#160;ui_notcurses_img.c']]],
+  ['ncalpha_5fblend_1',['NCALPHA_BLEND',['../d1/db0/a01928.html#a9baae544ff805f01318685a4698a265e',1,'ui_notcurses_internal.h']]],
+  ['ncalpha_5fhighcontrast_2',['NCALPHA_HIGHCONTRAST',['../d1/db0/a01928.html#ae79a9ef8dc45b8c4cefc72c5f82e6912',1,'ui_notcurses_internal.h']]],
+  ['ncalpha_5fopaque_3',['NCALPHA_OPAQUE',['../d1/db0/a01928.html#a232b6dd54ba6c1a49a60b0ac69768509',1,'ui_notcurses_internal.h']]],
+  ['ncalpha_5ftransparent_4',['NCALPHA_TRANSPARENT',['../d1/db0/a01928.html#a8b8e4f11566b9efe198cd56e89221905',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fbackground_5falpha_5fmask_5',['NCCHANNELS_BACKGROUND_ALPHA_MASK',['../d1/db0/a01928.html#a77fa87a53d0012899aa2e1d5d8348f1e',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fbackground_5fdefault_6',['NCCHANNELS_BACKGROUND_DEFAULT',['../d1/db0/a01928.html#a295014bd45fa638ee94bc557581f9e64',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fbackground_5fmask_7',['NCCHANNELS_BACKGROUND_MASK',['../d1/db0/a01928.html#abd72231c41ac43170214f7d6b4deaf38',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fbackground_5fpalette_8',['NCCHANNELS_BACKGROUND_PALETTE',['../d1/db0/a01928.html#a383e8301131de8aedc9665bee87fa32d',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5falpha_5fmask_9',['NCCHANNELS_FOREGROUND_ALPHA_MASK',['../d1/db0/a01928.html#af831dc78bab56185ab314d24339ff990',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fdefault_10',['NCCHANNELS_FOREGROUND_DEFAULT',['../d1/db0/a01928.html#abf2438a24561aebb387e05153f91b9f2',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fmask_11',['NCCHANNELS_FOREGROUND_MASK',['../d1/db0/a01928.html#aafd89ed8274caab0501bc9d3973773f1',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fpalette_12',['NCCHANNELS_FOREGROUND_PALETTE',['../d1/db0/a01928.html#a4bc9853d84eb9efff0e1cba0bc524b57',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fquadrant_5fll_13',['NCCHANNELS_FOREGROUND_QUADRANT_LL',['../d1/db0/a01928.html#a04c80109eb0764e733c39d529b10a0d3',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fquadrant_5flr_14',['NCCHANNELS_FOREGROUND_QUADRANT_LR',['../d1/db0/a01928.html#a4f31bb0ebd76e02be711afbec6fc3a2d',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fquadrant_5ful_15',['NCCHANNELS_FOREGROUND_QUADRANT_UL',['../d1/db0/a01928.html#ab270c96c2f7b9d48a044e7f5530a722b',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5fforeground_5fquadrant_5fur_16',['NCCHANNELS_FOREGROUND_QUADRANT_UR',['../d1/db0/a01928.html#aa0a21233766d5a821e0e0bf8138680a7',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5freserved1_17',['NCCHANNELS_RESERVED1',['../d1/db0/a01928.html#a421c962edfce0978854343c0c717a007',1,'ui_notcurses_internal.h']]],
+  ['ncchannels_5freserved2_18',['NCCHANNELS_RESERVED2',['../d1/db0/a01928.html#a722f43deaa4181cc5b375c24fb82718d',1,'ui_notcurses_internal.h']]],
+  ['ncurses_5fwidechar_19',['NCURSES_WIDECHAR',['../d4/d0d/a01904.html#aa16fa3d6aa4e0d8100f2919690417da7',1,'NCURSES_WIDECHAR:&#160;cm.h'],['../db/d29/a01895.html#aa16fa3d6aa4e0d8100f2919690417da7',1,'NCURSES_WIDECHAR:&#160;common.h'],['../d0/d36/a01916.html#aa16fa3d6aa4e0d8100f2919690417da7',1,'NCURSES_WIDECHAR:&#160;view.h'],['../de/d90/a01919.html#aa16fa3d6aa4e0d8100f2919690417da7',1,'NCURSES_WIDECHAR:&#160;ui_ncurses_internal.h']]],
+  ['new_5fcmenu_20',['new_cmenu',['../db/d29/a01895.html#a1d5feca8bf854dcaae4b3238665bab41',1,'common.h']]],
+  ['nmarks_21',['NMARKS',['../d0/d36/a01916.html#a1c02ca83443513a6ab1c93dcb316ac7e',1,'view.h']]],
+  ['no_5fparent_22',['NO_PARENT',['../db/d44/a02564.html#a95f0a7abcdbaeb6632fd9e2b17b7a91f',1,'lf.h']]],
+  ['npos_23',['NPOS',['../d0/d36/a01916.html#a4da1373308859dfe96570032c5a3c6eb',1,'view.h']]],
+  ['null_5fposition_24',['NULL_POSITION',['../d0/d36/a01916.html#ae668ecfa1856b197ccc8bbd228836b70',1,'view.h']]],
+  ['nullptr_25',['nullptr',['../db/d44/a02564.html#ab979d9d4b4923f7c54d6caa6e1a61936',1,'nullptr:&#160;lf.h'],['../d4/d0d/a01904.html#ab979d9d4b4923f7c54d6caa6e1a61936',1,'nullptr:&#160;cm.h']]],
+  ['nulsl_26',['NULSL',['../d0/d36/a01916.html#a3f15836bdfb0ecbf8ed781532654a435',1,'view.h']]]
 ];

@@ -1,28 +1,8 @@
 var a01934 =
 [
-    [ "_XOPEN_SOURCE_EXTENDED", "de/da9/a01934.html#ac7b30cf7f83588cb6bc1c716be66f5a2", null ],
-    [ "ui_draw_ch", "de/da9/a01934.html#a8a0a37e0b91a21b13dca68982688b3db", null ],
-    [ "ui_draw_ch_yx", "de/da9/a01934.html#a01e5bc87154c4470d34ae2518e0bcdbf", null ],
-    [ "ui_draw_text", "de/da9/a01934.html#a2e6cc68fddaf64cc6da4eff5c8d33837", null ],
-    [ "ui_draw_text_fill", "de/da9/a01934.html#aff2cb9fa56972ad61b58ba28a4421707", null ],
-    [ "ui_draw_text_n", "de/da9/a01934.html#a40bec6d96dd35806b01e3ad8dfd4ab92", null ],
-    [ "ui_mvwadd_wch", "de/da9/a01934.html#a9017feda04eb4cf15f615177ba0c8d0c", null ],
-    [ "ui_mvwadd_wchnstr", "de/da9/a01934.html#a006027addada2f643f4d240d153b5d30", null ],
-    [ "ui_mvwadd_wchstr", "de/da9/a01934.html#a49b5c7162723a248fa8191d291d8103c", null ],
-    [ "ui_mvwaddch", "de/da9/a01934.html#a2d15814abd90a688e2460e88d20806e7", null ],
-    [ "ui_mvwaddnstr", "de/da9/a01934.html#a42880f1f9d6e3a6011e9a8243057c2e9", null ],
-    [ "ui_mvwaddnwstr", "de/da9/a01934.html#a1a71b5cc78bcadc07f8d40ec959ce969", null ],
-    [ "ui_mvwaddstr", "de/da9/a01934.html#a86f4a553274bdacdf7e4cd98d6dc3e17", null ],
-    [ "ui_mvwaddstr_fill", "de/da9/a01934.html#ab454ade9f74c87c5b53b67c8559c51c3", null ],
-    [ "ui_mvwaddwstr", "de/da9/a01934.html#a834814d38610b774657bf45e4ba6a01a", null ],
-    [ "ui_restore_wins", "de/da9/a01934.html#a73d0d8cf6bc75336815ecb41fa28ce53", null ],
-    [ "ui_wadd_wch", "de/da9/a01934.html#ad3465de218c61320615de6790eebcfa8", null ],
-    [ "ui_wadd_wchnstr", "de/da9/a01934.html#afe1b0259c13d846636a65f86721d6918", null ],
-    [ "ui_wadd_wchstr", "de/da9/a01934.html#aedffbf110d620f0bc9a0ee4532a1382d", null ],
-    [ "ui_waddnstr", "de/da9/a01934.html#a42693be9627906ef280785d843c11cc1", null ],
-    [ "ui_waddnwstr", "de/da9/a01934.html#ae1ebd63ac77fbbad0fe9d78475e6f8d2", null ],
-    [ "ui_waddstr", "de/da9/a01934.html#a05b2fa115f67a3258f234ba44dbfed1c", null ],
-    [ "ui_waddwstr", "de/da9/a01934.html#a22957b30a82d9e2209e86442fc406e63", null ],
-    [ "ui_wclrtobot", "de/da9/a01934.html#aadd3e1f3bd3d5ce37c70e8336c977681", null ],
-    [ "ui_wclrtoeol", "de/da9/a01934.html#ad6aa95dfbb37afc2abaca3f46248c5af", null ]
+    [ "ui_flush_input", "de/da9/a01934.html#a4b663e4593a265aefada937ac536ee38", null ],
+    [ "ui_get_event", "de/da9/a01934.html#aad0095bc404840ab14e69eb07615819a", null ],
+    [ "ui_get_event_no_mouse", "de/da9/a01934.html#a10e0060bcd94b6d54f24dec45527aacd", null ],
+    [ "ui_mice_enable", "de/da9/a01934.html#a25b4acfd10ea4adf8584b7e9cc547c60", null ],
+    [ "ui_mousemask", "de/da9/a01934.html#aa98dc9d036d3178b9cd4dd81e167d474", null ]
 ];

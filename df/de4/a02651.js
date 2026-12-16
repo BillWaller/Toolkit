@@ -1,16 +1,20 @@
 var a02651 =
 [
-    [ "display_form", "df/de4/a02651.html#gaff3b11b68ec51ef3034ce5498913a211", null ],
-    [ "field_navigator", "df/de4/a02651.html#gae570c2569ffef8c9d38184b6d9446812", null ],
-    [ "form_desc_error", "df/de4/a02651.html#ga1532be56dda18daf874a3928c2f50a79", null ],
-    [ "form_display_fields", "df/de4/a02651.html#gadd0fa69826228ae8e3c50c9b5eed57f8", null ],
-    [ "form_engine", "df/de4/a02651.html#gada302551bf41bf8ed6132fd34328a47e", null ],
-    [ "form_exec_cmd", "df/de4/a02651.html#gab2e6e35d9dba586838b91f54a6dd41a2", null ],
-    [ "form_exec_receiver", "df/de4/a02651.html#ga0fb740802cbc6c8ba386f4751139f0a0", null ],
-    [ "form_parse_desc", "df/de4/a02651.html#ga23739f53779b30a5d3da63b0a97be85b", null ],
-    [ "form_post", "df/de4/a02651.html#gac63d5f05787a038d4ae5f4741eafbe50", null ],
-    [ "form_process", "df/de4/a02651.html#ga7b01ef5c3435083eeec419451b61aa85", null ],
-    [ "form_read_data", "df/de4/a02651.html#ga15e4844b5dff35fd08e47d8379328d55", null ],
-    [ "form_write", "df/de4/a02651.html#ga2839acac3143be9233fbf99458b77e64", null ],
-    [ "init_form", "df/de4/a02651.html#gae097ab59e3fbc4d861b04b076dfa8a3d", null ]
+    [ "deselect_object", "df/de4/a02651.html#ga98b36615c0627c4195c40b6c23d6062a", null ],
+    [ "destroy_pick_view", "df/de4/a02651.html#ga6d6cf40c6027df6af085adaf52f35130", null ],
+    [ "display_pick_help", "df/de4/a02651.html#gaeebc4c0b94ca97d753e10a0cd1798730", null ],
+    [ "display_pick_page", "df/de4/a02651.html#gabdcc916b6e3ac452000c280ec5f0d3cc", null ],
+    [ "exec_objects", "df/de4/a02651.html#gaf7fcbb1c8b67a4d11c86ba7209f397c2", null ],
+    [ "init_pick", "df/de4/a02651.html#gaa4c8245bdd9e9c767f83eea931804c10", null ],
+    [ "match_objects", "df/de4/a02651.html#ga91b2cda407803ee4367f7efd5487863c", null ],
+    [ "new_pick_view", "df/de4/a02651.html#ga41d1534c1e985c35c7ca725f0b184e17", null ],
+    [ "new_view_file", "df/de4/a02651.html#gac22ea664b7423900ca62515098d8841a", null ],
+    [ "output_objects", "df/de4/a02651.html#ga8feb6cd586d503a676b831ec722576fb", null ],
+    [ "pick_std_chyron", "df/de4/a02651.html#ga6e4762c27b7409e55dcc20ff27aa30d5", null ],
+    [ "picker", "df/de4/a02651.html#ga0dae7df97392da1a79cba0f852c11f5f", null ],
+    [ "read_pick_input", "df/de4/a02651.html#gaabda879000cf8135245ef451de08f780", null ],
+    [ "reverse_object", "df/de4/a02651.html#gab2173ff8fb800d126c180487744672d5", null ],
+    [ "save_object", "df/de4/a02651.html#ga02f90007f2422dd2094ab64569e157f0", null ],
+    [ "toggle_object", "df/de4/a02651.html#ga036c2f9cdf302cced4d9b703022664c0", null ],
+    [ "unreverse_object", "df/de4/a02651.html#ga650262f8279502ebc73607394dd7af13", null ]
 ];

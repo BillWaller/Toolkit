@@ -1,9 +1,10 @@
 var a02712 =
 [
-    [ "color_pairs", "df/dc7/a02712.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
-    [ "mouse", "df/dc7/a02712.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
-    [ "palette256", "df/dc7/a02712.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
-    [ "resize", "df/dc7/a02712.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
-    [ "truecolor", "df/dc7/a02712.html#aba1f766c6d1357c46f2497099b61ec59", null ],
-    [ "unicode", "df/dc7/a02712.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
+    [ "p_int_nsec", "df/dc7/a02712.html#a13ccc560c9a0b369a1f0bb9c83dde682", null ],
+    [ "p_int_sec", "df/dc7/a02712.html#a00698b3228d81fec4259be25f0c329b8", null ],
+    [ "record", "df/dc7/a02712.html#a1499b7c5272d6264bd2e9c63731ef05d", null ],
+    [ "start_nsec", "df/dc7/a02712.html#ae257bea479d1b3a7ce54f7f83eea5727", null ],
+    [ "start_sec", "df/dc7/a02712.html#a383d8be3902f51586c4f7c0a8c6a54ba", null ],
+    [ "thread_id", "df/dc7/a02712.html#a40affad4d93434b34d8cbf7c5b33c8cd", null ],
+    [ "time_buf", "df/dc7/a02712.html#a9c692c76affd258a48f774d0bb376953", null ]
 ];

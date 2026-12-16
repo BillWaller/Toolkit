@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: ui/ui_ncurses_input.c File Reference</title>
+<title>C-Menu: ui/ui_conformance_test.c File Reference</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,430 +110,696 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('df/dd8/a01943.
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">ui_ncurses_input.c File Reference<div class="ingroups"><a class="el" href="../../db/d86/a02663.html">Ui Backend</a> &raquo; <a class="el" href="../../d9/d5b/a02668.html">Ui_ncurses</a></div></div></div>
+  <div class="headertitle"><div class="title">ui_conformance_test.c File Reference<div class="ingroups"><a class="el" href="../../db/d4d/a02654.html">Ui Backend</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>NCurses UI backend — input handling.  
+<p>Compile-time and smoke-test conformance test for the UALUI API.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="../../d4/d0d/a01904_source.html">cm.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="../../db/d29/a01895_source.html">common.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d4/d07/a01913_source.html">ui_backend.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="../../dd/d19/a01922_source.html">ui_ncurses_internal.h</a>&quot;</code><br />
-<code>#include &lt;poll.h&gt;</code><br />
-<code>#include &lt;stddef.h&gt;</code><br />
-<code>#include &lt;string.h&gt;</code><br />
-<code>#include &lt;termios.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="../../d1/db0/a01928_source.html">ui_notcurses_internal.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for ui_ncurses_input.c:</div>
+Include dependency graph for ui_conformance_test.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../db/da1/a01944.svg" width="100%" height="442"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../db/da1/a01944.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="../../df/dd8/a01943_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a369266c24eacffb87046522897a570d5" id="r_a369266c24eacffb87046522897a570d5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a369266c24eacffb87046522897a570d5">_GNU_SOURCE</a></td></tr>
+<tr class="memitem:aa63e34e0555c7f92e84b59ec1a63fa3c" id="r_aa63e34e0555c7f92e84b59ec1a63fa3c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa63e34e0555c7f92e84b59ec1a63fa3c">KSTRLEN</a>&#160;&#160;&#160;100</td></tr>
+<tr class="memitem:ae6648cd71a8bd49d58ae8ed33ba910d1" id="r_ae6648cd71a8bd49d58ae8ed33ba910d1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>&#160;&#160;&#160;256</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a4b663e4593a265aefada937ac536ee38" id="r_a4b663e4593a265aefada937ac536ee38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b663e4593a265aefada937ac536ee38">ui_flush_input</a> ()</td></tr>
-<tr class="memdesc:a4b663e4593a265aefada937ac536ee38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flush any pending input events from the <a class="el" href="../../d4/d07/a01913.html#a677ce080db3173ae8fafb812e8fbaaaa">NotCurses</a> context. This function discards any input events that have been queued but not yet processed.  <br /></td></tr>
-<tr class="memitem:aad0095bc404840ab14e69eb07615819a" id="r_aad0095bc404840ab14e69eb07615819a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aad0095bc404840ab14e69eb07615819a">ui_get_event</a> (<a class="el" href="../../d0/d2b/a02833.html">UiSurface</a> *s, <a class="el" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, UiChyron *chyron, <a class="el" href="../../d5/db0/a02777.html">UiEvent</a> *ev, int timeout_ms)</td></tr>
-<tr class="memdesc:aad0095bc404840ab14e69eb07615819a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read input events.  <br /></td></tr>
-<tr class="memitem:a10e0060bcd94b6d54f24dec45527aacd" id="r_a10e0060bcd94b6d54f24dec45527aacd"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a10e0060bcd94b6d54f24dec45527aacd">ui_get_event_no_mouse</a> (<a class="el" href="../../d0/d2b/a02833.html">UiSurface</a> *s, <a class="el" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> w, <a class="el" href="../../d5/db0/a02777.html">UiEvent</a> *ev)</td></tr>
-<tr class="memdesc:a10e0060bcd94b6d54f24dec45527aacd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait for an input event on <code class="param">target</code> (or stdscr if NULL) without mouse support.  <br /></td></tr>
-<tr class="memitem:a25b4acfd10ea4adf8584b7e9cc547c60" id="r_a25b4acfd10ea4adf8584b7e9cc547c60"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a25b4acfd10ea4adf8584b7e9cc547c60">ui_mice_enable</a> (int mask)</td></tr>
-<tr class="memdesc:a25b4acfd10ea4adf8584b7e9cc547c60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable mouse support.  <br /></td></tr>
-<tr class="memitem:aa98dc9d036d3178b9cd4dd81e167d474" id="r_aa98dc9d036d3178b9cd4dd81e167d474"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa98dc9d036d3178b9cd4dd81e167d474">ui_mousemask</a> (int mask)</td></tr>
-<tr class="memdesc:aa98dc9d036d3178b9cd4dd81e167d474"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable mouse support.  <br /></td></tr>
+<tr class="memitem:a1c7d21394df1723a0e9ad90087b6710f" id="r_a1c7d21394df1723a0e9ad90087b6710f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1c7d21394df1723a0e9ad90087b6710f">ckeys</a> (<a class="el" href="../../df/d25/a02764.html">Init</a> *init)</td></tr>
+<tr class="memdesc:a1c7d21394df1723a0e9ad90087b6710f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description.  <br /></td></tr>
+<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627" id="r_a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr class="memitem:a2eb73591d93778a59609052b2307f2e8" id="r_a2eb73591d93778a59609052b2307f2e8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2eb73591d93778a59609052b2307f2e8">notcurses_input</a> (<a class="el" href="../../dd/dfa/a02824.html">UiSurface</a> *s, uint w)</td></tr>
+<tr class="memdesc:a2eb73591d93778a59609052b2307f2e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>NCurses UI backend — input handling. </p>
-<p>Translates raw NCurses key codes and mouse events into the portable <a class="el" href="../../d5/db0/a02777.html">UiEvent</a> representation defined in <a class="el" href="../../d4/d07/a01913.html" title="Backend API for terminal UI library.">ui_backend.h</a>. </p>
+<div class="textblock"><p>Compile-time and smoke-test conformance test for the UALUI API. </p>
+<p>This program verifies that:</p><ol type="1">
+<li>All public types and function signatures in <a class="el" href="../../d4/d07/a01913.html" title="Backend API for terminal UI library.">ui_backend.h</a> compile correctly against the compiled-in backend.</li>
+<li>The init/shutdown lifecycle works (when run from a terminal).</li>
+<li>Surface creation, movement, sizing, and destruction work.</li>
+<li><a class="el" href="../../d3/d59/a02659.html#gaea30042448fa943f23f9579a20524823" title="Get the UI backend type.">ui_get_backend()</a> and <a class="el" href="../../d4/d07/a01913.html#adc95c7b7abdcda7ad1d360cee1104ab3" title="Get the UI backend capabilities.">ui_get_caps()</a> return sensible values.</li>
+<li>The escape-hatch headers compile (included but not called at runtime since they require the matching backend).</li>
+</ol>
+<p>Build with the NCurses backend: gcc -std=c23 -I../include -I. \ <a class="el" href="../../df/dd8/a01943.html" title="Compile-time and smoke-test conformance test for the UALUI API.">ui_conformance_test.c</a> <a class="el" href="../../d5/dba/a01940.html" title="NCurses UI backend — lifecycle, surface management, and capabilities.">ui_ncurses.c</a> <a class="el" href="../../dd/d19/a01922.html" title="NCurses UI backend — display functions.">ui_ncurses_display.c</a> \ <a class="el" href="../../de/da9/a01934.html" title="NCurses UI backend — input handling.">ui_ncurses_input.c</a> ../ual/ui_layout.c \ $(pkg-config &ndash;cflags &ndash;libs panelw ncursesw) -o conformance_ncurses</p>
+<p>Build with the <a class="el" href="../../d4/d07/a01913.html#a677ce080db3173ae8fafb812e8fbaaaa">NotCurses</a> backend: gcc -std=c23 -I../include -I. \ <a class="el" href="../../df/dd8/a01943.html" title="Compile-time and smoke-test conformance test for the UALUI API.">ui_conformance_test.c</a> <a class="el" href="../../d5/d31/a01931.html" title="NotCurses UI backend — lifecycle, surface management, and capabilities.">ui_notcurses.c</a> <a class="el" href="../../d6/d90/a01964.html" title="NotCurses UI backend — display functions.">ui_notcurses_display.c</a> \ <a class="el" href="../../d2/d23/a01961.html" title="NotCurses UI backend — input handling.">ui_notcurses_input.c</a> ../ual/ui_layout.c \ $(pkg-config &ndash;cflags &ndash;libs notcurses) -o conformance_notcurses </p>
 
-<p class="definition">Definition in file <a class="el" href="../../df/dd8/a01943_source.html">ui_ncurses_input.c</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a4b663e4593a265aefada937ac536ee38" name="a4b663e4593a265aefada937ac536ee38"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4b663e4593a265aefada937ac536ee38">&#9670;&#160;</a></span>ui_flush_input()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void ui_flush_input </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Flush any pending input events from the <a class="el" href="../../d4/d07/a01913.html#a677ce080db3173ae8fafb812e8fbaaaa">NotCurses</a> context. This function discards any input events that have been queued but not yet processed. </p>
-
-<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00102">102</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_ncurses_input.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  102</span>                      {</div>
-<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a> &amp;&amp; <a class="code hl_variable" href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a>-&gt;tty_fd &gt;= 0) {</div>
-<div class="line"><span class="lineno">  104</span>        tcflush(<a class="code hl_variable" href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a>-&gt;tty_fd, TCIFLUSH);</div>
-<div class="line"><span class="lineno">  105</span>    }</div>
-<div class="line"><span class="lineno">  106</span>}</div>
-<div class="ttc" id="aa01949_html_a9ecaf8df0a838e8587a8f370b18702f9"><div class="ttname"><a href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a></div><div class="ttdeci">UiRuntime * ui</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d2e/a01949_source.html#l00039">ui_ncurses.c:39</a></div></div>
-</div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../dd/d2e/a01949_source.html#l00039">ui</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="../../df/dd8/a01943_source.html#l00116">ui_get_event()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00237">ui_get_event_no_mouse()</a>, and <a class="el" href="../../d1/d57/a02543_source.html#l00333">view_init_input()</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../df/dd8/a01943_a4b663e4593a265aefada937ac536ee38_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="aad0095bc404840ab14e69eb07615819a" name="aad0095bc404840ab14e69eb07615819a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aad0095bc404840ab14e69eb07615819a">&#9670;&#160;</a></span>ui_get_event()</h2>
+<p class="definition">Definition in file <a class="el" href="../../df/dd8/a01943_source.html">ui_conformance_test.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a369266c24eacffb87046522897a570d5" name="a369266c24eacffb87046522897a570d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a369266c24eacffb87046522897a570d5">&#9670;&#160;</a></span>_GNU_SOURCE</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int ui_get_event </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d0/d2b/a02833.html">UiSurface</a> *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a></td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">UiChyron *</td>          <td class="paramname"><span class="paramname"><em>chyron</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d5/db0/a02777.html">UiEvent</a> *</td>          <td class="paramname"><span class="paramname"><em>ev</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>timeout_ms</em></span>&#160;)</td>
+          <td class="memname">#define _GNU_SOURCE</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Read input events. </p>
-<p>Wait for an input event from the <a class="el" href="../../d4/d07/a01913.html#a677ce080db3173ae8fafb812e8fbaaaa">NotCurses</a> context.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>Surface - may contain multiple widgets (planes/panels) </td></tr>
-    <tr><td class="paramname">w</td><td>Widget index (A surface may contain multilple widgets) </td></tr>
-    <tr><td class="paramname">chyron</td><td>A zoned group of Actions or Commands </td></tr>
-    <tr><td class="paramname">ev</td><td>Event data structure </td></tr>
-    <tr><td class="paramname">timeout_ms</td><td>Timeout in milliseconds (0 for no wait, -1 for infinite wait). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if <code class="param">ev</code> is NULL.</dd></dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ui</td><td>UI runtime context. </td></tr>
-    <tr><td class="paramname">target</td><td>Unused for <a class="el" href="../../d4/d07/a01913.html#a677ce080db3173ae8fafb812e8fbaaaa">NotCurses</a> (events are global to the context). </td></tr>
-    <tr><td class="paramname">ev</td><td>Output <a class="el" href="../../d5/db0/a02777.html">UiEvent</a> structure. </td></tr>
-    <tr><td class="paramname">timeout_ms</td><td>Milliseconds to wait; -1 = block indefinitely. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if <code class="param">ui</code> or <code class="param">ev</code> is NULL. </dd></dl>
+<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00027">27</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_conformance_test.c</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00116">116</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_ncurses_input.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  116</span>                                                                                      {</div>
-<div class="line"><span class="lineno">  117</span>    <span class="keywordflow">if</span> (!ev)</div>
-<div class="line"><span class="lineno">  118</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  119</span>    <span class="keywordtype">int</span> ch;</div>
-<div class="line"><span class="lineno">  120</span>    <a class="code hl_function" href="#a4b663e4593a265aefada937ac536ee38">ui_flush_input</a>();</div>
-<div class="line"><span class="lineno">  121</span>    <a class="code hl_function" href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>();</div>
-<div class="line"><span class="lineno">  122</span>    <span class="keywordflow">if</span> (timeout_ms &lt; 0)</div>
-<div class="line"><span class="lineno">  123</span>        timeout_ms = -1; <span class="comment">// Block waiting for input</span></div>
-<div class="line"><span class="lineno">  124</span>    <span class="keywordflow">if</span> (timeout_ms &gt; 0) {</div>
-<div class="line"><span class="lineno">  125</span>        <span class="comment">// ------------------------------------------------------------</span></div>
-<div class="line"><span class="lineno">  126</span>        <span class="comment">// Poll for input on the TTY and any registered external files</span></div>
-<div class="line"><span class="lineno">  127</span>        <span class="comment">// ------------------------------------------------------------</span></div>
-<div class="line"><span class="lineno">  128</span>        <span class="keyword">struct </span>pollfd fds[1 + <a class="code hl_define" href="../../d4/d07/a01913.html#a3d28c360dec30f01763ff080a157399e">MAX_EXT_FDS</a>];</div>
-<div class="line"><span class="lineno">  129</span>        <span class="keywordtype">int</span> token_id;</div>
-<div class="line"><span class="lineno">  130</span>        <span class="keywordtype">int</span> reg_idx;</div>
-<div class="line"><span class="lineno">  131</span>        memset(fds, 0, <span class="keyword">sizeof</span>(fds));</div>
-<div class="line"><span class="lineno">  132</span>        fds[0].fd = <a class="code hl_variable" href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a>-&gt;tty_fd;</div>
-<div class="line"><span class="lineno">  133</span>        fds[0].events = POLLIN; <span class="comment">// also POLLERR | POLLHUP | POLLNVAL</span></div>
-<div class="line"><span class="lineno">  134</span>        nfds_t nfds = 1;</div>
-<div class="line"><span class="lineno">  135</span>        nfds_t ext_start_idx = nfds;</div>
-<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">for</span> (nfds_t i = 0; i &lt; <a class="code hl_variable" href="../../d4/d07/a01913.html#a4516127c5edbc6addb4b5db01b9e6600">ui_ctx</a>.ext_nfds; i++) {</div>
-<div class="line"><span class="lineno">  137</span>            fds[nfds].fd = <a class="code hl_variable" href="../../d4/d07/a01913.html#a4516127c5edbc6addb4b5db01b9e6600">ui_ctx</a>.ext_fds[i].fd;</div>
-<div class="line"><span class="lineno">  138</span>            fds[nfds].events = POLLIN; <span class="comment">// also POLLERR | POLLHUP | POLLNVAL</span></div>
-<div class="line"><span class="lineno">  139</span>            nfds++;</div>
-<div class="line"><span class="lineno">  140</span>        }</div>
-<div class="line"><span class="lineno">  141</span>        <span class="keywordtype">int</span> poll_rc = poll(fds, nfds, timeout_ms);</div>
-<div class="line"><span class="lineno">  142</span>        <span class="keywordflow">if</span> (poll_rc &lt; 0) {</div>
-<div class="line"><span class="lineno">  143</span>            <span class="keywordflow">if</span> (errno == EINTR)</div>
-<div class="line"><span class="lineno">  144</span>                <span class="keywordflow">return</span> 0; <span class="comment">// continue</span></div>
-<div class="line"><span class="lineno">  145</span>            <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  146</span>        }</div>
-<div class="line"><span class="lineno">  147</span>        <span class="keywordflow">if</span> (poll_rc == 0) { <span class="comment">// timed out with no input</span></div>
-<div class="line"><span class="lineno">  148</span>            token_id = <a class="code hl_define" href="../../dd/d19/a01922.html#a0fbe956799129687b62e86e837351c49">UIKEY_TIMEOUT</a>;</div>
-<div class="line"><span class="lineno">  149</span>            <span class="keywordflow">return</span> token_id;</div>
-<div class="line"><span class="lineno">  150</span>        }</div>
-<div class="line"><span class="lineno">  151</span>        <span class="keywordtype">bool</span> ui_ready = (fds[0].revents &amp; POLLIN);</div>
-<div class="line"><span class="lineno">  152</span>        <span class="keywordflow">if</span> (!ui_ready) {</div>
-<div class="line"><span class="lineno">  153</span>            <span class="keywordflow">for</span> (nfds_t i = ext_start_idx; i &lt; nfds; i++) {</div>
-<div class="line"><span class="lineno">  154</span>                <span class="keywordflow">if</span> (fds[i].revents &amp; (POLLIN | POLLHUP | POLLERR)) {</div>
-<div class="line"><span class="lineno">  155</span>                    reg_idx = i - ext_start_idx;</div>
-<div class="line"><span class="lineno">  156</span>                    token_id = <a class="code hl_variable" href="../../d4/d07/a01913.html#a4516127c5edbc6addb4b5db01b9e6600">ui_ctx</a>.ext_fds[reg_idx].token_id;</div>
-<div class="line"><span class="lineno">  157</span>                    <span class="keywordflow">return</span> token_id;</div>
-<div class="line"><span class="lineno">  158</span>                }</div>
-<div class="line"><span class="lineno">  159</span>            }</div>
-<div class="line"><span class="lineno">  160</span>        } <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  161</span>            timeout_ms = -1;</div>
-<div class="line"><span class="lineno">  162</span>    }</div>
-<div class="line"><span class="lineno">  163</span>    memset(ev, 0, <span class="keyword">sizeof</span>(*ev));</div>
-<div class="line"><span class="lineno">  164</span> </div>
-<div class="line"><span class="lineno">  165</span>    <span class="comment">// mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, NULL);</span></div>
-<div class="line"><span class="lineno">  166</span>    <span class="comment">// mousemask(ALL_MOUSE_EVENTS, NULL);</span></div>
-<div class="line"><span class="lineno">  167</span> </div>
-<div class="line"><span class="lineno">  168</span>    wtimeout(s-&gt;mwin[w], timeout_ms);</div>
-<div class="line"><span class="lineno">  169</span>    <span class="keywordflow">do</span> {</div>
-<div class="line"><span class="lineno">  170</span>        curs_set(2);</div>
-<div class="line"><span class="lineno">  171</span>        ch = wgetch(s-&gt;mwin[w]);</div>
-<div class="line"><span class="lineno">  172</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a> != 0) {</div>
-<div class="line"><span class="lineno">  173</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d4/d0d/a01904.html#a0667873879b5846c3fe2fa2cc96059d6">handle_signal</a>(<a class="code hl_variable" href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a>))</div>
-<div class="line"><span class="lineno">  174</span>                ch = <a class="code hl_function" href="../../dc/d58/a02667.html#gadbb5af31188d993cc9346275116bc4ba">ui_display_error</a>(<a class="code hl_variable" href="../../d1/d88/a02600.html#abd472199e7a5be1df55e04807ece4878">em0</a>, <a class="code hl_variable" href="../../d1/d88/a02600.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a>, <a class="code hl_variable" href="../../d1/d88/a02600.html#a3ccac42aaedcc05eddba5d59ca3d6e71">em2</a>, <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  175</span>            <span class="keywordflow">if</span> (ch == <span class="charliteral">&#39;q&#39;</span> || ch == <span class="charliteral">&#39;Q&#39;</span> || ch == <a class="code hl_define" href="../../dd/d19/a01922.html#a60a2a6a06eb94ebea4d601584600c1f8">UIKEY_F09</a>)</div>
-<div class="line"><span class="lineno">  176</span>                exit(EXIT_FAILURE);</div>
-<div class="line"><span class="lineno">  177</span>            <a class="code hl_variable" href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a> = 0;</div>
-<div class="line"><span class="lineno">  178</span>            <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  179</span>        }</div>
-<div class="line"><span class="lineno">  180</span>        <span class="keywordflow">if</span> (timeout_ms &gt; 0 &amp;&amp; ch == <a class="code hl_define" href="../../d4/d07/a01913.html#a735563036dced0b7d6cc98f97ea4978b">ERR</a>) {</div>
-<div class="line"><span class="lineno">  181</span>            ch = 0;</div>
-<div class="line"><span class="lineno">  182</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  183</span>        }</div>
-<div class="line"><span class="lineno">  184</span>        <span class="keywordflow">if</span> (ch == <a class="code hl_define" href="../../d4/d07/a01913.html#a735563036dced0b7d6cc98f97ea4978b">ERR</a>)</div>
-<div class="line"><span class="lineno">  185</span>            <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  186</span>        ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a> = translate_key(ch);</div>
-<div class="line"><span class="lineno">  187</span>        <span class="keywordflow">if</span> (ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a> == <a class="code hl_define" href="../../dd/d19/a01922.html#aa6add16c29b7f1e35441d98036a2d2ac">UIKEY_CHAR</a>)</div>
-<div class="line"><span class="lineno">  188</span>            ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a1bdc934f63956460595a1a366cf5fe1a">ch</a> = (uint32_t)ch; <span class="comment">/* Unicode codepoint */</span></div>
-<div class="line"><span class="lineno">  189</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a> == <a class="code hl_define" href="../../dd/d19/a01922.html#a2ccd72de1dd9409e8f0827cbaee18f6a">UIKEY_MOUSE</a>) {</div>
-<div class="line"><span class="lineno">  190</span>            MEVENT me;</div>
-<div class="line"><span class="lineno">  191</span>            <span class="keywordflow">if</span> (getmouse(&amp;me) != OK) {</div>
-<div class="line"><span class="lineno">  192</span>                ch = 0;</div>
-<div class="line"><span class="lineno">  193</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  194</span>            }</div>
-<div class="line"><span class="lineno">  195</span>            ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a532d6e82825a07b60de3ebde403d3133">bstate</a> = me.bstate;</div>
-<div class="line"><span class="lineno">  196</span>            ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a672605a27ab0de7bb229dab49a9b892a">y</a> = me.y;</div>
-<div class="line"><span class="lineno">  197</span>            ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#ab94334ecc966cb3af9d51cd363b4acda">x</a> = me.x;</div>
-<div class="line"><span class="lineno">  198</span>            <span class="keywordflow">if</span> (me.bstate == BUTTON4_PRESSED)</div>
-<div class="line"><span class="lineno">  199</span>                ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a231f86f2260e925351ef3e655d57bad3">mouse_action</a> = <a class="code hl_define" href="../../dd/d19/a01922.html#aa08bfc431294b6a8f2d50b08b62704df">UIKEY_SCROLL_UP</a>;</div>
-<div class="line"><span class="lineno">  200</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (me.bstate == BUTTON5_PRESSED)</div>
-<div class="line"><span class="lineno">  201</span>                ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a231f86f2260e925351ef3e655d57bad3">mouse_action</a> = <a class="code hl_define" href="../../dd/d19/a01922.html#ac8303efbb05af01aec4ae002cd9294a3">UIKEY_SCROLL_DOWN</a>;</div>
-<div class="line"><span class="lineno">  202</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (me.bstate == BUTTON1_CLICKED)</div>
-<div class="line"><span class="lineno">  203</span>                ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a231f86f2260e925351ef3e655d57bad3">mouse_action</a> = <a class="code hl_define" href="../../dd/d19/a01922.html#aa6518075770a53b025f02ed6e35cd0df">UIKEY_BUTTON1_CLICKED</a>;</div>
-<div class="line"><span class="lineno">  204</span>            <span class="keywordflow">for</span> (<a class="code hl_enumeration" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a> i = WIN; i &lt; <a class="code hl_enumvalue" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693abb28c40d8caba86df68bfc14d867ab1b">SUB_SFC_MAX</a>; i++) {</div>
-<div class="line"><span class="lineno">  205</span>                <span class="keywordflow">if</span> (s-&gt;mwin[i] != NULL &amp;&amp;</div>
-<div class="line"><span class="lineno">  206</span>                    wenclose(s-&gt;mwin[i], me.y, me.x) &amp;&amp;</div>
-<div class="line"><span class="lineno">  207</span>                    wmouse_trafo(s-&gt;mwin[i], &amp;me.y, &amp;me.x, <span class="keyword">false</span>)) {</div>
-<div class="line"><span class="lineno">  208</span>                    <span class="comment">// ch = ev-&gt;mouse_action;</span></div>
-<div class="line"><span class="lineno">  209</span>                    ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a532d6e82825a07b60de3ebde403d3133">bstate</a> = me.bstate;</div>
-<div class="line"><span class="lineno">  210</span>                    ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a7c3740af17212322015843a47ab3a64b">in_win</a> = i;</div>
-<div class="line"><span class="lineno">  211</span>                    ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a672605a27ab0de7bb229dab49a9b892a">y</a> = me.y;</div>
-<div class="line"><span class="lineno">  212</span>                    ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#ab94334ecc966cb3af9d51cd363b4acda">x</a> = me.x;</div>
-<div class="line"><span class="lineno">  213</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  214</span>                }</div>
-<div class="line"><span class="lineno">  215</span>            }</div>
-<div class="line"><span class="lineno">  216</span>            <span class="keywordflow">if</span> (ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a7c3740af17212322015843a47ab3a64b">in_win</a> == w)</div>
-<div class="line"><span class="lineno">  217</span>                ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#aff08a9b47830423c166d4bf0064b6c0e">mouse_inside</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  218</span>            <span class="keywordflow">if</span> (chyron &amp;&amp; ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a231f86f2260e925351ef3e655d57bad3">mouse_action</a> == BUTTON1_CLICKED) {</div>
-<div class="line"><span class="lineno">  219</span>                <span class="keywordflow">if</span> (ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a7c3740af17212322015843a47ab3a64b">in_win</a> == chyron-&gt;w &amp;&amp; ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a672605a27ab0de7bb229dab49a9b892a">y</a> == chyron-&gt;y) {</div>
-<div class="line"><span class="lineno">  220</span>                    ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a> = <a class="code hl_function" href="../../d0/dce/a01946.html#ac50923021890fb1a1895392312872150">ui_get_chyron_key</a>(chyron, ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#ab94334ecc966cb3af9d51cd363b4acda">x</a>);</div>
-<div class="line"><span class="lineno">  221</span>                    <span class="keywordflow">return</span> ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a>;</div>
-<div class="line"><span class="lineno">  222</span>                } <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  223</span>                    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  224</span>            }</div>
-<div class="line"><span class="lineno">  225</span>        }</div>
-<div class="line"><span class="lineno">  226</span>    } <span class="keywordflow">while</span> (ch == <a class="code hl_define" href="../../d4/d07/a01913.html#a735563036dced0b7d6cc98f97ea4978b">ERR</a>);</div>
-<div class="line"><span class="lineno">  227</span>    curs_set(0);</div>
-<div class="line"><span class="lineno">  228</span>    <span class="keywordflow">return</span> ch;</div>
-<div class="line"><span class="lineno">  229</span>}</div>
-<div class="ttc" id="aa01904_html_a01a99fc32bd5b471123f6223503c9616"><div class="ttname"><a href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a></div><div class="ttdeci">volatile sig_atomic_t sig_received</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00032">sig.c:32</a></div></div>
-<div class="ttc" id="aa01904_html_a0667873879b5846c3fe2fa2cc96059d6"><div class="ttname"><a href="../../d4/d0d/a01904.html#a0667873879b5846c3fe2fa2cc96059d6">handle_signal</a></div><div class="ttdeci">bool handle_signal(sig_atomic_t)</div></div>
-<div class="ttc" id="aa01913_html_a0a06ae7bae8563b699ce712ec266fe6f"><div class="ttname"><a href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a></div><div class="ttdeci">void ui_render()</div><div class="ttdoc">Render the UI by updating panels and refreshing the display.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d2e/a01949_source.html#l00932">ui_ncurses.c:932</a></div></div>
-<div class="ttc" id="aa01913_html_a3d28c360dec30f01763ff080a157399e"><div class="ttname"><a href="../../d4/d07/a01913.html#a3d28c360dec30f01763ff080a157399e">MAX_EXT_FDS</a></div><div class="ttdeci">#define MAX_EXT_FDS</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00163">ui_backend.h:163</a></div></div>
-<div class="ttc" id="aa01913_html_a4516127c5edbc6addb4b5db01b9e6600"><div class="ttname"><a href="../../d4/d07/a01913.html#a4516127c5edbc6addb4b5db01b9e6600">ui_ctx</a></div><div class="ttdeci">ui_context_t ui_ctx</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dce/a01946_source.html#l00076">ui_common.c:76</a></div></div>
-<div class="ttc" id="aa01913_html_a6dc60e77356ba69cd41021c3f937f693"><div class="ttname"><a href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a></div><div class="ttdeci">ss_t</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00092">ui_backend.h:92</a></div></div>
-<div class="ttc" id="aa01913_html_a6dc60e77356ba69cd41021c3f937f693abb28c40d8caba86df68bfc14d867ab1b"><div class="ttname"><a href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693abb28c40d8caba86df68bfc14d867ab1b">SUB_SFC_MAX</a></div><div class="ttdeci">@ SUB_SFC_MAX</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00094">ui_backend.h:94</a></div></div>
-<div class="ttc" id="aa01913_html_a735563036dced0b7d6cc98f97ea4978b"><div class="ttname"><a href="../../d4/d07/a01913.html#a735563036dced0b7d6cc98f97ea4978b">ERR</a></div><div class="ttdeci">#define ERR</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00465">ui_backend.h:465</a></div></div>
-<div class="ttc" id="aa01922_html_a0fbe956799129687b62e86e837351c49"><div class="ttname"><a href="../../dd/d19/a01922.html#a0fbe956799129687b62e86e837351c49">UIKEY_TIMEOUT</a></div><div class="ttdeci">#define UIKEY_TIMEOUT</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00125">ui_ncurses_internal.h:125</a></div></div>
-<div class="ttc" id="aa01922_html_a2ccd72de1dd9409e8f0827cbaee18f6a"><div class="ttname"><a href="../../dd/d19/a01922.html#a2ccd72de1dd9409e8f0827cbaee18f6a">UIKEY_MOUSE</a></div><div class="ttdeci">#define UIKEY_MOUSE</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00058">ui_ncurses_internal.h:58</a></div></div>
-<div class="ttc" id="aa01922_html_a60a2a6a06eb94ebea4d601584600c1f8"><div class="ttname"><a href="../../dd/d19/a01922.html#a60a2a6a06eb94ebea4d601584600c1f8">UIKEY_F09</a></div><div class="ttdeci">#define UIKEY_F09</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00044">ui_ncurses_internal.h:44</a></div></div>
-<div class="ttc" id="aa01922_html_aa08bfc431294b6a8f2d50b08b62704df"><div class="ttname"><a href="../../dd/d19/a01922.html#aa08bfc431294b6a8f2d50b08b62704df">UIKEY_SCROLL_UP</a></div><div class="ttdeci">#define UIKEY_SCROLL_UP</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00116">ui_ncurses_internal.h:116</a></div></div>
-<div class="ttc" id="aa01922_html_aa6518075770a53b025f02ed6e35cd0df"><div class="ttname"><a href="../../dd/d19/a01922.html#aa6518075770a53b025f02ed6e35cd0df">UIKEY_BUTTON1_CLICKED</a></div><div class="ttdeci">#define UIKEY_BUTTON1_CLICKED</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00101">ui_ncurses_internal.h:101</a></div></div>
-<div class="ttc" id="aa01922_html_aa6add16c29b7f1e35441d98036a2d2ac"><div class="ttname"><a href="../../dd/d19/a01922.html#aa6add16c29b7f1e35441d98036a2d2ac">UIKEY_CHAR</a></div><div class="ttdeci">#define UIKEY_CHAR</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00099">ui_ncurses_internal.h:99</a></div></div>
-<div class="ttc" id="aa01922_html_ac8303efbb05af01aec4ae002cd9294a3"><div class="ttname"><a href="../../dd/d19/a01922.html#ac8303efbb05af01aec4ae002cd9294a3">UIKEY_SCROLL_DOWN</a></div><div class="ttdeci">#define UIKEY_SCROLL_DOWN</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00117">ui_ncurses_internal.h:117</a></div></div>
-<div class="ttc" id="aa01943_html_a4b663e4593a265aefada937ac536ee38"><div class="ttname"><a href="#a4b663e4593a265aefada937ac536ee38">ui_flush_input</a></div><div class="ttdeci">void ui_flush_input()</div><div class="ttdoc">Flush any pending input events from the NotCurses context. This function discards any input events th...</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00102">ui_ncurses_input.c:102</a></div></div>
-<div class="ttc" id="aa01946_html_ac50923021890fb1a1895392312872150"><div class="ttname"><a href="../../d0/dce/a01946.html#ac50923021890fb1a1895392312872150">ui_get_chyron_key</a></div><div class="ttdeci">int ui_get_chyron_key(UiChyron *chyron, uint x)</div><div class="ttdoc">Get keycode from chyron.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dce/a01946_source.html#l00923">ui_common.c:923</a></div></div>
-<div class="ttc" id="aa02600_html_a2520ab854da7c70c815ef23b3bd2f43a"><div class="ttname"><a href="../../d1/d88/a02600.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a></div><div class="ttdeci">char em1[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00045">lf.c:45</a></div></div>
-<div class="ttc" id="aa02600_html_a3ccac42aaedcc05eddba5d59ca3d6e71"><div class="ttname"><a href="../../d1/d88/a02600.html#a3ccac42aaedcc05eddba5d59ca3d6e71">em2</a></div><div class="ttdeci">char em2[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00046">lf.c:46</a></div></div>
-<div class="ttc" id="aa02600_html_abd472199e7a5be1df55e04807ece4878"><div class="ttname"><a href="../../d1/d88/a02600.html#abd472199e7a5be1df55e04807ece4878">em0</a></div><div class="ttdeci">char em0[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00044">lf.c:44</a></div></div>
-<div class="ttc" id="aa02667_html_gadbb5af31188d993cc9346275116bc4ba"><div class="ttname"><a href="../../dc/d58/a02667.html#gadbb5af31188d993cc9346275116bc4ba">ui_display_error</a></div><div class="ttdeci">int ui_display_error(char *msg0, char *msg1, char *msg2, char *msg3)</div><div class="ttdoc">Display an error message window or print to stderr.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/dce/a01946_source.html#l01265">ui_common.c:1265</a></div></div>
-<div class="ttc" id="aa02777_html_a1bdc934f63956460595a1a366cf5fe1a"><div class="ttname"><a href="../../d5/db0/a02777.html#a1bdc934f63956460595a1a366cf5fe1a">UiEvent::ch</a></div><div class="ttdeci">uint32_t ch</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00137">ui_backend.h:137</a></div></div>
-<div class="ttc" id="aa02777_html_a231f86f2260e925351ef3e655d57bad3"><div class="ttname"><a href="../../d5/db0/a02777.html#a231f86f2260e925351ef3e655d57bad3">UiEvent::mouse_action</a></div><div class="ttdeci">UiMouseAction mouse_action</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00147">ui_backend.h:147</a></div></div>
-<div class="ttc" id="aa02777_html_a532d6e82825a07b60de3ebde403d3133"><div class="ttname"><a href="../../d5/db0/a02777.html#a532d6e82825a07b60de3ebde403d3133">UiEvent::bstate</a></div><div class="ttdeci">int bstate</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00146">ui_backend.h:146</a></div></div>
-<div class="ttc" id="aa02777_html_a672605a27ab0de7bb229dab49a9b892a"><div class="ttname"><a href="../../d5/db0/a02777.html#a672605a27ab0de7bb229dab49a9b892a">UiEvent::y</a></div><div class="ttdeci">uint y</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00141">ui_backend.h:141</a></div></div>
-<div class="ttc" id="aa02777_html_a7c3740af17212322015843a47ab3a64b"><div class="ttname"><a href="../../d5/db0/a02777.html#a7c3740af17212322015843a47ab3a64b">UiEvent::in_win</a></div><div class="ttdeci">ss_t in_win</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00145">ui_backend.h:145</a></div></div>
-<div class="ttc" id="aa02777_html_a9c0eb18f5d71125266c5662511f09bd8"><div class="ttname"><a href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">UiEvent::key</a></div><div class="ttdeci">UiKey key</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00136">ui_backend.h:136</a></div></div>
-<div class="ttc" id="aa02777_html_ab94334ecc966cb3af9d51cd363b4acda"><div class="ttname"><a href="../../d5/db0/a02777.html#ab94334ecc966cb3af9d51cd363b4acda">UiEvent::x</a></div><div class="ttdeci">uint x</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00142">ui_backend.h:142</a></div></div>
-<div class="ttc" id="aa02777_html_aff08a9b47830423c166d4bf0064b6c0e"><div class="ttname"><a href="../../d5/db0/a02777.html#aff08a9b47830423c166d4bf0064b6c0e">UiEvent::mouse_inside</a></div><div class="ttdeci">bool mouse_inside</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00148">ui_backend.h:148</a></div></div>
+</div>
+</div>
+<a id="aa63e34e0555c7f92e84b59ec1a63fa3c" name="aa63e34e0555c7f92e84b59ec1a63fa3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa63e34e0555c7f92e84b59ec1a63fa3c">&#9670;&#160;</a></span>KSTRLEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define KSTRLEN&#160;&#160;&#160;100</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../df/d23/a02558_source.html#l00014">14</a> of file <a class="el" href="../../df/d23/a02558_source.html">curskeys.c</a>.</p>
+
+</div>
+</div>
+<a id="ae6648cd71a8bd49d58ae8ed33ba910d1" name="ae6648cd71a8bd49d58ae8ed33ba910d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6648cd71a8bd49d58ae8ed33ba910d1">&#9670;&#160;</a></span>MAXLEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAXLEN&#160;&#160;&#160;256</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00044">44</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_conformance_test.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a1c7d21394df1723a0e9ad90087b6710f" name="a1c7d21394df1723a0e9ad90087b6710f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c7d21394df1723a0e9ad90087b6710f">&#9670;&#160;</a></span>ckeys()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ckeys </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../df/d25/a02764.html">Init</a> *</td>          <td class="paramname"><span class="paramname"><em>init</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description. </p>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, non-zero on failure </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00162">162</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_conformance_test.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  162</span>                      {</div>
+<div class="line"><span class="lineno">  163</span>    <a class="code hl_function" href="../../df/d23/a02558.html#a483e450445eab0cfdef426ba3f027c6f">popup_ckeys</a>();</div>
+<div class="line"><span class="lineno">  164</span>    <a class="code hl_function" href="../../d4/d07/a01913.html#a9f373a36df0aacd2a265eca144b6a713">ui_shutdown</a>();</div>
+<div class="line"><span class="lineno">  165</span>    <a class="code hl_function" href="../../dc/dcb/a02648.html#gaac196563b2f701fba2d1580ac8813de7">destroy_init</a>(init);</div>
+<div class="line"><span class="lineno">  166</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  167</span>}</div>
+<div class="ttc" id="aa01913_html_a9f373a36df0aacd2a265eca144b6a713"><div class="ttname"><a href="../../d4/d07/a01913.html#a9f373a36df0aacd2a265eca144b6a713">ui_shutdown</a></div><div class="ttdeci">void ui_shutdown()</div><div class="ttdoc">Shutdown the UI runtime, cleaning up resources and freeing memory.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00477">ui_ncurses.c:477</a></div></div>
+<div class="ttc" id="aa02558_html_a483e450445eab0cfdef426ba3f027c6f"><div class="ttname"><a href="../../df/d23/a02558.html#a483e450445eab0cfdef426ba3f027c6f">popup_ckeys</a></div><div class="ttdeci">int popup_ckeys()</div><div class="ttdoc">Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description...</div><div class="ttdef"><b>Definition</b> <a href="../../df/d23/a02558_source.html#l00044">curskeys.c:44</a></div></div>
+<div class="ttc" id="aa02648_html_gaac196563b2f701fba2d1580ac8813de7"><div class="ttname"><a href="../../dc/dcb/a02648.html#gaac196563b2f701fba2d1580ac8813de7">destroy_init</a></div><div class="ttdeci">Init * destroy_init(Init *init)</div><div class="ttdoc">Destroy Init structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d1a/a02546_source.html#l00097">mem.c:97</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../d4/d07/a01913_source.html#l00146">UiEvent::bstate</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00137">UiEvent::ch</a>, <a class="el" href="../../d1/d88/a02600_source.html#l00044">em0</a>, <a class="el" href="../../d1/d88/a02600_source.html#l00045">em1</a>, <a class="el" href="../../d1/d88/a02600_source.html#l00046">em2</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00175">ui_context_t::ext_fds</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00176">ui_context_t::ext_nfds</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00167">ext_fd_reg_t::fd</a>, <a class="el" href="../../d4/d0d/a01904.html#a0667873879b5846c3fe2fa2cc96059d6">handle_signal()</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00145">UiEvent::in_win</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00136">UiEvent::key</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00147">UiEvent::mouse_action</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00148">UiEvent::mouse_inside</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00032">sig_received</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00094">SUB_SFC_MAX</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00168">ext_fd_reg_t::token_id</a>, <a class="el" href="../../dd/d2e/a01949_source.html#l00039">ui</a>, <a class="el" href="../../d0/dce/a01946_source.html#l00076">ui_ctx</a>, <a class="el" href="../../d0/dce/a01946_source.html#l01265">ui_display_error()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00102">ui_flush_input()</a>, <a class="el" href="../../d0/dce/a01946_source.html#l00923">ui_get_chyron_key()</a>, <a class="el" href="../../dd/d2e/a01949_source.html#l00932">ui_render()</a>, <a class="el" href="../../d4/d07/a01913_source.html#l00142">UiEvent::x</a>, and <a class="el" href="../../d4/d07/a01913_source.html#l00141">UiEvent::y</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="../../d1/d03/a02582_source.html#l00041">cf_accept()</a>, <a class="el" href="../../d5/d96/a02642_source.html#l00047">field_editor()</a>, <a class="el" href="../../d1/d0c/a02570_source.html#l00223">form_post()</a>, <a class="el" href="../../d1/d0c/a02570_source.html#l00320">form_process()</a>, <a class="el" href="../../d0/df5/a02576_source.html#l00748">get_cmd_char()</a>, <a class="el" href="../../d0/dea/a02585_source.html#l00006">main()</a>, <a class="el" href="../../dc/dcf/a02615_source.html#l00121">menu_cmd_processor()</a>, <a class="el" href="../../de/d48/a02552_source.html#l00062">ncurses_input()</a>, <a class="el" href="../../d8/d1b/a02555_source.html#l00881">picker()</a>, <a class="el" href="../../d0/dce/a01946_source.html#l01383">ui_action_disposition()</a>, <a class="el" href="../../d0/dce/a01946_source.html#l01034">ui_answer_yn()</a>, <a class="el" href="../../d0/dce/a01946_source.html#l01265">ui_display_error()</a>, <a class="el" href="../../d0/dce/a01946_source.html#l01327">ui_perror()</a>, and <a class="el" href="../../d0/dce/a01946_source.html#l01095">ui_timeout_prompt()</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/d1a/a02546_source.html#l00097">destroy_init()</a>, <a class="el" href="../../df/d23/a02558_source.html#l00044">popup_ckeys()</a>, and <a class="el" href="../../d5/dba/a01940_source.html#l00477">ui_shutdown()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../df/dd8/a01943_aad0095bc404840ab14e69eb07615819a_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../df/dd8/a01943_aad0095bc404840ab14e69eb07615819a_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../df/dd8/a01943_a1c7d21394df1723a0e9ad90087b6710f_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a10e0060bcd94b6d54f24dec45527aacd" name="a10e0060bcd94b6d54f24dec45527aacd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10e0060bcd94b6d54f24dec45527aacd">&#9670;&#160;</a></span>ui_get_event_no_mouse()</h2>
+<a id="a3c04138a5bfe5d72780bb7e82a18e627" name="a3c04138a5bfe5d72780bb7e82a18e627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c04138a5bfe5d72780bb7e82a18e627">&#9670;&#160;</a></span>main()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int ui_get_event_no_mouse </td>
+          <td class="memname">int main </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d0/d2b/a02833.html">UiSurface</a> *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d4/d07/a01913.html#a6dc60e77356ba69cd41021c3f937f693">ss_t</a></td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+          <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00060">60</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_conformance_test.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   60</span>                                {</div>
+<div class="line"><span class="lineno">   61</span>    compile_time_checks();</div>
+<div class="line"><span class="lineno">   62</span>    printf(<span class="stringliteral">&quot;PASS: compile-time type checks\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   63</span>    test_lifecycle(argc, argv);</div>
+<div class="line"><span class="lineno">   64</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a2eb73591d93778a59609052b2307f2e8" name="a2eb73591d93778a59609052b2307f2e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2eb73591d93778a59609052b2307f2e8">&#9670;&#160;</a></span>notcurses_input()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int notcurses_input </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/dfa/a02824.html">UiSurface</a> *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d5/db0/a02777.html">UiEvent</a> *</td>          <td class="paramname"><span class="paramname"><em>ev</em></span>&#160;)</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Wait for an input event on <code class="param">target</code> (or stdscr if NULL) without mouse support. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ui</td><td>UI runtime context (unused — event comes from the window). </td></tr>
-    <tr><td class="paramname">target</td><td>Surface to read from, or NULL for stdscr. </td></tr>
-    <tr><td class="paramname">ev</td><td>Output <a class="el" href="../../d5/db0/a02777.html">UiEvent</a> structure. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if <code class="param">ev</code> is NULL. </dd></dl>
+<p>Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description. </p>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, non-zero on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00237">237</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_ncurses_input.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  237</span>                                                             {</div>
-<div class="line"><span class="lineno">  238</span>    <span class="keywordtype">int</span> ch;</div>
-<div class="line"><span class="lineno">  239</span>    mousemask(0, NULL);</div>
-<div class="line"><span class="lineno">  240</span>    curs_set(2);</div>
-<div class="line"><span class="lineno">  241</span>    <a class="code hl_function" href="#a4b663e4593a265aefada937ac536ee38">ui_flush_input</a>();</div>
-<div class="line"><span class="lineno">  242</span>    cbreak();</div>
-<div class="line"><span class="lineno">  243</span>    <span class="keywordflow">do</span> {</div>
-<div class="line"><span class="lineno">  244</span>        curs_set(2);</div>
-<div class="line"><span class="lineno">  245</span>        ch = wgetch(s-&gt;mwin[w]);</div>
-<div class="line"><span class="lineno">  246</span>        curs_set(0);</div>
-<div class="line"><span class="lineno">  247</span>        ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a> = translate_key(ch);</div>
-<div class="line"><span class="lineno">  248</span>        <span class="keywordflow">if</span> (ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a9c0eb18f5d71125266c5662511f09bd8">key</a> == <a class="code hl_define" href="../../dd/d19/a01922.html#aa6add16c29b7f1e35441d98036a2d2ac">UIKEY_CHAR</a>) {</div>
-<div class="line"><span class="lineno">  249</span>            ev-&gt;<a class="code hl_variable" href="../../d5/db0/a02777.html#a1bdc934f63956460595a1a366cf5fe1a">ch</a> = (uint32_t)ch;</div>
-<div class="line"><span class="lineno">  250</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  251</span>        }</div>
-<div class="line"><span class="lineno">  252</span>    } <span class="keywordflow">while</span> (ch == <a class="code hl_define" href="../../d4/d07/a01913.html#a735563036dced0b7d6cc98f97ea4978b">ERR</a>);</div>
-<div class="line"><span class="lineno">  253</span>    curs_set(0);</div>
-<div class="line"><span class="lineno">  254</span>    <span class="keywordflow">return</span> ch;</div>
-<div class="line"><span class="lineno">  255</span>}</div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a25b4acfd10ea4adf8584b7e9cc547c60" name="a25b4acfd10ea4adf8584b7e9cc547c60"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25b4acfd10ea4adf8584b7e9cc547c60">&#9670;&#160;</a></span>ui_mice_enable()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ui_mice_enable </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mask</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enable or disable mouse support. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mask</td><td>Mouse event mask (0 to disable, non-zero to enable). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if UI is not initialized. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00277">277</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_ncurses_input.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  277</span>                             {</div>
-<div class="line"><span class="lineno">  278</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a>)</div>
-<div class="line"><span class="lineno">  279</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  280</span>    <span class="keywordflow">if</span> (mask)</div>
-<div class="line"><span class="lineno">  281</span>        mousemask(mask, <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  282</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  283</span>        mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  284</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  285</span>}</div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="aa98dc9d036d3178b9cd4dd81e167d474" name="aa98dc9d036d3178b9cd4dd81e167d474"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa98dc9d036d3178b9cd4dd81e167d474">&#9670;&#160;</a></span>ui_mousemask()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ui_mousemask </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mask</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Enable or disable mouse support. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mask</td><td>Mouse event mask (0 to disable, non-zero to enable). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if UI is not initialized. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="../../df/dd8/a01943_source.html#l00264">264</a> of file <a class="el" href="../../df/dd8/a01943_source.html">ui_ncurses_input.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  264</span>                           {</div>
-<div class="line"><span class="lineno">  265</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="../../dd/d2e/a01949.html#a9ecaf8df0a838e8587a8f370b18702f9">ui</a>)</div>
-<div class="line"><span class="lineno">  266</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">  267</span>    <span class="keywordflow">if</span> (mask)</div>
-<div class="line"><span class="lineno">  268</span>        mousemask(mask, <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  269</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  270</span>        mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  271</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  272</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../df/d23/a02558_source.html#l00614">614</a> of file <a class="el" href="../../df/d23/a02558_source.html">curskeys.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  614</span>                                            {</div>
+<div class="line"><span class="lineno">  615</span>    <span class="keywordtype">char</span> kstr[<a class="code hl_define" href="#aa63e34e0555c7f92e84b59ec1a63fa3c">KSTRLEN</a>];</div>
+<div class="line"><span class="lineno">  616</span>    <span class="keywordtype">int</span> c = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">  617</span>    <span class="keywordtype">char</span> action[<a class="code hl_define" href="../../db/d44/a02564.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>];</div>
+<div class="line"><span class="lineno">  618</span>    uint key_id = 0;</div>
+<div class="line"><span class="lineno">  619</span>    <a class="code hl_struct" href="../../d3/d7e/a02768.html">UiEvent</a> ev;</div>
+<div class="line"><span class="lineno">  620</span>    <a class="code hl_function" href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>();</div>
+<div class="line"><span class="lineno">  621</span>    <span class="keywordflow">while</span> (!c) {</div>
+<div class="line"><span class="lineno">  622</span>        kstr[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">  623</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a>(sfc, WIN, 1, 39);</div>
+<div class="line"><span class="lineno">  624</span>        <span class="keywordflow">do</span> {</div>
+<div class="line"><span class="lineno">  625</span>            <a class="code hl_function" href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>();</div>
+<div class="line"><span class="lineno">  626</span>            c = <a class="code hl_function" href="../../de/da9/a01934.html#aad0095bc404840ab14e69eb07615819a">ui_get_event</a>(sfc, WIN, NULL, &amp;ev, -1);</div>
+<div class="line"><span class="lineno">  627</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a> != 0) {</div>
+<div class="line"><span class="lineno">  628</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d4/d0d/a01904.html#a0667873879b5846c3fe2fa2cc96059d6">handle_signal</a>(<a class="code hl_variable" href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a>))</div>
+<div class="line"><span class="lineno">  629</span>                    c = <a class="code hl_function" href="../../df/d14/a02658.html#gadbb5af31188d993cc9346275116bc4ba">ui_display_error</a>(<a class="code hl_variable" href="../../d1/d88/a02600.html#abd472199e7a5be1df55e04807ece4878">em0</a>, <a class="code hl_variable" href="../../d1/d88/a02600.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a>, <a class="code hl_variable" href="../../d1/d88/a02600.html#a3ccac42aaedcc05eddba5d59ca3d6e71">em2</a>, NULL);</div>
+<div class="line"><span class="lineno">  630</span>                <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;q&#39;</span> || c == NCKEY_F09)</div>
+<div class="line"><span class="lineno">  631</span>                    exit(EXIT_FAILURE);</div>
+<div class="line"><span class="lineno">  632</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  633</span>            }</div>
+<div class="line"><span class="lineno">  634</span>        } <span class="keywordflow">while</span> (c == -1);</div>
+<div class="line"><span class="lineno">  635</span>        <span class="keywordflow">switch</span> (c) {</div>
+<div class="line"><span class="lineno">  636</span>        <span class="keywordflow">case</span> NCKEY_INVALID:</div>
+<div class="line"><span class="lineno">  637</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_INVALID&quot;</span>);</div>
+<div class="line"><span class="lineno">  638</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  639</span>        <span class="keywordflow">case</span> NCKEY_RESIZE:</div>
+<div class="line"><span class="lineno">  640</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RESIZE&quot;</span>);</div>
+<div class="line"><span class="lineno">  641</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  642</span>        <span class="keywordflow">case</span> NCKEY_UP:</div>
+<div class="line"><span class="lineno">  643</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_UP&quot;</span>);</div>
+<div class="line"><span class="lineno">  644</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  645</span>        <span class="keywordflow">case</span> NCKEY_RIGHT:</div>
+<div class="line"><span class="lineno">  646</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RIGHT&quot;</span>);</div>
+<div class="line"><span class="lineno">  647</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  648</span>        <span class="keywordflow">case</span> NCKEY_DOWN:</div>
+<div class="line"><span class="lineno">  649</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_DOWN&quot;</span>);</div>
+<div class="line"><span class="lineno">  650</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  651</span>        <span class="keywordflow">case</span> NCKEY_LEFT:</div>
+<div class="line"><span class="lineno">  652</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LEFT&quot;</span>);</div>
+<div class="line"><span class="lineno">  653</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  654</span>        <span class="keywordflow">case</span> NCKEY_INS:</div>
+<div class="line"><span class="lineno">  655</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_INS&quot;</span>);</div>
+<div class="line"><span class="lineno">  656</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  657</span>        <span class="keywordflow">case</span> NCKEY_DEL:</div>
+<div class="line"><span class="lineno">  658</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_DEL&quot;</span>);</div>
+<div class="line"><span class="lineno">  659</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  660</span>        <span class="keywordflow">case</span> NCKEY_BACKSPACE:</div>
+<div class="line"><span class="lineno">  661</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BACKSPACE&quot;</span>);</div>
+<div class="line"><span class="lineno">  662</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  663</span>        <span class="keywordflow">case</span> NCKEY_PGDOWN:</div>
+<div class="line"><span class="lineno">  664</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_PGDOWN&quot;</span>);</div>
+<div class="line"><span class="lineno">  665</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  666</span>        <span class="keywordflow">case</span> NCKEY_PGUP:</div>
+<div class="line"><span class="lineno">  667</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_PGUP&quot;</span>);</div>
+<div class="line"><span class="lineno">  668</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  669</span>        <span class="keywordflow">case</span> NCKEY_HOME:</div>
+<div class="line"><span class="lineno">  670</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_HOME&quot;</span>);</div>
+<div class="line"><span class="lineno">  671</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  672</span>        <span class="keywordflow">case</span> NCKEY_END:</div>
+<div class="line"><span class="lineno">  673</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_END&quot;</span>);</div>
+<div class="line"><span class="lineno">  674</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  675</span>        <span class="keywordflow">case</span> NCKEY_F00:</div>
+<div class="line"><span class="lineno">  676</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F00&quot;</span>);</div>
+<div class="line"><span class="lineno">  677</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  678</span>        <span class="keywordflow">case</span> NCKEY_F01:</div>
+<div class="line"><span class="lineno">  679</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F01&quot;</span>);</div>
+<div class="line"><span class="lineno">  680</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  681</span>        <span class="keywordflow">case</span> NCKEY_F02:</div>
+<div class="line"><span class="lineno">  682</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F02&quot;</span>);</div>
+<div class="line"><span class="lineno">  683</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  684</span>        <span class="keywordflow">case</span> NCKEY_F03:</div>
+<div class="line"><span class="lineno">  685</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F03&quot;</span>);</div>
+<div class="line"><span class="lineno">  686</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  687</span>        <span class="keywordflow">case</span> NCKEY_F04:</div>
+<div class="line"><span class="lineno">  688</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F04&quot;</span>);</div>
+<div class="line"><span class="lineno">  689</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  690</span>        <span class="keywordflow">case</span> NCKEY_F05:</div>
+<div class="line"><span class="lineno">  691</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F05&quot;</span>);</div>
+<div class="line"><span class="lineno">  692</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  693</span>        <span class="keywordflow">case</span> NCKEY_F06:</div>
+<div class="line"><span class="lineno">  694</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F06&quot;</span>);</div>
+<div class="line"><span class="lineno">  695</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  696</span>        <span class="keywordflow">case</span> NCKEY_F07:</div>
+<div class="line"><span class="lineno">  697</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F07&quot;</span>);</div>
+<div class="line"><span class="lineno">  698</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  699</span>        <span class="keywordflow">case</span> NCKEY_F08:</div>
+<div class="line"><span class="lineno">  700</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F08&quot;</span>);</div>
+<div class="line"><span class="lineno">  701</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  702</span>        <span class="keywordflow">case</span> NCKEY_F09:</div>
+<div class="line"><span class="lineno">  703</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F09&quot;</span>);</div>
+<div class="line"><span class="lineno">  704</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  705</span>        <span class="keywordflow">case</span> NCKEY_F10:</div>
+<div class="line"><span class="lineno">  706</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F10&quot;</span>);</div>
+<div class="line"><span class="lineno">  707</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  708</span>        <span class="keywordflow">case</span> NCKEY_F11:</div>
+<div class="line"><span class="lineno">  709</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F11&quot;</span>);</div>
+<div class="line"><span class="lineno">  710</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  711</span>        <span class="keywordflow">case</span> NCKEY_F12:</div>
+<div class="line"><span class="lineno">  712</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F12&quot;</span>);</div>
+<div class="line"><span class="lineno">  713</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  714</span>        <span class="keywordflow">case</span> NCKEY_F13:</div>
+<div class="line"><span class="lineno">  715</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F13&quot;</span>);</div>
+<div class="line"><span class="lineno">  716</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  717</span>        <span class="keywordflow">case</span> NCKEY_F14:</div>
+<div class="line"><span class="lineno">  718</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F14&quot;</span>);</div>
+<div class="line"><span class="lineno">  719</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  720</span>        <span class="keywordflow">case</span> NCKEY_F15:</div>
+<div class="line"><span class="lineno">  721</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F15&quot;</span>);</div>
+<div class="line"><span class="lineno">  722</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  723</span>        <span class="keywordflow">case</span> NCKEY_F16:</div>
+<div class="line"><span class="lineno">  724</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F16&quot;</span>);</div>
+<div class="line"><span class="lineno">  725</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  726</span>        <span class="keywordflow">case</span> NCKEY_F17:</div>
+<div class="line"><span class="lineno">  727</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F17&quot;</span>);</div>
+<div class="line"><span class="lineno">  728</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  729</span>        <span class="keywordflow">case</span> NCKEY_F18:</div>
+<div class="line"><span class="lineno">  730</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F18&quot;</span>);</div>
+<div class="line"><span class="lineno">  731</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  732</span>        <span class="keywordflow">case</span> NCKEY_F19:</div>
+<div class="line"><span class="lineno">  733</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F19&quot;</span>);</div>
+<div class="line"><span class="lineno">  734</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  735</span>        <span class="keywordflow">case</span> NCKEY_F20:</div>
+<div class="line"><span class="lineno">  736</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F20&quot;</span>);</div>
+<div class="line"><span class="lineno">  737</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  738</span>        <span class="keywordflow">case</span> NCKEY_F21:</div>
+<div class="line"><span class="lineno">  739</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F21&quot;</span>);</div>
+<div class="line"><span class="lineno">  740</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  741</span>        <span class="keywordflow">case</span> NCKEY_F22:</div>
+<div class="line"><span class="lineno">  742</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F22&quot;</span>);</div>
+<div class="line"><span class="lineno">  743</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  744</span>        <span class="keywordflow">case</span> NCKEY_F23:</div>
+<div class="line"><span class="lineno">  745</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F23&quot;</span>);</div>
+<div class="line"><span class="lineno">  746</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  747</span>        <span class="keywordflow">case</span> NCKEY_F24:</div>
+<div class="line"><span class="lineno">  748</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F24&quot;</span>);</div>
+<div class="line"><span class="lineno">  749</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  750</span>        <span class="keywordflow">case</span> NCKEY_F25:</div>
+<div class="line"><span class="lineno">  751</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F25&quot;</span>);</div>
+<div class="line"><span class="lineno">  752</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  753</span>        <span class="keywordflow">case</span> NCKEY_F26:</div>
+<div class="line"><span class="lineno">  754</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F26&quot;</span>);</div>
+<div class="line"><span class="lineno">  755</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  756</span>        <span class="keywordflow">case</span> NCKEY_F27:</div>
+<div class="line"><span class="lineno">  757</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F27&quot;</span>);</div>
+<div class="line"><span class="lineno">  758</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  759</span>        <span class="keywordflow">case</span> NCKEY_F28:</div>
+<div class="line"><span class="lineno">  760</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F28&quot;</span>);</div>
+<div class="line"><span class="lineno">  761</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  762</span>        <span class="keywordflow">case</span> NCKEY_F29:</div>
+<div class="line"><span class="lineno">  763</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F29&quot;</span>);</div>
+<div class="line"><span class="lineno">  764</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  765</span>        <span class="keywordflow">case</span> NCKEY_F30:</div>
+<div class="line"><span class="lineno">  766</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F30&quot;</span>);</div>
+<div class="line"><span class="lineno">  767</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  768</span>        <span class="keywordflow">case</span> NCKEY_F31:</div>
+<div class="line"><span class="lineno">  769</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F31&quot;</span>);</div>
+<div class="line"><span class="lineno">  770</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  771</span>        <span class="keywordflow">case</span> NCKEY_F32:</div>
+<div class="line"><span class="lineno">  772</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F32&quot;</span>);</div>
+<div class="line"><span class="lineno">  773</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  774</span>        <span class="keywordflow">case</span> NCKEY_F33:</div>
+<div class="line"><span class="lineno">  775</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F33&quot;</span>);</div>
+<div class="line"><span class="lineno">  776</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  777</span>        <span class="keywordflow">case</span> NCKEY_F34:</div>
+<div class="line"><span class="lineno">  778</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F34&quot;</span>);</div>
+<div class="line"><span class="lineno">  779</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  780</span>        <span class="keywordflow">case</span> NCKEY_F35:</div>
+<div class="line"><span class="lineno">  781</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F35&quot;</span>);</div>
+<div class="line"><span class="lineno">  782</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  783</span>        <span class="keywordflow">case</span> NCKEY_F36:</div>
+<div class="line"><span class="lineno">  784</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F36&quot;</span>);</div>
+<div class="line"><span class="lineno">  785</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  786</span>        <span class="keywordflow">case</span> NCKEY_F37:</div>
+<div class="line"><span class="lineno">  787</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F37&quot;</span>);</div>
+<div class="line"><span class="lineno">  788</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  789</span>        <span class="keywordflow">case</span> NCKEY_F38:</div>
+<div class="line"><span class="lineno">  790</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F38&quot;</span>);</div>
+<div class="line"><span class="lineno">  791</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  792</span>        <span class="keywordflow">case</span> NCKEY_F39:</div>
+<div class="line"><span class="lineno">  793</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F39&quot;</span>);</div>
+<div class="line"><span class="lineno">  794</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  795</span>        <span class="keywordflow">case</span> NCKEY_F40:</div>
+<div class="line"><span class="lineno">  796</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F40&quot;</span>);</div>
+<div class="line"><span class="lineno">  797</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  798</span>        <span class="keywordflow">case</span> NCKEY_F41:</div>
+<div class="line"><span class="lineno">  799</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F41&quot;</span>);</div>
+<div class="line"><span class="lineno">  800</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  801</span>        <span class="keywordflow">case</span> NCKEY_F42:</div>
+<div class="line"><span class="lineno">  802</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F42&quot;</span>);</div>
+<div class="line"><span class="lineno">  803</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  804</span>        <span class="keywordflow">case</span> NCKEY_F43:</div>
+<div class="line"><span class="lineno">  805</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F43&quot;</span>);</div>
+<div class="line"><span class="lineno">  806</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  807</span>        <span class="keywordflow">case</span> NCKEY_F44:</div>
+<div class="line"><span class="lineno">  808</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F44&quot;</span>);</div>
+<div class="line"><span class="lineno">  809</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  810</span>        <span class="keywordflow">case</span> NCKEY_F45:</div>
+<div class="line"><span class="lineno">  811</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F45&quot;</span>);</div>
+<div class="line"><span class="lineno">  812</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  813</span>        <span class="keywordflow">case</span> NCKEY_F46:</div>
+<div class="line"><span class="lineno">  814</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F46&quot;</span>);</div>
+<div class="line"><span class="lineno">  815</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  816</span>        <span class="keywordflow">case</span> NCKEY_F47:</div>
+<div class="line"><span class="lineno">  817</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F47&quot;</span>);</div>
+<div class="line"><span class="lineno">  818</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  819</span>        <span class="keywordflow">case</span> NCKEY_F48:</div>
+<div class="line"><span class="lineno">  820</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F48&quot;</span>);</div>
+<div class="line"><span class="lineno">  821</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  822</span>        <span class="keywordflow">case</span> NCKEY_F49:</div>
+<div class="line"><span class="lineno">  823</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F49&quot;</span>);</div>
+<div class="line"><span class="lineno">  824</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  825</span>        <span class="keywordflow">case</span> NCKEY_F50:</div>
+<div class="line"><span class="lineno">  826</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F50&quot;</span>);</div>
+<div class="line"><span class="lineno">  827</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  828</span>        <span class="keywordflow">case</span> NCKEY_F51:</div>
+<div class="line"><span class="lineno">  829</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F51&quot;</span>);</div>
+<div class="line"><span class="lineno">  830</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  831</span>        <span class="keywordflow">case</span> NCKEY_F52:</div>
+<div class="line"><span class="lineno">  832</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F52&quot;</span>);</div>
+<div class="line"><span class="lineno">  833</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  834</span>        <span class="keywordflow">case</span> NCKEY_F53:</div>
+<div class="line"><span class="lineno">  835</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F53&quot;</span>);</div>
+<div class="line"><span class="lineno">  836</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  837</span>        <span class="keywordflow">case</span> NCKEY_F54:</div>
+<div class="line"><span class="lineno">  838</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F54&quot;</span>);</div>
+<div class="line"><span class="lineno">  839</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  840</span>        <span class="keywordflow">case</span> NCKEY_F55:</div>
+<div class="line"><span class="lineno">  841</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F55&quot;</span>);</div>
+<div class="line"><span class="lineno">  842</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  843</span>        <span class="keywordflow">case</span> NCKEY_F56:</div>
+<div class="line"><span class="lineno">  844</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F56&quot;</span>);</div>
+<div class="line"><span class="lineno">  845</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  846</span>        <span class="keywordflow">case</span> NCKEY_F57:</div>
+<div class="line"><span class="lineno">  847</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F57&quot;</span>);</div>
+<div class="line"><span class="lineno">  848</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  849</span>        <span class="keywordflow">case</span> NCKEY_F58:</div>
+<div class="line"><span class="lineno">  850</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F58&quot;</span>);</div>
+<div class="line"><span class="lineno">  851</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  852</span>        <span class="keywordflow">case</span> NCKEY_F59:</div>
+<div class="line"><span class="lineno">  853</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F59&quot;</span>);</div>
+<div class="line"><span class="lineno">  854</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  855</span>        <span class="keywordflow">case</span> NCKEY_F60:</div>
+<div class="line"><span class="lineno">  856</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_F60&quot;</span>);</div>
+<div class="line"><span class="lineno">  857</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  858</span>        <span class="keywordflow">case</span> NCKEY_ENTER:</div>
+<div class="line"><span class="lineno">  859</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_ENTER&quot;</span>);</div>
+<div class="line"><span class="lineno">  860</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  861</span>        <span class="keywordflow">case</span> NCKEY_CLS:</div>
+<div class="line"><span class="lineno">  862</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_CLS&quot;</span>);</div>
+<div class="line"><span class="lineno">  863</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  864</span>        <span class="keywordflow">case</span> NCKEY_DLEFT:</div>
+<div class="line"><span class="lineno">  865</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_DLEFT&quot;</span>);</div>
+<div class="line"><span class="lineno">  866</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  867</span>        <span class="keywordflow">case</span> NCKEY_DRIGHT:</div>
+<div class="line"><span class="lineno">  868</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_DRIGHT&quot;</span>);</div>
+<div class="line"><span class="lineno">  869</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  870</span>        <span class="keywordflow">case</span> NCKEY_ULEFT:</div>
+<div class="line"><span class="lineno">  871</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_ULEFT&quot;</span>);</div>
+<div class="line"><span class="lineno">  872</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  873</span>        <span class="keywordflow">case</span> NCKEY_URIGHT:</div>
+<div class="line"><span class="lineno">  874</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_URIGHT&quot;</span>);</div>
+<div class="line"><span class="lineno">  875</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  876</span>        <span class="keywordflow">case</span> NCKEY_CENTER:</div>
+<div class="line"><span class="lineno">  877</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_CENTER&quot;</span>);</div>
+<div class="line"><span class="lineno">  878</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  879</span>        <span class="keywordflow">case</span> NCKEY_BEGIN:</div>
+<div class="line"><span class="lineno">  880</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BEGIN&quot;</span>);</div>
+<div class="line"><span class="lineno">  881</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  882</span>        <span class="keywordflow">case</span> NCKEY_CANCEL:</div>
+<div class="line"><span class="lineno">  883</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_CANCEL&quot;</span>);</div>
+<div class="line"><span class="lineno">  884</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  885</span>        <span class="keywordflow">case</span> NCKEY_CLOSE:</div>
+<div class="line"><span class="lineno">  886</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_CLOSE&quot;</span>);</div>
+<div class="line"><span class="lineno">  887</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  888</span>        <span class="keywordflow">case</span> NCKEY_COMMAND:</div>
+<div class="line"><span class="lineno">  889</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_COMMAND&quot;</span>);</div>
+<div class="line"><span class="lineno">  890</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  891</span>        <span class="keywordflow">case</span> NCKEY_COPY:</div>
+<div class="line"><span class="lineno">  892</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_COPY&quot;</span>);</div>
+<div class="line"><span class="lineno">  893</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  894</span>        <span class="keywordflow">case</span> NCKEY_EXIT:</div>
+<div class="line"><span class="lineno">  895</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_EXIT&quot;</span>);</div>
+<div class="line"><span class="lineno">  896</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  897</span>        <span class="keywordflow">case</span> NCKEY_PRINT:</div>
+<div class="line"><span class="lineno">  898</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_PRINT&quot;</span>);</div>
+<div class="line"><span class="lineno">  899</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  900</span>        <span class="keywordflow">case</span> NCKEY_REFRESH:</div>
+<div class="line"><span class="lineno">  901</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_REFRESH&quot;</span>);</div>
+<div class="line"><span class="lineno">  902</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  903</span>        <span class="keywordflow">case</span> NCKEY_SEPARATOR:</div>
+<div class="line"><span class="lineno">  904</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_SEPARATOR&quot;</span>);</div>
+<div class="line"><span class="lineno">  905</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  906</span>        <span class="keywordflow">case</span> NCKEY_CAPS_LOCK:</div>
+<div class="line"><span class="lineno">  907</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_CAPS_LOCK&quot;</span>);</div>
+<div class="line"><span class="lineno">  908</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  909</span>        <span class="keywordflow">case</span> NCKEY_SCROLL_LOCK:</div>
+<div class="line"><span class="lineno">  910</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_SCROLL_LOCK&quot;</span>);</div>
+<div class="line"><span class="lineno">  911</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  912</span>        <span class="keywordflow">case</span> NCKEY_NUM_LOCK:</div>
+<div class="line"><span class="lineno">  913</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_NUM_LOCK&quot;</span>);</div>
+<div class="line"><span class="lineno">  914</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  915</span>        <span class="keywordflow">case</span> NCKEY_PRINT_SCREEN:</div>
+<div class="line"><span class="lineno">  916</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_PRINT_SCREEN&quot;</span>);</div>
+<div class="line"><span class="lineno">  917</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  918</span>        <span class="keywordflow">case</span> NCKEY_PAUSE:</div>
+<div class="line"><span class="lineno">  919</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_PAUSE&quot;</span>);</div>
+<div class="line"><span class="lineno">  920</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  921</span>        <span class="keywordflow">case</span> NCKEY_MENU:</div>
+<div class="line"><span class="lineno">  922</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MENU&quot;</span>);</div>
+<div class="line"><span class="lineno">  923</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  924</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_PLAY:</div>
+<div class="line"><span class="lineno">  925</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_PLAY&quot;</span>);</div>
+<div class="line"><span class="lineno">  926</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  927</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_PAUSE:</div>
+<div class="line"><span class="lineno">  928</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_PAUSE&quot;</span>);</div>
+<div class="line"><span class="lineno">  929</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  930</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_PPAUSE:</div>
+<div class="line"><span class="lineno">  931</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_PPAUSE&quot;</span>);</div>
+<div class="line"><span class="lineno">  932</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  933</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_REV:</div>
+<div class="line"><span class="lineno">  934</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_REV&quot;</span>);</div>
+<div class="line"><span class="lineno">  935</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  936</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_STOP:</div>
+<div class="line"><span class="lineno">  937</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_STOP&quot;</span>);</div>
+<div class="line"><span class="lineno">  938</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  939</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_FF:</div>
+<div class="line"><span class="lineno">  940</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_FF&quot;</span>);</div>
+<div class="line"><span class="lineno">  941</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  942</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_REWIND:</div>
+<div class="line"><span class="lineno">  943</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_REWIND&quot;</span>);</div>
+<div class="line"><span class="lineno">  944</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  945</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_NEXT:</div>
+<div class="line"><span class="lineno">  946</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_NEXT&quot;</span>);</div>
+<div class="line"><span class="lineno">  947</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  948</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_PREV:</div>
+<div class="line"><span class="lineno">  949</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_PREV&quot;</span>);</div>
+<div class="line"><span class="lineno">  950</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  951</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_RECORD:</div>
+<div class="line"><span class="lineno">  952</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_RECORD&quot;</span>);</div>
+<div class="line"><span class="lineno">  953</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  954</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_LVOL:</div>
+<div class="line"><span class="lineno">  955</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_LVOL&quot;</span>);</div>
+<div class="line"><span class="lineno">  956</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  957</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_RVOL:</div>
+<div class="line"><span class="lineno">  958</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_RVOL&quot;</span>);</div>
+<div class="line"><span class="lineno">  959</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  960</span>        <span class="keywordflow">case</span> NCKEY_MEDIA_MUTE:</div>
+<div class="line"><span class="lineno">  961</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MEDIA_MUTE&quot;</span>);</div>
+<div class="line"><span class="lineno">  962</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  963</span>        <span class="keywordflow">case</span> NCKEY_LSHIFT:</div>
+<div class="line"><span class="lineno">  964</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LSHIFT&quot;</span>);</div>
+<div class="line"><span class="lineno">  965</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  966</span>        <span class="keywordflow">case</span> NCKEY_LCTRL:</div>
+<div class="line"><span class="lineno">  967</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LCTRL&quot;</span>);</div>
+<div class="line"><span class="lineno">  968</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  969</span>        <span class="keywordflow">case</span> NCKEY_LALT:</div>
+<div class="line"><span class="lineno">  970</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LALT&quot;</span>);</div>
+<div class="line"><span class="lineno">  971</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  972</span>        <span class="keywordflow">case</span> NCKEY_LSUPER:</div>
+<div class="line"><span class="lineno">  973</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LSUPER&quot;</span>);</div>
+<div class="line"><span class="lineno">  974</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  975</span>        <span class="keywordflow">case</span> NCKEY_LHYPER:</div>
+<div class="line"><span class="lineno">  976</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LHYPER&quot;</span>);</div>
+<div class="line"><span class="lineno">  977</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  978</span>        <span class="keywordflow">case</span> NCKEY_LMETA:</div>
+<div class="line"><span class="lineno">  979</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_LMETA&quot;</span>);</div>
+<div class="line"><span class="lineno">  980</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  981</span>        <span class="keywordflow">case</span> NCKEY_RSHIFT:</div>
+<div class="line"><span class="lineno">  982</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RSHIFT&quot;</span>);</div>
+<div class="line"><span class="lineno">  983</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  984</span>        <span class="keywordflow">case</span> NCKEY_RCTRL:</div>
+<div class="line"><span class="lineno">  985</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RCTRL&quot;</span>);</div>
+<div class="line"><span class="lineno">  986</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  987</span>        <span class="keywordflow">case</span> NCKEY_RALT:</div>
+<div class="line"><span class="lineno">  988</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RALT&quot;</span>);</div>
+<div class="line"><span class="lineno">  989</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  990</span>        <span class="keywordflow">case</span> NCKEY_RSUPER:</div>
+<div class="line"><span class="lineno">  991</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RSUPER&quot;</span>);</div>
+<div class="line"><span class="lineno">  992</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  993</span>        <span class="keywordflow">case</span> NCKEY_RHYPER:</div>
+<div class="line"><span class="lineno">  994</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RHYPER&quot;</span>);</div>
+<div class="line"><span class="lineno">  995</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  996</span>        <span class="keywordflow">case</span> NCKEY_RMETA:</div>
+<div class="line"><span class="lineno">  997</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_RMETA&quot;</span>);</div>
+<div class="line"><span class="lineno">  998</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  999</span>        <span class="keywordflow">case</span> NCKEY_L3SHIFT:</div>
+<div class="line"><span class="lineno"> 1000</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_L3SHIFT&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1001</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1002</span>        <span class="keywordflow">case</span> NCKEY_L5SHIFT:</div>
+<div class="line"><span class="lineno"> 1003</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_L5SHIFT&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1004</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1005</span>        <span class="keywordflow">case</span> NCKEY_MOTION:</div>
+<div class="line"><span class="lineno"> 1006</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_MOTION&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1007</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1008</span>        <span class="keywordflow">case</span> NCKEY_BUTTON1:</div>
+<div class="line"><span class="lineno"> 1009</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON1&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1010</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1011</span>        <span class="keywordflow">case</span> NCKEY_BUTTON2:</div>
+<div class="line"><span class="lineno"> 1012</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON2&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1013</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1014</span>        <span class="keywordflow">case</span> NCKEY_BUTTON3:</div>
+<div class="line"><span class="lineno"> 1015</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON3&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1016</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1017</span>        <span class="keywordflow">case</span> NCKEY_BUTTON4:</div>
+<div class="line"><span class="lineno"> 1018</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON4&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1019</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1020</span>        <span class="keywordflow">case</span> NCKEY_BUTTON5:</div>
+<div class="line"><span class="lineno"> 1021</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON5&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1022</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1023</span>        <span class="keywordflow">case</span> NCKEY_BUTTON6:</div>
+<div class="line"><span class="lineno"> 1024</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON6&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1025</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1026</span>        <span class="keywordflow">case</span> NCKEY_BUTTON7:</div>
+<div class="line"><span class="lineno"> 1027</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON7&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1028</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1029</span>        <span class="keywordflow">case</span> NCKEY_BUTTON8:</div>
+<div class="line"><span class="lineno"> 1030</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON8&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1031</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1032</span>        <span class="keywordflow">case</span> NCKEY_BUTTON9:</div>
+<div class="line"><span class="lineno"> 1033</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON9&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1034</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1035</span>        <span class="keywordflow">case</span> NCKEY_BUTTON10:</div>
+<div class="line"><span class="lineno"> 1036</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON10&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1037</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1038</span>        <span class="keywordflow">case</span> NCKEY_BUTTON11:</div>
+<div class="line"><span class="lineno"> 1039</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_BUTTON11&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1040</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1041</span>        <span class="keywordflow">case</span> NCKEY_SIGNAL:</div>
+<div class="line"><span class="lineno"> 1042</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_SIGNAL&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1043</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1044</span>        <span class="keywordflow">case</span> NCKEY_EOF:</div>
+<div class="line"><span class="lineno"> 1045</span>            strcpy(kstr, <span class="stringliteral">&quot;NCKEY_EOF&quot;</span>);</div>
+<div class="line"><span class="lineno"> 1046</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1047</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><span class="lineno"> 1048</span>            snprintf(kstr, 32, <span class="stringliteral">&quot;NCKEY_%d&quot;</span>, key_id);</div>
+<div class="line"><span class="lineno"> 1049</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1050</span>        }</div>
+<div class="line"><span class="lineno"> 1051</span>        <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 6, 3, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;     Action:&quot;</span>));</div>
+<div class="line"><span class="lineno"> 1052</span>        <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 6, 16, action);</div>
+<div class="line"><span class="lineno"> 1053</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1054</span>        <span class="keywordtype">char</span> tmp[<a class="code hl_define" href="../../db/d44/a02564.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>];</div>
+<div class="line"><span class="lineno"> 1055</span>        <span class="keywordflow">if</span> (ev.<a class="code hl_variable" href="../../d3/d7e/a02768.html#aff08a9b47830423c166d4bf0064b6c0e">mouse_inside</a>) {</div>
+<div class="line"><span class="lineno"> 1056</span>            sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;   Inside Win:  y: %3d, x: %3d&quot;</span>),</div>
+<div class="line"><span class="lineno"> 1057</span>                    ev.<a class="code hl_variable" href="../../d3/d7e/a02768.html#a672605a27ab0de7bb229dab49a9b892a">y</a>, ev.<a class="code hl_variable" href="../../d3/d7e/a02768.html#ab94334ecc966cb3af9d51cd363b4acda">x</a>);</div>
+<div class="line"><span class="lineno"> 1058</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno"> 1059</span>            sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;       stdwin:  y: %3d, x: %3d&quot;</span>),</div>
+<div class="line"><span class="lineno"> 1060</span>                    ev.<a class="code hl_variable" href="../../d3/d7e/a02768.html#a672605a27ab0de7bb229dab49a9b892a">y</a>, ev.<a class="code hl_variable" href="../../d3/d7e/a02768.html#ab94334ecc966cb3af9d51cd363b4acda">x</a>);</div>
+<div class="line"><span class="lineno"> 1061</span>        }</div>
+<div class="line"><span class="lineno"> 1062</span>        <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 4, 4, tmp);</div>
+<div class="line"><span class="lineno"> 1063</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1064</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a>(sfc, w, 5, 0);</div>
+<div class="line"><span class="lineno"> 1065</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1066</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a>(sfc, w, 7, 0);</div>
+<div class="line"><span class="lineno"> 1067</span>        <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1068</span>        <span class="keywordflow">if</span> (c != <a class="code hl_define" href="../../de/d90/a01919.html#a87640bafe9dff45165747dbc39ac9583">UIKEY_BUTTON1</a>) {</div>
+<div class="line"><span class="lineno"> 1069</span>            sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;     Octal: %3o&quot;</span>), c);</div>
+<div class="line"><span class="lineno"> 1070</span>            <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 3, 4, tmp);</div>
+<div class="line"><span class="lineno"> 1071</span>            <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1072</span> </div>
+<div class="line"><span class="lineno"> 1073</span>            sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;   Decimal: %3d&quot;</span>), c);</div>
+<div class="line"><span class="lineno"> 1074</span>            <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 4, 4, tmp);</div>
+<div class="line"><span class="lineno"> 1075</span>            <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1076</span> </div>
+<div class="line"><span class="lineno"> 1077</span>            sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;       Hex: %3x&quot;</span>), c);</div>
+<div class="line"><span class="lineno"> 1078</span>            <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 5, 4, tmp);</div>
+<div class="line"><span class="lineno"> 1079</span>            <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1080</span> </div>
+<div class="line"><span class="lineno"> 1081</span>            <span class="keywordflow">if</span> (kstr[0]) {</div>
+<div class="line"><span class="lineno"> 1082</span>                sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Description: %s&quot;</span>), kstr);</div>
+<div class="line"><span class="lineno"> 1083</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno"> 1084</span>                sprintf(tmp, <a class="code hl_define" href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;      ASCII: %c&quot;</span>), c);</div>
+<div class="line"><span class="lineno"> 1085</span>            }</div>
+<div class="line"><span class="lineno"> 1086</span>            <a class="code hl_function" href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(sfc, w, 6, 3, tmp);</div>
+<div class="line"><span class="lineno"> 1087</span>            <a class="code hl_function" href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(sfc, w);</div>
+<div class="line"><span class="lineno"> 1088</span>            <a class="code hl_function" href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>();</div>
+<div class="line"><span class="lineno"> 1089</span>        }</div>
+<div class="line"><span class="lineno"> 1090</span>        <span class="keywordflow">if</span> (c == <a class="code hl_define" href="../../de/d90/a01919.html#a80b0a6a4f8219059c02771656239d3c0">UIKEY_END</a>) {</div>
+<div class="line"><span class="lineno"> 1091</span>            usleep(100000);</div>
+<div class="line"><span class="lineno"> 1092</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno"> 1093</span>        }</div>
+<div class="line"><span class="lineno"> 1094</span>        c = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno"> 1095</span>    }</div>
+<div class="line"><span class="lineno"> 1096</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno"> 1097</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno"> 1098</span>}</div>
+<div class="ttc" id="aa01904_html_a01a99fc32bd5b471123f6223503c9616"><div class="ttname"><a href="../../d4/d0d/a01904.html#a01a99fc32bd5b471123f6223503c9616">sig_received</a></div><div class="ttdeci">volatile sig_atomic_t sig_received</div><div class="ttdef"><b>Definition</b> <a href="../../db/d8b/a02594_source.html#l00032">sig.c:32</a></div></div>
+<div class="ttc" id="aa01904_html_a0667873879b5846c3fe2fa2cc96059d6"><div class="ttname"><a href="../../d4/d0d/a01904.html#a0667873879b5846c3fe2fa2cc96059d6">handle_signal</a></div><div class="ttdeci">bool handle_signal(sig_atomic_t)</div></div>
+<div class="ttc" id="aa01913_html_a0a06ae7bae8563b699ce712ec266fe6f"><div class="ttname"><a href="../../d4/d07/a01913.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a></div><div class="ttdeci">void ui_render()</div><div class="ttdoc">Render the UI by updating panels and refreshing the display.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01077">ui_ncurses.c:1077</a></div></div>
+<div class="ttc" id="aa01913_html_a59231dfa736bd1b8d43c716a22a75a47"><div class="ttname"><a href="../../d4/d07/a01913.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a></div><div class="ttdeci">int ui_cursor_move(UiSurface *s, ss_t w, uint y, uint x)</div><div class="ttdoc">Move the cursor to a specified position within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00773">ui_ncurses.c:773</a></div></div>
+<div class="ttc" id="aa01913_html_ad6aa95dfbb37afc2abaca3f46248c5af"><div class="ttname"><a href="../../d4/d07/a01913.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a></div><div class="ttdeci">int ui_wclrtoeol(UiSurface *s, ss_t w)</div><div class="ttdoc">Clear to the end of the line in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00040">ui_ncurses_display.c:40</a></div></div>
+<div class="ttc" id="aa01919_html_a80b0a6a4f8219059c02771656239d3c0"><div class="ttname"><a href="../../de/d90/a01919.html#a80b0a6a4f8219059c02771656239d3c0">UIKEY_END</a></div><div class="ttdeci">#define UIKEY_END</div><div class="ttdef"><b>Definition</b> <a href="../../de/d90/a01919_source.html#l00040">ui_ncurses_internal.h:40</a></div></div>
+<div class="ttc" id="aa01919_html_a87640bafe9dff45165747dbc39ac9583"><div class="ttname"><a href="../../de/d90/a01919.html#a87640bafe9dff45165747dbc39ac9583">UIKEY_BUTTON1</a></div><div class="ttdeci">#define UIKEY_BUTTON1</div><div class="ttdef"><b>Definition</b> <a href="../../de/d90/a01919_source.html#l00123">ui_ncurses_internal.h:123</a></div></div>
+<div class="ttc" id="aa01922_html_a86f4a553274bdacdf7e4cd98d6dc3e17"><div class="ttname"><a href="../../dd/d19/a01922.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a></div><div class="ttdeci">int ui_mvwaddstr(UiSurface *s, ss_t w, uint y, uint x, const char *text)</div><div class="ttdoc">Display a text string at a specific position in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00208">ui_ncurses_display.c:208</a></div></div>
+<div class="ttc" id="aa01934_html_aad0095bc404840ab14e69eb07615819a"><div class="ttname"><a href="../../de/da9/a01934.html#aad0095bc404840ab14e69eb07615819a">ui_get_event</a></div><div class="ttdeci">int ui_get_event(UiSurface *s, ss_t w, UiChyron *chyron, UiEvent *ev, int timeout_ms)</div><div class="ttdoc">Read input events.</div><div class="ttdef"><b>Definition</b> <a href="../../de/da9/a01934_source.html#l00122">ui_ncurses_input.c:122</a></div></div>
+<div class="ttc" id="aa01943_html_aa63e34e0555c7f92e84b59ec1a63fa3c"><div class="ttname"><a href="#aa63e34e0555c7f92e84b59ec1a63fa3c">KSTRLEN</a></div><div class="ttdeci">#define KSTRLEN</div><div class="ttdef"><b>Definition</b> <a href="../../df/d23/a02558_source.html#l00014">curskeys.c:14</a></div></div>
+<div class="ttc" id="aa02564_html_ae6648cd71a8bd49d58ae8ed33ba910d1"><div class="ttname"><a href="../../db/d44/a02564.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a></div><div class="ttdeci">#define MAXLEN</div><div class="ttdef"><b>Definition</b> <a href="../../db/d44/a02564_source.html#l00041">lf.h:41</a></div></div>
+<div class="ttc" id="aa02600_html_a2520ab854da7c70c815ef23b3bd2f43a"><div class="ttname"><a href="../../d1/d88/a02600.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a></div><div class="ttdeci">char em1[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00045">lf.c:45</a></div></div>
+<div class="ttc" id="aa02600_html_a3ccac42aaedcc05eddba5d59ca3d6e71"><div class="ttname"><a href="../../d1/d88/a02600.html#a3ccac42aaedcc05eddba5d59ca3d6e71">em2</a></div><div class="ttdeci">char em2[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00046">lf.c:46</a></div></div>
+<div class="ttc" id="aa02600_html_abd472199e7a5be1df55e04807ece4878"><div class="ttname"><a href="../../d1/d88/a02600.html#abd472199e7a5be1df55e04807ece4878">em0</a></div><div class="ttdeci">char em0[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00044">lf.c:44</a></div></div>
+<div class="ttc" id="aa02627_html_a32a3cf3d9dd914f5aeeca5423c157934"><div class="ttname"><a href="../../dc/d34/a02627.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a></div><div class="ttdeci">#define _(String)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d34/a02627_source.html#l00023">amort.c:23</a></div></div>
+<div class="ttc" id="aa02658_html_gadbb5af31188d993cc9346275116bc4ba"><div class="ttname"><a href="../../df/d14/a02658.html#gadbb5af31188d993cc9346275116bc4ba">ui_display_error</a></div><div class="ttdeci">int ui_display_error(char *msg0, char *msg1, char *msg2, char *msg3)</div><div class="ttdoc">Display an error message window or print to stderr.</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d17/a01937_source.html#l01359">ui_common.c:1359</a></div></div>
+<div class="ttc" id="aa02768_html"><div class="ttname"><a href="../../d3/d7e/a02768.html">UiEvent</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00148">ui_backend.h:148</a></div></div>
+<div class="ttc" id="aa02768_html_a672605a27ab0de7bb229dab49a9b892a"><div class="ttname"><a href="../../d3/d7e/a02768.html#a672605a27ab0de7bb229dab49a9b892a">UiEvent::y</a></div><div class="ttdeci">uint y</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00154">ui_backend.h:154</a></div></div>
+<div class="ttc" id="aa02768_html_ab94334ecc966cb3af9d51cd363b4acda"><div class="ttname"><a href="../../d3/d7e/a02768.html#ab94334ecc966cb3af9d51cd363b4acda">UiEvent::x</a></div><div class="ttdeci">uint x</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00155">ui_backend.h:155</a></div></div>
+<div class="ttc" id="aa02768_html_aff08a9b47830423c166d4bf0064b6c0e"><div class="ttname"><a href="../../d3/d7e/a02768.html#aff08a9b47830423c166d4bf0064b6c0e">UiEvent::mouse_inside</a></div><div class="ttdeci">bool mouse_inside</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d07/a01913_source.html#l00161">ui_backend.h:161</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -550,7 +816,7 @@ Here is the caller graph for this function:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="../../dir_abb87e5dad931daeb938036aca53b5d1.html">ui</a></li><li class="navelem"><a href="../../df/dd8/a01943.html">ui_ncurses_input.c</a></li>
+    <li class="navelem"><a href="../../dir_abb87e5dad931daeb938036aca53b5d1.html">ui</a></li><li class="navelem"><a href="../../df/dd8/a01943.html">ui_conformance_test.c</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
   </ul>
 </div>

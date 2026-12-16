@@ -1,7 +1,7 @@
 var a01892 =
 [
-    [ "cmenu_help_node_t", "dc/dc5/a02977.html", "dc/dc5/a02977" ],
-    [ "cmenu_ui_backend_t", "d7/d93/a02981.html", "d7/d93/a02981" ],
+    [ "cmenu_help_node_t", "d0/d7b/a02968.html", "d0/d7b/a02968" ],
+    [ "cmenu_ui_backend_t", "d0/daf/a02972.html", "d0/daf/a02972" ],
     [ "CMENU_HELP_NONE", "dc/d31/a01892.html#ad47b5b65d2fb80e09a5b76fda3c75de8", null ],
     [ "cmenu_help_id_t", "dc/d31/a01892.html#a37f94aab851d6b0fea2a8a6e6918c9d2", null ],
     [ "cmenu_help_free", "dc/d31/a01892.html#a957dc24c8ccedc623160129d89f2a820", null ],
