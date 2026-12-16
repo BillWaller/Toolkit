@@ -1,7 +1,14 @@
 var a02656 =
 [
-    [ "handle_signal", "d2/d7d/a02656.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
-    [ "sig_dfl_mode", "d2/d7d/a02656.html#ga06c1eb6cf3649dc187115565409f91af", null ],
-    [ "sig_prog_mode", "d2/d7d/a02656.html#gaca2de03f6d52d4b11237990e4e605177", null ],
-    [ "signal_handler", "d2/d7d/a02656.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ]
+    [ "Ui_ncurses", "d3/dd0/a02662.html", "d3/dd0/a02662" ],
+    [ "ui_backend.h", "d0/d36/a01916.html", null ],
+    [ "ui_conformance_test.c", "d0/dce/a01946.html", null ],
+    [ "ui_layout.c", "d2/d23/a01961.html", null ],
+    [ "ui_layout.h", "d1/db0/a01928.html", null ],
+    [ "UiFramedSurface", "dd/d81/a02967.html", [
+      [ "inner", "dd/d81/a02967.html#a9c4324332c5f305d3b5090023448b534", null ],
+      [ "outer", "dd/d81/a02967.html#ab9acd9902a56a8627117a5cd927af38f", null ]
+    ] ],
+    [ "ui_framed_surface_destroy", "d2/d7d/a02656.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
+    [ "ui_framed_surface_new", "d2/d7d/a02656.html#ga951fca51a2cf4181d2297fa985087536", null ]
 ];

@@ -61,7 +61,6 @@ var a01943 =
     [ "ui_surface_show", "df/dd8/a01943.html#a9dba888149199697ff4a676544cef6d7", null ],
     [ "ui_suspend", "df/dd8/a01943.html#a65b97a620fe23b0d0391f6e8da5dd1c0", null ],
     [ "ui_top_surface", "df/dd8/a01943.html#ab4ee1eb4669c0ffcdd8e43d0a5aada9c", null ],
-    [ "ui_update_panels", "df/dd8/a01943.html#a720053f15c17c9663d6740b07600d7ad", null ],
     [ "ui_wclear", "df/dd8/a01943.html#ab8180dfddcbd9e0249edffa19919bc3b", null ],
     [ "ui_werase", "df/dd8/a01943.html#ae0d4092f365a70e5dd9db14fcb0ba4ab", null ],
     [ "ui_wmove", "df/dd8/a01943.html#a3872087d678ed8f3e85e1cef41da598a", null ],

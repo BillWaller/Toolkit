@@ -7,7 +7,7 @@ var searchData=
   ['uichannels_4',['UiChannels',['../d0/d45/a02843.html',1,'']]],
   ['uiconfig_5',['UiConfig',['../dc/d44/a02899.html',1,'']]],
   ['uievent_6',['UiEvent',['../d0/dbd/a02771.html',1,'']]],
-  ['uiframedsurface_7',['UiFramedSurface',['../df/d74/a02931.html',1,'']]],
+  ['uiframedsurface_7',['UiFramedSurface',['../dd/d81/a02967.html',1,'']]],
   ['uilogcontext_8',['UiLogContext',['../d0/dda/a02799.html',1,'']]],
   ['uimultimedia_9',['UiMultiMedia',['../db/da5/a02919.html',1,'']]],
   ['uirect_10',['UiRect',['../de/d05/a02795.html',1,'']]],

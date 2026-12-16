@@ -1,6 +1,7 @@
 var a01934 =
 [
     [ "_XOPEN_SOURCE_EXTENDED", "de/da9/a01934.html#ac7b30cf7f83588cb6bc1c716be66f5a2", null ],
+    [ "fast_exit", "de/da9/a01934.html#a9bdd6decf7baf81956762eba1368b7c6", null ],
     [ "ui_abs_yx", "de/da9/a01934.html#a26910965ca3b549b018452211817aff1", null ],
     [ "ui_add_pair", "de/da9/a01934.html#a79f44b36b1028e6f250584768221cd77", null ],
     [ "ui_bkgd", "de/da9/a01934.html#a735246250c367d2d9a24e618d934eead", null ],

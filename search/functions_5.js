@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['fast_5fexit_0',['fast_exit',['../df/dd8/a01943.html#a9bdd6decf7baf81956762eba1368b7c6',1,'ui_ncurses.c']]],
+  ['fast_5fexit_0',['fast_exit',['../df/dd8/a01943.html#a9bdd6decf7baf81956762eba1368b7c6',1,'fast_exit(UiSurface *s):&#160;ui_ncurses.c'],['../de/da9/a01934.html#a9bdd6decf7baf81956762eba1368b7c6',1,'fast_exit(UiSurface *s):&#160;ui_notcurses.c']]],
   ['fdname_1',['fdname',['../d3/d23/a02646.html#gaf10d2c3cd31aad10923f85b03db40b72',1,'fdname(int, char *):&#160;futil.c'],['../d3/d23/a02646.html#gaf10d2c3cd31aad10923f85b03db40b72',1,'fdname(int fd, char *out_path):&#160;futil.c']]],
   ['field_5feditor_2',['field_editor',['../da/d26/a02644.html#ga14cc8bd865f05bcd5b9e59edb5ddf18e',1,'field_editor(Form *form):&#160;fields.c'],['../da/d26/a02644.html#ga14cc8bd865f05bcd5b9e59edb5ddf18e',1,'field_editor(Form *):&#160;fields.c']]],
   ['field_5fnavigator_3',['field_navigator',['../d2/d80/a02645.html#gae570c2569ffef8c9d38184b6d9446812',1,'field_navigator(Form *form):&#160;form_engine.c'],['../d2/d80/a02645.html#gae570c2569ffef8c9d38184b6d9446812',1,'field_navigator(Form *):&#160;form_engine.c']]],
