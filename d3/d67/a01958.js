@@ -1,5 +1,5 @@
 var a01958 =
 [
-    [ "ui_framed_surface_destroy", "db/d4d/a02654.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
-    [ "ui_framed_surface_new", "db/d4d/a02654.html#ga951fca51a2cf4181d2297fa985087536", null ]
+    [ "ui_notcurses_get_nc", "d3/d67/a01958.html#a845998d0d7f28756baf2757b7b25c883", null ],
+    [ "ui_notcurses_surface_get_plane", "d3/d67/a01958.html#a316855bd8d62194f100ec4942e65e2ed", null ]
 ];

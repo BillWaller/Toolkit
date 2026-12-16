@@ -1,19 +1,9 @@
 var a02573 =
 [
-    [ "display_form", "d5/d96/a02642.html#gaff3b11b68ec51ef3034ce5498913a211", null ],
-    [ "field_navigator", "d5/d96/a02642.html#gae570c2569ffef8c9d38184b6d9446812", null ],
-    [ "form_desc_error", "d5/d96/a02642.html#ga1532be56dda18daf874a3928c2f50a79", null ],
-    [ "form_display_fields", "d5/d96/a02642.html#gadd0fa69826228ae8e3c50c9b5eed57f8", null ],
-    [ "form_engine", "d5/d96/a02642.html#gada302551bf41bf8ed6132fd34328a47e", null ],
-    [ "form_exec_cmd", "d5/d96/a02642.html#gab2e6e35d9dba586838b91f54a6dd41a2", null ],
-    [ "form_exec_receiver", "d5/d96/a02642.html#ga0fb740802cbc6c8ba386f4751139f0a0", null ],
-    [ "form_parse_desc", "d5/d96/a02642.html#ga23739f53779b30a5d3da63b0a97be85b", null ],
-    [ "form_post", "d5/d96/a02642.html#gac63d5f05787a038d4ae5f4741eafbe50", null ],
-    [ "form_process", "d5/d96/a02642.html#ga7b01ef5c3435083eeec419451b61aa85", null ],
-    [ "form_read_data", "d5/d96/a02642.html#ga15e4844b5dff35fd08e47d8379328d55", null ],
-    [ "form_usage", "d2/ddf/a02573.html#a55ea39040ce4618476ee3fada6a0c417", null ],
-    [ "form_write", "d5/d96/a02642.html#ga2839acac3143be9233fbf99458b77e64", null ],
-    [ "form_yx_to_fidx", "d2/ddf/a02573.html#aa6adc686b12bc060e2806ca380273058", null ],
-    [ "init_form", "d5/d96/a02642.html#gae097ab59e3fbc4d861b04b076dfa8a3d", null ],
-    [ "mk_filler", "d2/ddf/a02573.html#a625cbcfea0ff711a7c0544e27a75db7a", null ]
+    [ "fork_detach_execvp", "d8/dd7/a02643.html#gaf878519c68b24567c915493739b6e979", null ],
+    [ "fork_detach_execvp", "d8/dd7/a02643.html#gaf878519c68b24567c915493739b6e979", null ],
+    [ "fork_exec", "d8/dd7/a02643.html#ga386fad82c5208c7d3b2a5060882974f3", null ],
+    [ "full_screen_fork_exec", "d8/dd7/a02643.html#ga907dc4a5b8c29a03d23bdc87f41b5f1b", null ],
+    [ "full_screen_shell", "d8/dd7/a02643.html#gaeb3e7eb282467134ce50fde7d9ebd19d", null ],
+    [ "shell", "d8/dd7/a02643.html#ga5c3ffccf49f08359334198f7fce3f9df", null ]
 ];

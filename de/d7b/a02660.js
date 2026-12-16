@@ -1,20 +1,16 @@
 var a02660 =
 [
-    [ "deselect_object", "de/d7b/a02660.html#ga98b36615c0627c4195c40b6c23d6062a", null ],
-    [ "destroy_pick_view", "de/d7b/a02660.html#ga6d6cf40c6027df6af085adaf52f35130", null ],
-    [ "display_pick_help", "de/d7b/a02660.html#gaeebc4c0b94ca97d753e10a0cd1798730", null ],
-    [ "display_pick_page", "de/d7b/a02660.html#gabdcc916b6e3ac452000c280ec5f0d3cc", null ],
-    [ "exec_objects", "de/d7b/a02660.html#gaf7fcbb1c8b67a4d11c86ba7209f397c2", null ],
-    [ "init_pick", "de/d7b/a02660.html#gaa4c8245bdd9e9c767f83eea931804c10", null ],
-    [ "match_objects", "de/d7b/a02660.html#ga91b2cda407803ee4367f7efd5487863c", null ],
-    [ "new_pick_view", "de/d7b/a02660.html#ga41d1534c1e985c35c7ca725f0b184e17", null ],
-    [ "new_view_file", "de/d7b/a02660.html#gac22ea664b7423900ca62515098d8841a", null ],
-    [ "output_objects", "de/d7b/a02660.html#ga8feb6cd586d503a676b831ec722576fb", null ],
-    [ "pick_std_chyron", "de/d7b/a02660.html#ga6e4762c27b7409e55dcc20ff27aa30d5", null ],
-    [ "picker", "de/d7b/a02660.html#ga0dae7df97392da1a79cba0f852c11f5f", null ],
-    [ "read_pick_input", "de/d7b/a02660.html#gaabda879000cf8135245ef451de08f780", null ],
-    [ "reverse_object", "de/d7b/a02660.html#gab2173ff8fb800d126c180487744672d5", null ],
-    [ "save_object", "de/d7b/a02660.html#ga02f90007f2422dd2094ab64569e157f0", null ],
-    [ "toggle_object", "de/d7b/a02660.html#ga036c2f9cdf302cced4d9b703022664c0", null ],
-    [ "unreverse_object", "de/d7b/a02660.html#ga650262f8279502ebc73607394dd7af13", null ]
+    [ "display_line", "de/d7b/a02660.html#ga16a4b855ead8402d4744e77a5504082a", null ],
+    [ "display_line_eod", "de/d7b/a02660.html#ga1d9ab5876c745e7a0c1e30c99e1c0058", null ],
+    [ "display_prompt", "de/d7b/a02660.html#ga3d81b9c4dd32748b26cd0fd94224d21c", null ],
+    [ "display_split_line", "de/d7b/a02660.html#ga9cae659a86233460c31401a8f77ed861", null ],
+    [ "fmt_line", "de/d7b/a02660.html#ga747411d59b020ad11d4567ab0b3db8c2", null ],
+    [ "log_cc_buf", "de/d7b/a02660.html#ga03e19cccb4b31085554b27ba13e9b738", null ],
+    [ "log_split_lines", "de/d7b/a02660.html#ga0f4cf79e1d0a01c04facb0738e0a679f", null ],
+    [ "log_stripped_line_out", "de/d7b/a02660.html#gaf0953007a3c1b5a5eb695488e0ddddf5", null ],
+    [ "log_strnz", "de/d7b/a02660.html#ga6e061fda16bfd8f35a0abdb70557a42a", null ],
+    [ "pad_refresh", "de/d7b/a02660.html#ga1a2aaed7961f7ff0b171ee01801fcadf", null ],
+    [ "parse_ansi_str", "de/d7b/a02660.html#ga629d3919a040f6deb3b539dfdc6a1cdd", null ],
+    [ "view_display_help", "de/d7b/a02660.html#gad997ba9f8591568c77291fb1b44601b2", null ],
+    [ "view_display_page", "de/d7b/a02660.html#gae6f141401cf9f104dbe14f09603d5178", null ]
 ];

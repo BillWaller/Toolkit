@@ -1,15 +1,10 @@
 var a02655 =
 [
-    [ "get_next_char", "dd/dd8/a02655.html#gafa98387c57104e28e438d8bbc23b26eb", null ],
-    [ "get_prev_char", "dd/dd8/a02655.html#ga56a278d5d4b1808207f550ee3a61c476", null ],
-    [ "build_prompt", "dd/dd8/a02655.html#gaf01721a6369d49d9f1eebfc4ba6d0a95", null ],
-    [ "cat_file", "dd/dd8/a02655.html#ga6543444a87ef174a7b63fa3adcb16c58", null ],
-    [ "enter_file_spec", "dd/dd8/a02655.html#ga2ffea5674e85f124a70e19f745a66583", null ],
-    [ "get_cmd_arg", "dd/dd8/a02655.html#ga8e98d9f33c5f6aa78ea2fbc13c75b3a9", null ],
-    [ "get_cmd_char", "dd/dd8/a02655.html#gab3d3c80c5b7bb6dc461a8e5746be7690", null ],
-    [ "if", "dd/dd8/a02655.html#gae5fff7d54d2338870a8e27364af6695a", null ],
-    [ "lp", "dd/dd8/a02655.html#ga4e2304ed84ba722af119774caef42090", null ],
-    [ "view_cmd_processor", "dd/dd8/a02655.html#ga9c4b3ba5f73c18b486646c62b933972a", null ],
-    [ "view_file", "dd/dd8/a02655.html#ga0bd4dc056ab5010547129bb87819789b", null ],
-    [ "write_view_buffer", "dd/dd8/a02655.html#ga30ab3b4282eabd18619c5b053ff8b0b1", null ]
+    [ "capture_program_tioctl", "dd/dd8/a02655.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
+    [ "capture_shell_tioctl", "dd/dd8/a02655.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
+    [ "di_getch", "dd/dd8/a02655.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
+    [ "mk_raw_tioctl", "dd/dd8/a02655.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
+    [ "restore_program_tioctl", "dd/dd8/a02655.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
+    [ "restore_shell_tioctl", "dd/dd8/a02655.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
+    [ "set_sane_tioctl", "dd/dd8/a02655.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ]
 ];

@@ -1,5 +1,30 @@
 var a01925 =
 [
-    [ "ui_framed_surface_destroy", "db/d4d/a02654.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
-    [ "ui_framed_surface_new", "db/d4d/a02654.html#ga951fca51a2cf4181d2297fa985087536", null ]
+    [ "_XOPEN_SOURCE_EXTENDED", "d6/d18/a01925.html#ac7b30cf7f83588cb6bc1c716be66f5a2", null ],
+    [ "ui_display", "d6/d18/a01925.html#a6ef0cae3e2ec1cfbbf68e180a063aa14", null ],
+    [ "ui_display_ch", "d6/d18/a01925.html#af5b84e63e27528e6525c48b1a4eaf15c", null ],
+    [ "ui_display_ch_yx", "d6/d18/a01925.html#a98ff10313961a6359bfe698d2e851283", null ],
+    [ "ui_display_image", "d6/d18/a01925.html#a8de873d7be59bc5929aa2de6aa13e8f9", null ],
+    [ "ui_display_text", "d6/d18/a01925.html#a88b4b442e5c40e7c37be71cf82a8229b", null ],
+    [ "ui_display_text_fill", "d6/d18/a01925.html#a9b1be61391ac729fe0da9c7dd7e6c436", null ],
+    [ "ui_display_text_n", "d6/d18/a01925.html#af4d3ac6bfa4f57576a902b8c275cb235", null ],
+    [ "ui_mvwadd_wch", "d6/d18/a01925.html#a9017feda04eb4cf15f615177ba0c8d0c", null ],
+    [ "ui_mvwadd_wchnstr", "d6/d18/a01925.html#a006027addada2f643f4d240d153b5d30", null ],
+    [ "ui_mvwadd_wchstr", "d6/d18/a01925.html#a49b5c7162723a248fa8191d291d8103c", null ],
+    [ "ui_mvwaddnstr", "d6/d18/a01925.html#a42880f1f9d6e3a6011e9a8243057c2e9", null ],
+    [ "ui_mvwaddnwstr", "d6/d18/a01925.html#a1a71b5cc78bcadc07f8d40ec959ce969", null ],
+    [ "ui_mvwaddstr", "d6/d18/a01925.html#a86f4a553274bdacdf7e4cd98d6dc3e17", null ],
+    [ "ui_mvwaddstr_fill", "d6/d18/a01925.html#ab454ade9f74c87c5b53b67c8559c51c3", null ],
+    [ "ui_mvwaddwstr", "d6/d18/a01925.html#a834814d38610b774657bf45e4ba6a01a", null ],
+    [ "ui_restore_wins", "d6/d18/a01925.html#a73d0d8cf6bc75336815ecb41fa28ce53", null ],
+    [ "ui_visual_destroy", "d6/d18/a01925.html#a1f6c6e7ec8145f82254aae94f9c56364", null ],
+    [ "ui_wadd_wch", "d6/d18/a01925.html#ad3465de218c61320615de6790eebcfa8", null ],
+    [ "ui_wadd_wchnstr", "d6/d18/a01925.html#afe1b0259c13d846636a65f86721d6918", null ],
+    [ "ui_wadd_wchstr", "d6/d18/a01925.html#aedffbf110d620f0bc9a0ee4532a1382d", null ],
+    [ "ui_waddnstr", "d6/d18/a01925.html#a42693be9627906ef280785d843c11cc1", null ],
+    [ "ui_waddnwstr", "d6/d18/a01925.html#ae1ebd63ac77fbbad0fe9d78475e6f8d2", null ],
+    [ "ui_waddstr", "d6/d18/a01925.html#a05b2fa115f67a3258f234ba44dbfed1c", null ],
+    [ "ui_waddwstr", "d6/d18/a01925.html#a22957b30a82d9e2209e86442fc406e63", null ],
+    [ "ui_wclrtobot", "d6/d18/a01925.html#aadd3e1f3bd3d5ce37c70e8336c977681", null ],
+    [ "ui_wclrtoeol", "d6/d18/a01925.html#ad6aa95dfbb37afc2abaca3f46248c5af", null ]
 ];

@@ -1,11 +1,10 @@
 var a02799 =
 [
-    [ "bkgd_cell", "d0/dda/a02799.html#a7428bdff38e1e4e0a4ce980e43e238d5", null ],
-    [ "cols", "d0/dda/a02799.html#a419f2274d4a108adaaa612d2e6d8f67e", null ],
-    [ "hidden", "d0/dda/a02799.html#ab3f5e35c03c0137f2c4691b66f3b842f", null ],
-    [ "lines", "d0/dda/a02799.html#a32a2d48c3977e3df73913be4aa94b90b", null ],
-    [ "name", "d0/dda/a02799.html#aea00bafb75da02f68447f018bb6f00fa", null ],
-    [ "title", "d0/dda/a02799.html#ad49f4b06a31ef506aea3294717a41f84", null ],
-    [ "x", "d0/dda/a02799.html#a42b307f044b94c4124c7cd43fdf9a3b1", null ],
-    [ "y", "d0/dda/a02799.html#a1a9a0c1c2215f1fb65020b6882050056", null ]
+    [ "color", "d0/dda/a02799.html#a383548208fbbaf6855cbe4579d3120a8", null ],
+    [ "fd", "d0/dda/a02799.html#a0cbe41d137f6ea6d638e93f065ee1860", null ],
+    [ "file_spec", "d0/dda/a02799.html#a39a3171dc88c10ba393741baf63233c8", null ],
+    [ "level", "d0/dda/a02799.html#adc6fbd9c5daf6b3c02e7df315a299b08", null ],
+    [ "localtime", "d0/dda/a02799.html#a62fae27dd40415bcb4a3431d11f52fad", null ],
+    [ "min_level", "d0/dda/a02799.html#a5ce89a9738759044e9c854d9d2660267", null ],
+    [ "timestamp", "d0/dda/a02799.html#a3c334f6a68d9ee425cfcfaacd1a6ce1b", null ]
 ];
