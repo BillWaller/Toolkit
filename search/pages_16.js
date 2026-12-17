@@ -54,7 +54,7 @@ var searchData=
   ['precision_20math_20with_20c_20menu_20and_20gawk_51',['High Precision Math With C-Menu and Gawk',['../dd/d87/a03235.html#high-precision-math-with-c-menu-and-gawk',1,'']]],
   ['preparing_52',['Preparing',['../dd/de1/a03223.html#preparing',1,'']]],
   ['prepend_20path_53',['Prepend Path',['../dc/d45/a03250.html#prepend-path',1,'']]],
-  ['prerequisites_54',['Prerequisites',['../df/ddd/a03238.html#prerequisites',1,'Prerequisites'],['../dd/de1/a03223.html#prerequisites-1',1,'Prerequisites'],['../d7/de1/a03224.html#prerequisites-2',1,'Prerequisites']]],
+  ['prerequisites_54',['Prerequisites',['../dd/de1/a03223.html#prerequisites',1,'Prerequisites'],['../df/ddd/a03238.html#prerequisites-1',1,'Prerequisites'],['../d7/de1/a03224.html#prerequisites-2',1,'Prerequisites']]],
   ['prevent_20errors_55',['Ignore options/flags (like -rf) to prevent errors',['../d1/da3/a03221.html#ignore-optionsflags-like--rf-to-prevent-errors',1,'']]],
   ['preview_20screenshots_56',['Preview Screenshots',['../index.html#preview-screenshots',1,'']]],
   ['previews_57',['C-Menu Previews',['../d8/deb/a03246.html#c-menu-previews',1,'']]],

@@ -1,17 +1,8 @@
 var a02819 =
 [
-    [ "active", "d6/d6c/a02819.html#a000217b4bc98633c7b6f1ee66d8a363a", null ],
-    [ "alt", "d6/d6c/a02819.html#ade92c3f0584d0fd7738b27d2a5cdbd44", null ],
-    [ "bstate", "d6/d6c/a02819.html#a532d6e82825a07b60de3ebde403d3133", null ],
-    [ "ch", "d6/d6c/a02819.html#a1bdc934f63956460595a1a366cf5fe1a", null ],
-    [ "chyron", "d6/d6c/a02819.html#a790618f8d73ae09e4054895acea2012b", null ],
-    [ "ctrl", "d6/d6c/a02819.html#a8c975ef5d23642307ec2f5897128029a", null ],
-    [ "in_win", "d6/d6c/a02819.html#a7c3740af17212322015843a47ab3a64b", null ],
-    [ "key", "d6/d6c/a02819.html#a9c0eb18f5d71125266c5662511f09bd8", null ],
-    [ "keybound", "d6/d6c/a02819.html#a72d84bc244fee4d28cea262d54109f21", null ],
-    [ "mouse_action", "d6/d6c/a02819.html#a231f86f2260e925351ef3e655d57bad3", null ],
-    [ "mouse_inside", "d6/d6c/a02819.html#aff08a9b47830423c166d4bf0064b6c0e", null ],
-    [ "shift", "d6/d6c/a02819.html#a2fabd5214af990a4cc94a6bd95a2daa9", null ],
-    [ "x", "d6/d6c/a02819.html#ab94334ecc966cb3af9d51cd363b4acda", null ],
-    [ "y", "d6/d6c/a02819.html#a672605a27ab0de7bb229dab49a9b892a", null ]
+    [ "a", "d6/d6c/a02819.html#a7680d17785b0c02981806e549f2981cb", null ],
+    [ "b", "d6/d6c/a02819.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
+    [ "color", "d6/d6c/a02819.html#a73312f771c3256312d5f03c11f1b7af9", null ],
+    [ "g", "d6/d6c/a02819.html#af970a72243681add6fdab6f215568b05", null ],
+    [ "r", "d6/d6c/a02819.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
 ];

@@ -1,5 +1,6 @@
 var a02815 =
 [
-    [ "inner", "d3/da7/a02815.html#a9c4324332c5f305d3b5090023448b534", null ],
-    [ "outer", "d3/da7/a02815.html#ab9acd9902a56a8627117a5cd927af38f", null ]
+    [ "b", "d3/da7/a02815.html#abde7d41052025eb9e347b21f14a53754", null ],
+    [ "g", "d3/da7/a02815.html#a91bc93bf6e57ad1cb2c856cb56904744", null ],
+    [ "r", "d3/da7/a02815.html#a9692b0e67e9bf93e4fab3d2b71de3162", null ]
 ];

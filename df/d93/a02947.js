@@ -1,10 +1,14 @@
 var a02947 =
 [
-    [ "border_style", "df/d93/a02947.html#a48712f5cfff4be01fd6b1bc9cadc87f3", null ],
-    [ "cursor_visible", "df/d93/a02947.html#a6aa31a10e62f22bc154ccaf9765196ce", null ],
-    [ "enable_alt_screen", "df/d93/a02947.html#afc37edba9295b089b1dad90eb0d4b8aa", null ],
-    [ "enable_mouse", "df/d93/a02947.html#acdeb10ab4306706434b460279c4d9c4e", null ],
-    [ "log_file", "df/d93/a02947.html#a7d38d5c114a994945e32e7dd7d2a10e1", null ],
-    [ "log_level", "df/d93/a02947.html#abe1911fa6b624201eab46392e00023b3", null ],
-    [ "tty_path", "df/d93/a02947.html#ab5b6ec09d9616d3ac0aa7a693fcd71cb", null ]
+    [ "accept_cc", "df/d93/a02947.html#a145e3091a62ad871914fb4541a2914aa", null ],
+    [ "accept_s", "df/d93/a02947.html#a259801946ce7b016e71fee1b90139fcf", null ],
+    [ "col", "df/d93/a02947.html#a7ae8518aac3c79697d7f032e669179c3", null ],
+    [ "display_cc", "df/d93/a02947.html#a21b2cd47093dc1d708c1e2aee44d5ef2", null ],
+    [ "display_s", "df/d93/a02947.html#a18d2c5754ac6b197cee2426c7da8ce16", null ],
+    [ "ff", "df/d93/a02947.html#a80de67f38ac3fde3f1a364d52837087b", null ],
+    [ "filler_cc", "df/d93/a02947.html#ab0bd1e9f9aa09f33039658a9b9523877", null ],
+    [ "filler_s", "df/d93/a02947.html#aeb21dc3ca54d5787eea676e40b78e1fc", null ],
+    [ "input_s", "df/d93/a02947.html#a977c015992c0cf877017eff6326f1979", null ],
+    [ "len", "df/d93/a02947.html#a850f658e4a49867e94f6ed0dff3f4b20", null ],
+    [ "line", "df/d93/a02947.html#ac855f001aa45f255afe96c1864bd5509", null ]
 ];
