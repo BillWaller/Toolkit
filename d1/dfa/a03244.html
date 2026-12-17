@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: Performance</title>
+<title>C-Menu: README</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,121 +110,299 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/dfa/a03244.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Performance </div></div>
+  <div class="headertitle"><div class="title">README </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md89"></a> <img src="../../Performance.png" alt="" class="inline" title="C-Menu Performance"/>    </p>
-<p><b><em>NEW</em></b> C-Menu Installation Guide</p>
-<p><a class="el" href="../../dd/d6e/a03226.html" title="C-Menu-UG">C-Menu User Guide</a></p>
-<p><a class="el" href="../../df/ddd/a03238.html" title="C-Menu - A User Interface Toolkit">C-Menu Installation Guide</a></p>
-<h1 class="doxsection"><a class="anchor" id="design-philosophy-and-optimizations"></a>
-Design Philosophy and Optimizations</h1>
-<p>To build truly outstanding applications with C-Menu, it is essential to understand the design philosophy and optimizations that C-Menu provides and how to leverage them.</p>
-<p>C-Menu was not meant to replace GUI or shell-based applications, but to compliment them by providing an alternative to users who demand the performance and efficiency possible with terminal-based interfaces. C-Menu's design philosophy is centered around simplicity, efficiency, and directness.</p>
-<p>C-Menu provides a powerful set of internal functions that allow you to create complex and responsive applications while minimizing the need for external executables or shells. By using C-Menu's internal functions and direct execution capabilities, you can achieve performance levels that are orders of magnitude beyond than traditional shell and GUI based menu systems.</p>
-<p>Hard-core, veteran programmers tend to prefer the black screen terminal over flashy GUIs for good reason. It's not just a matter of aesthetics, but a reflection of the underlying design philosophy and optimizations that terminal-based applications can provide. Terminal applications have a more direct and efficient interface to the underlying operating system, resulting in exceptional performance and greater control over resources.</p>
-<p>Understandably, less experienced users prefer a GUI interface because a raw terminal interface, while powerful, can be terse and unforgiving. Becoming truly proficient with the terminal environment requires a significant investment of time and effort. In contrast, GUI interfaces are generally more intuitive and user-friendly, especially for those who are not familiar with the Unix command-line. A GUI provides visual cues and interactive elements that can make it easier for users to navigate and perform tasks without needing to remember complex commands or syntax.</p>
-<p>C-Menu's design objective is to provide the best of both worlds by combining the speed and efficiency of terminal-based applications with an attractive, intuitive, and user-friendly framework. C-Menu's internal functions and direct execution capabilities allow you to create applications that are fast and responsive, while its menu system provides a more accessible, intuitive, and visually appealing interface.</p>
-<p>With the C-Menu applications you create, intelligent users will discover a new sense of freedom, unbridled by slugish response times that wreck continuity of thought.</p>
-<h1 class="doxsection"><a class="anchor" id="lf4-test---using-find-and-fd-for-baseline-comparison"></a>
-lf4 test - using find and fd for baseline comparison</h1>
-<h2 class="doxsection"><a class="anchor" id="performance-comparison---file-finders"></a>
-Performance Comparison - File Finders</h2>
-<p>A file finder is one of the most often used utilities, so it's speed and efficiency can make a significant difference in the overall performance of an application, especially if it is called repetitively.</p>
-<p>The following is a performance comparison of three file finders: <span class="tt">find</span>, <span class="tt">fd</span>, and <span class="tt">lf</span>. The test was conducted on a directory containing 517,821 files. The elapsed time for each file finder to complete the search is recorded below.</p>
-<p>find /home/bill 0.37user 0.48system 0:00.86elapsed 99CPU (0avgtext+0avgdata 35076maxresident)k 0inputs+105400outputs (0major+12106minor)pagefaults 0swaps find found 517821 files</p>
-<p>fd . -H -I /home/bill 0.69user 0.61system 0:00.15elapsed 874CPU (0avgtext+0avgdata 159452maxresident)k 0inputs+105464outputs (0major+4233minor)pagefaults 0swaps fd found 517821 files</p>
-<p>lf -H -T7 /home/bill 0.15user 0.34system 0:00.08elapsed 607CPU (0avgtext+0avgdata 38288maxresident)k 0inputs+105464outputs (0major+1482minor)pagefaults 0swaps lf4 found 517821 files</p>
-<hr  />
-<h3 class="doxsection"><a class="anchor" id="summary"></a>
-Summary</h3>
-<p>All 3 file finders found the same number of files, a testament to the accuracy of each. However, only one was the fastest, and that was C-Menu's lf. The operative word is "was".</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">File Finder  </th><th class="markdownTableHeadNone">Elapsed <a class="el" href="../../de/dbb/a02679.html">Time</a>  </th><th class="markdownTableHeadNone">Files Found  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">find  </td><td class="markdownTableBodyNone">0.87 seconds  </td><td class="markdownTableBodyNone">517,821  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">fd  </td><td class="markdownTableBodyNone">0.16 seconds  </td><td class="markdownTableBodyNone">517,821  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">lf4  </td><td class="markdownTableBodyNone">0.08 seconds  </td><td class="markdownTableBodyNone">517,821  </td></tr>
-</table>
-<p>The best laid plans of mice and men often go awry, and so it was with lf4 (RIP). In testing, it was discovered that lf was dropping files due to a QUEUE_FULL condition when run on directory trees with many more directories than files. In the interest of reliability, we decided to make the it fully asynchronous so that it would be impossible to lose files due to queue overruns. As you can see lf5 is very fast, maybe not as fast as lf4, but it has proven to be reliable on the most difficult cases. So, we're ditching lf4 in favor of lf5.</p>
-<p>Revised benchmarks for lf5::</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">File Finder  </th><th class="markdownTableHeadNone">Elapsed <a class="el" href="../../de/dbb/a02679.html">Time</a>  </th><th class="markdownTableHeadNone">Files Found  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">find  </td><td class="markdownTableBodyNone">0.86 seconds  </td><td class="markdownTableBodyNone">518,477  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">fd  </td><td class="markdownTableBodyNone">0.15 seconds  </td><td class="markdownTableBodyNone">518,477  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">lf5  </td><td class="markdownTableBodyNone">0.11 seconds  </td><td class="markdownTableBodyNone">518,477  </td></tr>
-</table>
-<p>The timings were obtained using the following script:</p>
-<div class="fragment"><div class="line">#!/bin/bash</div>
-<div class="line"># lf_tests.sh</div>
-<div class="line">directory=&quot;/home/bill&quot;</div>
-<div class="line">echo find &quot;$directory&quot;</div>
-<div class="line">/bin/time -o time.out find &quot;$directory&quot; | wc -l &gt;find.out 2&gt;/dev/null</div>
-<div class="line">grep -v &quot;^Command&quot; time.out</div>
-<div class="line">echo &quot;find found &quot;$(cat find.out)&quot; files&quot;</div>
-<div class="line">echo</div>
-<div class="line">echo fd . -H -I &quot;$directory&quot;</div>
-<div class="line">/bin/time -o time.out fd . -H -I &quot;$directory&quot; | wc -l &gt;fd.out 2&gt;/dev/null</div>
-<div class="line">grep -v &quot;^Command&quot; time.out</div>
-<div class="line">echo &quot;fd found &quot;$(cat fd.out)&quot; files&quot;</div>
-<div class="line">echo</div>
-<div class="line">echo lf5 -H -T9 &quot;$directory&quot;</div>
-<div class="line">/bin/time -o time.out ./lf5 -H -T9 &quot;$directory&quot; | wc -l &gt;lf.out 2&gt;/dev/null</div>
-<div class="line">grep -v &quot;^Command&quot; time.out</div>
-<div class="line">echo &quot;lf found &quot;$(cat lf.out)&quot; files&quot;</div>
-</div><!-- fragment --><p>The benchmarks between fd and lf5 are too close to call a winner. That's okay because fd and lf5 are both insanely fast.</p>
-<h2 class="doxsection"><a class="anchor" id="c-menu-launcher"></a>
-C-Menu Launcher</h2>
-<p>When you use C-Menu's Example Application <a class="el" href="../../df/d93/a02947.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, you will notice that most menu selections respond instantaneously with no perceptible delay. It just snaps. That level of optimization is achieved in part by avoiding the overhead and unpredictability of using a shell to execute command lines. C-Menu provides direct execution, which results in start-up times an order of magnitude faster than traditional shell-based menu systems. But, C-Menu has something even faster. You can take C-Menu performance to the next level by letting C-Menu call it's internal functions directly, bypassing the start-up overhead of external executables. <a class="el" href="../../df/d93/a02947.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../de/d87/a02939.html">Form</a>, <a class="el" href="../../d4/d32/a02951.html" title="Pick data structure.">Pick</a>, <a class="el" href="../../d3/de2/a02959.html">View</a>, and CKeys are internal functions. In the Example Applications <a class="el" href="../../df/d93/a02947.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, all except the first command line are internal function calls, which execute in nanoseconds compared to the milliseconds it takes to launch an external executable.</p>
-<p>Here's a breakdown of the performance levels you can expect when using C-Menu:</p>
-<p>Relative performance:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Performance level  </th><th class="markdownTableHeadNone">Description  </th><th class="markdownTableHeadNone">Elapsed <a class="el" href="../../de/dbb/a02679.html">Time</a>  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Somewhat Slugish  </td><td class="markdownTableBodyNone">Shell based execution  </td><td class="markdownTableBodyNone">10-100 ms  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Fast  </td><td class="markdownTableBodyNone">Direct execution  </td><td class="markdownTableBodyNone">1-10 ms  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Instantaneous  </td><td class="markdownTableBodyNone">Internal function calls  </td><td class="markdownTableBodyNone">0.001 ms  </td></tr>
-</table>
-<p>At 200 ms response, a user will perceive an application as sluggish. At 20 ms, the user will perceive a smooth and responsive experience. At 1 ms, the user will perceive an instantaneous response. Admittedly, no one really cares whether a program loads in 0.001 ms or 1,000 times slower at 1 ms, but in practical applications iterative processes often take thousands of cycles to complete.</p>
-<p>Sometimes it is expedient to use a shell to execute a command line, such as when you want to use shell features like globbing, variable expansion, or complex command pipelines. In those cases, you can explicitly invoke a shell by including "sh -c" or a shell script on the command line.</p>
-<p>When designing with C-Menu, you should select a method in the following order:</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md108"></a> <img src="../../C-Menu-Introduction.png" alt="" class="inline" title="C-Menu Introduction"/>    </p>
+<p>C-Menu is a fast, modular toolkit for building terminal-based user interfaces on Linux. Its components can be combined to create responsive menus, forms, pick lists, viewers, file-finding workflows, and administrative tools without the overhead of a heavyweight GUI stack.</p>
+<p>Written in C and designed for speed, C-Menu works well for developer tools, system administration workflows, kiosk-style interfaces, and resource-constrained environments.</p>
+<p><a href="https://decision-inc.com">C-Menu Doxygen</a> | <a class="el" href="../../d5/da4/a03225.html" title="CHANGELOG">C-Menu CHANGELOG</a> | <a class="el" href="../../dd/d87/a03235.html" title="C-Menu - A User Interface Toolkit">C-Menu Installation</a> <a class="el" href="../../db/d5f/a03239.html" title="C-Menu Start-up Options">Example Applications Menu Guided Tour</a></p>
+<h2 class="doxsection"><a class="anchor" id="why-c-menu"></a>
+Why C-Menu?</h2>
+<p>C-Menu is built for users who want terminal applications that are:</p>
 <ul>
-<li>C-Menu internals, such as <a class="el" href="../../df/d93/a02947.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../de/d87/a02939.html">Form</a>, <a class="el" href="../../d4/d32/a02951.html" title="Pick data structure.">Pick</a>, and <a class="el" href="../../d3/de2/a02959.html">View</a></li>
-<li>direct execution</li>
-<li>shell</li>
+<li><b>Fast</b> - optimized C programs with a minimal footprint</li>
+<li><b>Modular</b> - combine small purpose-built components into larger workflows</li>
+<li><b>Script-friendly</b> - easy to integrate with shell scripts and external commands</li>
+<li><b>Interactive</b> - supports keyboard and mouse driven terminal interfaces</li>
+<li><b>Practical</b> - useful for both end-user tools and developer/admin utilities</li>
 </ul>
-<p>If an internal function call will work, use an internal function call. If not, consider direct execution. Finally, if you need features provided by a shell, use a shell. There is nothing wrong with using a shell when it is appropriate, but you should be aware of the performance implications and use it judiciously.</p>
-<p>C-Menu was designed to support internal function calls and direct execution, so it provides the most commonly needed conveniences such as tilde expansion, file location based on the environment, and piped input and output.</p>
-<p>For piped input and output with internal function calls and direct execution, C-Menu allows the specification of providers and receivers for pipe I-O. Instead of using I/O redirection on the command line with pipe symbols, C-Menu provides more controllable alternatives such as "-S" for specifying a command to execute as a provider (source) of input to a form, pick, or view, "-R" for specifying a command to receive standard output from a form, pick, or view, and "-c" for specifying a command to execute with the selected item as an argument. These features allow you to create powerful and flexible menu items that can interact with other applications and scripts in a more controlled and efficient manner.</p>
-<hr  />
- <h1 class="doxsection"><a class="anchor" id="why-rsh"></a>
-Why RSH?</h1>
-<p>Here's just one example:</p>
-<div class="image">
-<img src="../../rsh_su.png" alt=""/>
-<div class="caption">
-WHY RSH</div></div>
-    <p>This story is true, but the names have been changed to protect the guilty. The screenshot above illustrates why you use rsh instead of su.</p>
-<h2 class="doxsection"><a class="anchor" id="part-1---su"></a>
-Part 1 - Su</h2>
-<p>Scene 1. execute view to open <a class="el" href="../../d1/d03/a02582.html" title="The working part of View.">view_engine.c</a>. So far, so good. It opens <a class="el" href="../../d1/d03/a02582.html" title="The working part of View.">view_engine.c</a> and displays it in your terminal.</p>
-<p>Scene 2. Use su to switch to root. You enter your password and it seems as if nothing happened, but something big did just happen. You now have root authority, but there is no indication of the peril to which your system is exposed..</p>
-<p>Scene 3. Now, let's repeat the previous command. It doesn't work. That's because it had been opened as "bill" and "root" doesn't have write access. Look at the permissions, ".rw-r-----". Even as root, you can't write to it. <a class="el" href="../../d3/de2/a02959.html">View</a> told you what you needed to do. As root, you can delete the file.</p>
-<p>Scene 4. You type exit to return to your safe user environment, but did it work? There is no indication to confirm that you have relinquished root privileges. Beads of perspiration form on your forehead as you quickly type "whoami", leaving it to the machine to resolve your identity? (Very distressing indeed.)</p>
-<h2 class="doxsection"><a class="anchor" id="part-2---rsh"></a>
-Part 2 - Rsh</h2>
-<p>Scene 5. Now, let's try it with rsh. This will be a much shorter story. You type xx and press enter. Bam! You know you have root authority because you get a bright red prompt labeled, "root".</p>
-<p>Scene 6. Try the command again, and viola: it works. Nothing left to do. Type x to return to your normal user. The prompt changes to green and is labeled with your user name. No need to ask the computer who you are, you know because you use rsh. </p>
+<p>Instead of treating menus, forms, selection lists, and viewers as separate one-off programs, C-Menu treats them as reusable building blocks that can be assembled into complete applications.</p>
+<h2 class="doxsection"><a class="anchor" id="components-1"></a>
+Components</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Component  </th><th class="markdownTableHeadNone">Purpose  </th><th class="markdownTableHeadNone">Typical Use  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span>  </td><td class="markdownTableBodyNone">Display menus and launch actions  </td><td class="markdownTableBodyNone">Application navigation, submenus, command dispatch  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span>  </td><td class="markdownTableBodyNone">Enter, edit, validate, and process structured data  </td><td class="markdownTableBodyNone">Data entry, calculations, query/update workflows  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span>  </td><td class="markdownTableBodyNone">Select one or more items from a list  </td><td class="markdownTableBodyNone">File selection, multi-select actions, command dispatch  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span>  </td><td class="markdownTableBodyNone">Display text and command output efficiently  </td><td class="markdownTableBodyNone">Logs, reports, source code, highlighted output  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">lf</span>  </td><td class="markdownTableBodyNone">Regular-expression-based file finder  </td><td class="markdownTableBodyNone">File discovery, filtering, pipelines  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">rsh</span>  </td><td class="markdownTableBodyNone">Privileged shell helper  </td><td class="markdownTableBodyNone">Controlled administrative workflows  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">C-Keys</span>  </td><td class="markdownTableBodyNone">Keyboard and mouse diagnostic utility  </td><td class="markdownTableBodyNone">Input testing and terminal diagnostics  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="quick-start"></a>
+Quick Start</h2>
+<p>See <a class="el" href="../../da/df5/a03220.html" title="BUILD">BUILD</a> for full build and install instructions.</p>
+<p>A typical workflow with C-Menu looks like this:</p>
+<ol type="1">
+<li>Write a small menu description file</li>
+<li>Launch <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span></li>
+<li>Dispatch actions to <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span>, <span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span>, <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span>, shell commands, or other C-Menu components</li>
+</ol>
+<p>Minimal example:</p>
+<div class="fragment"><div class="line">: APPLICATIONS</div>
+<div class="line">:     Edit Current Project C Files</div>
+<div class="line">!pick -S &quot;lf -d 5 &#39;.*\.c$&#39;&quot; -T &quot;Project Source&quot; -c nvim %%</div>
+<div class="line">:     Open Root Shell</div>
+<div class="line">!exec rsh</div>
+</div><!-- fragment --><p>This example shows one of C-Menu’s core ideas: the menu itself is simple, and the power comes from composing components and external commands.</p>
+<h2 class="doxsection"><a class="anchor" id="core-concepts"></a>
+Core Concepts</h2>
+<p>C-Menu applications are usually built from plain text description files and command lines.</p>
+<ul>
+<li><b><a class="el" href="../../de/db6/a02792.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a></b> description files define choices and the commands that run when a choice is selected.</li>
+<li><b><a class="el" href="../../d0/d5a/a02784.html">Form</a></b> description files define labels, input fields, and directives for processing.</li>
+<li><b><a class="el" href="../../d3/dac/a02796.html" title="Pick data structure.">Pick</a></b> reads items from a file or command and lets the user select one or more of them.</li>
+<li><b><a class="el" href="../../df/dd0/a02804.html">View</a></b> displays files or command output in a fast read-only interface.</li>
+<li><b>lf</b> can generate file lists that feed directly into <span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span>, shell pipelines, or custom scripts.</li>
+</ul>
+<p>This makes C-Menu especially effective when you want to combine:</p>
+<ul>
+<li>shell commands</li>
+<li>external utilities</li>
+<li>custom scripts</li>
+<li>terminal UI components</li>
+<li>low-latency workflows</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="examples-7"></a>
+Examples</h2>
+<h3 class="doxsection"><a class="anchor" id="menu-1"></a>
+Menu</h3>
+<p><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span> is the top-level dispatcher. It displays choices and runs the corresponding commands.</p>
+<p>Example:</p>
+<div class="fragment"><div class="line">: APPLICATIONS</div>
+<div class="line">:     Full Screen Shell</div>
+<div class="line">!exec rsh</div>
+<div class="line"> </div>
+<div class="line">:     Workstation Configuration</div>
+<div class="line">!menu workstation_config.m</div>
+<div class="line"> </div>
+<div class="line">:     Diagnostic Tools</div>
+<div class="line">!menu diag.m</div>
+</div><!-- fragment --><p>Use <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span> when you want:</p>
+<ul>
+<li>a text-based launcher</li>
+<li>a hierarchy of submenus</li>
+<li>a consistent front end for scripts and utilities</li>
+<li>a terminal-native application shell</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="form-2"></a>
+Form</h3>
+<p><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span> is used for entering, editing, validating, and processing structured data.</p>
+<p>A form description file contains text lines and field definitions.</p>
+<p><a class="el" href="../../d5/dba/a02776.html" title="structure for form fields">Text</a> example:</p>
+<div class="fragment"><div class="line">T:5:14:Principal Amount</div>
+</div><!-- fragment --><p><a class="el" href="../../df/de4/a02780.html" title="structure for form fields">Field</a> example:</p>
+<div class="fragment"><div class="line">F:5:33:14:Currency</div>
+</div><!-- fragment --><p>Common workflow:</p>
+<div class="fragment"><div class="line">:     Installment Loan Calculations</div>
+<div class="line">!form iloan.f -i iloan.dat -S iloan -R &quot;view -S \&quot;amort %%\&quot;&quot; -o iloan.dat</div>
+</div><!-- fragment --><p>This demonstrates a powerful pattern:</p>
+<ul>
+<li>load initial values</li>
+<li>process them with an external executable</li>
+<li>redisplay updated values</li>
+<li>optionally hand off results to <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span></li>
+</ul>
+<p>Use <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span> when you need:</p>
+<ul>
+<li>data entry</li>
+<li>calculations</li>
+<li>validation workflows</li>
+<li>query/update cycles</li>
+<li>integration with external programs</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="pick-1"></a>
+Pick</h3>
+<p><span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span> displays a list of items and lets the user select one or more of them.</p>
+<p>General form:</p>
+<div class="fragment"><div class="line">!pick [ -n maximum_number_of_selections ][ -m ] \</div>
+<div class="line">    [ -i input_file ][ -S executable_provider ] \</div>
+<div class="line">    [ -o output_file ][ -c executable %% ]</div>
+</div><!-- fragment --><p>Example:</p>
+<div class="fragment"><div class="line">:     Rustlings Source</div>
+<div class="line">!pick -S rust_src -n 1 -T &quot;Rustlings Source - Edit&quot; -c nvim %%</div>
+</div><!-- fragment --><p>You can also avoid helper scripts when a direct command is sufficient:</p>
+<div class="fragment"><div class="line">: Edit .c Files in Current Directory</div>
+<div class="line">!pick -S &quot;lf -d 5 &#39;.*\.c$&#39;&quot; -T &quot;Project Tree - Select File to Edit&quot; -c nvim %%</div>
+</div><!-- fragment --><p>Use <span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span> when you need:</p>
+<ul>
+<li>interactive selection from generated lists</li>
+<li>real-time filtering</li>
+<li>single- or multi-select workflows</li>
+<li>dispatching selected items to external commands</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="view"></a>
+View</h3>
+<p><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span> is a fast read-only viewer for files and command output.</p>
+<p>It supports:</p>
+<ul>
+<li>Unicode</li>
+<li>line numbering</li>
+<li>regular-expression searching</li>
+<li>horizontal scrolling with a large virtual pad</li>
+<li>highlighted output from tools such as Tree-sitter, <span class="tt">bat</span>, <span class="tt">pygments</span>, and <span class="tt">source-highlight</span></li>
+</ul>
+<p>Example:</p>
+<div class="fragment"><div class="line">: View C-Menu Source with Tree-Sitter</div>
+<div class="line">!pick -S project_src -n 1 -T &quot;Select Project Source to Highlight&quot; -c &quot;view -L 60 -C 85 -S \&quot;tree-sitter highlight %%\&quot;&quot;</div>
+</div><!-- fragment --><p><span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span> is especially useful for:</p>
+<ul>
+<li>source browsing</li>
+<li>log inspection</li>
+<li>highlighted output</li>
+<li>large text files</li>
+<li>command output that should remain read-only</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="lf-1"></a>
+lf</h3>
+<p><span class="tt">lf</span> is C-Menu’s regular expression file finder. The name can be read as either <b>list files</b> or <b>lightweight find</b>.</p>
+<p>Example:</p>
+<div class="fragment"><div class="line">lf -d 5 -t f -a 2024-01-01 -b 2024-06-01 | xargs ls -l</div>
+</div><!-- fragment --><p>This makes it easy to generate file sets for:</p>
+<ul>
+<li><span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span></li>
+<li>shell pipelines</li>
+<li>batch processing</li>
+<li>date-based searches</li>
+<li>source filtering</li>
+</ul>
+<p>Example integration with <span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span>:</p>
+<div class="fragment"><div class="line">!pick -S &quot;lf -d 5 &#39;.*\.c$&#39;&quot; -T &quot;Project Tree - Select File to Edit&quot; -c nvim %%</div>
+</div><!-- fragment --><p>For performance notes and additional details, see <a class="el" href="../../dc/dc7/a03241.html" title="Performance">PERFORMANCE</a>.</p>
+<h3 class="doxsection"><a class="anchor" id="rsh"></a>
+rsh</h3>
+<p><span class="tt">rsh</span> provides a root-shell-oriented administrative workflow intended as an alternative approach to repeatedly invoking <span class="tt">su</span> or <span class="tt">sudo</span> for certain tasks.</p>
+<p>Example use case:</p>
+<ul>
+<li>elevate for an administrative operation</li>
+<li>run the required command</li>
+<li>exit immediately when finished</li>
+</ul>
+<p>This can be useful in tightly controlled environments where short-lived privileged sessions are part of an established workflow.</p>
+<h2 class="doxsection"><a class="anchor" id="documentation-1"></a>
+Documentation</h2>
+<p>Additional documentation is available in the <span class="tt">docs</span> directory:</p>
+<ul>
+<li><a class="el" href="../../d1/df1/a03217.html" title="API">API</a> - developer-facing API documentation</li>
+<li><a class="el" href="../../d5/da4/a03225.html" title="CHANGELOG">CHANGELOG</a> - project history and notable changes</li>
+<li><a class="el" href="../../dd/de1/a03223.html" title="C-Menu-UG">USER GUIDE</a> - end-user documentation</li>
+<li><a class="el" href="../../d4/d9c/a03231.html" title="extras">AUGMENTATION</a> - additional examples and supporting material</li>
+<li><a class="el" href="../../d0/d77/a03232.html" title="FAQ">FAQ</a> - frequently asked questions</li>
+<li><a class="el" href="../../dd/d87/a03235.html" title="C-Menu - A User Interface Toolkit">INSTALLATION</a> - build and installation instructions</li>
+<li><a class="el" href="../../dc/dc7/a03241.html" title="Performance">PERFORMANCE</a> - benchmarks and performance notes</li>
+<li><a class="el" href="../../d9/d56/a03253.html" title="Running Valgrind Against C-Menu">VALGRIND</a> - memory-checking notes</li>
+<li><a href="https://decision-inc.com">HTML Documentation</a> - published documentation site</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="configuration-1"></a>
+Configuration</h2>
+<p>Many C-Menu options can be set either:</p>
+<ul>
+<li>on the command line, or</li>
+<li>in the configuration file <span class="tt">~/.<a class="el" href="../../dd/d8e/a01898.html#aebbffe794ab6e157b91e4c1666bb5aeb">minitrc</a></span></li>
+</ul>
+<p>Command-line options override configuration-file settings.</p>
+<p>Examples:</p>
+<div class="fragment"><div class="line"># .minitrc</div>
+<div class="line">fill_character=_</div>
+<div class="line">brackets=[]</div>
+</div><!-- fragment --><p>Configuration can be used to control display behavior and tailor the interface to your workflow.</p>
+<h2 class="doxsection"><a class="anchor" id="platform-and-requirements"></a>
+Platform and Requirements</h2>
+<p>C-Menu is designed for Linux and terminal-based operation.</p>
+<p>Typical requirements:</p>
+<ul>
+<li>Linux</li>
+<li>a standard C library</li>
+<li>a terminal with the capabilities needed for the desired interface features</li>
+</ul>
+<p>Optional integrations may depend on additional external tools such as:</p>
+<ul>
+<li><span class="tt">nvim</span></li>
+<li><span class="tt">bat</span></li>
+<li>Tree-sitter tools</li>
+<li><span class="tt">source-highlight</span></li>
+<li><span class="tt">pygments</span></li>
+</ul>
+<p>Refer to <a class="el" href="../../dd/d87/a03235.html" title="C-Menu - A User Interface Toolkit">INSTALLATION</a> for the exact build and runtime details.</p>
+<h2 class="doxsection"><a class="anchor" id="security-notes"></a>
+Security Notes</h2>
+<p>Some C-Menu components can be used in privileged or security-sensitive workflows, especially <span class="tt">rsh</span>.</p>
+<p>Before using <span class="tt">rsh</span> or integrating C-Menu into elevated workflows, make sure you clearly define:</p>
+<ul>
+<li>who is allowed to authenticate</li>
+<li>how authentication is performed</li>
+<li>what level of privilege is granted</li>
+<li>what auditing or logging is required</li>
+<li>whether the environment is appropriate for passwordless or key-based elevation</li>
+</ul>
+<p>Administrative tooling should be reviewed carefully before use in production or multi-user environments.</p>
+<h2 class="doxsection"><a class="anchor" id="why-the-design-works"></a>
+Why the Design Works</h2>
+<p>C-Menu’s design is effective because it keeps the UI layer simple and composable.</p>
+<p>Rather than forcing a single monolithic framework, it lets you connect:</p>
+<ul>
+<li>plain text configuration</li>
+<li>terminal-native interaction</li>
+<li>Unix pipelines</li>
+<li>external executables</li>
+<li>lightweight focused tools</li>
+</ul>
+<p>That makes it a strong fit for:</p>
+<ul>
+<li>custom internal tools</li>
+<li>developer utilities</li>
+<li>interactive scripts</li>
+<li>operations workflows</li>
+<li>systems with limited resources</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="contributing"></a>
+Contributing</h2>
+<p>If you are exploring C-Menu for the first time, a good path is:</p>
+<ol type="1">
+<li>Read <a class="el" href="../../da/df5/a03220.html" title="BUILD">BUILD</a></li>
+<li>Read the <a class="el" href="../../dd/de1/a03223.html" title="C-Menu-UG">USER GUIDE</a></li>
+<li>Try a small <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span> + <span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span> workflow</li>
+<li>Expand into <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span>, <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span>, and <span class="tt">lf</span> integrations</li>
+</ol>
+<p>If you contribute examples, documentation improvements, or fixes, keeping examples small and practical will help new users learn the system quickly.</p>
+<h2 class="doxsection"><a class="anchor" id="see-also-7"></a>
+See also</h2>
+<ul>
+<li><a class="el" href="../../da/df5/a03220.html" title="BUILD">Build</a> - build instructions and requirements</li>
+<li><a class="el" href="../../d1/df1/a03217.html" title="API">API</a> - developer-facing API documentation</li>
+<li><a class="el" href="../../d5/da4/a03225.html" title="CHANGELOG">CHANGELOG</a> - project history and notable changes</li>
+<li><a class="el" href="../../dd/de1/a03223.html" title="C-Menu-UG">User Guide</a> - end-user documentation</li>
+<li><a class="el" href="../../d4/d9c/a03231.html" title="extras">Augmentation</a> - additional examples and supporting material</li>
+<li><a class="el" href="../../d0/d77/a03232.html" title="FAQ">FAQ</a> - frequently asked questions</li>
+<li><a class="el" href="../../dc/dc7/a03241.html" title="Performance">Performance</a> - benchmarks and performance notes</li>
+<li><a class="el" href="../../db/d5f/a03239.html" title="C-Menu Start-up Options">Menu</a> - detailed documentation for the <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span> component</li>
+<li><a class="el" href="../../dd/d07/a03233.html" title="form">Form</a> - detailed documentation for the <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span> component</li>
+<li><a class="el" href="../../d6/d19/a03242.html" title="pick">Pick</a> - detailed documentation for the <span class="tt"><a class="el" href="../../d0/df5/a02549.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span> component</li>
+<li><a class="el" href="../../d5/d8f/a03255.html" title="view">View</a> - detailed documentation for the <span class="tt"><a class="el" href="../../d0/df5/a02549.html#a0526d3d7efdca175914b95c2a86286de">view</a></span> component</li>
+<li><a class="el" href="../../df/dc9/a03230.html" title="exercises">Exercises</a> - exercises to practice using C-Menu components</li>
+<li><a class="el" href="../../d9/d56/a03253.html" title="Running Valgrind Against C-Menu">Valgrind</a> - memory-checking notes and best practices</li>
+<li><a class="el" href="../../d2/daf/a03245.html" title="C-Menu ROADMAP">Roadmap</a> - planned features and future directions'</li>
+<li><a class="el" href="../../da/d0c/a03229.html" title="Contributing to C-Menu">Contributing</a> - guidelines for contributing to the project </li>
+</ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

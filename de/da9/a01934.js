@@ -21,7 +21,7 @@ var a01934 =
     [ "ui_def_prog_mode", "de/da9/a01934.html#adf7c5584066b9eff13ffead0469df309", null ],
     [ "ui_endwin", "de/da9/a01934.html#abfda5a0a0772a2f5dc0baf9d9a196232", null ],
     [ "ui_erase", "de/da9/a01934.html#a9ebc52f9edce95d47a2b8d5c959b9a86", null ],
-    [ "ui_get_backend", "d3/dd0/a02662.html#gaea30042448fa943f23f9579a20524823", null ],
+    [ "ui_get_backend", "d3/d59/a02659.html#gaea30042448fa943f23f9579a20524823", null ],
     [ "ui_get_caps", "de/da9/a01934.html#adc95c7b7abdcda7ad1d360cee1104ab3", null ],
     [ "ui_get_channels_from_pair", "de/da9/a01934.html#ac08ee5153b0305bb475791ef4a833f46", null ],
     [ "ui_get_nccell", "de/da9/a01934.html#a9d37807a03927fa745711391551c7243", null ],

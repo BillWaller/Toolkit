@@ -13,6 +13,6 @@ var searchData=
   ['cmenu_5fhelp_5fnone_10',['CMENU_HELP_NONE',['../db/d29/a01895.html#ad47b5b65d2fb80e09a5b76fda3c75de8',1,'cmenu_help.h']]],
   ['color_5flen_11',['COLOR_LEN',['../dd/d8e/a01898.html#ab5557ed18d83facb69dd68b30629c37e',1,'COLOR_LEN:&#160;common.h'],['../d0/d36/a01916.html#ab5557ed18d83facb69dd68b30629c37e',1,'COLOR_LEN:&#160;ui_backend.h'],['../de/d90/a01919.html#ab5557ed18d83facb69dd68b30629c37e',1,'COLOR_LEN:&#160;view.h']]],
   ['confirm_12',['confirm',['../d1/d03/a02582.html#ad299a87acfce8bb92a50f93fbfad2112',1,'view_engine.c']]],
-  ['ctrl_13',['Ctrl',['../de/dca/a01907.html#af475c4649f5ac3f8f9901d7a7b9c1b93',1,'cm.h']]],
+  ['ctrl_13',['Ctrl',['../d0/d36/a01916.html#acbc751cf42803c4d0a5be8cc7e33fc11',1,'ui_backend.h']]],
   ['cyan_14',['CYAN',['../db/dab/a02567.html#a6b44ad3dc54947bedd025c9e66f5ddc7',1,'lf.h']]]
 ];

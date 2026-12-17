@@ -1,10 +1,5 @@
 var a02828 =
 [
-    [ "sl_cc", "d2/d4c/a02828.html#aa541bc013b4b808262ee26bf3382354a", null ],
-    [ "sl_cells", "d2/d4c/a02828.html#ac36ec62b31c40714c75ad0ed7e445de3", null ],
-    [ "sl_cnt", "d2/d4c/a02828.html#a1a85d5dca1c0f71f0214d1645a552807", null ],
-    [ "sl_cols", "d2/d4c/a02828.html#a44a3e2f37d5fc3dab3ce807437d6cde1", null ],
-    [ "sl_idx", "d2/d4c/a02828.html#a6a1eaaa11b23afec7fa7309fd1df251f", null ],
-    [ "sl_ln_no", "d2/d4c/a02828.html#a060e1dfe836b0124c9aecbecd64433a3", null ],
-    [ "sl_s", "d2/d4c/a02828.html#ae78ccff231c4252aa0b070e4c6a6ba62", null ]
+    [ "fd", "d2/d4c/a02828.html#a9de134d1dc6e6e64d92fe3839d509ebc", null ],
+    [ "token_id", "d2/d4c/a02828.html#a7e7a65da93418cbf2a67728aaa585944", null ]
 ];

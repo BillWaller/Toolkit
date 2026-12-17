@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['date_0',['Date',['../d8/d01/a02675.html',1,'']]],
-  ['dircolors_1',['DirColors',['../df/d02/a02755.html',1,'']]]
+  ['date_0',['Date',['../d9/d5b/a02668.html',1,'']]],
+  ['dircolors_1',['DirColors',['../d0/d1f/a02748.html',1,'']]]
 ];

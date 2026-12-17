@@ -1,6 +1,6 @@
 var a02836 =
 [
-    [ "capacity", "d2/ddb/a02836.html#a16664713f3a2d038c0c6f68ca9475886", null ],
-    [ "items", "d2/ddb/a02836.html#a3fade253de43fe0175b33401f35f467a", null ],
-    [ "top", "d2/ddb/a02836.html#a1dbe09fba72b4c6cb39d080682a800d3", null ]
+    [ "attrs", "d2/ddb/a02836.html#a0fbd4c3a4134c1ed5e98301aa46a18f8", null ],
+    [ "color_pair", "d2/ddb/a02836.html#ada44d438a1b20ebca07db129f6276679", null ],
+    [ "wc", "d2/ddb/a02836.html#a036f2d44527785e9c7c601d5709f7dff", null ]
 ];

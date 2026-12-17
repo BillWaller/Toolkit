@@ -22,5 +22,5 @@ var searchData=
   ['ui_5fnotcurses_5finput_2ec_19',['ui_notcurses_input.c',['../d6/d90/a01964.html',1,'']]],
   ['ui_5fnotcurses_5finternal_2eh_20',['ui_notcurses_internal.h',['../d5/d31/a01931.html',1,'']]],
   ['ui_5fuser_5fdefined_2eh_21',['ui_user_defined.h',['../d4/dec/a01952.html',1,'']]],
-  ['ui_5fvisual_2ec_22',['ui_visual.c',['../d6/dfc/a02612.html',1,'']]]
+  ['ui_5fvisual_2ec_22',['ui_visual.c',['../df/d40/a02609.html',1,'']]]
 ];
