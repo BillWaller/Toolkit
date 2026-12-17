@@ -1,6 +1,7 @@
 var a02787 =
 [
-    [ "c", "da/d37/a02787.html#aa600d2cee43b54e32c07f7d48e0c72c4", null ],
-    [ "u32", "da/d37/a02787.html#ab7bf6dc536da423f3260689346b56ca4", null ],
-    [ "w32", "da/d37/a02787.html#a8a7786659edb9c0449d2de42e32e156f", null ]
+    [ "ext_fds", "da/d37/a02787.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
+    [ "ext_nfds", "da/d37/a02787.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
+    [ "input_fd", "da/d37/a02787.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
+    [ "tty_fd", "da/d37/a02787.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
 ];

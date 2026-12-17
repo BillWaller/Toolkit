@@ -13,6 +13,7 @@ var a01967 =
     [ "ui_mvwadd_wch", "de/d46/a01967.html#a9017feda04eb4cf15f615177ba0c8d0c", null ],
     [ "ui_mvwadd_wchnstr", "de/d46/a01967.html#a0ee03238cd237be8a6d9450eaac2c205", null ],
     [ "ui_mvwadd_wchstr", "de/d46/a01967.html#aad20608f0a00a5358286058ba6971b07", null ],
+    [ "ui_mvwaddch", "de/d46/a01967.html#a2d15814abd90a688e2460e88d20806e7", null ],
     [ "ui_mvwaddnstr", "de/d46/a01967.html#a42880f1f9d6e3a6011e9a8243057c2e9", null ],
     [ "ui_mvwaddnwstr", "de/d46/a01967.html#a1a71b5cc78bcadc07f8d40ec959ce969", null ],
     [ "ui_mvwaddstr", "de/d46/a01967.html#a86f4a553274bdacdf7e4cd98d6dc3e17", null ],

@@ -11,6 +11,7 @@ var a01925 =
     [ "ui_mvwadd_wch", "d6/d18/a01925.html#a9017feda04eb4cf15f615177ba0c8d0c", null ],
     [ "ui_mvwadd_wchnstr", "d6/d18/a01925.html#a006027addada2f643f4d240d153b5d30", null ],
     [ "ui_mvwadd_wchstr", "d6/d18/a01925.html#a49b5c7162723a248fa8191d291d8103c", null ],
+    [ "ui_mvwaddch", "d6/d18/a01925.html#a2d15814abd90a688e2460e88d20806e7", null ],
     [ "ui_mvwaddnstr", "d6/d18/a01925.html#a42880f1f9d6e3a6011e9a8243057c2e9", null ],
     [ "ui_mvwaddnwstr", "d6/d18/a01925.html#a1a71b5cc78bcadc07f8d40ec959ce969", null ],
     [ "ui_mvwaddstr", "d6/d18/a01925.html#a86f4a553274bdacdf7e4cd98d6dc3e17", null ],

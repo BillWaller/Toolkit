@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['pad_5frefresh_0',['pad_refresh',['../d3/d59/a02659.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *):&#160;view_engine.c'],['../d3/d59/a02659.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *view):&#160;view_engine.c']]],
-  ['page_5fnext_1',['page_next',['../df/d14/a02658.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *):&#160;view_engine.c'],['../df/d14/a02658.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *view):&#160;view_engine.c']]],
-  ['page_5fprev_2',['page_prev',['../df/d14/a02658.html#ga79a3b99666f62774079c6b9ac43c3320',1,'view_engine.c']]],
+  ['pad_5frefresh_0',['pad_refresh',['../de/d7b/a02660.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *):&#160;view_engine.c'],['../de/d7b/a02660.html#ga1a2aaed7961f7ff0b171ee01801fcadf',1,'pad_refresh(View *view):&#160;view_engine.c']]],
+  ['page_5fnext_1',['page_next',['../d3/d59/a02659.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *):&#160;view_engine.c'],['../d3/d59/a02659.html#gacaf97f85a80c4cd5ea89f748fe2fb24a',1,'page_next(View *view):&#160;view_engine.c']]],
+  ['page_5fprev_2',['page_prev',['../d3/d59/a02659.html#ga79a3b99666f62774079c6b9ac43c3320',1,'view_engine.c']]],
   ['parse_5fand_5ftranslate_5fpo_3',['parse_and_translate_po',['../db/d86/a02663.html#abd7bac3e2e57ab74dd649dbea094dcc7',1,'translate_po']]],
-  ['parse_5fansi_5fstr_4',['parse_ansi_str',['../d3/d59/a02659.html#ga629d3919a040f6deb3b539dfdc6a1cdd',1,'view_engine.c']]],
+  ['parse_5fansi_5fstr_4',['parse_ansi_str',['../de/d7b/a02660.html#ga629d3919a040f6deb3b539dfdc6a1cdd',1,'view_engine.c']]],
   ['parse_5flocal_5fdate_5ftime_5',['parse_local_date_time',['../d1/d23/a02603.html#a92d30cc013400c1b321ce75cc7a68f9c',1,'parse_local_date_time(const char *s):&#160;lf.c'],['../db/dab/a02567.html#a92d30cc013400c1b321ce75cc7a68f9c',1,'parse_local_date_time(const char *s):&#160;lf.c']]],
   ['parse_5flocal_5ftimestamp_6',['parse_local_timestamp',['../d3/d23/a02646.html#ga1ee26caf58dfc798273ba095a394cde8',1,'parse_local_timestamp(const char *, time_t *):&#160;futil.c'],['../d3/d23/a02646.html#ga1ee26caf58dfc798273ba095a394cde8',1,'parse_local_timestamp(const char *s, time_t *out):&#160;futil.c']]],
   ['parse_5fmenu_5fdescription_7',['parse_menu_description',['../db/d0d/a02653.html#gadd4bd5f0e9c89c717e460b2eb9952e6a',1,'parse_menu_description(Init *):&#160;parse_menu_desc.c'],['../db/d0d/a02653.html#gadd4bd5f0e9c89c717e460b2eb9952e6a',1,'parse_menu_description(Init *init):&#160;parse_menu_desc.c']]],

@@ -1,7 +1,8 @@
 var a02807 =
 [
-    [ "cols", "d9/daf/a02807.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
-    [ "lines", "d9/daf/a02807.html#ae745796aba96efedaa20c80f08e16ab4", null ],
-    [ "x", "d9/daf/a02807.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
-    [ "y", "d9/daf/a02807.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
+    [ "a", "d9/daf/a02807.html#a7680d17785b0c02981806e549f2981cb", null ],
+    [ "b", "d9/daf/a02807.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
+    [ "color", "d9/daf/a02807.html#a73312f771c3256312d5f03c11f1b7af9", null ],
+    [ "g", "d9/daf/a02807.html#af970a72243681add6fdab6f215568b05", null ],
+    [ "r", "d9/daf/a02807.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
 ];

@@ -1,5 +1,6 @@
 var NAVTREEINDEX14 =
 {
+"functions_vars_y.html":[44,2,1,23],
 "functions_w.html":[44,2,0,21],
 "functions_x.html":[44,2,0,22],
 "functions_y.html":[44,2,0,23],

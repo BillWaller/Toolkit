@@ -1,6 +1,6 @@
 var a02803 =
 [
-    [ "attrs", "d6/daf/a02803.html#a0fbd4c3a4134c1ed5e98301aa46a18f8", null ],
-    [ "color_pair", "d6/daf/a02803.html#ada44d438a1b20ebca07db129f6276679", null ],
-    [ "wc", "d6/daf/a02803.html#a036f2d44527785e9c7c601d5709f7dff", null ]
+    [ "b", "d6/daf/a02803.html#abde7d41052025eb9e347b21f14a53754", null ],
+    [ "g", "d6/daf/a02803.html#a91bc93bf6e57ad1cb2c856cb56904744", null ],
+    [ "r", "d6/daf/a02803.html#a9692b0e67e9bf93e4fab3d2b71de3162", null ]
 ];
