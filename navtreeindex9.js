@@ -206,7 +206,7 @@ var NAVTREEINDEX9 =
 "db/dd3/a03251.html#c-menu-themes-1":[32,0],
 "db/dd3/a03251.html#colors":[32,0,4,0],
 "db/dd3/a03251.html#comments":[32,0,4,1],
-"db/dd3/a03251.html#conclusion-1":[32,0,7],
+"db/dd3/a03251.html#conclusion-2":[32,0,7],
 "db/dd3/a03251.html#creating-new-themes":[32,0,1],
 "db/dd3/a03251.html#key-value-pairs":[32,0,4],
 "db/dd3/a03251.html#parsing-rules":[32,0,6,0],

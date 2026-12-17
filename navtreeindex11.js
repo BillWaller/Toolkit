@@ -18,7 +18,7 @@ var NAVTREEINDEX11 =
 "dd/d87/a03235.html#pick-search-not-accepting-certain-letters":[16,0,3],
 "dd/d87/a03235.html#some-menu-selections-dont-work":[16,0,12],
 "dd/d87/a03235.html#static-executables":[16,0,9],
-"dd/d87/a03235.html#table-of-contents-2":[16,0],
+"dd/d87/a03235.html#table-of-contents-3":[16,0],
 "dd/d87/a03235.html#truecolor-support":[16,0,15],
 "dd/d87/a03235.html#view---how-to-colorize-html-color-codes":[16,0,18],
 "dd/d87/a03235.html#view---how-to-colorize-manual-pages":[16,0,17],

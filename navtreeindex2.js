@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"d3/df5/a02827.html#a6ddadbaa39fedc91205fc30c46c94213":[44,0,47,2],
+"d3/df5/a02827.html#a87d7aaf73bf418178f6f03dbbc332656":[44,0,47,10],
 "d3/df5/a02827.html#aa95d191dfe4d4ed90e7558902c92e970":[44,0,47,0],
 "d3/df5/a02827.html#aaa462bf117cfe360586fb64d4e09718a":[44,0,47,7],
 "d3/df5/a02827.html#aafcf9e71d7e190a903c0d0125e096017":[44,0,47,13],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "d5/d08/a03254.html#ui_color_from_rgb":[35,0,22,6],
 "d5/d08/a03254.html#ui_compile_chyron":[35,0,12,3],
 "d5/d08/a03254.html#ui_deactivate_all_chyron_keys":[35,0,12,4],
-"d5/d08/a03254.html#ui_deactivate_chyron_key":[35,0,12,5],
-"d5/d08/a03254.html#ui_def_prog_mode":[35,0,13,22],
-"d5/d08/a03254.html#ui_destroy_chyron":[35,0,12,6]
+"d5/d08/a03254.html#ui_deactivate_chyron_key":[35,0,12,5]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"d5/d08/a03254.html#ui_def_prog_mode":[35,0,13,22],
+"d5/d08/a03254.html#ui_destroy_chyron":[35,0,12,6],
 "d5/d08/a03254.html#ui_destroy_curses":[35,0,13,1],
 "d5/d08/a03254.html#ui_display-char-":[35,0,6],
 "d5/d08/a03254.html#ui_display_ch_yx-char":[35,0,4,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "d5/d31/a01931.html#adbc90fc3c702e8eba7fb2195536b820c":[45,0,2,14,85],
 "d5/d31/a01931.html#adf391e7d6332b0a587b3a4b5ea409413":[45,0,2,14,80],
 "d5/d31/a01931.html#ae1bb0fd06032cd19264cabbcf4f7e49b":[45,0,2,14,56],
-"d5/d31/a01931.html#ae2defe80639df219b9f36953a1fb1ebb":[45,0,2,14,110],
-"d5/d31/a01931.html#ae6648cd71a8bd49d58ae8ed33ba910d1":[45,0,2,14,1],
-"d5/d31/a01931.html#ae69fd8e9ee166952fe2ebca361463733":[45,0,2,14,69]
+"d5/d31/a01931.html#ae2defe80639df219b9f36953a1fb1ebb":[45,0,2,14,110]
 };

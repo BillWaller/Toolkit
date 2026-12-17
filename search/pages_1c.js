@@ -31,7 +31,7 @@ var searchData=
   ['view_20in_20a_20box_20window_28',['View In a Box Window',['../dd/d87/a03235.html#view-in-a-box-window',1,'']]],
   ['view_20line_20numbering_29',['View Line Numbering',['../db/d36/a03243.html#view-line-numbering',1,'']]],
   ['view_20lsp_20log_30',['View LSP Log',['../dd/d6e/a03226.html#view-lsp-log',1,'']]],
-  ['view_20manual_20pages_31',['View Manual Pages',['../d6/d19/a03242.html#view-manual-pages',1,'View Manual Pages'],['../dd/d6e/a03226.html#view-manual-pages-1',1,'View Manual Pages']]],
+  ['view_20manual_20pages_31',['View Manual Pages',['../d6/d19/a03242.html#view-manual-pages-1',1,'View Manual Pages'],['../dd/d6e/a03226.html#view-manual-pages',1,'View Manual Pages']]],
   ['view_20navigation_32',['View Navigation',['../d7/de1/a03224.html#view-navigation',1,'']]],
   ['view_20options_33',['View Options',['../d7/de1/a03224.html#view-options',1,'']]],
   ['view_20other_20features_34',['View - Other Features',['../db/d36/a03243.html#view---other-features',1,'']]],
@@ -44,6 +44,6 @@ var searchData=
   ['views_20ckeys_20etc_41',['Drop-down and Pop-up Menus, Forms, Pickers, Views, Ckeys, etc',['../dd/d87/a03235.html#drop-down-and-pop-up-menus-forms-pickers-views-ckeys-etc',1,'']]],
   ['virtual_20address_20space_42',['Demand Paged Virtual Address Space',['../db/d36/a03243.html#demand-paged-virtual-address-space',1,'']]],
   ['visual_20aids_20soap_20box_43',['Visual Aids Soap-box',['../dd/d87/a03235.html#visual-aids-soap-box',1,'']]],
-  ['vs_20direct_20execution_20vs_20shell_44',['VS DIRECT EXECUTION VS SHELL',['../df/dc9/a03230.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../da/d0c/a03229.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]],
-  ['vs_20shell_45',['VS SHELL',['../df/dc9/a03230.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../da/d0c/a03229.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]]
+  ['vs_20direct_20execution_20vs_20shell_44',['VS DIRECT EXECUTION VS SHELL',['../da/d0c/a03229.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../df/dc9/a03230.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]],
+  ['vs_20shell_45',['VS SHELL',['../da/d0c/a03229.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../df/dc9/a03230.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]]
 ];

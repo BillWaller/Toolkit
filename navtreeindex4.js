@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"d5/d31/a01931.html#ae6648cd71a8bd49d58ae8ed33ba910d1":[45,0,2,14,1],
+"d5/d31/a01931.html#ae69fd8e9ee166952fe2ebca361463733":[45,0,2,14,69],
 "d5/d31/a01931.html#ae7018b51bd5eff741d7135f74621d340":[45,0,2,14,129],
 "d5/d31/a01931.html#ae79a9ef8dc45b8c4cefc72c5f82e6912":[45,0,2,14,5],
 "d5/d31/a01931.html#ae8e88e360e3b387459c58671e1d180fd":[45,0,2,14,54],
@@ -28,16 +30,16 @@ var NAVTREEINDEX4 =
 "d5/d55/a02719.html#aa98c1214321ef87ba5385e2a32aaa016":[44,0,18,2],
 "d5/d55/a02719.html#abc5b9e9d45d04a13ebbf8d854f5f70f5":[44,0,18,0],
 "d5/d8f/a03255.html":[36],
-"d5/d8f/a03255.html#concepts-1":[36,0,5],
+"d5/d8f/a03255.html#concepts":[36,0,5],
 "d5/d8f/a03255.html#configuration-file":[36,0,7,0],
 "d5/d8f/a03255.html#configuration-information":[36,0,7],
-"d5/d8f/a03255.html#how-it-works-1":[36,0,2],
-"d5/d8f/a03255.html#introduction-9":[36,0,0],
+"d5/d8f/a03255.html#how-it-works":[36,0,2],
+"d5/d8f/a03255.html#introduction-8":[36,0,0],
 "d5/d8f/a03255.html#this-document":[36,0,1],
 "d5/d8f/a03255.html#ual_ui-example-1":[36,0,3],
 "d5/d8f/a03255.html#ual_ui-example-2":[36,0,4],
 "d5/d8f/a03255.html#ual_ui-sequence-of-operations":[36,0,6],
-"d5/d8f/a03255.html#uniform-abstraction-layer-for-user-interfaces-ual_ui-2":[36,0],
+"d5/d8f/a03255.html#uniform-abstraction-layer-for-user-interfaces-ual_ui-1":[36,0],
 "d5/d99/a01901.html":[45,0,0,6],
 "d5/d99/a01901_source.html":[45,0,0,6],
 "d5/d9a/a02650.html":[42,5],
@@ -237,7 +239,7 @@ var NAVTREEINDEX4 =
 "d5/de7/a03234.html#folkes-snacksnvim":[15,0,15],
 "d5/de7/a03234.html#fonts-1":[15,0,18,2,0],
 "d5/de7/a03234.html#get-c-menu-on-github-3":[15,0,0],
-"d5/de7/a03234.html#ghostty-1":[15,0,17],
+"d5/de7/a03234.html#ghostty":[15,0,17],
 "d5/de7/a03234.html#ghostty-configuration-2":[15,0,18,2,1,0],
 "d5/de7/a03234.html#ghostty-on-linux":[15,0,17,0],
 "d5/de7/a03234.html#ghostty-on-macos":[15,0,17,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "d5/de7/a03234.html#installing-bat-1":[15,0,5],
 "d5/de7/a03234.html#installing-ripgrep-1":[15,0,6],
 "d5/de7/a03234.html#installing-rust-1":[15,0,3],
-"d5/de7/a03234.html#installing-rust-on-linux-and-macos-1":[15,0,3,0],
-"d5/de7/a03234.html#introduction-5":[15,0,2],
-"d5/de7/a03234.html#kitty-configuration-1":[15,0,18,2,1,1]
+"d5/de7/a03234.html#installing-rust-on-linux-and-macos-1":[15,0,3,0]
 };

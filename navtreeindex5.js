@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"d5/de7/a03234.html#introduction-5":[15,0,2],
+"d5/de7/a03234.html#kitty-configuration-1":[15,0,18,2,1,1],
 "d5/de7/a03234.html#lets-get-rusty-1":[15,0,19,0],
 "d5/de7/a03234.html#lsd-1":[15,0,7],
 "d5/de7/a03234.html#lsd-on-linux-1":[15,0,7,0],
@@ -43,7 +45,7 @@ var NAVTREEINDEX5 =
 "d5/de9/a03236.html#installment-loan-calculations":[17,9],
 "d5/de9/a03236.html#license":[17,12],
 "d5/de9/a03236.html#name":[17,0],
-"d5/de9/a03236.html#see-also":[17,13],
+"d5/de9/a03236.html#see-also-1":[17,13],
 "d5/de9/a03236.html#synopsis":[17,1],
 "d5/de9/a03236.html#text":[17,4],
 "d6/d10/a02621.html":[45,0,14],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994adffc400437743f98517d2bc5b3116dca":[45,0,14,1,48],
 "d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994adffc400437743f98517d2bc5b3116dca":[45,0,14,1,105],
 "d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994adffc400437743f98517d2bc5b3116dca":[45,0,14,2,48],
-"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994adffc400437743f98517d2bc5b3116dca":[45,0,14,2,105],
-"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae544c1dbfc569d64dba206cdba457ab4":[45,0,14,1,15],
-"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae544c1dbfc569d64dba206cdba457ab4":[45,0,14,1,72]
+"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994adffc400437743f98517d2bc5b3116dca":[45,0,14,2,105]
 };

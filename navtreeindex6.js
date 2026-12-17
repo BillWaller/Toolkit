@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae544c1dbfc569d64dba206cdba457ab4":[45,0,14,1,15],
+"d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae544c1dbfc569d64dba206cdba457ab4":[45,0,14,1,72],
 "d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae544c1dbfc569d64dba206cdba457ab4":[45,0,14,2,15],
 "d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae544c1dbfc569d64dba206cdba457ab4":[45,0,14,2,72],
 "d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994ae5a7823ddf0cc366ccc7c0d2ae3b058f":[45,0,14,1,53],
@@ -245,9 +247,7 @@ var NAVTREEINDEX6 =
 "d7/dc1/a02963.html#a1dbe09fba72b4c6cb39d080682a800d3":[44,0,50,2],
 "d7/dc1/a02963.html#a3fade253de43fe0175b33401f35f467a":[44,0,50,1],
 "d7/de1/a03224.html":[5],
-"d7/de1/a03224.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-1":[5,0,11],
+"d7/de1/a03224.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-2":[5,0,11],
 "d7/de1/a03224.html#c-menu-configuration":[5,0,6],
-"d7/de1/a03224.html#c-menu-configuration-file-example":[5,0,9,2],
-"d7/de1/a03224.html#c-menu-environment-variables":[5,0,4,0],
-"d7/de1/a03224.html#c-menu-example-applications-menu":[5,0,7,0]
+"d7/de1/a03224.html#c-menu-configuration-file-example":[5,0,9,2]
 };
