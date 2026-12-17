@@ -1,11 +1,5 @@
 var NAVTREEINDEX8 =
 {
-"db/dab/a02567.html#a1ddf2fd58a3eab1fb47066728eec6fe0":[45,0,17,82],
-"db/dab/a02567.html#a1e10e5a76e64f157f54cdca736621599":[45,0,17,52],
-"db/dab/a02567.html#a2129fd49e378c80116cd877346953945":[45,0,17,109],
-"db/dab/a02567.html#a217a0bd562b98ae8c2ffce44935351e1":[45,0,17,70],
-"db/dab/a02567.html#a25c681074099bcbe8f32673718b5e1d9":[45,0,17,36],
-"db/dab/a02567.html#a282fde08f17b9ce8ae4832d602eb3bcf":[45,0,17,48],
 "db/dab/a02567.html#a29b5ac0f9ad56b3a9505c49351e384e5":[45,0,17,141],
 "db/dab/a02567.html#a29b7451465deac204c5f7cb1f9c6e1fc":[45,0,17,75],
 "db/dab/a02567.html#a2a881a194557f4f027ad2eddf01a9192":[45,0,17,56],
@@ -249,5 +243,11 @@ var NAVTREEINDEX8 =
 "db/dd3/a03251.html#ui_clear":[35,0,20,4],
 "db/dd3/a03251.html#ui_cm_surface_destroy":[35,0,13,0],
 "db/dd3/a03251.html#ui_color_content":[35,0,25,5],
-"db/dd3/a03251.html#ui_color_from_rgb":[35,0,25,6]
+"db/dd3/a03251.html#ui_color_from_rgb":[35,0,25,6],
+"db/dd3/a03251.html#ui_compile_chyron":[35,0,12,3],
+"db/dd3/a03251.html#ui_curs_set":[35,0,17,1],
+"db/dd3/a03251.html#ui_cursor_enable":[35,0,17,0],
+"db/dd3/a03251.html#ui_cursor_move":[35,0,18,0],
+"db/dd3/a03251.html#ui_cursor_yx":[35,0,27,1],
+"db/dd3/a03251.html#ui_deactivate_all_chyron_keys":[35,0,12,4]
 };

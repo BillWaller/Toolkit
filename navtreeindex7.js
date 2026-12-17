@@ -1,11 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"da/d0c/a03229.html#autotoc_md-code-of-conduct":[13,0],
-"da/d0c/a03229.html#autotoc_md-how-to-report-a-bug":[13,1],
-"da/d0c/a03229.html#autotoc_md-how-to-suggest-a-feature":[13,2],
-"da/d0c/a03229.html#autotoc_md-recognition":[13,4],
-"da/d0c/a03229.html#autotoc_md1-set-up-your-environment":[13,3,0],
-"da/d0c/a03229.html#autotoc_md2-make-your-changes":[13,3,1],
 "da/d0c/a03229.html#autotoc_md3-commit-and-push":[13,3,2],
 "da/d0c/a03229.html#autotoc_md4-open-a-pull-request":[13,3,3],
 "da/d0c/a03229.html#️-how-to-submit-code-pull-request-process":[13,3],
@@ -249,5 +243,11 @@ var NAVTREEINDEX7 =
 "db/dab/a02567.html#a190052f6bec4c42ea294f7358d8814b9":[45,0,17,77],
 "db/dab/a02567.html#a19d270d34b833dec51cd00fd788010da":[45,0,17,41],
 "db/dab/a02567.html#a1b44eefa071c66cce2250d4656546dad":[45,0,17,125],
-"db/dab/a02567.html#a1d675434a9d36f0577bc68de74ebc3aa":[45,0,17,153]
+"db/dab/a02567.html#a1d675434a9d36f0577bc68de74ebc3aa":[45,0,17,153],
+"db/dab/a02567.html#a1ddf2fd58a3eab1fb47066728eec6fe0":[45,0,17,82],
+"db/dab/a02567.html#a1e10e5a76e64f157f54cdca736621599":[45,0,17,52],
+"db/dab/a02567.html#a2129fd49e378c80116cd877346953945":[45,0,17,109],
+"db/dab/a02567.html#a217a0bd562b98ae8c2ffce44935351e1":[45,0,17,70],
+"db/dab/a02567.html#a25c681074099bcbe8f32673718b5e1d9":[45,0,17,36],
+"db/dab/a02567.html#a282fde08f17b9ce8ae4832d602eb3bcf":[45,0,17,48]
 };

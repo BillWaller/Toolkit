@@ -1,18 +1,12 @@
 var NAVTREEINDEX14 =
 {
-"df/ddd/a03238.html#examples-5":[22,4],
-"df/ddd/a03238.html#files":[22,3,4,0],
-"df/ddd/a03238.html#gamma-2":[22,3,8],
-"df/ddd/a03238.html#geometry":[22,3,2],
-"df/ddd/a03238.html#ianchor-autotoc_md47ilinebr":[0],
-"df/ddd/a03238.html#inputoutput":[22,3,4],
-"df/ddd/a03238.html#license-4":[22,7],
-"df/ddd/a03238.html#name-2":[22,0],
-"df/ddd/a03238.html#options-3":[22,3],
+"df/ddd/a03238.html#license-3":[22,7],
+"df/ddd/a03238.html#name-1":[22,0],
+"df/ddd/a03238.html#options-2":[22,3],
 "df/ddd/a03238.html#reporting-bugs":[22,5],
-"df/ddd/a03238.html#see-also-5":[22,8],
+"df/ddd/a03238.html#see-also-4":[22,8],
 "df/ddd/a03238.html#standard-colors-2":[22,3,9],
-"df/ddd/a03238.html#synopsis-4":[22,1],
+"df/ddd/a03238.html#synopsis-3":[22,1],
 "df/ddd/a03238.html#theme-2":[22,3,7],
 "df/de1/a02844.html":[44,0,43],
 "df/de1/a02844.html#a0cbe41d137f6ea6d638e93f065ee1860":[44,0,43,1],
@@ -249,5 +243,11 @@ var NAVTREEINDEX14 =
 "index.html#quick-start-1":[0,8],
 "index.html#rsh-2":[0,10,5],
 "index.html#security-notes-1":[0,14],
-"index.html#see-also-10":[0,17]
+"index.html#see-also-10":[0,17],
+"index.html#the-basics":[0,0],
+"index.html#to-build-c-menu":[0,5],
+"index.html#troubleshooting-2":[0,5,0],
+"index.html#uniform-abstraction-layer-for-user-interfaces":[0,3],
+"index.html#view-3":[0,10,3],
+"index.html#why-c-menu-1":[0,6]
 };

@@ -1,11 +1,5 @@
 var NAVTREEINDEX9 =
 {
-"db/dd3/a03251.html#ui_compile_chyron":[35,0,12,3],
-"db/dd3/a03251.html#ui_curs_set":[35,0,17,1],
-"db/dd3/a03251.html#ui_cursor_enable":[35,0,17,0],
-"db/dd3/a03251.html#ui_cursor_move":[35,0,18,0],
-"db/dd3/a03251.html#ui_cursor_yx":[35,0,27,1],
-"db/dd3/a03251.html#ui_deactivate_all_chyron_keys":[35,0,12,4],
 "db/dd3/a03251.html#ui_deactivate_chyron_key":[35,0,12,5],
 "db/dd3/a03251.html#ui_def_prog_mode":[35,0,13,22],
 "db/dd3/a03251.html#ui_destroy_chyron":[35,0,12,6],
@@ -206,7 +200,7 @@ var NAVTREEINDEX9 =
 "dc/d3d/a02752.html#aeb75a497b03a5c8d3a84b0d7a8e7cbe5":[44,0,33,23],
 "dc/d3d/a02752.html#af9ca5d34dd8d156543d2c3c291d256af":[44,0,33,19],
 "dc/d45/a03250.html":[34],
-"dc/d45/a03250.html#concepts-1":[34,0,2],
+"dc/d45/a03250.html#concepts":[34,0,2],
 "dc/d45/a03250.html#data-structures":[34,0,3],
 "dc/d45/a03250.html#data-types":[34,0,6],
 "dc/d45/a03250.html#decoding-and-encoding-ui-drawing-function-names":[34,0,7,0,1],
@@ -249,5 +243,11 @@ var NAVTREEINDEX9 =
 "dc/d80/a02756.html#a3d124bc66a35e5cb04c7c450111baaa7":[44,0,15,21],
 "dc/d80/a02756.html#a3e34ec29ac10430ea793badc53d31c8f":[44,0,15,77],
 "dc/d80/a02756.html#a406a577e010f44d1a2a0140ee0550432":[44,0,15,5],
-"dc/d80/a02756.html#a41bc9b07ca079712362b568349ed7678":[44,0,15,51]
+"dc/d80/a02756.html#a41bc9b07ca079712362b568349ed7678":[44,0,15,51],
+"dc/d80/a02756.html#a42849597b6e8da9ca877344914890514":[44,0,15,10],
+"dc/d80/a02756.html#a433b5ac2efb6e651e71c8b339a1add8c":[44,0,15,59],
+"dc/d80/a02756.html#a435d81ee1b34bc7b71f972247d38bd82":[44,0,15,46],
+"dc/d80/a02756.html#a50c017bc77fddaa644ef95c7dbddc5db":[44,0,15,26],
+"dc/d80/a02756.html#a521adc61201b2f62a9654674ab61e9e0":[44,0,15,66],
+"dc/d80/a02756.html#a524b0e42148f0d28e5adf4ddd993d734":[44,0,15,71]
 };

@@ -23,6 +23,6 @@ var searchData=
   ['keys_20rsh_20and_20lf_20',['Menu, Form, Pick, View, C-Keys, RSH, and lf',['../d9/de5/a03240.html#menu-form-pick-view-c-keys-rsh-and-lf',1,'']]],
   ['kind_21',['kind',['../d5/dc7/a02744.html#a56e09ae245aa92039a7f1fd3ad7e6355',1,'ColorRule']]],
   ['kitty_22',['Kitty',['../df/dc9/a03230.html#alacritty-and-kitty',1,'Alacritty and Kitty'],['../dd/de1/a03223.html#htop-in-kitty',1,'HTOP (in Kitty)'],['../dd/dc3/a03247.html#kitty',1,'Kitty']]],
-  ['kitty_20configuration_23',['Kitty Configuration',['../d1/d48/a03218.html#kitty-configuration',1,'Kitty Configuration'],['../d4/d9c/a03231.html#kitty-configuration-1',1,'Kitty Configuration']]],
+  ['kitty_20configuration_23',['Kitty Configuration',['../d4/d9c/a03231.html#kitty-configuration',1,'']]],
   ['kstrlen_24',['KSTRLEN',['../d0/dce/a01946.html#aa63e34e0555c7f92e84b59ec1a63fa3c',1,'curskeys.c']]]
 ];

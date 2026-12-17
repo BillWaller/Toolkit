@@ -14,7 +14,7 @@ var searchData=
   ['read_5ftheme_11',['read_theme',['../db/d44/a02564.html#a969bb5ac3fcb5f3565448e8d0da6efc4',1,'pick_engine.c']]],
   ['readme_12',['README',['../d1/dfa/a03244.html',1,'']]],
   ['readme_2emd_13',['README.md',['../d6/d38/a03259.html',1,'(Global Namespace)'],['../dc/dbb/a03262.html',1,'(Global Namespace)']]],
-  ['receipts_14',['Receipts',['../dd/d07/a03233.html#cash-receipts',1,'Cash Receipts'],['../db/d5f/a03239.html#cash-receipts-2',1,'Cash Receipts'],['../dd/de1/a03223.html#cash-receipts-1',1,'Cash Receipts']]],
+  ['receipts_14',['Receipts',['../dd/d07/a03233.html#cash-receipts',1,'Cash Receipts'],['../dd/de1/a03223.html#cash-receipts-1',1,'Cash Receipts'],['../db/d5f/a03239.html#cash-receipts-2',1,'Cash Receipts']]],
   ['receiver_5fcmd_15',['receiver_cmd',['../df/d25/a02764.html#a6effd5bc8e6acdead7bd8385976bb1ca',1,'Init::receiver_cmd'],['../d0/d5a/a02784.html#a47dcf50799bc839ea12f79372b8c55ee',1,'Form::receiver_cmd'],['../de/db6/a02792.html#a950711fc29da5549a7d8311632a69e68',1,'Menu::receiver_cmd'],['../d3/dac/a02796.html#abb443fafd1ee254f8d5bd696ff4b87c6',1,'Pick::receiver_cmd'],['../df/dd0/a02804.html#a75ffab6cbc3e29bbce23d8b865141fce',1,'View::receiver_cmd']]],
   ['recognition_16',['🚀 Recognition',['../da/d0c/a03229.html#autotoc_md-recognition',1,'']]],
   ['recommended_17',['Not Required, But Recommended',['../d1/da3/a03221.html#not-required-but-recommended',1,'']]],
@@ -41,7 +41,7 @@ var searchData=
   ['report_20a_20bug_38',['🐛 How to Report a Bug',['../da/d0c/a03229.html#autotoc_md-how-to-report-a-bug',1,'']]],
   ['reporting_39',['Reporting',['../d6/d63/a03228.html#reporting',1,'']]],
   ['reporting_20bugs_40',['REPORTING BUGS',['../df/ddd/a03238.html#reporting-bugs',1,'REPORTING BUGS'],['../d5/de9/a03236.html#reporting-bugs-1',1,'REPORTING BUGS'],['../d8/deb/a03246.html#reporting-bugs-2',1,'REPORTING BUGS'],['../d3/d55/a03256.html#reporting-bugs-3',1,'REPORTING BUGS']]],
-  ['repository_41',['repository',['../d1/da3/a03221.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-1',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository'],['../d1/df1/a03217.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.'],['../d1/d48/a03218.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-2',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.'],['../d4/d9c/a03231.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-3',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.']]],
+  ['repository_41',['repository',['../d1/da3/a03221.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-1',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository'],['../d1/df1/a03217.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.'],['../d4/d9c/a03231.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-2',1,'🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.']]],
   ['request_42',['4. Open a Pull Request',['../da/d0c/a03229.html#autotoc_md4-open-a-pull-request',1,'']]],
   ['request_20process_43',['🛠️ How to Submit Code (Pull Request Process)',['../da/d0c/a03229.html#️-how-to-submit-code-pull-request-process',1,'']]],
   ['required_20but_20recommended_44',['Not Required, But Recommended',['../d1/da3/a03221.html#not-required-but-recommended',1,'']]],
@@ -50,7 +50,7 @@ var searchData=
   ['research_47',['Listener Research',['../db/d5f/a03239.html#listener-research',1,'']]],
   ['reset_48',['RESET',['../db/dab/a02567.html#a3e275231ac49ffacbb23a5c248a9daec',1,'lf.h']]],
   ['resize_49',['resize',['../d2/d9c/a02948.html#ae8d0e88761c5960620aeefbfe29872ae',1,'UiCaps']]],
-  ['resources_50',['Resources',['../d1/d48/a03218.html#additional-resources',1,'Additional Resources'],['../d4/d9c/a03231.html#additional-resources-1',1,'Additional Resources'],['../d1/d48/a03218.html#other-resources',1,'Other Resources'],['../d4/d9c/a03231.html#other-resources-1',1,'Other Resources']]],
+  ['resources_50',['Resources',['../d4/d9c/a03231.html#additional-resources',1,'Additional Resources'],['../d4/d9c/a03231.html#other-resources',1,'Other Resources']]],
   ['restore_5fprogram_5ftioctl_51',['restore_program_tioctl',['../d2/d5a/a02652.html#ga0469f8a2361eaac0cf09c9d86c1ff12c',1,'restore_program_tioctl():&#160;scriou.c'],['../d2/d5a/a02652.html#ga0469f8a2361eaac0cf09c9d86c1ff12c',1,'restore_program_tioctl():&#160;scriou.c']]],
   ['restore_5fshell_5ftioctl_52',['restore_shell_tioctl',['../d2/d5a/a02652.html#gac5e3adb304b78910fc77761ef6a743f0',1,'restore_shell_tioctl():&#160;scriou.c'],['../d2/d5a/a02652.html#gac5e3adb304b78910fc77761ef6a743f0',1,'restore_shell_tioctl():&#160;scriou.c']]],
   ['restore_5fwins_53',['restore_wins',['../de/dca/a01907.html#a40858af5b0d68549fb483f77c97eb82c',1,'cm.h']]],
@@ -117,6 +117,6 @@ var searchData=
   ['rust_20on_20linux_20and_20macos_114',['Rust On Linux and macOS',['../d1/d48/a03218.html#installing-rust-on-linux-and-macos',1,'Installing Rust On Linux and macOS'],['../d4/d9c/a03231.html#installing-rust-on-linux-and-macos-1',1,'Installing Rust On Linux and macOS']]],
   ['rustlings_115',['Rustlings',['../d4/d9c/a03231.html#rustlings',1,'']]],
   ['rustlings_20exercises_116',['Rustlings Exercises',['../da/d34/a03237.html#lf-and-pick-with-rustlings-exercises',1,'lf and Pick with Rustlings Exercises'],['../df/dc9/a03230.html#rustlings-exercises',1,'Rustlings Exercises']]],
-  ['rustlings_20source_117',['Rustlings Source',['../db/d5f/a03239.html#rustlings-source-1',1,'Rustlings Source'],['../dd/de1/a03223.html#rustlings-source',1,'Rustlings Source']]],
-  ['rusty_118',['Rusty',['../d1/d48/a03218.html#lets-get-rusty',1,'Let&apos;s Get Rusty'],['../d4/d9c/a03231.html#lets-get-rusty-1',1,'Let&apos;s Get Rusty']]]
+  ['rustlings_20source_117',['Rustlings Source',['../dd/de1/a03223.html#rustlings-source',1,'Rustlings Source'],['../db/d5f/a03239.html#rustlings-source-1',1,'Rustlings Source']]],
+  ['rusty_118',['Let&apos;s Get Rusty',['../d4/d9c/a03231.html#lets-get-rusty',1,'']]]
 ];

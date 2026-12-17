@@ -92,7 +92,7 @@ var searchData=
   ['worker_89',['worker',['../d1/d23/a02603.html#a15b16453216ed29570af03009e7c7c63',1,'worker(void *arg):&#160;lf.c'],['../db/dab/a02567.html#a15b16453216ed29570af03009e7c7c63',1,'worker(void *arg):&#160;lf.c']]],
   ['working_90',['Menu Selections Not Working',['../d0/d77/a03232.html#menu-selections-not-working',1,'']]],
   ['works_91',['Works',['../d1/da3/a03221.html#how-c-menu-menu-works',1,'How C-Menu Menu Works'],['../d7/d44/a03252.html#how-it-works',1,'How it Works'],['../dc/d45/a03250.html#how-it-works-1',1,'How it Works'],['../db/d5f/a03239.html#how-menu-works',1,'How Menu Works'],['../d1/dfa/a03244.html#why-the-design-works',1,'Why the Design Works'],['../index.html#why-the-design-works-1',1,'Why the Design Works']]],
-  ['workstation_20configuration_92',['Workstation Configuration',['../db/d5f/a03239.html#workstation-configuration-1',1,'Workstation Configuration'],['../dd/de1/a03223.html#workstation-configuration',1,'Workstation Configuration']]],
+  ['workstation_20configuration_92',['Workstation Configuration',['../dd/de1/a03223.html#workstation-configuration',1,'Workstation Configuration'],['../db/d5f/a03239.html#workstation-configuration-1',1,'Workstation Configuration']]],
   ['wrap_93',['wrap',['../df/d25/a02764.html#a7c218254b8076d695c2bde5fb71d752d',1,'Init::wrap'],['../df/dd0/a02804.html#a216acf2b2944fc16a9185b81c58e78d5',1,'View::wrap']]],
   ['wrap_20up_94',['0.2.9 Wrap-Up',['../d2/daf/a03245.html#autotoc_md029-wrap-up',1,'']]],
   ['wrapping_95',['C-Menu View - Smart Word Wrapping',['../dd/de1/a03223.html#c-menu-view---smart-word-wrapping',1,'']]],

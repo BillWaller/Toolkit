@@ -1,11 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"d5/d2f/a03222.html#pick---picker":[6,0,2],
-"d5/d2f/a03222.html#rsh---root-shell-helper":[6,1,1],
-"d5/d2f/a03222.html#rsh_pam":[6,1,2],
-"d5/d2f/a03222.html#rsh_static":[6,1,3],
-"d5/d2f/a03222.html#stripansi":[6,1,4],
-"d5/d2f/a03222.html#ui_hello":[6,3,2],
 "d5/d2f/a03222.html#ui_visual":[6,3,3],
 "d5/d2f/a03222.html#view---viewerpager":[6,0,3],
 "d5/d2f/a03222.html#whence":[6,1,6],
@@ -171,10 +165,10 @@ var NAVTREEINDEX3 =
 "d5/d8f/a03255.html#description-9":[39,2],
 "d5/d8f/a03255.html#general-3":[39,7],
 "d5/d8f/a03255.html#geometry-2":[39,5],
-"d5/d8f/a03255.html#miscellaneous":[39,9],
+"d5/d8f/a03255.html#miscellaneous-1":[39,9],
 "d5/d8f/a03255.html#name-7":[39,0],
 "d5/d8f/a03255.html#options-7":[39,3],
-"d5/d8f/a03255.html#overview-of-view":[39,10],
+"d5/d8f/a03255.html#overview-of-view-1":[39,10],
 "d5/d8f/a03255.html#synopsis-9":[39,1],
 "d5/d8f/a03255.html#tips-1":[39,4],
 "d5/d95/a02720.html":[44,0,25],
@@ -249,5 +243,11 @@ var NAVTREEINDEX3 =
 "d5/dba/a01940.html#a40e423c0172d2152a1e323ff10fd0b5b":[45,0,2,0,108],
 "d5/dba/a01940.html#a436dedb94402feb639024738f860a92b":[45,0,2,0,82],
 "d5/dba/a01940.html#a44edd8a5b7333c9fd78ae327cb34c0a8":[45,0,2,0,151],
-"d5/dba/a01940.html#a4516127c5edbc6addb4b5db01b9e6600":[45,0,2,0,153]
+"d5/dba/a01940.html#a4516127c5edbc6addb4b5db01b9e6600":[45,0,2,0,153],
+"d5/dba/a01940.html#a45547eb91813f28b1c27ed72046f05ba":[45,0,2,0,141],
+"d5/dba/a01940.html#a456d784c19c4f4cd8dbb68a3cd8d994b":[45,0,2,0,35],
+"d5/dba/a01940.html#a4682b055a4468a90b46ac6964162bb7d":[45,0,2,0,51],
+"d5/dba/a01940.html#a47dce249fefd1f2648a18f488e520778":[45,0,2,0,154],
+"d5/dba/a01940.html#a4b24e22a648ea35150a7831a635a1b39":[45,0,2,0,50],
+"d5/dba/a01940.html#a4c0f914aa0e24fe38b3abfe689662f9c":[45,0,2,0,22]
 };

@@ -1,11 +1,5 @@
 var NAVTREEINDEX13 =
 {
-"df/d25/a02764.html#ac909abfcaed5523ad9bcdaa32a3b9eca":[44,0,16,7],
-"df/d25/a02764.html#acd8f36c2465e877388885166636d9978":[44,0,16,48],
-"df/d25/a02764.html#ad938959fce5989932ea4875b32c91892":[44,0,16,67],
-"df/d25/a02764.html#adb07b533ed57d48fcbefe1342eb5b8dd":[44,0,16,54],
-"df/d25/a02764.html#adf724fba3573795a5852f344a1f75fed":[44,0,16,15],
-"df/d25/a02764.html#ae15a60a2db5be361527e522a41a6bc54":[44,0,16,30],
 "df/d25/a02764.html#ae2e6a0789efede361cfbcf4a330d4146":[44,0,16,28],
 "df/d25/a02764.html#ae2fb7264a9f87d9efa9413dabc9a236b":[44,0,16,36],
 "df/d25/a02764.html#ae5868190a6590b042066c99e5f60aef8":[44,0,16,38],
@@ -41,7 +35,7 @@ var NAVTREEINDEX13 =
 "df/dc9/a03230.html#alacritty-and-kitty":[14,0,1,2],
 "df/dc9/a03230.html#exercise-1-system-configurations":[14,0,1],
 "df/dc9/a03230.html#ghostty-configuration":[14,0,1,1],
-"df/dc9/a03230.html#introduction-1":[14,0,0],
+"df/dc9/a03230.html#introduction-2":[14,0,0],
 "df/dc9/a03230.html#requisites":[14,0,1,0,0],
 "df/dc9/a03230.html#rustlings-exercises":[14,0,1,3],
 "df/dc9/a03230.html#sddm-background-configuration":[14,0,1,0],
@@ -247,7 +241,13 @@ var NAVTREEINDEX13 =
 "df/ddd/a03238.html#commands":[22,3,6],
 "df/ddd/a03238.html#configuration":[22,3,3],
 "df/ddd/a03238.html#copyright-3":[22,6],
-"df/ddd/a03238.html#date-june-2026-4":[1],
-"df/ddd/a03238.html#description-4":[22,2],
-"df/ddd/a03238.html#directories":[22,3,5]
+"df/ddd/a03238.html#date-june-2026-3":[1],
+"df/ddd/a03238.html#description-3":[22,2],
+"df/ddd/a03238.html#directories":[22,3,5],
+"df/ddd/a03238.html#examples-5":[22,4],
+"df/ddd/a03238.html#files":[22,3,4,0],
+"df/ddd/a03238.html#gamma-2":[22,3,8],
+"df/ddd/a03238.html#geometry":[22,3,2],
+"df/ddd/a03238.html#ianchor-autotoc_md54ilinebr":[0],
+"df/ddd/a03238.html#inputoutput":[22,3,4]
 };

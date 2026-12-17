@@ -1,11 +1,5 @@
 var NAVTREEINDEX11 =
 {
-"dd/d9b/a02832.html#a6bcf72e1770d0e3377e0354d5159469f":[44,0,35,3],
-"dd/d9b/a02832.html#a8ccb718ce1a9dce6cfb13f71e12a58e6":[44,0,35,0],
-"dd/dbf/a02788.html":[44,0,17],
-"dd/dbf/a02788.html#a1588ee0394f3e3076e6b03b8afab5cc9":[44,0,17,1],
-"dd/dbf/a02788.html#a2f744b8180b28d89da78d31b9a863f11":[44,0,17,8],
-"dd/dbf/a02788.html#a3d70a46d748818bf6b6d5f31b87f82d7":[44,0,17,7],
 "dd/dbf/a02788.html#a514130f5368bc6edaa5928f08be2bd4f":[44,0,17,5],
 "dd/dbf/a02788.html#a5caaf06576322b837ebfbce757377455":[44,0,17,2],
 "dd/dbf/a02788.html#a6d158be9cbd3c4180df373ddf462330d":[44,0,17,6],
@@ -82,7 +76,7 @@ var NAVTREEINDEX11 =
 "dd/de1/a03223.html#menu-title":[7,0,5],
 "dd/de1/a03223.html#neovim-integration":[7,0,31,3],
 "dd/de1/a03223.html#rustlings-source":[7,0,18],
-"dd/de1/a03223.html#see-also-2":[7,0,0],
+"dd/de1/a03223.html#see-also":[7,0,0],
 "dd/de1/a03223.html#starting-c-menu":[7,0,2],
 "dd/de1/a03223.html#view-c-menu-command-line-options":[7,0,28],
 "dd/de1/a03223.html#view-c-menu-source-with-tree-sitter":[7,0,21],
@@ -249,5 +243,11 @@ var NAVTREEINDEX11 =
 "de/da9/a01934.html#adf7c5584066b9eff13ffead0469df309":[45,0,2,9,18],
 "de/da9/a01934.html#ae0d4092f365a70e5dd9db14fcb0ba4ab":[45,0,2,9,65],
 "de/da9/a01934.html#ae6443ee8182a93a946803de247f30f1f":[45,0,2,9,74],
-"de/da9/a01934.html#ae85d84d8ebaa078f65db4c1fc923abc8":[45,0,2,9,17]
+"de/da9/a01934.html#ae85d84d8ebaa078f65db4c1fc923abc8":[45,0,2,9,17],
+"de/da9/a01934.html#aeaf369c7b27355fe86354c6b22ba75e2":[45,0,2,9,12],
+"de/da9/a01934.html#aedad4ccdad1dcca88a3dbcfaba5bfa66":[45,0,2,9,39],
+"de/da9/a01934.html#af4c6579469f76e4f3fc86a6573bdbc40":[45,0,2,9,41],
+"de/da9/a01934.html#afcd0cba0c62f0fee4adb4d081e728797":[45,0,2,9,38],
+"de/da9/a01934.html#afcfa5b5d4c8ed515933470a86d2f03c5":[45,0,2,9,9],
+"de/da9/a01934.html#afdff3a1a214db6b474d678a609e9b11a":[45,0,2,9,29]
 };

@@ -1,11 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af12453f7cce4c719b51ebfdad96d7cff":[45,0,14,2,75],
-"d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af2b306d879f0cd6bdf97d196cecefd6d":[45,0,14,1,2],
-"d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af2b306d879f0cd6bdf97d196cecefd6d":[45,0,14,1,59],
-"d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af2b306d879f0cd6bdf97d196cecefd6d":[45,0,14,2,2],
-"d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af2b306d879f0cd6bdf97d196cecefd6d":[45,0,14,2,59],
-"d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af8947c41786a7c9ea86c8067ae4fa8db":[45,0,14,1,44],
 "d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af8947c41786a7c9ea86c8067ae4fa8db":[45,0,14,1,101],
 "d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af8947c41786a7c9ea86c8067ae4fa8db":[45,0,14,2,44],
 "d7/df0/a02618.html#a964fa61be5e30597c14ae6b1e24a7994af8947c41786a7c9ea86c8067ae4fa8db":[45,0,14,2,101],
@@ -142,7 +136,7 @@ var NAVTREEINDEX6 =
 "d9/d01/a03248.html#c-menu-themes-1":[32,0],
 "d9/d01/a03248.html#colors":[32,0,4,0],
 "d9/d01/a03248.html#comments":[32,0,4,1],
-"d9/d01/a03248.html#conclusion-2":[32,0,7],
+"d9/d01/a03248.html#conclusion-1":[32,0,7],
 "d9/d01/a03248.html#creating-new-themes":[32,0,1],
 "d9/d01/a03248.html#key-value-pairs":[32,0,4],
 "d9/d01/a03248.html#parsing-rules":[32,0,6,0],
@@ -249,5 +243,11 @@ var NAVTREEINDEX6 =
 "d9/dfe/a02649.html":[42,8],
 "d9/dfe/a02649.html#ga7d7973d7aac92759dcc86ec52bb038f4":[42,8,1],
 "d9/dfe/a02649.html#gaa5d0e30e7036b72b51c843d0a7e486a1":[42,8,0],
-"da/d0c/a03229.html":[13]
+"da/d0c/a03229.html":[13],
+"da/d0c/a03229.html#autotoc_md-code-of-conduct":[13,0],
+"da/d0c/a03229.html#autotoc_md-how-to-report-a-bug":[13,1],
+"da/d0c/a03229.html#autotoc_md-how-to-suggest-a-feature":[13,2],
+"da/d0c/a03229.html#autotoc_md-recognition":[13,4],
+"da/d0c/a03229.html#autotoc_md1-set-up-your-environment":[13,3,0],
+"da/d0c/a03229.html#autotoc_md2-make-your-changes":[13,3,1]
 };
