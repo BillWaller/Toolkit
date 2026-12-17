@@ -1,5 +1,5 @@
 var a02967 =
 [
-    [ "inner", "dd/d81/a02967.html#a9c4324332c5f305d3b5090023448b534", null ],
-    [ "outer", "dd/d81/a02967.html#ab9acd9902a56a8627117a5cd927af38f", null ]
+    [ "ncv", "dd/d81/a02967.html#aaeff8c4b2b3d439d03d8f77b9ae72f29", null ],
+    [ "sfc", "dd/d81/a02967.html#ab64fba44dafc546bc09b6e48f0cf8b0a", null ]
 ];

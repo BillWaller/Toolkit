@@ -48,7 +48,7 @@ var searchData=
   ['build_20the_20c_20menu_20binaries_20and_20libraries_45',['To Build the C-Menu Binaries and Libraries',['../df/ddd/a03238.html#to-build-the-c-menu-binaries-and-libraries',1,'']]],
   ['build_20tool_20choices_46',['Build Tool Choices',['../dd/de1/a03223.html#build-tool-choices',1,'']]],
   ['build_20type_20choices_47',['Build Type Choices',['../dd/de1/a03223.html#build-type-choices',1,'']]],
-  ['builder_48',['Builder',['../da/d0c/a03229.html#name-c-menu-application-builder',1,'NAME C-Menu Application Builder'],['../df/dc9/a03230.html#name-c-menu-application-builder-1',1,'NAME C-Menu Application Builder']]],
+  ['builder_48',['Builder',['../df/dc9/a03230.html#name-c-menu-application-builder',1,'NAME C-Menu Application Builder'],['../da/d0c/a03229.html#name-c-menu-application-builder-1',1,'NAME C-Menu Application Builder']]],
   ['building_20lf_49',['Building lf',['../d9/de5/a03240.html#building-lf',1,'']]],
   ['but_20i_20rely_20on_20find_20s_20features_50',['lf is fast, but I rely on find&apos;s features',['../dd/d87/a03235.html#lf-is-fast-but-i-rely-on-finds-features',1,'']]],
   ['but_20recommended_51',['Not Required, But Recommended',['../d7/de1/a03224.html#not-required-but-recommended',1,'']]],

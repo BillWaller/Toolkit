@@ -1,14 +1,12 @@
 var a02935 =
 [
-    [ "accept_cc", "d9/da5/a02935.html#a145e3091a62ad871914fb4541a2914aa", null ],
-    [ "accept_s", "d9/da5/a02935.html#a259801946ce7b016e71fee1b90139fcf", null ],
-    [ "col", "d9/da5/a02935.html#a7ae8518aac3c79697d7f032e669179c3", null ],
-    [ "display_cc", "d9/da5/a02935.html#a21b2cd47093dc1d708c1e2aee44d5ef2", null ],
-    [ "display_s", "d9/da5/a02935.html#a18d2c5754ac6b197cee2426c7da8ce16", null ],
-    [ "ff", "d9/da5/a02935.html#a80de67f38ac3fde3f1a364d52837087b", null ],
-    [ "filler_cc", "d9/da5/a02935.html#ab0bd1e9f9aa09f33039658a9b9523877", null ],
-    [ "filler_s", "d9/da5/a02935.html#aeb21dc3ca54d5787eea676e40b78e1fc", null ],
-    [ "input_s", "d9/da5/a02935.html#a977c015992c0cf877017eff6326f1979", null ],
-    [ "len", "d9/da5/a02935.html#a850f658e4a49867e94f6ed0dff3f4b20", null ],
-    [ "line", "d9/da5/a02935.html#ac855f001aa45f255afe96c1864bd5509", null ]
+    [ "choice_letter", "d9/da5/a02935.html#ad244e20485560be4e557528c8fa1321c", null ],
+    [ "choice_text", "d9/da5/a02935.html#a1588ee0394f3e3076e6b03b8afab5cc9", null ],
+    [ "command_str", "d9/da5/a02935.html#a5caaf06576322b837ebfbce757377455", null ],
+    [ "command_type", "d9/da5/a02935.html#af5b22f00bf49fe6d7875777c63a65ac5", null ],
+    [ "letter_pos", "d9/da5/a02935.html#ac4206b8c180c7db89c5ac4e8c47b52bb", null ],
+    [ "raw_text", "d9/da5/a02935.html#a514130f5368bc6edaa5928f08be2bd4f", null ],
+    [ "type", "d9/da5/a02935.html#a6d158be9cbd3c4180df373ddf462330d", null ],
+    [ "ui_runtime", "d9/da5/a02935.html#a3d70a46d748818bf6b6d5f31b87f82d7", null ],
+    [ "ui_surface", "d9/da5/a02935.html#a2f744b8180b28d89da78d31b9a863f11", null ]
 ];

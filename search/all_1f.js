@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['x_0',['x',['../d0/dbd/a02771.html#ab94334ecc966cb3af9d51cd363b4acda',1,'UiEvent::x'],['../de/d05/a02795.html#a8ca5369f3caee4a1aca2d295b2a3d95b',1,'UiRect::x'],['../df/d37/a02823.html#a42b307f044b94c4124c7cd43fdf9a3b1',1,'UiSurfaceMeta::x'],['../d4/d32/a02951.html#ad8ead88a6e8141e0883070b23b9a29fa',1,'Pick::x']]],
+  ['x_0',['x',['../d0/dda/a02799.html#ad8ead88a6e8141e0883070b23b9a29fa',1,'Pick::x'],['../d6/d6c/a02819.html#ab94334ecc966cb3af9d51cd363b4acda',1,'UiEvent::x'],['../d0/d45/a02843.html#a8ca5369f3caee4a1aca2d295b2a3d95b',1,'UiRect::x'],['../db/d08/a02871.html#a42b307f044b94c4124c7cd43fdf9a3b1',1,'UiSurfaceMeta::x']]],
   ['xbblack_1',['XBBLACK',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a00ea7fecfc0df03a16c0d6853a022fb8',1,'init.c']]],
   ['xbblue_2',['XBBLUE',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a6af147ca20dcef9cd9e8cd30e6f8bc3a',1,'init.c']]],
   ['xbcyan_3',['XBCYAN',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a027cdc5e9928773c9728b0f1cd121b42',1,'init.c']]],
@@ -12,7 +12,7 @@ var searchData=
   ['xbwhite_9',['XBWHITE',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a3c0f1eefda85a3061a92d1bbe2975fc6',1,'init.c']]],
   ['xbyellow_10',['XBYELLOW',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a7132722ccd9d579e868b51aed2208291',1,'init.c']]],
   ['xcyan_11',['XCYAN',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a7a015b3273a6e58461d737341c821c40',1,'init.c']]],
-  ['xdev_12',['xdev',['../da/d8e/a02759.html#aef160bff5d5aca7ef038d588b894607d',1,'GlobalContext']]],
+  ['xdev_12',['xdev',['../d5/d4d/a02763.html#aef160bff5d5aca7ef038d588b894607d',1,'GlobalContext']]],
   ['xgreen_13',['XGREEN',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994a586a659ac5c0dfa8014dc18295e1d41a',1,'init.c']]],
   ['xlen_14',['XLEN',['../d5/d31/a01931.html#a72d8ee9cacfc10194a32f9af09d2e47e',1,'ui_notcurses_internal.h']]],
   ['xmagenta_15',['XMAGENTA',['../d6/d10/a02621.html#a964fa61be5e30597c14ae6b1e24a7994add3ac8dd504ef7f8fb71353f8d801d6c',1,'init.c']]],

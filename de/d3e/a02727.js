@@ -1,5 +1,11 @@
 var a02727 =
 [
-    [ "node_idx", "de/d3e/a02727.html#a5d44806f6a66bdf81601f47430ac4b18", null ],
-    [ "sequence", "de/d3e/a02727.html#ad2972fde1fef75f6119ac45f0c7fdf18", null ]
+    [ "child_dirs_remaining", "de/d3e/a02727.html#a5d820a0e88cb63e3fddb290fc3686f11", null ],
+    [ "depth", "de/d3e/a02727.html#a13a63ec7f70860c181680856fa970a26", null ],
+    [ "dev", "de/d3e/a02727.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "de/d3e/a02727.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "name", "de/d3e/a02727.html#abcdadb57dad939c2d57316571c43eff0", null ],
+    [ "name_len", "de/d3e/a02727.html#a22568dee1d013cfececcddcbe8c5398c", null ],
+    [ "next_free", "de/d3e/a02727.html#a8c4bff68fd47fbc17afd1e32ad2dd42f", null ],
+    [ "parent_idx", "de/d3e/a02727.html#a3afccdff9c59fa8d1a22cc300e5ccf60", null ]
 ];
