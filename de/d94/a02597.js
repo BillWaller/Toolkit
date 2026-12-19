@@ -1,9 +1,5 @@
 var a02597 =
 [
-    [ "MAX_FRAMES", "de/d94/a02597.html#a5b4055201d2d8170e179b1ceaa438b9c", null ],
-    [ "handle_signal", "db/d0d/a02653.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
-    [ "sig_dfl_mode", "db/d0d/a02653.html#ga06c1eb6cf3649dc187115565409f91af", null ],
-    [ "sig_prog_mode", "db/d0d/a02653.html#gaca2de03f6d52d4b11237990e4e605177", null ],
-    [ "signal_handler", "db/d0d/a02653.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ],
-    [ "sig_received", "de/d94/a02597.html#a01a99fc32bd5b471123f6223503c9616", null ]
+    [ "cf_accept", "de/d94/a02597.html#a7acfe2a8d3cbd094c961fcf629090216", null ],
+    [ "f_erase_remainder", "de/d94/a02597.html#abe85022880b5f1c87c325d742e646d2c", null ]
 ];

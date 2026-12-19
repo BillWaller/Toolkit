@@ -1,12 +1,18 @@
 var a02658 =
 [
-    [ "Ui_ncurses", "d3/d59/a02659.html", "d3/d59/a02659" ],
-    [ "ui_backend.h", "d0/d36/a01916.html", null ],
-    [ "ui_layout.h", "d1/db0/a01928.html", null ],
-    [ "UiFramedSurface", "d1/d19/a02812.html", [
-      [ "inner", "d1/d19/a02812.html#a9c4324332c5f305d3b5090023448b534", null ],
-      [ "outer", "d1/d19/a02812.html#ab9acd9902a56a8627117a5cd927af38f", null ]
-    ] ],
-    [ "ui_framed_surface_destroy", "df/d14/a02658.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
-    [ "ui_framed_surface_new", "df/d14/a02658.html#ga951fca51a2cf4181d2297fa985087536", null ]
+    [ "destroy_line_table", "df/d14/a02658.html#gab47072beeeb9c3ca9a7133e1209dbc59", null ],
+    [ "go_to_eof", "df/d14/a02658.html#ga46145f1d3680a48cb9391a8ae95db9ad", null ],
+    [ "go_to_line", "df/d14/a02658.html#gac81796e830049e74987a6b526cfc296f", null ],
+    [ "go_to_mark", "df/d14/a02658.html#ga71c989aca1d2113d32285ea04738ab51", null ],
+    [ "go_to_percent", "df/d14/a02658.html#ga199876923d587e8a9adf5e8139c6b9d4", null ],
+    [ "go_to_position", "df/d14/a02658.html#ga89447d379a90ef2520a8c7bec52e8384", null ],
+    [ "increment_ln", "df/d14/a02658.html#gadd75615038c32b4c07a6842dfe2fc37a", null ],
+    [ "initialize_line_table", "df/d14/a02658.html#gaa260d59836439e16d00ad5a6bc4b4829", null ],
+    [ "line_number", "df/d14/a02658.html#ga20387bbb58db085686c2c5f5b77e49d8", null ],
+    [ "page_next", "df/d14/a02658.html#gacaf97f85a80c4cd5ea89f748fe2fb24a", null ],
+    [ "page_prev", "df/d14/a02658.html#ga79a3b99666f62774079c6b9ac43c3320", null ],
+    [ "scroll_next", "df/d14/a02658.html#gad7970bc5a1552794438b80555f7e48b6", null ],
+    [ "scroll_prev", "df/d14/a02658.html#gae070d33d24cfaa1e1ea05bd657c1cbc7", null ],
+    [ "search", "df/d14/a02658.html#gaa5f3994ba79fc02afc19b6b76b2a645f", null ],
+    [ "sync_ln", "df/d14/a02658.html#gaf7ff75efdf19c2ce9f426098a79af55c", null ]
 ];

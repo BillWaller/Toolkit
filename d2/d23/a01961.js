@@ -1,5 +1,5 @@
 var a01961 =
 [
-    [ "ui_framed_surface_destroy", "df/d14/a02658.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
-    [ "ui_framed_surface_new", "df/d14/a02658.html#ga951fca51a2cf4181d2297fa985087536", null ]
+    [ "ui_ncurses_surface_get_panel", "d2/d23/a01961.html#ab87387927bda06e308f66f371d33bc69", null ],
+    [ "ui_ncurses_surface_get_win", "d2/d23/a01961.html#aa4de9531b6434fd09d2fd8a9d5d2ad58", null ]
 ];

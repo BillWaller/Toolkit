@@ -1,9 +1,5 @@
 var a01949 =
 [
-    [ "_", "dd/d2e/a01949.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
-    [ "_XOPEN_SOURCE", "dd/d2e/a01949.html#a78c99ffd76a7bb3c8c74db76207e9ab4", null ],
-    [ "bindtextdomain", "dd/d2e/a01949.html#a19d270d34b833dec51cd00fd788010da", null ],
-    [ "N_", "dd/d2e/a01949.html#a75278405e7f034d2b1af80bfd94675fe", null ],
-    [ "textdomain", "dd/d2e/a01949.html#a3adff4c69f0a5613a459ff23d749166c", null ],
-    [ "main", "dd/d2e/a01949.html#ae66f6b31b5ad750f1fe042a706a4e3d4", null ]
+    [ "_GNU_SOURCE", "dd/d2e/a01949.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "main", "dd/d2e/a01949.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
 ];

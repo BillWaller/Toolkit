@@ -1,11 +1,5 @@
 var a01964 =
 [
-    [ "ui_flush_input", "d6/d90/a01964.html#a4b663e4593a265aefada937ac536ee38", null ],
-    [ "ui_get_event", "d6/d90/a01964.html#aad0095bc404840ab14e69eb07615819a", null ],
-    [ "ui_get_event_no_mouse", "d6/d90/a01964.html#ab0f25450d3cb25b2f8ac01261715607d", null ],
-    [ "ui_get_plane_idx", "d6/d90/a01964.html#ab45ba8f124fbe34ff19d140f36898545", null ],
-    [ "ui_getch", "d6/d90/a01964.html#a9e28b00f7c6be0aeae4d1625e4f73abd", null ],
-    [ "ui_mice_enable", "d6/d90/a01964.html#a25b4acfd10ea4adf8584b7e9cc547c60", null ],
-    [ "ui_mousemask", "d6/d90/a01964.html#aa98dc9d036d3178b9cd4dd81e167d474", null ],
-    [ "ui_ncplane_clicked", "d6/d90/a01964.html#a77acc85600a7606b6ad1fb69491ed719", null ]
+    [ "ui_notcurses_get_nc", "d6/d90/a01964.html#a845998d0d7f28756baf2757b7b25c883", null ],
+    [ "ui_notcurses_surface_get_plane", "d6/d90/a01964.html#a316855bd8d62194f100ec4942e65e2ed", null ]
 ];

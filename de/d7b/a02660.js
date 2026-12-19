@@ -1,16 +1,12 @@
 var a02660 =
 [
-    [ "display_line", "de/d7b/a02660.html#ga16a4b855ead8402d4744e77a5504082a", null ],
-    [ "display_line_eod", "de/d7b/a02660.html#ga1d9ab5876c745e7a0c1e30c99e1c0058", null ],
-    [ "display_prompt", "de/d7b/a02660.html#ga3d81b9c4dd32748b26cd0fd94224d21c", null ],
-    [ "display_split_line", "de/d7b/a02660.html#ga9cae659a86233460c31401a8f77ed861", null ],
-    [ "fmt_line", "de/d7b/a02660.html#ga747411d59b020ad11d4567ab0b3db8c2", null ],
-    [ "log_cc_buf", "de/d7b/a02660.html#ga03e19cccb4b31085554b27ba13e9b738", null ],
-    [ "log_split_lines", "de/d7b/a02660.html#ga0f4cf79e1d0a01c04facb0738e0a679f", null ],
-    [ "log_stripped_line_out", "de/d7b/a02660.html#gaf0953007a3c1b5a5eb695488e0ddddf5", null ],
-    [ "log_strnz", "de/d7b/a02660.html#ga6e061fda16bfd8f35a0abdb70557a42a", null ],
-    [ "pad_refresh", "de/d7b/a02660.html#ga1a2aaed7961f7ff0b171ee01801fcadf", null ],
-    [ "parse_ansi_str", "de/d7b/a02660.html#ga629d3919a040f6deb3b539dfdc6a1cdd", null ],
-    [ "view_display_help", "de/d7b/a02660.html#gad997ba9f8591568c77291fb1b44601b2", null ],
-    [ "view_display_page", "de/d7b/a02660.html#gae6f141401cf9f104dbe14f09603d5178", null ]
+    [ "ui_action_disposition", "de/d7b/a02660.html#gaabe8ec14b4317a8a56e108f669c66f6b", null ],
+    [ "ui_answer_yn", "de/d7b/a02660.html#gac7fd4b218e7342ef9de8eddffd21ed47", null ],
+    [ "ui_display_error", "de/d7b/a02660.html#gadbb5af31188d993cc9346275116bc4ba", null ],
+    [ "ui_perror", "de/d7b/a02660.html#ga4116e1ddb027fa6ecdad8c438e1aa244", null ],
+    [ "ui_poll_read_fd", "de/d7b/a02660.html#ga1f21ec2e3cebad7c9eb5779354b0b2f9", null ],
+    [ "ui_register_read_fd", "de/d7b/a02660.html#ga5b9b71bee92b7cc52e2507e7c87e4133", null ],
+    [ "ui_timeout_prompt", "de/d7b/a02660.html#ga64d0564db26d9e4d658cef00f18af9d6", null ],
+    [ "ui_unregister_read_fd", "de/d7b/a02660.html#ga52443b2e0da110dbc68653a4f604d68d", null ],
+    [ "ui_update_timeout_prompt", "de/d7b/a02660.html#ga66041e79f31ee28ae671dbc05bcda525", null ]
 ];

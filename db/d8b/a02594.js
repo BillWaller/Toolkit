@@ -1,9 +1,8 @@
 var a02594 =
 [
-    [ "MAX_FRAMES", "db/d8b/a02594.html#a5b4055201d2d8170e179b1ceaa438b9c", null ],
-    [ "handle_signal", "db/d0d/a02653.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
-    [ "sig_dfl_mode", "db/d0d/a02653.html#ga06c1eb6cf3649dc187115565409f91af", null ],
-    [ "sig_prog_mode", "db/d0d/a02653.html#gaca2de03f6d52d4b11237990e4e605177", null ],
-    [ "signal_handler", "db/d0d/a02653.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ],
-    [ "sig_received", "db/d8b/a02594.html#a01a99fc32bd5b471123f6223503c9616", null ]
+    [ "translate_po.ask_ollama", "db/d86/a02663.html#aa4ba37bdee2e1c97dc1fee50af24ed98", null ],
+    [ "translate_po.parse_and_translate_po", "db/d86/a02663.html#abd7bac3e2e57ab74dd649dbea094dcc7", null ],
+    [ "translate_po.split_to_po_format", "db/d86/a02663.html#aa70609ac22677487c5db5ea077aa6973", null ],
+    [ "translate_po.MODEL_NAME", "db/d86/a02663.html#ae6836a4e8ebb61302b5322fe4ec527da", null ],
+    [ "translate_po.OLLAMA_API_URL", "db/d86/a02663.html#a4ed585d09e8732c05d1d5800a0021516", null ]
 ];
