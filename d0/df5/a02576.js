@@ -1,18 +1,18 @@
 var a02576 =
 [
-    [ "ColorRule", "de/d8c/a02747.html", "de/d8c/a02747" ],
-    [ "DirColors", "df/d23/a02751.html", "df/d23/a02751" ],
-    [ "ExtColorMap", "df/dee/a02743.html", "df/dee/a02743" ],
-    [ "ExtSlot", "d6/df4/a02735.html", "d6/df4/a02735" ],
-    [ "GlobalContext", "da/d8e/a02759.html", "da/d8e/a02759" ],
-    [ "linux_dirent64", "d5/d55/a02719.html", "d5/d55/a02719" ],
-    [ "log_level", "d8/dd0/a02711.html", "d8/dd0/a02711" ],
-    [ "LogCtx", "d1/db4/a02715.html", "d1/db4/a02715" ],
-    [ "MemMetrics", "d5/d4d/a02763.html", "d5/d4d/a02763" ],
-    [ "OutputBuffer", "d1/d58/a02731.html", "d1/d58/a02731" ],
-    [ "QueueNode", "d4/dff/a02723.html", "d4/dff/a02723" ],
-    [ "RingSlot", "de/d3e/a02727.html", "de/d3e/a02727" ],
-    [ "ThreadLocal", "df/d02/a02755.html", "df/d02/a02755" ],
+    [ "ColorRule", "df/d23/a02751.html", "df/d23/a02751" ],
+    [ "DirColors", "df/d02/a02755.html", "df/d02/a02755" ],
+    [ "ExtColorMap", "de/d8c/a02747.html", "de/d8c/a02747" ],
+    [ "ExtSlot", "d1/d89/a02739.html", "d1/d89/a02739" ],
+    [ "GlobalContext", "d5/d4d/a02763.html", "d5/d4d/a02763" ],
+    [ "linux_dirent64", "d4/dff/a02723.html", "d4/dff/a02723" ],
+    [ "log_level", "d1/db4/a02715.html", "d1/db4/a02715" ],
+    [ "LogCtx", "d5/d55/a02719.html", "d5/d55/a02719" ],
+    [ "MemMetrics", "dc/d40/a02767.html", "dc/d40/a02767" ],
+    [ "OutputBuffer", "d6/df4/a02735.html", "d6/df4/a02735" ],
+    [ "QueueNode", "de/d3e/a02727.html", "de/d3e/a02727" ],
+    [ "RingSlot", "d1/d58/a02731.html", "d1/d58/a02731" ],
+    [ "ThreadLocal", "da/d8e/a02759.html", "da/d8e/a02759" ],
     [ "_", "d0/df5/a02576.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
     [ "__atexit", "d0/df5/a02576.html#ad14a50de7b832f6b30f7b0d7828fa03f", null ],
     [ "ABS", "d0/df5/a02576.html#a996f7be338ccb40d1a2a5abc1ad61759", null ],
@@ -170,6 +170,11 @@ var a02576 =
     ] ],
     [ "ll_e", "d0/df5/a02576.html#ab97e3b6598cde58aa3c7e80a729ec4d6", [
       [ "LOG_LEVEL_LIST", "d0/df5/a02576.html#ab97e3b6598cde58aa3c7e80a729ec4d6a8a77d14b9a0b63a9799d1749f2e17c35", null ]
+    ] ],
+    [ "symlink_mode", "d0/df5/a02576.html#a58651086f44cee30ff985630d4a14793", [
+      [ "SYM_P", "d0/df5/a02576.html#a58651086f44cee30ff985630d4a14793a3a71edd2db7587d3c6e72fd17d2bedb0", null ],
+      [ "SYM_H", "d0/df5/a02576.html#a58651086f44cee30ff985630d4a14793a26aed3eda6e16092522aaaa9e0d6b37f", null ],
+      [ "SYM_L", "d0/df5/a02576.html#a58651086f44cee30ff985630d4a14793a01974cff3348cbd99b501fdf9cdf17a1", null ]
     ] ],
     [ "TerminationStatus", "d0/df5/a02576.html#a0711fbe1bf1781c90988904df75406eb", [
       [ "TS_SUCCESS", "d0/df5/a02576.html#a0711fbe1bf1781c90988904df75406eba893ab7b7cceef47e34f3a26321391a32", null ],

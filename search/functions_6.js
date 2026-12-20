@@ -1,8 +1,8 @@
 var searchData=
 [
   ['get_5fargp_5fdoc_5fby_5fname_0',['get_argp_doc_by_name',['../d3/d23/a02646.html#gab05fa7b538867a712df9e3abecacf7e8',1,'get_argp_doc_by_name(char *comment, const struct argp_option *, const char *):&#160;futil.c'],['../d3/d23/a02646.html#gab05fa7b538867a712df9e3abecacf7e8',1,'get_argp_doc_by_name(char *comment, const struct argp_option *options, const char *key_name):&#160;futil.c']]],
-  ['get_5fcmd_5farg_1',['get_cmd_arg',['../da/de8/a02657.html#ga8e98d9f33c5f6aa78ea2fbc13c75b3a9',1,'view_engine.c']]],
-  ['get_5fcmd_5fchar_2',['get_cmd_char',['../da/de8/a02657.html#gab3d3c80c5b7bb6dc461a8e5746be7690',1,'view_engine.c']]],
+  ['get_5fcmd_5farg_1',['get_cmd_arg',['../df/d14/a02658.html#ga8e98d9f33c5f6aa78ea2fbc13c75b3a9',1,'view_engine.c']]],
+  ['get_5fcmd_5fchar_2',['get_cmd_char',['../df/d14/a02658.html#gab3d3c80c5b7bb6dc461a8e5746be7690',1,'view_engine.c']]],
   ['get_5fcmd_5fspec_3',['get_cmd_spec',['../de/d90/a01919.html#a92b33aa9664abadbfbf0a51737d68af2',1,'view.h']]],
   ['get_5fcommand_5ftype_4',['get_command_type',['../db/d0d/a02653.html#ga1989771e09ef0e00c4cec786094d1d26',1,'get_command_type(char *t):&#160;parse_menu_desc.c'],['../db/d0d/a02653.html#ga1989771e09ef0e00c4cec786094d1d26',1,'get_command_type(char *):&#160;parse_menu_desc.c']]],
   ['get_5fip_5faddresses_5',['get_ip_addresses',['../d3/d23/a02646.html#gab095e68ec22510e6afd6298b73baac7b',1,'get_ip_addresses(char *, uint):&#160;futil.c'],['../d3/d23/a02646.html#gab095e68ec22510e6afd6298b73baac7b',1,'get_ip_addresses(char *ip_str, uint maxlen):&#160;futil.c'],['../d3/d23/a02646.html#gab095e68ec22510e6afd6298b73baac7b',1,'get_ip_addresses(char *, uint):&#160;futil.c']]],
@@ -13,9 +13,9 @@ var searchData=
   ['get_5fuser_5fstr_10',['get_user_str',['../d3/d23/a02646.html#gaf7a1a752acebb6ec74ad40298464ceac',1,'get_user_str(char *, size_t):&#160;futil.c'],['../d3/d23/a02646.html#gaf7a1a752acebb6ec74ad40298464ceac',1,'get_user_str(char *user_str, size_t maxlen):&#160;futil.c'],['../d3/d23/a02646.html#gaf7a1a752acebb6ec74ad40298464ceac',1,'get_user_str(char *, size_t):&#160;futil.c']]],
   ['global_5farena_5fcreate_11',['global_arena_create',['../df/d40/a02609.html#a29b5ac0f9ad56b3a9505c49351e384e5',1,'global_arena_create(GlobalContext *__G):&#160;lf.c'],['../d0/df5/a02576.html#a29b5ac0f9ad56b3a9505c49351e384e5',1,'global_arena_create(GlobalContext *__G):&#160;lf.c']]],
   ['global_5farena_5fdestroy_12',['global_arena_destroy',['../df/d40/a02609.html#ab9dd3d3bdea9eaa94c477eea54ffeb0c',1,'global_arena_destroy(GlobalContext *__G):&#160;lf.c'],['../d0/df5/a02576.html#ab9dd3d3bdea9eaa94c477eea54ffeb0c',1,'global_arena_destroy(GlobalContext *__G):&#160;lf.c']]],
-  ['go_5fto_5feof_13',['go_to_eof',['../df/d14/a02658.html#ga46145f1d3680a48cb9391a8ae95db9ad',1,'view_engine.c']]],
-  ['go_5fto_5fline_14',['go_to_line',['../df/d14/a02658.html#gac81796e830049e74987a6b526cfc296f',1,'view_engine.c']]],
-  ['go_5fto_5fmark_15',['go_to_mark',['../df/d14/a02658.html#ga71c989aca1d2113d32285ea04738ab51',1,'view_engine.c']]],
-  ['go_5fto_5fpercent_16',['go_to_percent',['../df/d14/a02658.html#ga199876923d587e8a9adf5e8139c6b9d4',1,'view_engine.c']]],
-  ['go_5fto_5fposition_17',['go_to_position',['../df/d14/a02658.html#ga89447d379a90ef2520a8c7bec52e8384',1,'go_to_position(View *view, off_t pos):&#160;view_engine.c'],['../de/d90/a01919.html#abb914e12c6340c1b5a3d887cdf4ddc31',1,'go_to_position(View *, long):&#160;view.h']]]
+  ['go_5fto_5feof_13',['go_to_eof',['../d3/d59/a02659.html#ga46145f1d3680a48cb9391a8ae95db9ad',1,'view_engine.c']]],
+  ['go_5fto_5fline_14',['go_to_line',['../d3/d59/a02659.html#gac81796e830049e74987a6b526cfc296f',1,'view_engine.c']]],
+  ['go_5fto_5fmark_15',['go_to_mark',['../d3/d59/a02659.html#ga71c989aca1d2113d32285ea04738ab51',1,'view_engine.c']]],
+  ['go_5fto_5fpercent_16',['go_to_percent',['../d3/d59/a02659.html#ga199876923d587e8a9adf5e8139c6b9d4',1,'view_engine.c']]],
+  ['go_5fto_5fposition_17',['go_to_position',['../d3/d59/a02659.html#ga89447d379a90ef2520a8c7bec52e8384',1,'go_to_position(View *view, off_t pos):&#160;view_engine.c'],['../de/d90/a01919.html#abb914e12c6340c1b5a3d887cdf4ddc31',1,'go_to_position(View *, long):&#160;view.h']]]
 ];

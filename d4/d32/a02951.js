@@ -1,10 +1,14 @@
 var a02951 =
 [
-    [ "color_pairs", "d4/d32/a02951.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
-    [ "mouse", "d4/d32/a02951.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
-    [ "pad_relative_yx", "d4/d32/a02951.html#aa024c884cca2e3a3c12f794b9031b632", null ],
-    [ "palette256", "d4/d32/a02951.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
-    [ "resize", "d4/d32/a02951.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
-    [ "truecolor", "d4/d32/a02951.html#aba1f766c6d1357c46f2497099b61ec59", null ],
-    [ "unicode", "d4/d32/a02951.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
+    [ "accept_cc", "d4/d32/a02951.html#a145e3091a62ad871914fb4541a2914aa", null ],
+    [ "accept_s", "d4/d32/a02951.html#a259801946ce7b016e71fee1b90139fcf", null ],
+    [ "col", "d4/d32/a02951.html#a7ae8518aac3c79697d7f032e669179c3", null ],
+    [ "display_cc", "d4/d32/a02951.html#a21b2cd47093dc1d708c1e2aee44d5ef2", null ],
+    [ "display_s", "d4/d32/a02951.html#a18d2c5754ac6b197cee2426c7da8ce16", null ],
+    [ "ff", "d4/d32/a02951.html#a80de67f38ac3fde3f1a364d52837087b", null ],
+    [ "filler_cc", "d4/d32/a02951.html#ab0bd1e9f9aa09f33039658a9b9523877", null ],
+    [ "filler_s", "d4/d32/a02951.html#aeb21dc3ca54d5787eea676e40b78e1fc", null ],
+    [ "input_s", "d4/d32/a02951.html#a977c015992c0cf877017eff6326f1979", null ],
+    [ "len", "d4/d32/a02951.html#a850f658e4a49867e94f6ed0dff3f4b20", null ],
+    [ "line", "d4/d32/a02951.html#ac855f001aa45f255afe96c1864bd5509", null ]
 ];

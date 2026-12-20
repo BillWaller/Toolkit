@@ -6,7 +6,7 @@ var searchData=
   ['paged_20virtual_20address_20space_3',['Demand Paged Virtual Address Space',['../db/d36/a03243.html#demand-paged-virtual-address-space',1,'']]],
   ['pager_4',['view - Viewer/Pager',['../d5/da4/a03225.html#view---viewerpager',1,'']]],
   ['pager_20for_20viewing_20files_5',['View - A pager for viewing files',['../d8/deb/a03246.html#view---a-pager-for-viewing-files',1,'']]],
-  ['pages_6',['Pages',['../dd/d87/a03235.html#view---how-to-colorize-manual-pages',1,'View - How to Colorize Manual Pages'],['../db/d36/a03243.html#view-and-color-manual-pages',1,'View and Color Manual Pages'],['../dd/d6e/a03226.html#view-manual-pages',1,'View Manual Pages'],['../d6/d19/a03242.html#view-manual-pages-1',1,'View Manual Pages']]],
+  ['pages_6',['Pages',['../dd/d87/a03235.html#view---how-to-colorize-manual-pages',1,'View - How to Colorize Manual Pages'],['../db/d36/a03243.html#view-and-color-manual-pages',1,'View and Color Manual Pages'],['../d6/d19/a03242.html#view-manual-pages-1',1,'View Manual Pages'],['../dd/d6e/a03226.html#view-manual-pages',1,'View Manual Pages']]],
   ['pairs_7',['Key Value Pairs',['../db/dd3/a03251.html#key-value-pairs',1,'']]],
   ['pam_8',['PAM',['../d6/d24/a03249.html#pam',1,'']]],
   ['parameterization_9',['UI Display Functions - Parameterization',['../d5/d08/a03254.html#ui-display-functions---parameterization',1,'']]],
