@@ -1,10 +1,5 @@
 var a02655 =
 [
-    [ "capture_program_tioctl", "dd/dd8/a02655.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
-    [ "capture_shell_tioctl", "dd/dd8/a02655.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
-    [ "di_getch", "dd/dd8/a02655.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
-    [ "mk_raw_tioctl", "dd/dd8/a02655.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
-    [ "restore_program_tioctl", "dd/dd8/a02655.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
-    [ "restore_shell_tioctl", "dd/dd8/a02655.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
-    [ "set_sane_tioctl", "dd/dd8/a02655.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ]
+    [ "menu_cmd_processor", "dd/dd8/a02655.html#gaa5d0e30e7036b72b51c843d0a7e486a1", null ],
+    [ "menu_engine", "dd/dd8/a02655.html#ga7d7973d7aac92759dcc86ec52bb038f4", null ]
 ];

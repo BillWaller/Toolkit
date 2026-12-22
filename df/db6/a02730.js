@@ -1,17 +1,11 @@
 var a02730 =
 [
-    [ "active", "df/db6/a02730.html#a000217b4bc98633c7b6f1ee66d8a363a", null ],
-    [ "alt", "df/db6/a02730.html#ade92c3f0584d0fd7738b27d2a5cdbd44", null ],
-    [ "bstate", "df/db6/a02730.html#a532d6e82825a07b60de3ebde403d3133", null ],
-    [ "ch", "df/db6/a02730.html#a1bdc934f63956460595a1a366cf5fe1a", null ],
-    [ "chyron", "df/db6/a02730.html#a790618f8d73ae09e4054895acea2012b", null ],
-    [ "ctrl", "df/db6/a02730.html#a8c975ef5d23642307ec2f5897128029a", null ],
-    [ "in_win", "df/db6/a02730.html#a7c3740af17212322015843a47ab3a64b", null ],
-    [ "key", "df/db6/a02730.html#a9c0eb18f5d71125266c5662511f09bd8", null ],
-    [ "keybound", "df/db6/a02730.html#a72d84bc244fee4d28cea262d54109f21", null ],
-    [ "mouse_action", "df/db6/a02730.html#a231f86f2260e925351ef3e655d57bad3", null ],
-    [ "mouse_inside", "df/db6/a02730.html#aff08a9b47830423c166d4bf0064b6c0e", null ],
-    [ "shift", "df/db6/a02730.html#a2fabd5214af990a4cc94a6bd95a2daa9", null ],
-    [ "x", "df/db6/a02730.html#ab94334ecc966cb3af9d51cd363b4acda", null ],
-    [ "y", "df/db6/a02730.html#a672605a27ab0de7bb229dab49a9b892a", null ]
+    [ "child_dirs_remaining", "df/db6/a02730.html#a5d820a0e88cb63e3fddb290fc3686f11", null ],
+    [ "depth", "df/db6/a02730.html#a13a63ec7f70860c181680856fa970a26", null ],
+    [ "dev", "df/db6/a02730.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "df/db6/a02730.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "name", "df/db6/a02730.html#abcdadb57dad939c2d57316571c43eff0", null ],
+    [ "name_len", "df/db6/a02730.html#a22568dee1d013cfececcddcbe8c5398c", null ],
+    [ "next_free", "df/db6/a02730.html#a8c4bff68fd47fbc17afd1e32ad2dd42f", null ],
+    [ "parent_idx", "df/db6/a02730.html#a3afccdff9c59fa8d1a22cc300e5ccf60", null ]
 ];

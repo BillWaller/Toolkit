@@ -1,8 +1,8 @@
 var a02726 =
 [
-    [ "a", "d6/d95/a02726.html#a7680d17785b0c02981806e549f2981cb", null ],
-    [ "b", "d6/d95/a02726.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
-    [ "color", "d6/d95/a02726.html#a73312f771c3256312d5f03c11f1b7af9", null ],
-    [ "g", "d6/d95/a02726.html#af970a72243681add6fdab6f215568b05", null ],
-    [ "r", "d6/d95/a02726.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
+    [ "d_ino", "d6/d95/a02726.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
+    [ "d_name", "d6/d95/a02726.html#aa4e3670a5b0696ef29712b3e1522af61", null ],
+    [ "d_off", "d6/d95/a02726.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
+    [ "d_reclen", "d6/d95/a02726.html#a588b714138a6a1415a0e880f9471fd02", null ],
+    [ "d_type", "d6/d95/a02726.html#aa069f4029719943bd781c04dd5e5f45a", null ]
 ];

@@ -1,6 +1,4 @@
 var a02750 =
 [
-    [ "attrs", "d7/d14/a02750.html#a0fbd4c3a4134c1ed5e98301aa46a18f8", null ],
-    [ "color_pair", "d7/d14/a02750.html#ada44d438a1b20ebca07db129f6276679", null ],
-    [ "wc", "d7/d14/a02750.html#a036f2d44527785e9c7c601d5709f7dff", null ]
+    [ "slots", "d7/d14/a02750.html#a9f6ef0e79546026ef2919ed5f2c00393", null ]
 ];

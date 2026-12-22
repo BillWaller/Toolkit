@@ -1,16 +1,17 @@
 var a02642 =
 [
-    [ "display_form", "d5/d96/a02642.html#gaff3b11b68ec51ef3034ce5498913a211", null ],
-    [ "field_navigator", "d5/d96/a02642.html#gae570c2569ffef8c9d38184b6d9446812", null ],
-    [ "form_desc_error", "d5/d96/a02642.html#ga1532be56dda18daf874a3928c2f50a79", null ],
-    [ "form_display_fields", "d5/d96/a02642.html#gadd0fa69826228ae8e3c50c9b5eed57f8", null ],
-    [ "form_engine", "d5/d96/a02642.html#gada302551bf41bf8ed6132fd34328a47e", null ],
-    [ "form_exec_cmd", "d5/d96/a02642.html#gab2e6e35d9dba586838b91f54a6dd41a2", null ],
-    [ "form_exec_receiver", "d5/d96/a02642.html#ga0fb740802cbc6c8ba386f4751139f0a0", null ],
-    [ "form_parse_desc", "d5/d96/a02642.html#ga23739f53779b30a5d3da63b0a97be85b", null ],
-    [ "form_post", "d5/d96/a02642.html#gac63d5f05787a038d4ae5f4741eafbe50", null ],
-    [ "form_process", "d5/d96/a02642.html#ga7b01ef5c3435083eeec419451b61aa85", null ],
-    [ "form_read_data", "d5/d96/a02642.html#ga15e4844b5dff35fd08e47d8379328d55", null ],
-    [ "form_write", "d5/d96/a02642.html#ga2839acac3143be9233fbf99458b77e64", null ],
-    [ "init_form", "d5/d96/a02642.html#gae097ab59e3fbc4d861b04b076dfa8a3d", null ]
+    [ "capture_program_tioctl", "df/d14/a02658.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
+    [ "capture_shell_tioctl", "df/d14/a02658.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
+    [ "di_getch", "df/d14/a02658.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
+    [ "mk_raw_tioctl", "df/d14/a02658.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
+    [ "restore_program_tioctl", "df/d14/a02658.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
+    [ "restore_shell_tioctl", "df/d14/a02658.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
+    [ "set_sane_tioctl", "df/d14/a02658.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ],
+    [ "f_have_program_tioctl", "d5/d96/a02642.html#aebd44e04e42a44e5c91a05b36725c6de", null ],
+    [ "f_have_shell_tioctl", "d5/d96/a02642.html#a1e8b2f4dea5e88e7af17541140207df0", null ],
+    [ "program_err_tioctl", "d5/d96/a02642.html#ab4b3ca30aaab94a99506600275aca23b", null ],
+    [ "program_in_tioctl", "d5/d96/a02642.html#a8f6264cba18350ec30b5143bef256ce2", null ],
+    [ "program_out_tioctl", "d5/d96/a02642.html#a2b3c6ce8c6eb4db1e423c4438258a66d", null ],
+    [ "program_tioctl", "d5/d96/a02642.html#a5cbc4b5707e37e008d294f9fcb36cee5", null ],
+    [ "shell_tioctl", "d5/d96/a02642.html#a6683c571cfe7d874546506ebf41fc3d3", null ]
 ];

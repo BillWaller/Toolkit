@@ -1,7 +1,9 @@
 var a02770 =
 [
-    [ "col", "d6/d92/a02770.html#a402c5571abf450a7da3695700b51245f", null ],
-    [ "len", "d6/d92/a02770.html#aa831aa70015df13f1fbd635612d920c3", null ],
-    [ "line", "d6/d92/a02770.html#add5c9525f6c0aed76cc433fba0951890", null ],
-    [ "str", "d6/d92/a02770.html#a639b26c7f0903f268998f88470840ba0", null ]
+    [ "current_sp", "d6/d92/a02770.html#a4bb356e894e13ba28ee7d4c7cc3bb069", null ],
+    [ "heap_base", "d6/d92/a02770.html#ab0a2cdf81c2737e733d02b1436aa522c", null ],
+    [ "heap_used", "d6/d92/a02770.html#a4ff4cce5a804816e941a69623da013a5", null ],
+    [ "stack_base", "d6/d92/a02770.html#afe2cb497c67722927128b9f70f5b1507", null ],
+    [ "stack_max", "d6/d92/a02770.html#a3483964f2af1a990ca970708927d0746", null ],
+    [ "stack_used", "d6/d92/a02770.html#a5e0e733022c6e56265ba3d0b72d51931", null ]
 ];

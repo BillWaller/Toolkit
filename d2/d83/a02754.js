@@ -1,7 +1,7 @@
 var a02754 =
 [
-    [ "cols", "d2/d83/a02754.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
-    [ "lines", "d2/d83/a02754.html#ae745796aba96efedaa20c80f08e16ab4", null ],
-    [ "x", "d2/d83/a02754.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
-    [ "y", "d2/d83/a02754.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
+    [ "code", "d2/d83/a02754.html#af31ef35f85ce548c0d9e08473be3f1a4", null ],
+    [ "kind", "d2/d83/a02754.html#a56e09ae245aa92039a7f1fd3ad7e6355", null ],
+    [ "len", "d2/d83/a02754.html#a9c82af714b447a6eff0bbfe047fc7a30", null ],
+    [ "pattern", "d2/d83/a02754.html#aa3b57e92fd2ee84d8bb068923badb867", null ]
 ];

@@ -1,5 +1,8 @@
 var a02653 =
 [
-    [ "get_command_type", "db/d0d/a02653.html#ga1989771e09ef0e00c4cec786094d1d26", null ],
-    [ "parse_menu_description", "db/d0d/a02653.html#gadd4bd5f0e9c89c717e460b2eb9952e6a", null ]
+    [ "init_view_boxwin", "db/d0d/a02653.html#ga5f2cb12614d84281e8141fb66153240c", null ],
+    [ "init_view_full_screen", "db/d0d/a02653.html#ga5d69ccbd704b60891cdc788693d436d4", null ],
+    [ "view_calc_boxwin_dimensions", "db/d0d/a02653.html#ga3995fd111304871f3379610fc4efed3c", null ],
+    [ "view_calc_full_screen_dimensions", "db/d0d/a02653.html#gaa64cfaf51c250788f093130763495ac4", null ],
+    [ "view_init_input", "db/d0d/a02653.html#gaf5c0f5ce53c064b0017d3de1d1d649ad", null ]
 ];

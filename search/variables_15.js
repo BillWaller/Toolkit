@@ -1,17 +1,17 @@
 var searchData=
 [
-  ['w32_0',['w32',['../d4/d72/a02775.html#a8a7786659edb9c0449d2de42e32e156f',1,'GCluster']]],
-  ['wait_5ftimeout_1',['wait_timeout',['../de/dca/a01907.html#aa670ef5be75293b6dc34466aad6cd297',1,'wait_timeout:&#160;futil.c'],['../dc/d34/a02627.html#aa670ef5be75293b6dc34466aad6cd297',1,'wait_timeout:&#160;futil.c']]],
-  ['waiting_5fworkers_2',['waiting_workers',['../d5/d4d/a02763.html#aa68c73f5f6fa1c36bfe4fb2b40e1545d',1,'GlobalContext']]],
-  ['wc_3',['wc',['../de/dc8/a02791.html#a036f2d44527785e9c7c601d5709f7dff',1,'UiCchar64']]],
-  ['when_5fcolors_4',['when_colors',['../d5/d4d/a02763.html#a79dff0a3ba56ead8d4509ed756acf2a3',1,'GlobalContext']]],
-  ['when_5ffast_5foutput_5',['when_fast_output',['../d5/d4d/a02763.html#ac836960f929ed80d9c13619ee700118d',1,'GlobalContext']]],
-  ['white_6',['white',['../d6/deb/a02915.html#ad97df0d309007576a852b59d729c15a9',1,'SIO']]],
-  ['width_7',['width',['../d6/d92/a02867.html#a00f0601b0f3ce4bb742bfb9396bd5656',1,'UiCell::width'],['../dd/d81/a02967.html#af4faa727171cbf3efe3acdf694a6c169',1,'Pick::width']]],
-  ['win_8',['win',['../d3/df5/a02827.html#afa229d8f7bfc3de219096013e87f77f1',1,'UiSurface']]],
-  ['win2_9',['win2',['../d3/df5/a02827.html#aafcf9e71d7e190a903c0d0125e096017',1,'UiSurface']]],
+  ['w32_0',['w32',['../d9/dff/a02826.html#a8a7786659edb9c0449d2de42e32e156f',1,'GCluster']]],
+  ['wait_5ftimeout_1',['wait_timeout',['../de/dca/a01907.html#aa670ef5be75293b6dc34466aad6cd297',1,'wait_timeout:&#160;futil.c'],['../d0/d3f/a02630.html#aa670ef5be75293b6dc34466aad6cd297',1,'wait_timeout:&#160;futil.c']]],
+  ['waiting_5fworkers_2',['waiting_workers',['../dd/deb/a02766.html#aa68c73f5f6fa1c36bfe4fb2b40e1545d',1,'GlobalContext']]],
+  ['wc_3',['wc',['../dd/dd1/a02842.html#a036f2d44527785e9c7c601d5709f7dff',1,'UiCchar64']]],
+  ['when_5fcolors_4',['when_colors',['../dd/deb/a02766.html#a79dff0a3ba56ead8d4509ed756acf2a3',1,'GlobalContext']]],
+  ['when_5ffast_5foutput_5',['when_fast_output',['../dd/deb/a02766.html#ac836960f929ed80d9c13619ee700118d',1,'GlobalContext']]],
+  ['white_6',['white',['../df/d81/a02966.html#ad97df0d309007576a852b59d729c15a9',1,'SIO']]],
+  ['width_7',['width',['../d5/dd8/a02802.html#af4faa727171cbf3efe3acdf694a6c169',1,'Pick::width'],['../d4/db9/a02918.html#a00f0601b0f3ce4bb742bfb9396bd5656',1,'UiCell::width']]],
+  ['win_8',['win',['../da/d61/a02878.html#afa229d8f7bfc3de219096013e87f77f1',1,'UiSurface']]],
+  ['win2_9',['win2',['../da/d61/a02878.html#aafcf9e71d7e190a903c0d0125e096017',1,'UiSurface']]],
   ['win_5fattr_10',['win_attr',['../de/dca/a01907.html#abc7719580a398045f575703b5e6c1eca',1,'win_attr:&#160;ui_common.c'],['../d5/dba/a01940.html#abc7719580a398045f575703b5e6c1eca',1,'win_attr:&#160;ui_common.c']]],
   ['win_5fptr_11',['win_ptr',['../d0/d36/a01916.html#aa7c8c79b6f580386dedaacce81b2e2b5',1,'ui_backend.h']]],
-  ['work_5fepoch_12',['work_epoch',['../d5/d4d/a02763.html#a3e34ec29ac10430ea793badc53d31c8f',1,'GlobalContext']]],
-  ['wrap_13',['wrap',['../d8/dc9/a02671.html#a7c218254b8076d695c2bde5fb71d752d',1,'Init::wrap'],['../df/d74/a02931.html#a216acf2b2944fc16a9185b81c58e78d5',1,'View::wrap']]]
+  ['work_5fepoch_12',['work_epoch',['../dd/deb/a02766.html#a3e34ec29ac10430ea793badc53d31c8f',1,'GlobalContext']]],
+  ['wrap_13',['wrap',['../d5/dc3/a02674.html#a7c218254b8076d695c2bde5fb71d752d',1,'Init::wrap'],['../d6/d59/a02810.html#a216acf2b2944fc16a9185b81c58e78d5',1,'View::wrap']]]
 ];

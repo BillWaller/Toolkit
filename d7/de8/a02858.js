@@ -1,6 +1,8 @@
 var a02858 =
 [
-    [ "border_style", "d7/de8/a02858.html#a48712f5cfff4be01fd6b1bc9cadc87f3", null ],
-    [ "log_file", "d7/de8/a02858.html#a7d38d5c114a994945e32e7dd7d2a10e1", null ],
-    [ "log_level", "d7/de8/a02858.html#abe1911fa6b624201eab46392e00023b3", null ]
+    [ "a", "d7/de8/a02858.html#a7680d17785b0c02981806e549f2981cb", null ],
+    [ "b", "d7/de8/a02858.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
+    [ "color", "d7/de8/a02858.html#a73312f771c3256312d5f03c11f1b7af9", null ],
+    [ "g", "d7/de8/a02858.html#af970a72243681add6fdab6f215568b05", null ],
+    [ "r", "d7/de8/a02858.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
 ];

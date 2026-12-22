@@ -1,6 +1,7 @@
 var a02718 =
 [
-    [ "capacity", "d9/db1/a02718.html#a16664713f3a2d038c0c6f68ca9475886", null ],
-    [ "items", "d9/db1/a02718.html#a3fade253de43fe0175b33401f35f467a", null ],
-    [ "top", "d9/db1/a02718.html#a1dbe09fba72b4c6cb39d080682a800d3", null ]
+    [ "bits", "d9/db1/a02718.html#ad2cbec719b35c38f45c1db67d9639f5b", null ],
+    [ "key", "d9/db1/a02718.html#acca331f2b3d90dc6d818c81fb41d6981", null ],
+    [ "name", "d9/db1/a02718.html#a5f8d504cacf9d6746076542df82aeb6f", null ],
+    [ "SGR", "d9/db1/a02718.html#aef5b3c72b6581c73e0b3afb46388d87c", null ]
 ];
