@@ -1,10 +1,5 @@
 var a02899 =
 [
-    [ "border_style", "dc/d44/a02899.html#a48712f5cfff4be01fd6b1bc9cadc87f3", null ],
-    [ "cursor_visible", "dc/d44/a02899.html#a6aa31a10e62f22bc154ccaf9765196ce", null ],
-    [ "enable_alt_screen", "dc/d44/a02899.html#afc37edba9295b089b1dad90eb0d4b8aa", null ],
-    [ "enable_mouse", "dc/d44/a02899.html#acdeb10ab4306706434b460279c4d9c4e", null ],
-    [ "log_file", "dc/d44/a02899.html#a7d38d5c114a994945e32e7dd7d2a10e1", null ],
-    [ "log_level", "dc/d44/a02899.html#abe1911fa6b624201eab46392e00023b3", null ],
-    [ "tty_path", "dc/d44/a02899.html#ab5b6ec09d9616d3ac0aa7a693fcd71cb", null ]
+    [ "data", "dc/d44/a02899.html#a3a81aef2ad1502494241f3ab3417426b", null ],
+    [ "len", "dc/d44/a02899.html#a208a859b8d6b4a6d8d9a1d3cada649cc", null ]
 ];

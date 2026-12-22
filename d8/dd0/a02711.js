@@ -1,7 +1,6 @@
 var a02711 =
 [
-    [ "bits", "d8/dd0/a02711.html#ad2cbec719b35c38f45c1db67d9639f5b", null ],
-    [ "key", "d8/dd0/a02711.html#acca331f2b3d90dc6d818c81fb41d6981", null ],
-    [ "name", "d8/dd0/a02711.html#a5f8d504cacf9d6746076542df82aeb6f", null ],
-    [ "SGR", "d8/dd0/a02711.html#aef5b3c72b6581c73e0b3afb46388d87c", null ]
+    [ "b", "d8/dd0/a02711.html#abde7d41052025eb9e347b21f14a53754", null ],
+    [ "g", "d8/dd0/a02711.html#a91bc93bf6e57ad1cb2c856cb56904744", null ],
+    [ "r", "d8/dd0/a02711.html#a9692b0e67e9bf93e4fab3d2b71de3162", null ]
 ];

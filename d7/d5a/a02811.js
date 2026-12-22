@@ -1,6 +1,10 @@
 var a02811 =
 [
-    [ "capacity", "d7/d5a/a02811.html#a16664713f3a2d038c0c6f68ca9475886", null ],
-    [ "items", "d7/d5a/a02811.html#a3fade253de43fe0175b33401f35f467a", null ],
-    [ "top", "d7/d5a/a02811.html#a1dbe09fba72b4c6cb39d080682a800d3", null ]
+    [ "color_pairs", "d7/d5a/a02811.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
+    [ "mouse", "d7/d5a/a02811.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
+    [ "pad_relative_yx", "d7/d5a/a02811.html#aa024c884cca2e3a3c12f794b9031b632", null ],
+    [ "palette256", "d7/d5a/a02811.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
+    [ "resize", "d7/d5a/a02811.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
+    [ "truecolor", "d7/d5a/a02811.html#aba1f766c6d1357c46f2497099b61ec59", null ],
+    [ "unicode", "d7/d5a/a02811.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
 ];

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: C-Menu - A User Interface Toolkit</title>
+<title>C-Menu: DATE/TIME CONUNDRUM</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,146 +110,184 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d6/d24/a03249.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">C-Menu - A User Interface Toolkit </div></div>
+  <div class="headertitle"><div class="title">DATE/TIME CONUNDRUM </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="c-menu---a-user-interface-toolkit-1"></a></p>
-<div class="image">
-<img src="../../installation-guide.png" alt=""/>
-<div class="caption">
-Installation Guide</div></div>
-    <h1 class="doxsection"><a class="anchor" id="table-of-contents-5"></a>
-Table of Contents</h1>
+<div class="textblock"><p><a class="anchor" id="datetime-conundrum"></a></p>
+<p>Bill Waller Copyright (c) 2026 <br  />
+ 2026-05-25 <br  />
+ MIT License <br  />
+ <a href="../../email@billxwaller@gmail.com">bill waller email</a></p>
+<h1 class="doxsection"><a class="anchor" id="overview"></a>
+Overview</h1>
+<p>This note documents an issue encountered while parsing local date/time text with <span class="tt">strptime()</span>, converting the result to <span class="tt">time_t</span> with <span class="tt">mktime()</span>, and then formatting the resulting value after conversion back to local time with <span class="tt">localtime_r()</span>.</p>
+<p>I am including this documentation because the behavior can be confusing at first, and it is easy to misattribute the problem to <span class="tt">localtime_r()</span> when the real issue is usually an uninitialized <span class="tt">struct tm</span> field that affects how <span class="tt">mktime()</span> interprets the input.</p>
+<p>At first glance, the behavior can look like a GNU <span class="tt">gmtime_r()</span> or <span class="tt">localtime_r()</span> bug because the formatted output appears to shift by one hour depending on whether the <span class="tt">struct tm</span> was first cleared with <span class="tt">memset()</span>. In practice, the real problem is usually the value of <span class="tt">tm_isdst</span> before calling <span class="tt">mktime()</span>.</p>
+<p><span class="tt">strptime()</span> fills only the fields specified by the format string. It does <b>not</b> guarantee that the rest of the <span class="tt">struct tm</span> is initialized to useful values. One of the most important remaining fields is <span class="tt">tm_isdst</span>:</p>
 <ul>
-<li><a class="el" href="../../dd/d6e/a03226.html#introduction" title="Introduction">Introduction</a></li>
-<li><a class="el" href="#c-menu-previews" title="C-Menu Previews">C-Menu Previews</a><ul>
-<li><a class="el" href="#pick-and-view" title="Pick and View">Pick and View</a></li>
-<li><a class="el" href="#menu" title="Menu">Menu</a></li>
-<li><a class="el" href="#form" title="Form">Form</a></li>
-<li><a class="el" href="#view---a-pager-for-viewing-files" title="View - A pager for viewing files">View - A pager for viewing files</a></li>
-<li><a class="el" href="#rsh---a-root-shell-alternative" title="RSH - A Root Shell Alternative">RSH - A Root Shell Alternative</a></li>
-<li><a class="el" href="#lf---a-regular-expression-file-finder" title="lf - A Regular Expression File Finder">lf - A Regular Expression File Finder</a></li>
+<li><span class="tt">tm_isdst = 0</span> means standard time is in effect.</li>
+<li><span class="tt">tm_isdst = 1</span> means daylight saving time is in effect.</li>
+<li><span class="tt">tm_isdst = -1</span> means "determine DST automatically."</li>
 </ul>
-</li>
-<li><a class="el" href="#api" title="API">API</a><ul>
-<li><a class="el" href="#completions-in-neovim" title="Completions in Neovim">Completions in Neovim</a></li>
-<li><a class="el" href="#performance-and-footprint" title="Performance and Footprint">Performance and Footprint</a></li>
+<p>That means:</p>
+<ul>
+<li>If the structure is zeroed with <span class="tt">memset()</span>, then <span class="tt">tm_isdst</span> becomes <span class="tt">0</span>, which forces <span class="tt">mktime()</span> to interpret the input as standard time even when the date falls in CDT.</li>
+<li>If the structure is <b>not</b> initialized first, <span class="tt">tm_isdst</span> may retain leftover data from prior use, which can accidentally make one test case appear correct and another appear incorrect.</li>
 </ul>
-</li>
+<p>So the one-hour discrepancy is not caused by <span class="tt">localtime_r()</span> itself. The incorrect value is usually created earlier by <span class="tt">mktime()</span> when it receives an incompletely initialized <span class="tt">struct tm</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="correct-workaround"></a>
+Correct workaround</h1>
+<p>The safe pattern is:</p>
+<ol type="1">
+<li>Clear the full <span class="tt">struct tm</span>.</li>
+<li>Set <span class="tt">tm_isdst = -1</span>.</li>
+<li>Call <span class="tt">strptime()</span>.</li>
+<li>Call <span class="tt">mktime()</span>.</li>
+</ol>
+<p>Example:</p>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>tm tm1;</div>
+<div class="line">memset(&amp;tm1, 0, <span class="keyword">sizeof</span> tm1);</div>
+<div class="line">tm1.tm_isdst = -1;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">if</span> (strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1) == NULL) {</div>
+<div class="line">    <span class="comment">/* parse error */</span></div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">time_t t1 = mktime(&amp;tm1);</div>
+</div><!-- fragment --><p>Then format for display using a separate output structure:</p>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>tm out;</div>
+<div class="line">localtime_r(&amp;t1, &amp;out);</div>
+<div class="line">strftime(buf, <span class="keyword">sizeof</span> buf, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;out);</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="why-the-previous-results-looked-contradictory"></a>
+Why the previous results looked contradictory</h1>
+<p>The earlier examples showed this pattern:</p>
+<ul>
+<li>Zeroing the structure appeared to break CDT dates.</li>
+<li>Not zeroing the structure appeared to break CST dates.</li>
 </ul>
-<p>You may also be interested in the <a class="el" href="../../da/d0c/a03229.html" title="C-Menu-UG">C-Menu User Guide</a></p>
-<h1 class="doxsection"><a class="anchor" id="introduction-6"></a>
-Introduction</h1>
-<p>C-Menu is a user interface development toolkit that gives you the ability to quickly and easily build functional, intuitive, and attractive applications with minimal effort and a tiny footprint. Because C-Menu is written in C and terminal-based, it is perfect for resource constrained environments such as embedded, server, SOC, IOT, DEVOPS, and CI/CD pipelines, or any other situations in which a GUI might be impractical or undesirable.</p>
-<p>C-Menu is also ideal for developers who prefer to work in a terminal environment and want to create powerful applications without the overhead of a GUI framework. C-Menu provides a wide range of components and tools for building menu-driven interfaces, including hierarchical menus, on-../screen forms, object selection, file viewing, and more. With C-Menu, you can create applications that are both efficient and user-friendly, making it a great choice for a wide range of use cases.</p>
-<p>You may also be interested in <a href="https://decision-inc.com">C-Menu Comprehensive HTML Documentation</a></p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="c-menu-previews"></a>
-C-Menu Previews</h1>
-<p>This preview contains screenshots of just a few of the many features included in C-Menu.</p>
-<h2 class="doxsection"><a class="anchor" id="pick-and-view"></a>
-Pick and View</h2>
-<p>Below are screenshots of the UAL features in view, which allow you to view not only text files, but multi-media files as well. As you move the selector bar a preview of each file is displayed on the screen. This includes text and image files. <a class="el" href="../../d6/d59/a02810.html">View</a> is like a modern version of less.</p>
-<div class="image">
-<img src="../../rustlings-a2.png" alt=""/>
-<div class="caption">
-UAL View Feature - View Text Files in Pick</div></div>
-    <div class="image">
-<img src="../../View_Photos.png" alt=""/>
-<div class="caption">
-UAL New View Feature - Photos</div></div>
-    <h2 class="doxsection"><a class="anchor" id="menu"></a>
-Menu</h2>
-<p>In typical use, C-Menu requires only a few lines of code to create hierarchical menus with multiple levels of sub-menus. The Applications <a class="el" href="../../d9/da4/a02798.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a> contains an eclectic set of selections designed to demonstrate the diversity of the C-Menu toolkit.</p>
-<div class="image">
-<img src="../../workstation_config.png" alt=""/>
-<div class="caption">
-Hierarchical Menus</div></div>
-    <p>C-Menu is highly customizable, and provides a wide range of options for creating unique and engaging interfaces. The help ../screens below show some of the options available for customizing the appearance and behavior of C-Menu's components.</p>
-<div class="image">
-<img src="../../C-Menu-help.png" alt=""/>
-<div class="caption">
-C-Menu-Help</div></div>
-    <hr  />
-<h2 class="doxsection"><a class="anchor" id="form"></a>
-Form</h2>
-<p>Enter, edit, validate, process, and submit data. Notice the chyron at the bottom of the ../screen, which provides helpful instructions and feedback to the user. Of course, all C-Menu components provide navigation by mouse and keyboard, and in many cases by the standard h, j, k, and l keys that programmers are accustomed to.</p>
-<div class="image">
-<img src="../../iloan.png" alt=""/>
-<div class="caption">
-On-Screen Forms</div></div>
-    <hr  />
-<h2 class="doxsection"><a class="anchor" id="view---a-pager-for-viewing-files"></a>
-View - A pager for viewing files</h2>
-<p><a class="el" href="../../d6/d59/a02810.html">View</a> has Unicode support, line numbering, regular expression searching, and a large virtual pad for horizontal scrolling. <a class="el" href="../../d6/d59/a02810.html">View</a> works great with tree-sitter, source-highlight, pygments, bat, manual pages, and other syntax highlighters. <a class="el" href="../../d6/d59/a02810.html">View</a> doesn't alter the file you are viewing. It uses the highlighter in a pipe, and reads the output, so the original file is never changed. And, if you happen to have a file that has been highlighted by another application, view can strip the ANSI codes for convenient editing. <a class="el" href="../../d6/d59/a02810.html">View</a> is lightning fast, especially with huge log files.</p>
-<p>Why is <a class="el" href="../../d6/d59/a02810.html">View</a> so fast? Even if an application has a super-fast buffering scheme, it still has to wait on the kernel to provide data, and then copy data into it's own buffers, duplicating work the Kernel has already done. Why waste the time and memory? To be fair, we must appreciate that many applications were written before direct accesses to the Kernel's demand paged virtual address space was available. Whatever the reason, <a class="el" href="../../d6/d59/a02810.html">View</a> takes advantage of direct-to-Kernel memory mapped files to achieve maximum performance, reliability, and resource economy. If you work with large datasets, you will love view. No fluff, no bloat, no nonsense, just blazing fast performance.</p>
-<div class="image">
-<img src="../../tree-sitter5.png" alt=""/>
-<div class="caption">
-C-Menu View with Syntax Highlighting</div></div>
-    <p><a class="el" href="../../d6/d59/a02810.html">View</a> is great for viewing log files with horizontal scrolling or smart word wrapping.</p>
-<div class="image">
-<img src="../../ui_log.png" alt=""/>
-<div class="caption">
-NEW! UAL Logging</div></div>
-    <p><img src="../../screenshots/nvim-logg" alt="NVIM LSP log" class="inline"/></p>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="rsh---a-root-shell-alternative"></a>
-RSH - A Root Shell Alternative</h2>
-<p><b><em>RSH</em></b> - RSH provides an alternative to su and sudo for executing commands with elevated privileges. It allows developers and system administrators to get in and out of root shells and execute commands with root privileges without the need for a password, for example, by authenticating with an ssh key as you would on gethub.</p>
-<p>In the following example, make install requires root privilege, so the user types xx, is authenticated with an ssh key, and then types make install. When the make install is finished, the user types x to exit the root shell and relinquish root privilege.</p>
-<div class="image">
-<img src="../../Makefile-out.png" alt=""/>
-<div class="caption">
-RSH SSH Authentication</div></div>
-    <ul>
-<li>The Green prompt indicates user privilege, and Red indicates root privilege.</li>
+<p>That happens because the tests were effectively toggling the initial value of <span class="tt">tm_isdst</span>:</p>
+<ul>
+<li><span class="tt">memset(..., 0, ...)</span> forced <span class="tt">tm_isdst = 0</span>, i.e. standard time.</li>
+<li>Reusing the same structure without reinitializing it allowed <span class="tt">tm_isdst</span> to carry stale state from earlier operations.</li>
 </ul>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="lf---a-regular-expression-file-finder"></a>
-lf - A Regular Expression File Finder</h2>
-<p><b><em>lf</em></b> - is a sleek, easy-to-use, and fast alternative to the Unix find command. The name, lf, can be thought of in the imperative sense as "list files", or in the noun sense, "lightweight find."</p>
-<div class="image">
-<img src="../../lf_help.png" alt=""/>
-<div class="caption">
-lf help</div></div>
-    <p>The ../screenshot above is the help output of lf -? (help) piped through bat and displayed in <a class="el" href="../../d6/d59/a02810.html">View</a>.</p>
-<div class="image">
-<img src="../../lf-dates.png" alt=""/>
-<div class="caption">
-lf File Finder</div></div>
-    <p>The ../screenshot above is an example of how you might use the date-time options of lf to list files between two date-times (after and before) and the sample output. lf is definitely intuitive and very easy to use.</p>
-<p>There is certainly nothing wrong with find or fd. Both work great with C-Menu, so you can use whichever you prefer. However, lf is designed to be portable, super easy to use, and fast.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="api"></a>
-API</h1>
-<p><b><em>API</em></b> - C-Menu provides a simple and consistent API for creating menu-driven user interfaces in C. The API includes tools specific to C-Menu, but also many general purpose tools that can be used in a wide range of applications. The API documentation is available in html and integrated into Neovim's completion engine, making it convenient for developers to learn and use the API effectively.</p>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="completions-in-neovim"></a>
-Completions in Neovim</h2>
-<div class="image">
-<img src="../../api-help1.png" alt=""/>
-<div class="caption">
-C-Menu Completions in Neovim</div></div>
-    <p>C-Menu's API documentation is integrated into Neovim's completion engine, providing developers with easy access to API information and examples while they code. This integration allows developers to quickly look up function signatures, parameter descriptions, and usage examples without leaving their coding environment, enhancing productivity and making it easier to learn and use the C-Menu API effectively.</p>
-<p>Hopefully, you will not find this plug for Neovim, LazyVim, and Lazy.Nvim too gratuitous as they are not prerequisites for C-Menu. Nevertheless, they do add considerably to the development experience. The ../screen below is the LazyVim dashboard in Neovim.</p>
-<div class="image">
-<img src="../../Neovim.png" alt=""/>
-<div class="caption">
-Neovim Integration</div></div>
-    <hr  />
-<h2 class="doxsection"><a class="anchor" id="performance-and-footprint"></a>
-Performance and Footprint</h2>
-<p>All of the C-Menu binaries, including executables and libcm.so are less than 350k, a tiny footprint for such powerful tools, and no GUI is required. The only dependencies are the GNU C Library, GNU Math Library, NCursesw, and a terminal emulator.</p>
-<p>Oh, and C-Menu is free, distributed under the MIT License.</p>
-<p>Are you ready to get started? Below, you will find several options for installing C-Menu on your Linux system. I haven't yet provided a packaged binary distribution, but that will be coming soon in version 0.3.0.</p>
-<p>Choose the option that best suits your needs and follow the instructions to get C-Menu up and running on your system.</p>
-<hr  />
-<div class="fragment"><div class="line">C-Menu - A User Interface Toolkit</div>
-<div class="line">Copyright © Bill Waller 2025, 2026</div>
-<div class="line">MIT License</div>
-<div class="line">billxwaller@gmail.com</div>
-<div class="line">7t5x0xbwlf</div>
+<p>As a result, the code was not consistently asking <span class="tt">mktime()</span> to determine DST from the input date. Once <span class="tt">tm_isdst</span> is explicitly set to <span class="tt">-1</span>, both standard-time and daylight-time dates should round-trip correctly in the local timezone.</p>
+<h1 class="doxsection"><a class="anchor" id="important-note-about-gmtime_r"></a>
+Important note about <span class="tt">gmtime_r()</span></h1>
+<p><span class="tt">gmtime_r()</span> converts a <span class="tt">time_t</span> to UTC. It does not use the local timezone rules to decide whether the original parsed time was CST or CDT. If the UTC result appears to be off by one hour, that usually means the <span class="tt">time_t</span> value produced by <span class="tt">mktime()</span> was already wrong.</p>
+<h1 class="doxsection"><a class="anchor" id="recommended-helper"></a>
+Recommended helper</h1>
+<p>A simple helper for parsing local timestamps safely:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;time.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">bool</span> <a class="code hl_function" href="../../d5/d9a/a02650.html#ga1ee26caf58dfc798273ba095a394cde8">parse_local_timestamp</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *s, time_t *out)</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">struct </span>tm tmv;</div>
+<div class="line">    memset(&amp;tmv, 0, <span class="keyword">sizeof</span> tmv);</div>
+<div class="line">    tmv.tm_isdst = -1;</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (strptime(s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tmv) == NULL)</div>
+<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"> </div>
+<div class="line">    time_t t = mktime(&amp;tmv);</div>
+<div class="line">    <span class="keywordflow">if</span> (t == (time_t)-1)</div>
+<div class="line">        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"> </div>
+<div class="line">    *out = t;</div>
+<div class="line">    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aa02650_html_ga1ee26caf58dfc798273ba095a394cde8"><div class="ttname"><a href="../../d5/d9a/a02650.html#ga1ee26caf58dfc798273ba095a394cde8">parse_local_timestamp</a></div><div class="ttdeci">bool parse_local_timestamp(const char *, time_t *)</div><div class="ttdoc">Parses an ISO 8601 timestamp string in local time and converts it to time_t.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/d3f/a02630_source.html#l00207">futil.c:207</a></div></div>
+</div><!-- fragment --><p>And a matching formatter:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/d9a/a02650.html#gaee5521bb387211a2d16e3d56585f144d">format_local_timestamp</a>(time_t t, <span class="keywordtype">char</span> *buf, <span class="keywordtype">size_t</span> n)</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">struct </span>tm tmv;</div>
+<div class="line">    localtime_r(&amp;t, &amp;tmv);</div>
+<div class="line">    strftime(buf, n, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tmv);</div>
+<div class="line">}</div>
+<div class="ttc" id="aa02650_html_gaee5521bb387211a2d16e3d56585f144d"><div class="ttname"><a href="../../d5/d9a/a02650.html#gaee5521bb387211a2d16e3d56585f144d">format_local_timestamp</a></div><div class="ttdeci">char * format_local_timestamp(time_t, char *, size_t)</div><div class="ttdoc">Formats a time_t as an ISO 8601 string in local time.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/d3f/a02630_source.html#l00233">futil.c:233</a></div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="revised-interpretation-of-the-original-test-cases"></a>
+Revised interpretation of the original test cases</h1>
+<p>The original test cases are still useful because they show that leaving <span class="tt">tm_isdst</span> uncontrolled produces different behavior across DST boundaries. However, they do <b>not</b> demonstrate a <span class="tt">localtime_r()</span> or <span class="tt">gmtime_r()</span> bug. They demonstrate that <span class="tt">mktime()</span> needs a fully initialized <span class="tt">struct tm</span>, with <span class="tt">tm_isdst</span> set appropriately.</p>
+<h1 class="doxsection"><a class="anchor" id="original-demonstration-code"></a>
+Original demonstration code</h1>
+<div class="fragment"><div class="line"></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#define _GNU_SOURCE</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;time.h&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="../../d4/dec/a01952.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>() {</div>
+<div class="line">    <span class="keywordtype">char</span> buf[100];</div>
+<div class="line">    <span class="keywordtype">char</span> time_s[32];</div>
+<div class="line">    <span class="keyword">struct </span>tm tm1;</div>
+<div class="line">    time_t t1 = time(NULL);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// CDT &amp;&amp; MEMSET - INCORRECT</span></div>
+<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-06-01T00:00:00&quot;</span>);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
+<div class="line">    memset(&amp;tm1, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> tm));</div>
+<div class="line">    printf(<span class="stringliteral">&quot;with memset(&amp;tm1)\n&quot;</span>);</div>
+<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    t1 = mktime(&amp;tm1);</div>
+<div class="line"> </div>
+<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// CDT &amp;&amp; NOT MEMSET - CORRECT</span></div>
+<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-06-01T00:00:00&quot;</span>);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;without memset(&amp;tm1)\n&quot;</span>);</div>
+<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    t1 = mktime(&amp;tm1);</div>
+<div class="line"> </div>
+<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// NOT CDT &amp;&amp; NOT MEMSET - INCORRECT</span></div>
+<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-03-07T00:00:00&quot;</span>);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;without memset(&amp;tm1)\n&quot;</span>);</div>
+<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    t1 = mktime(&amp;tm1);</div>
+<div class="line"> </div>
+<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// NOT CDT &amp;&amp; MEMSET - CORRECT</span></div>
+<div class="line">    strcpy(time_s, <span class="stringliteral">&quot;2026-03-07T00:00:00&quot;</span>);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;input:     %s\n&quot;</span>, time_s);</div>
+<div class="line">    memset(&amp;tm1, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> tm));</div>
+<div class="line">    strptime(time_s, <span class="stringliteral">&quot;%Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    t1 = mktime(&amp;tm1);</div>
+<div class="line"> </div>
+<div class="line">    gmtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;gmtime     %Y-%m-%dT%H:%M:%SZ&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buf);</div>
+<div class="line"> </div>
+<div class="line">    localtime_r(&amp;t1, &amp;tm1);</div>
+<div class="line">    strftime(buf, 100, <span class="stringliteral">&quot;localtime  %Y-%m-%dT%H:%M:%S&quot;</span>, &amp;tm1);</div>
+<div class="line">    printf(<span class="stringliteral">&quot;%s\n\n&quot;</span>, buf);</div>
+<div class="line">}</div>
+<div class="ttc" id="aa01952_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="../../d4/dec/a01952.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdoc">This is a simple example of how to use notcurses to display an image.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dec/a01952_source.html#l00029">ui_notcurses_img.c:29</a></div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

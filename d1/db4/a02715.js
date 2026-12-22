@@ -1,7 +1,8 @@
 var a02715 =
 [
-    [ "bits", "d1/db4/a02715.html#ad2cbec719b35c38f45c1db67d9639f5b", null ],
-    [ "key", "d1/db4/a02715.html#acca331f2b3d90dc6d818c81fb41d6981", null ],
-    [ "name", "d1/db4/a02715.html#a5f8d504cacf9d6746076542df82aeb6f", null ],
-    [ "SGR", "d1/db4/a02715.html#aef5b3c72b6581c73e0b3afb46388d87c", null ]
+    [ "a", "d1/db4/a02715.html#a7680d17785b0c02981806e549f2981cb", null ],
+    [ "b", "d1/db4/a02715.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
+    [ "color", "d1/db4/a02715.html#a73312f771c3256312d5f03c11f1b7af9", null ],
+    [ "g", "d1/db4/a02715.html#af970a72243681add6fdab6f215568b05", null ],
+    [ "r", "d1/db4/a02715.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
 ];

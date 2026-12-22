@@ -1,7 +1,10 @@
 var a02659 =
 [
-    [ "handle_signal", "d3/d59/a02659.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
-    [ "sig_dfl_mode", "d3/d59/a02659.html#ga06c1eb6cf3649dc187115565409f91af", null ],
-    [ "sig_prog_mode", "d3/d59/a02659.html#gaca2de03f6d52d4b11237990e4e605177", null ],
-    [ "signal_handler", "d3/d59/a02659.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ]
+    [ "capture_program_tioctl", "d3/d59/a02659.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
+    [ "capture_shell_tioctl", "d3/d59/a02659.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
+    [ "di_getch", "d3/d59/a02659.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
+    [ "mk_raw_tioctl", "d3/d59/a02659.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
+    [ "restore_program_tioctl", "d3/d59/a02659.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
+    [ "restore_shell_tioctl", "d3/d59/a02659.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
+    [ "set_sane_tioctl", "d3/d59/a02659.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ]
 ];

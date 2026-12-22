@@ -1,10 +1,9 @@
 var a02903 =
 [
-    [ "color_pairs", "d9/d6c/a02903.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
-    [ "mouse", "d9/d6c/a02903.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
-    [ "pad_relative_yx", "d9/d6c/a02903.html#aa024c884cca2e3a3c12f794b9031b632", null ],
-    [ "palette256", "d9/d6c/a02903.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
-    [ "resize", "d9/d6c/a02903.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
-    [ "truecolor", "d9/d6c/a02903.html#aba1f766c6d1357c46f2497099b61ec59", null ],
-    [ "unicode", "d9/d6c/a02903.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
+    [ "code", "d9/d6c/a02903.html#a4794fff7fafecc02d6d4aa375eaf6cda", null ],
+    [ "ext", "d9/d6c/a02903.html#a6e1f787da35c36ab87161fb030dc0e33", null ],
+    [ "ext_len", "d9/d6c/a02903.html#ae05bd04e2cb07ba2266e1dff947d3a62", null ],
+    [ "hash", "d9/d6c/a02903.html#a7034e89be8350cde570e7f92943954a8", null ],
+    [ "inline_ext", "d9/d6c/a02903.html#acb4af0730c43fab2a205793c8e8a2649", null ],
+    [ "inline_str", "d9/d6c/a02903.html#ad870125215773377782b9b89d5ef01f4", null ]
 ];

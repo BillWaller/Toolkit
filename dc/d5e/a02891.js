@@ -1,14 +1,11 @@
 var a02891 =
 [
-    [ "b_a", "dc/d5e/a02891.html#af0d1b0eaa549b534bd641ccec9881f73", null ],
-    [ "b_b", "dc/d5e/a02891.html#af265ae60d5a308b2bc9d362639d92aa8", null ],
-    [ "b_g", "dc/d5e/a02891.html#ae025a44354fd7036bfd1b5b8a5a1d6fd", null ],
-    [ "b_r", "dc/d5e/a02891.html#a695f2a4ac18785fdb148f005b4ee482e", null ],
-    [ "bargb", "dc/d5e/a02891.html#a5f384887e1b046acb2edbcb905f2803c", null ],
-    [ "f_a", "dc/d5e/a02891.html#a04f0d4a447fa10628f125917e6946d2b", null ],
-    [ "f_b", "dc/d5e/a02891.html#a56093c1c658cae35e79c81dfae3c1d2b", null ],
-    [ "f_g", "dc/d5e/a02891.html#a40f9c2463bef4327f7cbc6af46bdce14", null ],
-    [ "f_r", "dc/d5e/a02891.html#ad29918f7f27ac76c59a9c9839c36f146", null ],
-    [ "fargb", "dc/d5e/a02891.html#a5cb932397da368db30e3c9615370328c", null ],
-    [ "fb", "dc/d5e/a02891.html#a7b669ad86f4f2731cef3529d1f6f2767", null ]
+    [ "child_dirs_remaining", "dc/d5e/a02891.html#a5d820a0e88cb63e3fddb290fc3686f11", null ],
+    [ "depth", "dc/d5e/a02891.html#a13a63ec7f70860c181680856fa970a26", null ],
+    [ "dev", "dc/d5e/a02891.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "dc/d5e/a02891.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "name", "dc/d5e/a02891.html#abcdadb57dad939c2d57316571c43eff0", null ],
+    [ "name_len", "dc/d5e/a02891.html#a22568dee1d013cfececcddcbe8c5398c", null ],
+    [ "next_free", "dc/d5e/a02891.html#a8c4bff68fd47fbc17afd1e32ad2dd42f", null ],
+    [ "parent_idx", "dc/d5e/a02891.html#a3afccdff9c59fa8d1a22cc300e5ccf60", null ]
 ];

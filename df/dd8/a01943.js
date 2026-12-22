@@ -13,7 +13,7 @@ var a01943 =
     [ "ui_chg_pair", "df/dd8/a01943.html#a30e0e8531b5ee64d4bb7ee0855a7adf6", null ],
     [ "ui_clear", "df/dd8/a01943.html#acbb959fd2b7b5fe354a86f4bc5b8e88f", null ],
     [ "ui_color_content", "df/dd8/a01943.html#a96940748623734b71151bd2a5dc62682", null ],
-    [ "ui_color_from_rgb", "df/dd8/a01943.html#aeaf369c7b27355fe86354c6b22ba75e2", null ],
+    [ "ui_color_from_rgb", "df/dd8/a01943.html#ae6ddfc6632ae86aec0acf82ccf2c2605", null ],
     [ "ui_curs_set", "df/dd8/a01943.html#ab0bf57230becfbf85aeb2cfeac8db81b", null ],
     [ "ui_cursor_enable", "df/dd8/a01943.html#ac0a99012519beef99d32e695e564c9ab", null ],
     [ "ui_cursor_enable_yx", "df/dd8/a01943.html#a39facb01e96e2fee14862c7e4864fe92", null ],
@@ -23,7 +23,7 @@ var a01943 =
     [ "ui_doupdate", "df/dd8/a01943.html#ade5b2a2690427e9de8ac3451088b2868", null ],
     [ "ui_endwin", "df/dd8/a01943.html#abfda5a0a0772a2f5dc0baf9d9a196232", null ],
     [ "ui_erase", "df/dd8/a01943.html#a9ebc52f9edce95d47a2b8d5c959b9a86", null ],
-    [ "ui_get_backend", "d3/d32/a02665.html#gaea30042448fa943f23f9579a20524823", null ],
+    [ "ui_get_backend", "d6/dbb/a02669.html#gaea30042448fa943f23f9579a20524823", null ],
     [ "ui_get_caps", "df/dd8/a01943.html#adc95c7b7abdcda7ad1d360cee1104ab3", null ],
     [ "ui_get_color", "df/dd8/a01943.html#a8b8a07f9d26ad75035fbdaed281c1e5d", null ],
     [ "ui_get_screen_size", "df/dd8/a01943.html#a995c30e2a903c8a14657cce90c4356b6", null ],
@@ -68,8 +68,8 @@ var a01943 =
     [ "ui_wscrl", "df/dd8/a01943.html#a61ac6f430dd6c499d288bbcb5da907f8", null ],
     [ "sfc_ptr", "df/dd8/a01943.html#aadb95339d79605a820662ff77af6b652", null ],
     [ "stdsfc", "df/dd8/a01943.html#aade00618f1daea86f314dbc4081c4c38", null ],
-    [ "ui", "df/dd8/a01943.html#a9ecaf8df0a838e8587a8f370b18702f9", null ],
+    [ "ui", "df/dd8/a01943.html#ae6443ee8182a93a946803de247f30f1f", null ],
     [ "ui_color_cnt", "df/dd8/a01943.html#abebd5d552d37ec3eb56b46b7726d2c1a", null ],
     [ "ui_pair_cnt", "df/dd8/a01943.html#ab5afc362096e0fc312362cd6f76b9a7a", null ],
-    [ "ui_surface", "df/dd8/a01943.html#a8165e12a754304d517313c134485944a", null ]
+    [ "ui_surface", "df/dd8/a01943.html#a678b4d16c2b1f2916ab6e3ec31c31e7d", null ]
 ];

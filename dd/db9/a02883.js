@@ -1,15 +1,10 @@
 var a02883 =
 [
-    [ "bl", "dd/db9/a02883.html#aa4475ce6f4dcbceabbc7866b2f92d319", null ],
-    [ "br", "dd/db9/a02883.html#a9ba43eed858d56ff46fba0365028f748", null ],
-    [ "bt", "dd/db9/a02883.html#a37e2aab3c2b812a462e19ea6243f4767", null ],
-    [ "cr", "dd/db9/a02883.html#a1bc2f5f3539e866553cddb8078f845cc", null ],
-    [ "ho", "dd/db9/a02883.html#afdd662dbb7f427b3f42f2fc2c328adf4", null ],
-    [ "lt", "dd/db9/a02883.html#aafab3ad3c13366d4dedb2c5848631e3d", null ],
-    [ "rt", "dd/db9/a02883.html#a4d02dfedb9853987d8fcb69224bfce69", null ],
-    [ "str", "dd/db9/a02883.html#ac0ed9b81c3d0b0e01cbaa38a736607ad", null ],
-    [ "tl", "dd/db9/a02883.html#a2a6582e557e39f654495fd6f6458133d", null ],
-    [ "tr", "dd/db9/a02883.html#a72ddcdf6bc304076d53ba39c761e7b9b", null ],
-    [ "tt", "dd/db9/a02883.html#af6173f11082c499c2b079ad5dbfee42e", null ],
-    [ "ve", "dd/db9/a02883.html#aee0d11825f068355b9568a70dd404aa1", null ]
+    [ "p_int_nsec", "dd/db9/a02883.html#a13ccc560c9a0b369a1f0bb9c83dde682", null ],
+    [ "p_int_sec", "dd/db9/a02883.html#a00698b3228d81fec4259be25f0c329b8", null ],
+    [ "record", "dd/db9/a02883.html#a1499b7c5272d6264bd2e9c63731ef05d", null ],
+    [ "start_nsec", "dd/db9/a02883.html#ae257bea479d1b3a7ce54f7f83eea5727", null ],
+    [ "start_sec", "dd/db9/a02883.html#a383d8be3902f51586c4f7c0a8c6a54ba", null ],
+    [ "thread_id", "dd/db9/a02883.html#a40affad4d93434b34d8cbf7c5b33c8cd", null ],
+    [ "time_buf", "dd/db9/a02883.html#a9c692c76affd258a48f774d0bb376953", null ]
 ];

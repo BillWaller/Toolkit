@@ -1,7 +1,7 @@
 var a02703 =
 [
-    [ "col", "d8/d4a/a02703.html#a402c5571abf450a7da3695700b51245f", null ],
-    [ "len", "d8/d4a/a02703.html#aa831aa70015df13f1fbd635612d920c3", null ],
-    [ "line", "d8/d4a/a02703.html#add5c9525f6c0aed76cc433fba0951890", null ],
-    [ "str", "d8/d4a/a02703.html#a639b26c7f0903f268998f88470840ba0", null ]
+    [ "cols", "d8/d4a/a02703.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
+    [ "lines", "d8/d4a/a02703.html#ae745796aba96efedaa20c80f08e16ab4", null ],
+    [ "x", "d8/d4a/a02703.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
+    [ "y", "d8/d4a/a02703.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
 ];

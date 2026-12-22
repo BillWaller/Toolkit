@@ -9,6 +9,6 @@ var searchData=
   ['win_5fresize_6',['win_resize',['../de/dca/a01907.html#a59ba82fe975ff287901c2f5979b1e0a0',1,'cm.h']]],
   ['win_5ftoggle_5fattrs_7',['win_Toggle_Attrs',['../de/dca/a01907.html#a083789e0f7f78beca10b50bbc12ed369',1,'cm.h']]],
   ['worker_8',['worker',['../d6/dfc/a02612.html#a15b16453216ed29570af03009e7c7c63',1,'worker(void *arg):&#160;lf.c'],['../d0/df5/a02576.html#a15b16453216ed29570af03009e7c7c63',1,'worker(void *arg):&#160;lf.c']]],
-  ['write_5fconfig_9',['write_config',['../d2/d5a/a02652.html#ga4b671c384affcc6dc1ed59a04d666cc7',1,'write_config(Init *):&#160;init.c'],['../d2/d5a/a02652.html#ga4b671c384affcc6dc1ed59a04d666cc7',1,'write_config(Init *init):&#160;init.c']]],
-  ['write_5fview_5fbuffer_10',['write_view_buffer',['../de/d7b/a02660.html#ga30ab3b4282eabd18619c5b053ff8b0b1',1,'view_engine.c']]]
+  ['write_5fconfig_9',['write_config',['../db/d0d/a02653.html#ga4b671c384affcc6dc1ed59a04d666cc7',1,'write_config(Init *init):&#160;init.c'],['../db/d0d/a02653.html#ga4b671c384affcc6dc1ed59a04d666cc7',1,'write_config(Init *):&#160;init.c']]],
+  ['write_5fview_5fbuffer_10',['write_view_buffer',['../d8/d69/a02661.html#ga30ab3b4282eabd18619c5b053ff8b0b1',1,'view_engine.c']]]
 ];

@@ -1,4 +1,9 @@
 var a02651 =
 [
-    [ "segmentation_fault", "df/de4/a02651.html#gab0df3034e2ed84e1d878fba903da46ba", null ]
+    [ "free_string", "df/de4/a02651.html#ga9733005966bd730252e081c3ef9bb2c2", null ],
+    [ "string_cat", "df/de4/a02651.html#ga8e2af68338c74351899a7a35adc6cda0", null ],
+    [ "string_cpy", "df/de4/a02651.html#ga1d8368ef59a9e415c859d20794d6b26d", null ],
+    [ "string_ncat", "df/de4/a02651.html#gae86995f3322d0448e2890ecb7d3624dc", null ],
+    [ "string_ncpy", "df/de4/a02651.html#ga5ea62e2fba431b9cecaac045daff6105", null ],
+    [ "to_string", "df/de4/a02651.html#ga3e61ddee7c9ff9a346d3656d0054615f", null ]
 ];

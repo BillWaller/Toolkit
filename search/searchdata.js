@@ -10,7 +10,7 @@ var indexSectionsWithContent =
   7: "_cfgilmopstuw",
   8: "abcefghilmnoprstuvwx",
   9: "_abcdefghiklmnopqrstuvwxy",
-  10: "bcdefhimnopstuv",
+  10: "bcdefhilmnopstuvw",
   11: "0123459abcdefghijklmnopqrstuvwy│╭╰🐛🐸💡📜🚀🛠"
 };
 
