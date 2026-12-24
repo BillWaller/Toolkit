@@ -1,6 +1,15 @@
 var a02836 =
 [
-    [ "attrs", "d2/ddb/a02836.html#a0fbd4c3a4134c1ed5e98301aa46a18f8", null ],
-    [ "color_pair", "d2/ddb/a02836.html#ada44d438a1b20ebca07db129f6276679", null ],
-    [ "wc", "d2/ddb/a02836.html#a036f2d44527785e9c7c601d5709f7dff", null ]
+    [ "bl", "d2/ddb/a02836.html#aa4475ce6f4dcbceabbc7866b2f92d319", null ],
+    [ "br", "d2/ddb/a02836.html#a9ba43eed858d56ff46fba0365028f748", null ],
+    [ "bt", "d2/ddb/a02836.html#a37e2aab3c2b812a462e19ea6243f4767", null ],
+    [ "cr", "d2/ddb/a02836.html#a1bc2f5f3539e866553cddb8078f845cc", null ],
+    [ "ho", "d2/ddb/a02836.html#afdd662dbb7f427b3f42f2fc2c328adf4", null ],
+    [ "lt", "d2/ddb/a02836.html#aafab3ad3c13366d4dedb2c5848631e3d", null ],
+    [ "rt", "d2/ddb/a02836.html#a4d02dfedb9853987d8fcb69224bfce69", null ],
+    [ "str", "d2/ddb/a02836.html#ac0ed9b81c3d0b0e01cbaa38a736607ad", null ],
+    [ "tl", "d2/ddb/a02836.html#a2a6582e557e39f654495fd6f6458133d", null ],
+    [ "tr", "d2/ddb/a02836.html#a72ddcdf6bc304076d53ba39c761e7b9b", null ],
+    [ "tt", "d2/ddb/a02836.html#af6173f11082c499c2b079ad5dbfee42e", null ],
+    [ "ve", "d2/ddb/a02836.html#aee0d11825f068355b9568a70dd404aa1", null ]
 ];

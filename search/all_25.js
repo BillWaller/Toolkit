@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🐛_20how_20to_20report_20a_20bug_0',['🐛 How to Report a Bug',['../d1/dfa/a03244.html#autotoc_md-how-to-report-a-bug',1,'']]]
+  ['📜_20code_20of_20conduct_0',['📜 Code of Conduct',['../d6/d8d/a03266.html#autotoc_md-code-of-conduct',1,'']]]
 ];

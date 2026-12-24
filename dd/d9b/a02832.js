@@ -1,7 +1,10 @@
 var a02832 =
 [
-    [ "ext_fds", "dd/d9b/a02832.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
-    [ "ext_nfds", "dd/d9b/a02832.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
-    [ "input_fd", "dd/d9b/a02832.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
-    [ "tty_fd", "dd/d9b/a02832.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
+    [ "color_pairs", "dd/d9b/a02832.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
+    [ "mouse", "dd/d9b/a02832.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
+    [ "pad_relative_yx", "dd/d9b/a02832.html#aa024c884cca2e3a3c12f794b9031b632", null ],
+    [ "palette256", "dd/d9b/a02832.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
+    [ "resize", "dd/d9b/a02832.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
+    [ "truecolor", "dd/d9b/a02832.html#aba1f766c6d1357c46f2497099b61ec59", null ],
+    [ "unicode", "dd/d9b/a02832.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
 ];

@@ -1,5 +1,5 @@
 var a02618 =
 [
-    [ "menu_cmd_processor", "d2/d7d/a02656.html#gaa5d0e30e7036b72b51c843d0a7e486a1", null ],
-    [ "menu_engine", "d2/d7d/a02656.html#ga7d7973d7aac92759dcc86ec52bb038f4", null ]
+    [ "cf_accept", "d7/df0/a02618.html#a7acfe2a8d3cbd094c961fcf629090216", null ],
+    [ "f_erase_remainder", "d7/df0/a02618.html#abe85022880b5f1c87c325d742e646d2c", null ]
 ];

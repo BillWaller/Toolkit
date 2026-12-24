@@ -1,8 +1,7 @@
 var a02716 =
 [
-    [ "d_ino", "db/d1d/a02716.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
-    [ "d_name", "db/d1d/a02716.html#aa4e3670a5b0696ef29712b3e1522af61", null ],
-    [ "d_off", "db/d1d/a02716.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
-    [ "d_reclen", "db/d1d/a02716.html#a588b714138a6a1415a0e880f9471fd02", null ],
-    [ "d_type", "db/d1d/a02716.html#aa069f4029719943bd781c04dd5e5f45a", null ]
+    [ "ext_fds", "db/d1d/a02716.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
+    [ "ext_nfds", "db/d1d/a02716.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
+    [ "input_fd", "db/d1d/a02716.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
+    [ "tty_fd", "db/d1d/a02716.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
 ];

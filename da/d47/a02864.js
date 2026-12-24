@@ -1,13 +1,6 @@
 var a02864 =
 [
-    [ "alt_screen", "da/d47/a02864.html#af0287deabe80d42c2dcba575e7668cee", null ],
-    [ "border_style", "da/d47/a02864.html#a91f3ab49728e4ba809f0796d42291066", null ],
-    [ "cols", "da/d47/a02864.html#a7df5fc3adde69b1d5d6dd8b6a738c17f", null ],
-    [ "cursor_visible", "da/d47/a02864.html#aa2dc7999656d86dc35f695d6f23af43c", null ],
-    [ "lines", "da/d47/a02864.html#ac4640ad255ce92e58a3a10d5daa3ad81", null ],
-    [ "mouse_enabled", "da/d47/a02864.html#af08332810a017306df606e3e2c0bb607", null ],
-    [ "nc", "da/d47/a02864.html#a5553a1629187286a644cfd1422633f2a", null ],
-    [ "sio", "da/d47/a02864.html#a3c481c5dd395d332b218ae98b03f27c5", null ],
-    [ "tty_fd", "da/d47/a02864.html#af79d1ef960990e4267281c5cca7c13f1", null ],
-    [ "tty_fp", "da/d47/a02864.html#acc3b3cf50d6e8a4d02be8b3692160298", null ]
+    [ "hh", "da/d47/a02864.html#a0af4ad09c1ac0a32164a679aa24ba2b7", null ],
+    [ "mm", "da/d47/a02864.html#abb1262fdb791db428832c331878c27de", null ],
+    [ "ss", "da/d47/a02864.html#ae14cc11b9517d2db42f1438f1d2bce2b", null ]
 ];

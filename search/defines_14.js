@@ -120,9 +120,9 @@ var searchData=
   ['uikey_5ftab_117',['UIKEY_TAB',['../dd/d19/a01922.html#a356988a66d75802920e7d701540844f8',1,'UIKEY_TAB:&#160;ui_ncurses_internal.h'],['../d5/d31/a01931.html#a356988a66d75802920e7d701540844f8',1,'UIKEY_TAB:&#160;ui_notcurses_internal.h']]],
   ['uikey_5ftimeout_118',['UIKEY_TIMEOUT',['../dd/d19/a01922.html#a0fbe956799129687b62e86e837351c49',1,'UIKEY_TIMEOUT:&#160;ui_ncurses_internal.h'],['../d5/d31/a01931.html#a0fbe956799129687b62e86e837351c49',1,'UIKEY_TIMEOUT:&#160;ui_notcurses_internal.h']]],
   ['uikey_5fup_119',['UIKEY_UP',['../dd/d19/a01922.html#a99b2ef4b064511b592c3726693584e20',1,'UIKEY_UP:&#160;ui_ncurses_internal.h'],['../d5/d31/a01931.html#a99b2ef4b064511b592c3726693584e20',1,'UIKEY_UP:&#160;ui_notcurses_internal.h']]],
-  ['underline_120',['UNDERLINE',['../d0/df5/a02576.html#a2129fd49e378c80116cd877346953945',1,'lf.h']]],
-  ['unlikely_121',['unlikely',['../d0/df5/a02576.html#ac6c45889010c1bd68631771b64f18101',1,'lf.h']]],
-  ['unused_122',['UNUSED',['../d0/df5/a02576.html#a86d500a34c624c2cae56bc25a31b12f3',1,'lf.h']]],
+  ['underline_120',['UNDERLINE',['../db/d8b/a02594.html#a2129fd49e378c80116cd877346953945',1,'lf.h']]],
+  ['unlikely_121',['unlikely',['../db/d8b/a02594.html#ac6c45889010c1bd68631771b64f18101',1,'lf.h']]],
+  ['unused_122',['UNUSED',['../db/d8b/a02594.html#a86d500a34c624c2cae56bc25a31b12f3',1,'lf.h']]],
   ['use_5fpad_123',['USE_PAD',['../dd/d8e/a01898.html#a6b031c2ddbdc2045667b4ed0c555d0c1',1,'common.h']]],
   ['user_5fdefined_5fsub_5fsurface_5flist_124',['USER_DEFINED_SUB_SURFACE_LIST',['../d0/d36/a01916.html#a0171f57d0cc2277683614a430436cb8b',1,'USER_DEFINED_SUB_SURFACE_LIST:&#160;ui_backend.h'],['../d4/d93/a01955.html#a0171f57d0cc2277683614a430436cb8b',1,'USER_DEFINED_SUB_SURFACE_LIST:&#160;ui_user_defined.h']]],
   ['user_5fdefined_5fsub_5fsurface_5flist_5fh_125',['USER_DEFINED_SUB_SURFACE_LIST_H',['../d0/d36/a01916.html#a8328b66ded458018c8f7f9b4695b1acf',1,'ui_backend.h']]]

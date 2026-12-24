@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['themes_2emd_0',['themes.md',['../d1/d1a/a02546.html',1,'']]],
-  ['timer_2ec_1',['timer.c',['../de/d94/a02597.html',1,'']]],
-  ['translate_5fpo_2epy_2',['translate_po.py',['../db/d8b/a02594.html',1,'']]]
+  ['safe_5fstrerror_2eh_0',['safe_strerror.h',['../d5/d99/a01901.html',1,'']]],
+  ['scriou_2ec_1',['scriou.c',['../db/d86/a02663.html',1,'']]],
+  ['sig_2ec_2',['sig.c',['../d8/d09/a02624.html',1,'']]],
+  ['snippets_2emd_3',['snippets.md',['../dc/de1/a02513.html',1,'']]],
+  ['stripansi_2ec_4',['stripansi.c',['../dd/d75/a02639.html',1,'']]]
 ];

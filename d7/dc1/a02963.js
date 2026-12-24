@@ -17,6 +17,7 @@ var a02963 =
     [ "fg_clr_idx", "d7/dc1/a02963.html#a625882dcf2ec0941af1a615feefcf698", null ],
     [ "help_spec", "d7/dc1/a02963.html#ada47854331f8ae621f8aa2075c8950f7", null ],
     [ "item_count", "d7/dc1/a02963.html#af4bff11133d885b9077c02c70c1803a7", null ],
+    [ "letters", "d7/dc1/a02963.html#ad688f0fcf061000a222d0a0031308319", null ],
     [ "line", "d7/dc1/a02963.html#a2218d7db25938e8b1ece65be418eb26c", null ],
     [ "line_idx", "d7/dc1/a02963.html#ae3096e92a3587567848809f22df183a1", null ],
     [ "lines", "d7/dc1/a02963.html#aeea2186ce63b59b89e669ca338b68633", null ],

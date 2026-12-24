@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ansi_5fcolor_5flist_0',['ANSI_COLOR_LIST',['../d0/df5/a02576.html#aac10827ba114f74a8047e85258564427a399fe5b712b90c56b1b94720e9042923',1,'lf.h']]]
+  ['ansi_5fcolor_5flist_0',['ANSI_COLOR_LIST',['../db/d8b/a02594.html#aac10827ba114f74a8047e85258564427a399fe5b712b90c56b1b94720e9042923',1,'lf.h']]]
 ];

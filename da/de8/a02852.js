@@ -1,8 +1,8 @@
 var a02852 =
 [
-    [ "a", "da/de8/a02852.html#a7680d17785b0c02981806e549f2981cb", null ],
-    [ "b", "da/de8/a02852.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
-    [ "color", "da/de8/a02852.html#a73312f771c3256312d5f03c11f1b7af9", null ],
-    [ "g", "da/de8/a02852.html#af970a72243681add6fdab6f215568b05", null ],
-    [ "r", "da/de8/a02852.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
+    [ "active", "da/de8/a02852.html#afa2bc583482c067f919581569f580e6d", null ],
+    [ "cell_base", "da/de8/a02852.html#a8784af39c080131f588e9716880be1f3", null ],
+    [ "end_pos", "da/de8/a02852.html#afcc9f7d094d6ff4231259f0a6bc7e0dc", null ],
+    [ "keycode", "da/de8/a02852.html#a3a5fd8aed952b3593b7ad1f190929660", null ],
+    [ "text", "da/de8/a02852.html#ab787b7b1d78890840413d0fc0515593a", null ]
 ];

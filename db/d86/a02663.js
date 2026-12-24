@@ -1,16 +1,17 @@
 var a02663 =
 [
-    [ "display_line", "db/d86/a02663.html#ga16a4b855ead8402d4744e77a5504082a", null ],
-    [ "display_line_eod", "db/d86/a02663.html#ga1d9ab5876c745e7a0c1e30c99e1c0058", null ],
-    [ "display_prompt", "db/d86/a02663.html#ga3d81b9c4dd32748b26cd0fd94224d21c", null ],
-    [ "display_split_line", "db/d86/a02663.html#ga9cae659a86233460c31401a8f77ed861", null ],
-    [ "fmt_line", "db/d86/a02663.html#ga747411d59b020ad11d4567ab0b3db8c2", null ],
-    [ "log_cc_buf", "db/d86/a02663.html#ga03e19cccb4b31085554b27ba13e9b738", null ],
-    [ "log_split_lines", "db/d86/a02663.html#ga0f4cf79e1d0a01c04facb0738e0a679f", null ],
-    [ "log_stripped_line_out", "db/d86/a02663.html#gaf0953007a3c1b5a5eb695488e0ddddf5", null ],
-    [ "log_strnz", "db/d86/a02663.html#ga6e061fda16bfd8f35a0abdb70557a42a", null ],
-    [ "pad_refresh", "db/d86/a02663.html#ga1a2aaed7961f7ff0b171ee01801fcadf", null ],
-    [ "parse_ansi_str", "db/d86/a02663.html#ga629d3919a040f6deb3b539dfdc6a1cdd", null ],
-    [ "view_display_help", "db/d86/a02663.html#gad997ba9f8591568c77291fb1b44601b2", null ],
-    [ "view_display_page", "db/d86/a02663.html#gae6f141401cf9f104dbe14f09603d5178", null ]
+    [ "capture_program_tioctl", "d5/d6a/a02680.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
+    [ "capture_shell_tioctl", "d5/d6a/a02680.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
+    [ "di_getch", "d5/d6a/a02680.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
+    [ "mk_raw_tioctl", "d5/d6a/a02680.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
+    [ "restore_program_tioctl", "d5/d6a/a02680.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
+    [ "restore_shell_tioctl", "d5/d6a/a02680.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
+    [ "set_sane_tioctl", "d5/d6a/a02680.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ],
+    [ "f_have_program_tioctl", "db/d86/a02663.html#aebd44e04e42a44e5c91a05b36725c6de", null ],
+    [ "f_have_shell_tioctl", "db/d86/a02663.html#a1e8b2f4dea5e88e7af17541140207df0", null ],
+    [ "program_err_tioctl", "db/d86/a02663.html#ab4b3ca30aaab94a99506600275aca23b", null ],
+    [ "program_in_tioctl", "db/d86/a02663.html#a8f6264cba18350ec30b5143bef256ce2", null ],
+    [ "program_out_tioctl", "db/d86/a02663.html#a2b3c6ce8c6eb4db1e423c4438258a66d", null ],
+    [ "program_tioctl", "db/d86/a02663.html#a5cbc4b5707e37e008d294f9fcb36cee5", null ],
+    [ "shell_tioctl", "db/d86/a02663.html#a6683c571cfe7d874546506ebf41fc3d3", null ]
 ];

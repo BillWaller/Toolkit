@@ -1,6 +1,5 @@
 var a02678 =
 [
-    [ "dd", "dc/d64/a02678.html#a4cf82071cf577ce863eb708c733e8f88", null ],
-    [ "mm", "dc/d64/a02678.html#a440ee701d2e2715c6034893d47f06a6a", null ],
-    [ "yyyy", "dc/d64/a02678.html#ae1211f3e54dfb60f12092c58ff86f344", null ]
+    [ "get_command_type", "dc/d64/a02678.html#ga1989771e09ef0e00c4cec786094d1d26", null ],
+    [ "parse_menu_description", "dc/d64/a02678.html#gadd4bd5f0e9c89c717e460b2eb9952e6a", null ]
 ];

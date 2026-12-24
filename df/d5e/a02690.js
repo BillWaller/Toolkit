@@ -1,5 +1,6 @@
 var a02690 =
 [
-    [ "n", "df/d5e/a02690.html#ac4631c83bda44884c03470b9ed22cf7e", null ],
-    [ "v", "df/d5e/a02690.html#aa044ab06de65e1e9ecc89b07f3d71f71", null ]
+    [ "ui_ncurses_compat.h", "d2/d23/a01961.html", null ],
+    [ "ui_ncurses_internal.h", "dd/d19/a01922.html", null ],
+    [ "ui_get_backend", "df/d5e/a02690.html#gaea30042448fa943f23f9579a20524823", null ]
 ];

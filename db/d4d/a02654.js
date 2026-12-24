@@ -1,8 +1,11 @@
 var a02654 =
 [
-    [ "init_view_boxwin", "db/d4d/a02654.html#ga5f2cb12614d84281e8141fb66153240c", null ],
-    [ "init_view_full_screen", "db/d4d/a02654.html#ga5d69ccbd704b60891cdc788693d436d4", null ],
-    [ "view_calc_boxwin_dimensions", "db/d4d/a02654.html#ga3995fd111304871f3379610fc4efed3c", null ],
-    [ "view_calc_full_screen_dimensions", "db/d4d/a02654.html#gaa64cfaf51c250788f093130763495ac4", null ],
-    [ "view_init_input", "db/d4d/a02654.html#gaf5c0f5ce53c064b0017d3de1d1d649ad", null ]
+    [ "_", "db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
+    [ "_GNU_SOURCE", "db/d4d/a02654.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "bindtextdomain", "db/d4d/a02654.html#a19d270d34b833dec51cd00fd788010da", null ],
+    [ "N_", "db/d4d/a02654.html#a75278405e7f034d2b1af80bfd94675fe", null ],
+    [ "textdomain", "db/d4d/a02654.html#a3adff4c69f0a5613a459ff23d749166c", null ],
+    [ "main", "db/d4d/a02654.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
+    [ "print_totals", "db/d4d/a02654.html#abbfae4c10b55e300ca22e10fdc9e84ff", null ],
+    [ "month", "db/d4d/a02654.html#ac8f3e76eebe6c45cac2c928ac6ef2e8e", null ]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['💡_20how_20to_20suggest_20a_20feature_0',['💡 How to Suggest a Feature',['../d1/dfa/a03244.html#autotoc_md-how-to-suggest-a-feature',1,'']]]
+  ['🛠️_20how_20to_20submit_20code_20pull_20request_20process_0',['🛠️ How to Submit Code (Pull Request Process)',['../d6/d8d/a03266.html#️-how-to-submit-code-pull-request-process',1,'']]]
 ];

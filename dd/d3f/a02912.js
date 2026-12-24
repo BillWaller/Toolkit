@@ -1,22 +1,11 @@
 var a02912 =
 [
-    [ "b_a", "dd/d3f/a02912.html#a800e13107de039a8a3c0ec73523964d8", null ],
-    [ "b_b", "dd/d3f/a02912.html#a9d2e99bfe377ea20173aab5e21fd9bcf", null ],
-    [ "b_g", "dd/d3f/a02912.html#abce885112d10e1e47e7e68f0c9374f31", null ],
-    [ "b_r", "dd/d3f/a02912.html#a73b2190a09d0e5831063d7ecabaefa7e", null ],
-    [ "bargb", "dd/d3f/a02912.html#a6cdee25ecce092fcac4416cf86d8a8df", null ],
-    [ "c", "dd/d3f/a02912.html#a20219b29fbafa9af266b4d85dd701fe6", null ],
-    [ "channels", "dd/d3f/a02912.html#a32a6d2df2c98a70a0a47df61c663bfef", null ],
-    [ "chhannels", "dd/d3f/a02912.html#a3d0154eea720f88506b9cf53f954d69e", null ],
-    [ "f_a", "dd/d3f/a02912.html#a74e2167812064e8c0b412b1405102464", null ],
-    [ "f_b", "dd/d3f/a02912.html#a12d19d0c1d7ea0f93c8fc61b94d54501", null ],
-    [ "f_g", "dd/d3f/a02912.html#a540fb33bdd0a584fc8d28a120f339b0b", null ],
-    [ "f_r", "dd/d3f/a02912.html#ab07b5c06cfc5b07e2cc450bf50010e2c", null ],
-    [ "fargb", "dd/d3f/a02912.html#af40a8f016644315bb2a601fa17f950f8", null ],
-    [ "gcluster", "dd/d3f/a02912.html#afeda1f31ac5f1c0ee8dd9eecb6ec2a44", null ],
-    [ "gcluster_backstop", "dd/d3f/a02912.html#ac7c9726fe73a29edb6e92873615181fa", null ],
-    [ "stylemask", "dd/d3f/a02912.html#a213e55c491d18e28b41757438ec69c3c", null ],
-    [ "u32", "dd/d3f/a02912.html#a52e9f8fbd6f25a6324f537365f05d013", null ],
-    [ "u8", "dd/d3f/a02912.html#adb4adb1503b7f718a564dab9a2de390c", null ],
-    [ "width", "dd/d3f/a02912.html#a00f0601b0f3ce4bb742bfb9396bd5656", null ]
+    [ "child_dirs_remaining", "dd/d3f/a02912.html#a5d820a0e88cb63e3fddb290fc3686f11", null ],
+    [ "depth", "dd/d3f/a02912.html#a13a63ec7f70860c181680856fa970a26", null ],
+    [ "dev", "dd/d3f/a02912.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "dd/d3f/a02912.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "name", "dd/d3f/a02912.html#abcdadb57dad939c2d57316571c43eff0", null ],
+    [ "name_len", "dd/d3f/a02912.html#a22568dee1d013cfececcddcbe8c5398c", null ],
+    [ "next_free", "dd/d3f/a02912.html#a8c4bff68fd47fbc17afd1e32ad2dd42f", null ],
+    [ "parent_idx", "dd/d3f/a02912.html#a3afccdff9c59fa8d1a22cc300e5ccf60", null ]
 ];

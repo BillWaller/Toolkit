@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: view_engine.c File Reference</title>
+<title>C-Menu: pick_engine.c File Reference</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,528 +110,637 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d1/de9/a02591.
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">view_engine.c File Reference</div></div>
+  <div class="headertitle"><div class="title">pick_engine.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="../../dd/d8e/a01898_source.html">common.h</a>&gt;</code><br />
-<code>#include &lt;errno.h&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="../../dd/d8e/a01898_source.html">common.h</a>&quot;</code><br />
 <code>#include &lt;fcntl.h&gt;</code><br />
-<code>#include &lt;iso646.h&gt;</code><br />
-<code>#include &lt;regex.h&gt;</code><br />
 <code>#include &lt;stdbool.h&gt;</code><br />
-<code>#include &lt;stdio.h&gt;</code><br />
-<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &lt;sys/mman.h&gt;</code><br />
-<code>#include &lt;sys/param.h&gt;</code><br />
 <code>#include &lt;sys/stat.h&gt;</code><br />
+<code>#include &lt;sys/wait.h&gt;</code><br />
 <code>#include &lt;termios.h&gt;</code><br />
-<code>#include &lt;time.h&gt;</code><br />
 <code>#include &lt;unistd.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for view_engine.c:</div>
+Include dependency graph for pick_engine.c:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/df5/a02592.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="../../d1/de9/a02591_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:a48d3a3a1a607d528f5aa34cf3c55a98e" id="r_a48d3a3a1a607d528f5aa34cf3c55a98e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a48d3a3a1a607d528f5aa34cf3c55a98e">_Refresh</a>(<a class="el" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>)</td></tr>
-<tr class="memitem:a73e144be2bb3e0dee9793913a35b5a8c" id="r_a73e144be2bb3e0dee9793913a35b5a8c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a73e144be2bb3e0dee9793913a35b5a8c">_ui_perror</a>(msg)</td></tr>
-<tr class="memitem:ad299a87acfce8bb92a50f93fbfad2112" id="r_ad299a87acfce8bb92a50f93fbfad2112"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad299a87acfce8bb92a50f93fbfad2112">confirm</a>()</td></tr>
-<tr class="memitem:gafa98387c57104e28e438d8bbc23b26eb" id="r_gafa98387c57104e28e438d8bbc23b26eb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#gafa98387c57104e28e438d8bbc23b26eb">get_next_char</a>()</td></tr>
-<tr class="memdesc:gafa98387c57104e28e438d8bbc23b26eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">read the next characater from the virtual file  <br /></td></tr>
-<tr class="memitem:ga56a278d5d4b1808207f550ee3a61c476" id="r_ga56a278d5d4b1808207f550ee3a61c476"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga56a278d5d4b1808207f550ee3a61c476">get_prev_char</a>()</td></tr>
-<tr class="memdesc:ga56a278d5d4b1808207f550ee3a61c476"><td class="mdescLeft">&#160;</td><td class="mdescRight">read the previous characater from the virtual fileThere is no need to track line numbers when moving backwards as they are stored in the line table and accessed as needed. When reading in reverse, the Beginning of Data (BOD) flag is set when the file position is zero, and cleared when the position or reading direction changes. Carriage-returns are ignored as they should be.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:gab96e4c73a7b3ba1310044b479733cdd9" id="r_gab96e4c73a7b3ba1310044b479733cdd9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d5/d9a/a02650.html#gab96e4c73a7b3ba1310044b479733cdd9">a_toi</a> (char *, bool *)</td></tr>
-<tr class="memdesc:gab96e4c73a7b3ba1310044b479733cdd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">a safer alternative to atoi() for converting ASCII strings to integers.  <br /></td></tr>
-<tr class="memitem:gaf01721a6369d49d9f1eebfc4ba6d0a95" id="r_gaf01721a6369d49d9f1eebfc4ba6d0a95"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#gaf01721a6369d49d9f1eebfc4ba6d0a95">build_prompt</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gaf01721a6369d49d9f1eebfc4ba6d0a95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build Prompt <a class="el" href="../../dc/d05/a02855.html">String</a>.  <br /></td></tr>
-<tr class="memitem:ga6543444a87ef174a7b63fa3adcb16c58" id="r_ga6543444a87ef174a7b63fa3adcb16c58"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga6543444a87ef174a7b63fa3adcb16c58">cat_file</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga6543444a87ef174a7b63fa3adcb16c58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenate File to Standard Output.  <br /></td></tr>
-<tr class="memitem:acf05f3765de5aaca525173fe10b38a71" id="r_acf05f3765de5aaca525173fe10b38a71"><td class="memItemLeft">CellToken&#160;</td><td class="memItemRight"><a class="el" href="#acf05f3765de5aaca525173fe10b38a71">decode_token</a> (const char *buf, size_t len, mbstate_t *state, size_t *bytes_consumed)</td></tr>
-<tr class="memitem:gab47072beeeb9c3ca9a7133e1209dbc59" id="r_gab47072beeeb9c3ca9a7133e1209dbc59"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gab47072beeeb9c3ca9a7133e1209dbc59">destroy_line_table</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gab47072beeeb9c3ca9a7133e1209dbc59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Table.  <br /></td></tr>
-<tr class="memitem:ga16a4b855ead8402d4744e77a5504082a" id="r_ga16a4b855ead8402d4744e77a5504082a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga16a4b855ead8402d4744e77a5504082a">display_line</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga16a4b855ead8402d4744e77a5504082a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> on Padparam <a class="el" href="../../d1/d24/a02975.html">View</a> *view data structure.  <br /></td></tr>
-<tr class="memitem:ga1d9ab5876c745e7a0c1e30c99e1c0058" id="r_ga1d9ab5876c745e7a0c1e30c99e1c0058"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga1d9ab5876c745e7a0c1e30c99e1c0058">display_line_eod</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga1d9ab5876c745e7a0c1e30c99e1c0058"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display End of Data.  <br /></td></tr>
-<tr class="memitem:ga3d81b9c4dd32748b26cd0fd94224d21c" id="r_ga3d81b9c4dd32748b26cd0fd94224d21c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga3d81b9c4dd32748b26cd0fd94224d21c">display_prompt</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, char *s)</td></tr>
-<tr class="memdesc:ga3d81b9c4dd32748b26cd0fd94224d21c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display Command <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Prompt.  <br /></td></tr>
-<tr class="memitem:ga9cae659a86233460c31401a8f77ed861" id="r_ga9cae659a86233460c31401a8f77ed861"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga9cae659a86233460c31401a8f77ed861">display_split_line</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga9cae659a86233460c31401a8f77ed861"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display Split <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> on Pad.  <br /></td></tr>
-<tr class="memitem:ga2ffea5674e85f124a70e19f745a66583" id="r_ga2ffea5674e85f124a70e19f745a66583"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga2ffea5674e85f124a70e19f745a66583">enter_file_spec</a> (<a class="el" href="../../d9/da5/a02935.html">Init</a> *init, char *file_spec)</td></tr>
-<tr class="memdesc:ga2ffea5674e85f124a70e19f745a66583"><td class="mdescLeft">&#160;</td><td class="mdescRight">use form to enter a file specification  <br /></td></tr>
-<tr class="memitem:ga747411d59b020ad11d4567ab0b3db8c2" id="r_ga747411d59b020ad11d4567ab0b3db8c2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga747411d59b020ad11d4567ab0b3db8c2">fmt_line</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga747411d59b020ad11d4567ab0b3db8c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> for Display.  <br /></td></tr>
-<tr class="memitem:ga8e98d9f33c5f6aa78ea2fbc13c75b3a9" id="r_ga8e98d9f33c5f6aa78ea2fbc13c75b3a9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga8e98d9f33c5f6aa78ea2fbc13c75b3a9">get_cmd_arg</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, char *prompt)</td></tr>
-<tr class="memdesc:ga8e98d9f33c5f6aa78ea2fbc13c75b3a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Command Argument from User Input.  <br /></td></tr>
-<tr class="memitem:gab3d3c80c5b7bb6dc461a8e5746be7690" id="r_gab3d3c80c5b7bb6dc461a8e5746be7690"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#gab3d3c80c5b7bb6dc461a8e5746be7690">get_cmd_char</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, off_t *n)</td></tr>
-<tr class="memdesc:gab3d3c80c5b7bb6dc461a8e5746be7690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get Command Character from User Input.  <br /></td></tr>
-<tr class="memitem:ab3b574fd6a4e4b0c053f1ca18218f331" id="r_ab3b574fd6a4e4b0c053f1ca18218f331"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab3b574fd6a4e4b0c053f1ca18218f331">get_line</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *, off_t)</td></tr>
-<tr class="memitem:ga46145f1d3680a48cb9391a8ae95db9ad" id="r_ga46145f1d3680a48cb9391a8ae95db9ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#ga46145f1d3680a48cb9391a8ae95db9ad">go_to_eof</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga46145f1d3680a48cb9391a8ae95db9ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Go to End of File.  <br /></td></tr>
-<tr class="memitem:gac81796e830049e74987a6b526cfc296f" id="r_gac81796e830049e74987a6b526cfc296f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gac81796e830049e74987a6b526cfc296f">go_to_line</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, off_t line_idx)</td></tr>
-<tr class="memdesc:gac81796e830049e74987a6b526cfc296f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Go to Specific <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a>.  <br /></td></tr>
-<tr class="memitem:ga71c989aca1d2113d32285ea04738ab51" id="r_ga71c989aca1d2113d32285ea04738ab51"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#ga71c989aca1d2113d32285ea04738ab51">go_to_mark</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, uint c)</td></tr>
-<tr class="memdesc:ga71c989aca1d2113d32285ea04738ab51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Go to Mark.  <br /></td></tr>
-<tr class="memitem:ga199876923d587e8a9adf5e8139c6b9d4" id="r_ga199876923d587e8a9adf5e8139c6b9d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#ga199876923d587e8a9adf5e8139c6b9d4">go_to_percent</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, uint percent)</td></tr>
-<tr class="memdesc:ga199876923d587e8a9adf5e8139c6b9d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Go to Percent of File.  <br /></td></tr>
-<tr class="memitem:ga89447d379a90ef2520a8c7bec52e8384" id="r_ga89447d379a90ef2520a8c7bec52e8384"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#ga89447d379a90ef2520a8c7bec52e8384">go_to_position</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, off_t pos)</td></tr>
-<tr class="memdesc:ga89447d379a90ef2520a8c7bec52e8384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Go to Specific File Position.  <br /></td></tr>
-<tr class="memitem:gadd75615038c32b4c07a6842dfe2fc37a" id="r_gadd75615038c32b4c07a6842dfe2fc37a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gadd75615038c32b4c07a6842dfe2fc37a">increment_ln</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gadd75615038c32b4c07a6842dfe2fc37a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increment <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Index and Update <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Table.  <br /></td></tr>
-<tr class="memitem:gaa260d59836439e16d00ad5a6bc4b4829" id="r_gaa260d59836439e16d00ad5a6bc4b4829"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gaa260d59836439e16d00ad5a6bc4b4829">initialize_line_table</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gaa260d59836439e16d00ad5a6bc4b4829"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Table.  <br /></td></tr>
-<tr class="memitem:ga20387bbb58db085686c2c5f5b77e49d8" id="r_ga20387bbb58db085686c2c5f5b77e49d8"><td class="memItemLeft">off_t&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#ga20387bbb58db085686c2c5f5b77e49d8">line_number</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, off_t position)</td></tr>
-<tr class="memdesc:ga20387bbb58db085686c2c5f5b77e49d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Number for a Given File Position.  <br /></td></tr>
-<tr class="memitem:ga03e19cccb4b31085554b27ba13e9b738" id="r_ga03e19cccb4b31085554b27ba13e9b738"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga03e19cccb4b31085554b27ba13e9b738">log_cc_buf</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga03e19cccb4b31085554b27ba13e9b738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log Complex Character Buffer.  <br /></td></tr>
-<tr class="memitem:ga0f4cf79e1d0a01c04facb0738e0a679f" id="r_ga0f4cf79e1d0a01c04facb0738e0a679f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga0f4cf79e1d0a01c04facb0738e0a679f">log_split_lines</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga0f4cf79e1d0a01c04facb0738e0a679f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log Split Lines.  <br /></td></tr>
-<tr class="memitem:gaf0953007a3c1b5a5eb695488e0ddddf5" id="r_gaf0953007a3c1b5a5eb695488e0ddddf5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#gaf0953007a3c1b5a5eb695488e0ddddf5">log_stripped_line_out</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gaf0953007a3c1b5a5eb695488e0ddddf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log Stripped <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Output.  <br /></td></tr>
-<tr class="memitem:ga6e061fda16bfd8f35a0abdb70557a42a" id="r_ga6e061fda16bfd8f35a0abdb70557a42a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga6e061fda16bfd8f35a0abdb70557a42a">log_strnz</a> (char *str, uint len)</td></tr>
-<tr class="memdesc:ga6e061fda16bfd8f35a0abdb70557a42a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log <a class="el" href="../../dc/d05/a02855.html">String</a> with Specified Length.  <br /></td></tr>
-<tr class="memitem:ga4e2304ed84ba722af119774caef42090" id="r_ga4e2304ed84ba722af119774caef42090"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga4e2304ed84ba722af119774caef42090">lp</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, char *PrintFile)</td></tr>
-<tr class="memdesc:ga4e2304ed84ba722af119774caef42090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send File to Print Queue.  <br /></td></tr>
-<tr class="memitem:ga1a2aaed7961f7ff0b171ee01801fcadf" id="r_ga1a2aaed7961f7ff0b171ee01801fcadf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga1a2aaed7961f7ff0b171ee01801fcadf">pad_refresh</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga1a2aaed7961f7ff0b171ee01801fcadf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresh Pad and <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Number Window.  <br /></td></tr>
-<tr class="memitem:gacaf97f85a80c4cd5ea89f748fe2fb24a" id="r_gacaf97f85a80c4cd5ea89f748fe2fb24a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gacaf97f85a80c4cd5ea89f748fe2fb24a">page_next</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gacaf97f85a80c4cd5ea89f748fe2fb24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance to Next Page.  <br /></td></tr>
-<tr class="memitem:ga79a3b99666f62774079c6b9ac43c3320" id="r_ga79a3b99666f62774079c6b9ac43c3320"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#ga79a3b99666f62774079c6b9ac43c3320">page_prev</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:ga79a3b99666f62774079c6b9ac43c3320"><td class="mdescLeft">&#160;</td><td class="mdescRight">display previous page  <br /></td></tr>
-<tr class="memitem:ga629d3919a040f6deb3b539dfdc6a1cdd" id="r_ga629d3919a040f6deb3b539dfdc6a1cdd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#ga629d3919a040f6deb3b539dfdc6a1cdd">parse_ansi_str</a> (char *ansi_str, <a class="el" href="../../d0/d36/a01916.html#a4e0d5999f05d5d98291245accf2bd6b9">attr_t</a> *attrs, ushort *cpx)</td></tr>
-<tr class="memdesc:ga629d3919a040f6deb3b539dfdc6a1cdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse ANSI SGR Escape Sequence.  <br /></td></tr>
-<tr class="memitem:gad7970bc5a1552794438b80555f7e48b6" id="r_gad7970bc5a1552794438b80555f7e48b6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gad7970bc5a1552794438b80555f7e48b6">scroll_next</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, uint n)</td></tr>
-<tr class="memdesc:gad7970bc5a1552794438b80555f7e48b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scroll Down by n Lines.  <br /></td></tr>
-<tr class="memitem:gae070d33d24cfaa1e1ea05bd657c1cbc7" id="r_gae070d33d24cfaa1e1ea05bd657c1cbc7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gae070d33d24cfaa1e1ea05bd657c1cbc7">scroll_prev</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, uint n)</td></tr>
-<tr class="memdesc:gae070d33d24cfaa1e1ea05bd657c1cbc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the view scope n lines toward the beginning of the file.  <br /></td></tr>
-<tr class="memitem:gaa5f3994ba79fc02afc19b6b76b2a645f" id="r_gaa5f3994ba79fc02afc19b6b76b2a645f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gaa5f3994ba79fc02afc19b6b76b2a645f">search</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, int search_cmd, char *regex_pattern)</td></tr>
-<tr class="memdesc:gaa5f3994ba79fc02afc19b6b76b2a645f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Search for Regular Expression Pattern.  <br /></td></tr>
-<tr class="memitem:gaf7ff75efdf19c2ce9f426098a79af55c" id="r_gaf7ff75efdf19c2ce9f426098a79af55c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../d3/dd0/a02662.html#gaf7ff75efdf19c2ce9f426098a79af55c">sync_ln</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view, off_t ln_no)</td></tr>
-<tr class="memdesc:gaf7ff75efdf19c2ce9f426098a79af55c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronize <a class="el" href="../../d3/de2/a02959.html" title="The Line strutures are attached to the Menu main structure.">Line</a> Table with Current File Position.  <br /></td></tr>
-<tr class="memitem:ac12629dcd0351687cf64aa1d53bccf0a" id="r_ac12629dcd0351687cf64aa1d53bccf0a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac12629dcd0351687cf64aa1d53bccf0a">sync_pos</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *, off_t pos)</td></tr>
-<tr class="memitem:ga9c4b3ba5f73c18b486646c62b933972a" id="r_ga9c4b3ba5f73c18b486646c62b933972a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga9c4b3ba5f73c18b486646c62b933972a">view_cmd_processor</a> (<a class="el" href="../../d9/da5/a02935.html">Init</a> *init)</td></tr>
-<tr class="memdesc:ga9c4b3ba5f73c18b486646c62b933972a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main Command Processing Loop for <a class="el" href="../../d1/d24/a02975.html">View</a>.  <br /></td></tr>
-<tr class="memitem:gad997ba9f8591568c77291fb1b44601b2" id="r_gad997ba9f8591568c77291fb1b44601b2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#gad997ba9f8591568c77291fb1b44601b2">view_display_help</a> (<a class="el" href="../../d9/da5/a02935.html">Init</a> *init)</td></tr>
-<tr class="memdesc:gad997ba9f8591568c77291fb1b44601b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display <a class="el" href="../../d1/d24/a02975.html">View</a> Help File.  <br /></td></tr>
-<tr class="memitem:gae6f141401cf9f104dbe14f09603d5178" id="r_gae6f141401cf9f104dbe14f09603d5178"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../db/d86/a02663.html#gae6f141401cf9f104dbe14f09603d5178">view_display_page</a> (<a class="el" href="../../d1/d24/a02975.html">View</a> *view)</td></tr>
-<tr class="memdesc:gae6f141401cf9f104dbe14f09603d5178"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display Current Page.  <br /></td></tr>
-<tr class="memitem:ga0bd4dc056ab5010547129bb87819789b" id="r_ga0bd4dc056ab5010547129bb87819789b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga0bd4dc056ab5010547129bb87819789b">view_file</a> (<a class="el" href="../../d9/da5/a02935.html">Init</a> *init)</td></tr>
-<tr class="memdesc:ga0bd4dc056ab5010547129bb87819789b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start view.  <br /></td></tr>
-<tr class="memitem:ga30ab3b4282eabd18619c5b053ff8b0b1" id="r_ga30ab3b4282eabd18619c5b053ff8b0b1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../d8/d69/a02661.html#ga30ab3b4282eabd18619c5b053ff8b0b1">write_view_buffer</a> (<a class="el" href="../../d9/da5/a02935.html">Init</a> *init, bool f_strip_ansi)</td></tr>
-<tr class="memdesc:ga30ab3b4282eabd18619c5b053ff8b0b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write buffer contents to files.  <br /></td></tr>
+<tr class="memitem:ga98b36615c0627c4195c40b6c23d6062a" id="r_ga98b36615c0627c4195c40b6c23d6062a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga98b36615c0627c4195c40b6c23d6062a">deselect_object</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:ga98b36615c0627c4195c40b6c23d6062a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deselects the currently selected object in pick window.  <br /></td></tr>
+<tr class="memitem:ga6d6cf40c6027df6af085adaf52f35130" id="r_ga6d6cf40c6027df6af085adaf52f35130"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga6d6cf40c6027df6af085adaf52f35130">destroy_pick_view</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init)</td></tr>
+<tr class="memdesc:ga6d6cf40c6027df6af085adaf52f35130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys pick view, unmaps file buffer, and cleans up resources.  <br /></td></tr>
+<tr class="memitem:gaeebc4c0b94ca97d753e10a0cd1798730" id="r_gaeebc4c0b94ca97d753e10a0cd1798730"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gaeebc4c0b94ca97d753e10a0cd1798730">display_pick_help</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init)</td></tr>
+<tr class="memdesc:gaeebc4c0b94ca97d753e10a0cd1798730"><td class="mdescLeft">&#160;</td><td class="mdescRight">Displays the help screen for the pick interface using view.  <br /></td></tr>
+<tr class="memitem:gabdcc916b6e3ac452000c280ec5f0d3cc" id="r_gabdcc916b6e3ac452000c280ec5f0d3cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gabdcc916b6e3ac452000c280ec5f0d3cc">display_pick_page</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:gabdcc916b6e3ac452000c280ec5f0d3cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Displays current page of objects in pick window.  <br /></td></tr>
+<tr class="memitem:a1f95a0fa1e35211caccf3a6ae9ab93de" id="r_a1f95a0fa1e35211caccf3a6ae9ab93de"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1f95a0fa1e35211caccf3a6ae9ab93de">end_pick_view</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *)</td></tr>
+<tr class="memitem:gaf7fcbb1c8b67a4d11c86ba7209f397c2" id="r_gaf7fcbb1c8b67a4d11c86ba7209f397c2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gaf7fcbb1c8b67a4d11c86ba7209f397c2">exec_objects</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init)</td></tr>
+<tr class="memdesc:gaf7fcbb1c8b67a4d11c86ba7209f397c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes specified command with selected objects as arguments.  <br /></td></tr>
+<tr class="memitem:gaa4c8245bdd9e9c767f83eea931804c10" id="r_gaa4c8245bdd9e9c767f83eea931804c10"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gaa4c8245bdd9e9c767f83eea931804c10">init_pick</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init, int argc, char **argv, uint by, uint bx)</td></tr>
+<tr class="memdesc:gaa4c8245bdd9e9c767f83eea931804c10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes pick structure and opens pick input file or pipe.  <br /></td></tr>
+<tr class="memitem:ga91b2cda407803ee4367f7efd5487863c" id="r_ga91b2cda407803ee4367f7efd5487863c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga91b2cda407803ee4367f7efd5487863c">match_objects</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick, char *s)</td></tr>
+<tr class="memdesc:ga91b2cda407803ee4367f7efd5487863c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Displays current page of objects in pick window.  <br /></td></tr>
+<tr class="memitem:ga41d1534c1e985c35c7ca725f0b184e17" id="r_ga41d1534c1e985c35c7ca725f0b184e17"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga41d1534c1e985c35c7ca725f0b184e17">new_pick_view</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init)</td></tr>
+<tr class="memdesc:ga41d1534c1e985c35c7ca725f0b184e17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes a new view for displaying file contents in the pick interface.  <br /></td></tr>
+<tr class="memitem:gac22ea664b7423900ca62515098d8841a" id="r_gac22ea664b7423900ca62515098d8841a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gac22ea664b7423900ca62515098d8841a">new_view_file</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init, char *file)</td></tr>
+<tr class="memdesc:gac22ea664b7423900ca62515098d8841a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes a new view for displaying the contents of a specified file in the pick interface.  <br /></td></tr>
+<tr class="memitem:a1746b889bc7fa07bbfa70ab65619f140" id="r_a1746b889bc7fa07bbfa70ab65619f140"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1746b889bc7fa07bbfa70ab65619f140">open_pick_win</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *)</td></tr>
+<tr class="memitem:ga8feb6cd586d503a676b831ec722576fb" id="r_ga8feb6cd586d503a676b831ec722576fb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga8feb6cd586d503a676b831ec722576fb">output_objects</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:ga8feb6cd586d503a676b831ec722576fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outputs selected objects to specified output file.  <br /></td></tr>
+<tr class="memitem:ac128d5d082b52050e2e0b7fc0d611ab3" id="r_ac128d5d082b52050e2e0b7fc0d611ab3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac128d5d082b52050e2e0b7fc0d611ab3">pick_engine</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *)</td></tr>
+<tr class="memitem:ga6e4762c27b7409e55dcc20ff27aa30d5" id="r_ga6e4762c27b7409e55dcc20ff27aa30d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga6e4762c27b7409e55dcc20ff27aa30d5">pick_std_chyron</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:ga6e4762c27b7409e55dcc20ff27aa30d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets standard chyron key states based on pick structure.  <br /></td></tr>
+<tr class="memitem:ga0dae7df97392da1a79cba0f852c11f5f" id="r_ga0dae7df97392da1a79cba0f852c11f5f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga0dae7df97392da1a79cba0f852c11f5f">picker</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init, char *field)</td></tr>
+<tr class="memdesc:ga0dae7df97392da1a79cba0f852c11f5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main loop for handling user input and interactions in the pick interface.  <br /></td></tr>
+<tr class="memitem:gaabda879000cf8135245ef451de08f780" id="r_gaabda879000cf8135245ef451de08f780"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gaabda879000cf8135245ef451de08f780">read_pick_input</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *init)</td></tr>
+<tr class="memdesc:gaabda879000cf8135245ef451de08f780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads pick input from file pointer and saves objects into pick structure.  <br /></td></tr>
+<tr class="memitem:a969bb5ac3fcb5f3565448e8d0da6efc4" id="r_a969bb5ac3fcb5f3565448e8d0da6efc4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a969bb5ac3fcb5f3565448e8d0da6efc4">read_theme</a> (<a class="el" href="../../d5/d6c/a02956.html">Init</a> *)</td></tr>
+<tr class="memitem:af8679455ae5abbc5160b15a3c065e451" id="r_af8679455ae5abbc5160b15a3c065e451"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af8679455ae5abbc5160b15a3c065e451">remove_right_angle</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *)</td></tr>
+<tr class="memitem:gab2173ff8fb800d126c180487744672d5" id="r_gab2173ff8fb800d126c180487744672d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#gab2173ff8fb800d126c180487744672d5">reverse_object</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:gab2173ff8fb800d126c180487744672d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reverses the display of the currently selected object in pick window.  <br /></td></tr>
+<tr class="memitem:ga02f90007f2422dd2094ab64569e157f0" id="r_ga02f90007f2422dd2094ab64569e157f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga02f90007f2422dd2094ab64569e157f0">save_object</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick, char *s)</td></tr>
+<tr class="memdesc:ga02f90007f2422dd2094ab64569e157f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves a string as an object in the pick structure.  <br /></td></tr>
+<tr class="memitem:ga036c2f9cdf302cced4d9b703022664c0" id="r_ga036c2f9cdf302cced4d9b703022664c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga036c2f9cdf302cced4d9b703022664c0">toggle_object</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:ga036c2f9cdf302cced4d9b703022664c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggles the selection state of the currently selected object in pick window.  <br /></td></tr>
+<tr class="memitem:ga650262f8279502ebc73607394dd7af13" id="r_ga650262f8279502ebc73607394dd7af13"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="../../de/dbb/a02679.html#ga650262f8279502ebc73607394dd7af13">unreverse_object</a> (<a class="el" href="../../d3/dff/a02976.html">Pick</a> *pick)</td></tr>
+<tr class="memdesc:ga650262f8279502ebc73607394dd7af13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unreverses the display of the currently selected object in pick window.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a0d2021aec2119835899fa46bd5eaf599" id="r_a0d2021aec2119835899fa46bd5eaf599"><td class="memItemLeft">FILE *&#160;</td><td class="memItemRight"><a class="el" href="#a0d2021aec2119835899fa46bd5eaf599">dbgfp</a></td></tr>
-<tr class="memitem:a2020a87ae37e9432d224e4902049e181" id="r_a2020a87ae37e9432d224e4902049e181"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a2020a87ae37e9432d224e4902049e181">err_msg</a> [<a class="el" href="../../d1/d0c/a02570.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
-<tr class="memitem:a019f075679338aa122d9b3b4ca81e68d" id="r_a019f075679338aa122d9b3b4ca81e68d"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a019f075679338aa122d9b3b4ca81e68d">prev_regex_pattern</a> [<a class="el" href="../../d1/d0c/a02570.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
+<tr class="memitem:acdb9de82d81b176784185dea9063b57c" id="r_acdb9de82d81b176784185dea9063b57c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#acdb9de82d81b176784185dea9063b57c">calculated_idx</a></td></tr>
+<tr class="memitem:a4a50bfe3f8460978b34566ec3dff7adb" id="r_a4a50bfe3f8460978b34566ec3dff7adb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4a50bfe3f8460978b34566ec3dff7adb">obj_idx</a></td></tr>
+<tr class="memitem:a75032ed794a050729806b69714945c38" id="r_a75032ed794a050729806b69714945c38"><td class="memItemLeft">char const&#160;</td><td class="memItemRight"><a class="el" href="#a75032ed794a050729806b69714945c38">pagers_editors</a> [12][10]</td></tr>
+<tr class="memitem:ad1fb9a0ad82da1ad86d4b05b3f0b1f5d" id="r_ad1fb9a0ad82da1ad86d4b05b3f0b1f5d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad1fb9a0ad82da1ad86d4b05b3f0b1f5d">pg_lines</a></td></tr>
+<tr class="memitem:afc201616d29b57b342b47a962dc4a2e1" id="r_afc201616d29b57b342b47a962dc4a2e1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#afc201616d29b57b342b47a962dc4a2e1">pipe_fd</a> [2]</td></tr>
+<tr class="memitem:ab57f05e19e1e81af17fbbd3a766c405a" id="r_ab57f05e19e1e81af17fbbd3a766c405a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab57f05e19e1e81af17fbbd3a766c405a">tbl_col</a></td></tr>
+<tr class="memitem:a7df4e526a3af8e113bbc05ca011c2341" id="r_a7df4e526a3af8e113bbc05ca011c2341"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7df4e526a3af8e113bbc05ca011c2341">tbl_cols</a></td></tr>
+<tr class="memitem:a25fe2a76cfd155c51a46c99d6a1cf4d9" id="r_a25fe2a76cfd155c51a46c99d6a1cf4d9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a25fe2a76cfd155c51a46c99d6a1cf4d9">tbl_line</a></td></tr>
+<tr class="memitem:ae7c3abf692920540a78bc3322d02828a" id="r_ae7c3abf692920540a78bc3322d02828a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae7c3abf692920540a78bc3322d02828a">tbl_page</a></td></tr>
+<tr class="memitem:acbe29ef30ea713ef47f3cd892310ca50" id="r_acbe29ef30ea713ef47f3cd892310ca50"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#acbe29ef30ea713ef47f3cd892310ca50">tbl_pages</a></td></tr>
+<tr class="memitem:ad59d4e161acf3d7b4aaf250f6fece32d" id="r_ad59d4e161acf3d7b4aaf250f6fece32d"><td class="memItemLeft"><a class="el" href="../../d6/dbe/a02848.html">UiMultiMedia</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad59d4e161acf3d7b4aaf250f6fece32d">ui_mm</a></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="a48d3a3a1a607d528f5aa34cf3c55a98e" name="a48d3a3a1a607d528f5aa34cf3c55a98e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48d3a3a1a607d528f5aa34cf3c55a98e">&#9670;&#160;</a></span>_Refresh</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define _Refresh</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em><a class="el" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">{                      \</div>
-<div class="line">    pad_refresh(<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>); \</div>
-<div class="line">    ui_render();       \</div>
-<div class="line">}</div>
-<div class="ttc" id="aa02558_html_a0526d3d7efdca175914b95c2a86286de"><div class="ttname"><a href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a></div><div class="ttdeci">View * view</div><div class="ttdef"><b>Definition</b> <a href="../../df/d23/a02558_source.html#l00038">mem.c:38</a></div></div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00100">100</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  100</span><span class="preprocessor">#define _Refresh(view)     \</span></div>
-<div class="line"><span class="lineno">  101</span><span class="preprocessor">    {                      \</span></div>
-<div class="line"><span class="lineno">  102</span><span class="preprocessor">        pad_refresh(view); \</span></div>
-<div class="line"><span class="lineno">  103</span><span class="preprocessor">        ui_render();       \</span></div>
-<div class="line"><span class="lineno">  104</span><span class="preprocessor">    }</span></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a73e144be2bb3e0dee9793913a35b5a8c" name="a73e144be2bb3e0dee9793913a35b5a8c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a73e144be2bb3e0dee9793913a35b5a8c">&#9670;&#160;</a></span>_ui_perror</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define _ui_perror</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>msg</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">{                                                                          \</div>
-<div class="line">    ssnprintf(<a class="code hl_variable" href="../../d0/d36/a01916.html#abd472199e7a5be1df55e04807ece4878">em0</a>, <a class="code hl_define" href="../../d1/d0c/a02570.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1, <a class="code hl_define" href="../../d6/d6a/a02633.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;%s, line: %d&quot;</span>), __FILE__, __LINE__ - 2); \</div>
-<div class="line">    strnz__cpy(<a class="code hl_variable" href="../../d0/d36/a01916.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a>, msg, <a class="code hl_define" href="../../d1/d0c/a02570.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);                                      \</div>
-<div class="line">    ui_display_error(<a class="code hl_variable" href="../../d0/d36/a01916.html#abd472199e7a5be1df55e04807ece4878">em0</a>, <a class="code hl_variable" href="../../d0/d36/a01916.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a>, <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>);                          \</div>
-<div class="line">}</div>
-<div class="ttc" id="aa01916_html_a2520ab854da7c70c815ef23b3bd2f43a"><div class="ttname"><a href="../../d0/d36/a01916.html#a2520ab854da7c70c815ef23b3bd2f43a">em1</a></div><div class="ttdeci">char em1[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d6/dfc/a02612_source.html#l00048">lf.c:48</a></div></div>
-<div class="ttc" id="aa01916_html_abd472199e7a5be1df55e04807ece4878"><div class="ttname"><a href="../../d0/d36/a01916.html#abd472199e7a5be1df55e04807ece4878">em0</a></div><div class="ttdeci">char em0[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d6/dfc/a02612_source.html#l00047">lf.c:47</a></div></div>
-<div class="ttc" id="aa02570_html_ae6648cd71a8bd49d58ae8ed33ba910d1"><div class="ttname"><a href="../../d1/d0c/a02570.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a></div><div class="ttdeci">#define MAXLEN</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d0c/a02570_source.html#l00015">curskeys.c:15</a></div></div>
-<div class="ttc" id="aa02633_html_a32a3cf3d9dd914f5aeeca5423c157934"><div class="ttname"><a href="../../d6/d6a/a02633.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a></div><div class="ttdeci">#define _(String)</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d6a/a02633_source.html#l00023">amort.c:23</a></div></div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00093">93</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   93</span><span class="preprocessor">#define _ui_perror(msg)                                                        \</span></div>
-<div class="line"><span class="lineno">   94</span><span class="preprocessor">    {                                                                          \</span></div>
-<div class="line"><span class="lineno">   95</span><span class="preprocessor">        ssnprintf(em0, MAXLEN - 1, _(&quot;%s, line: %d&quot;), __FILE__, __LINE__ - 2); \</span></div>
-<div class="line"><span class="lineno">   96</span><span class="preprocessor">        strnz__cpy(em1, msg, MAXLEN - 1);                                      \</span></div>
-<div class="line"><span class="lineno">   97</span><span class="preprocessor">        ui_display_error(em0, em1, nullptr, nullptr);                          \</span></div>
-<div class="line"><span class="lineno">   98</span><span class="preprocessor">    }</span></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="ad299a87acfce8bb92a50f93fbfad2112" name="ad299a87acfce8bb92a50f93fbfad2112"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad299a87acfce8bb92a50f93fbfad2112">&#9670;&#160;</a></span>confirm</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define confirm</td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">{                                                            \</div>
-<div class="line">    if ((c = <a class="code hl_function" href="../../d8/d69/a02661.html#gab3d3c80c5b7bb6dc461a8e5746be7690">get_cmd_char</a>(<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>, &amp;n_cmd)) == <span class="charliteral">&#39;y&#39;</span> || c == <span class="charliteral">&#39;Y&#39;</span>) \</div>
-<div class="line">        ans = <span class="keyword">true</span>;                                          \</div>
-<div class="line">    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;n&#39;</span> || c == <span class="charliteral">&#39;N&#39;</span>)                           \</div>
-<div class="line">        ans = <span class="keyword">false</span>;                                         \</div>
-<div class="line">}</div>
-<div class="ttc" id="aa02661_html_gab3d3c80c5b7bb6dc461a8e5746be7690"><div class="ttname"><a href="../../d8/d69/a02661.html#gab3d3c80c5b7bb6dc461a8e5746be7690">get_cmd_char</a></div><div class="ttdeci">int get_cmd_char(View *, off_t *)</div><div class="ttdoc">Get Command Character from User Input.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00745">view_engine.c:745</a></div></div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00085">85</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   85</span><span class="preprocessor">#define confirm()                                                \</span></div>
-<div class="line"><span class="lineno">   86</span><span class="preprocessor">    {                                                            \</span></div>
-<div class="line"><span class="lineno">   87</span><span class="preprocessor">        if ((c = get_cmd_char(view, &amp;n_cmd)) == &#39;y&#39; || c == &#39;Y&#39;) \</span></div>
-<div class="line"><span class="lineno">   88</span><span class="preprocessor">            ans = true;                                          \</span></div>
-<div class="line"><span class="lineno">   89</span><span class="preprocessor">        else if (c == &#39;n&#39; || c == &#39;N&#39;)                           \</span></div>
-<div class="line"><span class="lineno">   90</span><span class="preprocessor">            ans = false;                                         \</span></div>
-<div class="line"><span class="lineno">   91</span><span class="preprocessor">    }</span></div>
-</div><!-- fragment -->
-</div>
-</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="acf05f3765de5aaca525173fe10b38a71" name="acf05f3765de5aaca525173fe10b38a71"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf05f3765de5aaca525173fe10b38a71">&#9670;&#160;</a></span>decode_token()</h2>
+<a id="a1f95a0fa1e35211caccf3a6ae9ab93de" name="a1f95a0fa1e35211caccf3a6ae9ab93de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f95a0fa1e35211caccf3a6ae9ab93de">&#9670;&#160;</a></span>end_pick_view()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">CellToken decode_token </td>
+          <td class="memname">void end_pick_view </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="../../d5/d6c/a02956.html">Init</a> *</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">mbstate_t *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>bytes_consumed</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l02491">2491</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 2491</span>                                                                                              {</div>
-<div class="line"><span class="lineno"> 2492</span>    CellToken tok = {.display = {0}, .width = 1, .is_special = <span class="keyword">false</span>};</div>
-<div class="line"><span class="lineno"> 2493</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> b = (<span class="keywordtype">unsigned</span> char)buf[0];</div>
-<div class="line"><span class="lineno"> 2494</span> </div>
-<div class="line"><span class="lineno"> 2495</span>    <span class="comment">// 1. Handle ASCII C0 control characters (0x00..0x1F) and DEL (0x7F)</span></div>
-<div class="line"><span class="lineno"> 2496</span>    <span class="keywordflow">if</span> (b &lt; 0x20 || b == 0x7F) {</div>
-<div class="line"><span class="lineno"> 2497</span>        *bytes_consumed = 1;</div>
-<div class="line"><span class="lineno"> 2498</span>        tok.width = 2;</div>
-<div class="line"><span class="lineno"> 2499</span>        tok.is_special = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno"> 2500</span>        tok.display[0] = <span class="charliteral">&#39;^&#39;</span>;</div>
-<div class="line"><span class="lineno"> 2501</span>        tok.display[1] = (b == 0x7F) ? <span class="charliteral">&#39;?&#39;</span> : (char)(b + <span class="stringliteral">&#39;@&#39;</span>); <span class="comment">// 0x00-&gt;^@, 0x01-&gt;^A, 0x7F-&gt;^?</span></div>
-<div class="line"><span class="lineno"> 2502</span>        <span class="keywordflow">return</span> tok;</div>
-<div class="line"><span class="lineno"> 2503</span>    }</div>
-<div class="line"><span class="lineno"> 2504</span> </div>
-<div class="line"><span class="lineno"> 2505</span>    <span class="comment">// 2. Attempt UTF-8 decode via mbrtowc</span></div>
-<div class="line"><span class="lineno"> 2506</span>    <span class="keywordtype">wchar_t</span> wc;</div>
-<div class="line"><span class="lineno"> 2507</span>    <span class="keywordtype">size_t</span> res = mbrtowc(&amp;wc, buf, len, state);</div>
-<div class="line"><span class="lineno"> 2508</span> </div>
-<div class="line"><span class="lineno"> 2509</span>    <span class="keywordflow">if</span> (res == (<span class="keywordtype">size_t</span>)-1 || res == (<span class="keywordtype">size_t</span>)-2) {</div>
-<div class="line"><span class="lineno"> 2510</span>        <span class="comment">// Invalid or truncated UTF-8 byte -&gt; Neovim single-byte fallback</span></div>
-<div class="line"><span class="lineno"> 2511</span>        memset(state, 0, <span class="keyword">sizeof</span>(*state));</div>
-<div class="line"><span class="lineno"> 2512</span>        *bytes_consumed = 1;</div>
-<div class="line"><span class="lineno"> 2513</span> </div>
-<div class="line"><span class="lineno"> 2514</span>        <span class="keywordflow">if</span> (b &gt;= 0x80 &amp;&amp; b &lt;= 0x9F) {</div>
-<div class="line"><span class="lineno"> 2515</span>            snprintf(tok.display, <span class="keyword">sizeof</span>(tok.display), <span class="stringliteral">&quot;&lt;%02x&gt;&quot;</span>, b);</div>
-<div class="line"><span class="lineno"> 2516</span>            tok.width = 4;</div>
-<div class="line"><span class="lineno"> 2517</span>            tok.is_special = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno"> 2518</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno"> 2519</span>            <span class="comment">// 0xA0..0xFF -&gt; Unicode U+00A0..U+00FF (2-byte UTF-8)</span></div>
-<div class="line"><span class="lineno"> 2520</span>            tok.display[0] = (char)(0xC0 | (b &gt;&gt; 6));</div>
-<div class="line"><span class="lineno"> 2521</span>            tok.display[1] = (char)(0x80 | (b &amp; 0x3F));</div>
-<div class="line"><span class="lineno"> 2522</span>            tok.width = 1;</div>
-<div class="line"><span class="lineno"> 2523</span>            tok.is_special = (b == 0xA0); <span class="comment">// Non-breaking space (nbsp)</span></div>
-<div class="line"><span class="lineno"> 2524</span>        }</div>
-<div class="line"><span class="lineno"> 2525</span>        <span class="keywordflow">return</span> tok;</div>
-<div class="line"><span class="lineno"> 2526</span>    }</div>
-<div class="line"><span class="lineno"> 2527</span> </div>
-<div class="line"><span class="lineno"> 2528</span>    <span class="comment">// 3. Valid UTF-8 sequence (res = 1..4)</span></div>
-<div class="line"><span class="lineno"> 2529</span>    *bytes_consumed = res;</div>
-<div class="line"><span class="lineno"> 2530</span> </div>
-<div class="line"><span class="lineno"> 2531</span>    <span class="comment">// Catch valid UTF-8 C1 control codepoints (U+0080..U+009F)</span></div>
-<div class="line"><span class="lineno"> 2532</span>    <span class="keywordflow">if</span> (wc &gt;= 0x80 &amp;&amp; wc &lt;= 0x9F) {</div>
-<div class="line"><span class="lineno"> 2533</span>        snprintf(tok.display, <span class="keyword">sizeof</span>(tok.display), <span class="stringliteral">&quot;&lt;%02x&gt;&quot;</span>, (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)wc);</div>
-<div class="line"><span class="lineno"> 2534</span>        tok.width = 4;</div>
-<div class="line"><span class="lineno"> 2535</span>        tok.is_special = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno"> 2536</span>        <span class="keywordflow">return</span> tok;</div>
-<div class="line"><span class="lineno"> 2537</span>    }</div>
-<div class="line"><span class="lineno"> 2538</span> </div>
-<div class="line"><span class="lineno"> 2539</span>    <span class="comment">// Normal printable character: compute safe cell width</span></div>
-<div class="line"><span class="lineno"> 2540</span>    <span class="keywordtype">int</span> w = wcwidth(wc);</div>
-<div class="line"><span class="lineno"> 2541</span>    <span class="keywordflow">if</span> (w &lt; 0) {</div>
-<div class="line"><span class="lineno"> 2542</span>        <span class="comment">// Other non-printable Unicode controls (e.g., U+2028) -&gt; &lt;xxxx&gt;</span></div>
-<div class="line"><span class="lineno"> 2543</span>        snprintf(tok.display, <span class="keyword">sizeof</span>(tok.display), <span class="stringliteral">&quot;&lt;%04x&gt;&quot;</span>, (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>)wc);</div>
-<div class="line"><span class="lineno"> 2544</span>        tok.width = 6;</div>
-<div class="line"><span class="lineno"> 2545</span>        tok.is_special = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno"> 2546</span>        <span class="keywordflow">return</span> tok;</div>
-<div class="line"><span class="lineno"> 2547</span>    }</div>
-<div class="line"><span class="lineno"> 2548</span> </div>
-<div class="line"><span class="lineno"> 2549</span>    <span class="comment">// Copy original valid UTF-8 bytes directly (or encode via unicode_to_utf8_gcluster)</span></div>
-<div class="line"><span class="lineno"> 2550</span>    memcpy(tok.display, buf, res);</div>
-<div class="line"><span class="lineno"> 2551</span>    tok.width = w; <span class="comment">// 0 for combining marks, 1 for standard, 2 for CJK/emoji</span></div>
-<div class="line"><span class="lineno"> 2552</span>    tok.is_special = (wc == 0x00A0);</div>
-<div class="line"><span class="lineno"> 2553</span>    <span class="keywordflow">return</span> tok;</div>
-<div class="line"><span class="lineno"> 2554</span>}</div>
-</div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l02233">fmt_line()</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_acf05f3765de5aaca525173fe10b38a71_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
 </div>
 </div>
-<a id="ab3b574fd6a4e4b0c053f1ca18218f331" name="ab3b574fd6a4e4b0c053f1ca18218f331"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3b574fd6a4e4b0c053f1ca18218f331">&#9670;&#160;</a></span>get_line()</h2>
+<a id="a1746b889bc7fa07bbfa70ab65619f140" name="a1746b889bc7fa07bbfa70ab65619f140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1746b889bc7fa07bbfa70ab65619f140">&#9670;&#160;</a></span>open_pick_win()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void get_line </td>
+          <td class="memname">int open_pick_win </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d1/d24/a02975.html">View</a> *</td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="../../d5/d6c/a02956.html">Init</a> *</td>          <td class="paramname"><span class="paramname"><em>init</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">off_t</td>          <td class="paramname"><span class="paramname"><em>line</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>__get_line </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l01885">1885</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1885</span>                                      {</div>
-<div class="line"><span class="lineno"> 1886</span>    <span class="comment">// if (view-&gt;f_eod)</span></div>
-<div class="line"><span class="lineno"> 1887</span>    <span class="comment">//     return;</span></div>
-<div class="line"><span class="lineno"> 1888</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no = line;</div>
-<div class="line"><span class="lineno"> 1889</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;file_pos = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_tbl[<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no];</div>
-<div class="line"><span class="lineno"> 1890</span>    <span class="keywordtype">char</span> c;</div>
-<div class="line"><span class="lineno"> 1891</span>    <span class="keywordtype">char</span> *line_in_p;</div>
-<div class="line"><span class="lineno"> 1892</span> </div>
-<div class="line"><span class="lineno"> 1893</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_eod = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno"> 1894</span>    <a class="code hl_define" href="../../d8/d69/a02661.html#gafa98387c57104e28e438d8bbc23b26eb">get_next_char</a>();</div>
-<div class="line"><span class="lineno"> 1895</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_eod) {</div>
-<div class="line"><span class="lineno"> 1896</span>        <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no = line;</div>
-<div class="line"><span class="lineno"> 1897</span>        <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no_max = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no;</div>
-<div class="line"><span class="lineno"> 1898</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno"> 1899</span>    }</div>
-<div class="line"><span class="lineno"> 1900</span>    line_in_p = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;line_in_s;</div>
-<div class="line"><span class="lineno"> 1901</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;line_in_beg_p = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;line_in_s;</div>
-<div class="line"><span class="lineno"> 1902</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;line_in_end_p = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;line_in_s + <a class="code hl_define" href="../../de/d90/a01919.html#adc3d88deb82e66426d66e559bba7ef1e">PAD_COLS</a> - 1;</div>
-<div class="line"><span class="lineno"> 1903</span>    <span class="keywordflow">while</span> (1) {</div>
-<div class="line"><span class="lineno"> 1904</span>        <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;\n&#39;</span> || c == <span class="charliteral">&#39;\0&#39;</span>)</div>
-<div class="line"><span class="lineno"> 1905</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1906</span>        <span class="keywordflow">if</span> (line_in_p &gt; <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;line_in_end_p) {</div>
-<div class="line"><span class="lineno"> 1907</span>            *line_in_p = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno"> 1908</span>            <a class="code hl_function" href="../../d3/dd0/a02662.html#gadd75615038c32b4c07a6842dfe2fc37a">increment_ln</a>(<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>);</div>
-<div class="line"><span class="lineno"> 1909</span>            <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no_max = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no;</div>
-<div class="line"><span class="lineno"> 1910</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1911</span>        }</div>
-<div class="line"><span class="lineno"> 1912</span>        *line_in_p++ = c;</div>
-<div class="line"><span class="lineno"> 1913</span>        <a class="code hl_define" href="../../d8/d69/a02661.html#gafa98387c57104e28e438d8bbc23b26eb">get_next_char</a>();</div>
-<div class="line"><span class="lineno"> 1914</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_eod) {</div>
-<div class="line"><span class="lineno"> 1915</span>            <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no = line;</div>
-<div class="line"><span class="lineno"> 1916</span>            <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no_max = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no;</div>
-<div class="line"><span class="lineno"> 1917</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno"> 1918</span>        }</div>
-<div class="line"><span class="lineno"> 1919</span>    }</div>
-<div class="line"><span class="lineno"> 1920</span>    *line_in_p = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno"> 1921</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_squeeze) {</div>
-<div class="line"><span class="lineno"> 1922</span>        <span class="keywordflow">while</span> (1) {</div>
-<div class="line"><span class="lineno"> 1923</span>            <a class="code hl_define" href="../../d8/d69/a02661.html#gafa98387c57104e28e438d8bbc23b26eb">get_next_char</a>();</div>
-<div class="line"><span class="lineno"> 1924</span>            <span class="keywordflow">if</span> (c != <span class="charliteral">&#39;\n&#39;</span> &amp;&amp; c != <span class="charliteral">&#39;\0&#39;</span>)</div>
-<div class="line"><span class="lineno"> 1925</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1926</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_eod) {</div>
-<div class="line"><span class="lineno"> 1927</span>                <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no = line;</div>
-<div class="line"><span class="lineno"> 1928</span>                <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no_max = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no;</div>
-<div class="line"><span class="lineno"> 1929</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1930</span>            }</div>
-<div class="line"><span class="lineno"> 1931</span>        }</div>
-<div class="line"><span class="lineno"> 1932</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_eod) {</div>
-<div class="line"><span class="lineno"> 1933</span>            <a class="code hl_define" href="../../d8/d69/a02661.html#ga56a278d5d4b1808207f550ee3a61c476">get_prev_char</a>();</div>
-<div class="line"><span class="lineno"> 1934</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno"> 1935</span>        }</div>
-<div class="line"><span class="lineno"> 1936</span>    }</div>
-<div class="line"><span class="lineno"> 1937</span> </div>
-<div class="line"><span class="lineno"> 1938</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no = line;</div>
-<div class="line"><span class="lineno"> 1939</span>    <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno"> 1940</span>}</div>
-<div class="ttc" id="aa01919_html_adc3d88deb82e66426d66e559bba7ef1e"><div class="ttname"><a href="../../de/d90/a01919.html#adc3d88deb82e66426d66e559bba7ef1e">PAD_COLS</a></div><div class="ttdeci">#define PAD_COLS</div><div class="ttdef"><b>Definition</b> <a href="../../de/d90/a01919_source.html#l00039">view.h:39</a></div></div>
-<div class="ttc" id="aa02661_html_ga56a278d5d4b1808207f550ee3a61c476"><div class="ttname"><a href="../../d8/d69/a02661.html#ga56a278d5d4b1808207f550ee3a61c476">get_prev_char</a></div><div class="ttdeci">#define get_prev_char()</div><div class="ttdoc">read the previous characater from the virtual fileThere is no need to track line numbers when moving ...</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00072">view_engine.c:72</a></div></div>
-<div class="ttc" id="aa02661_html_gafa98387c57104e28e438d8bbc23b26eb"><div class="ttname"><a href="../../d8/d69/a02661.html#gafa98387c57104e28e438d8bbc23b26eb">get_next_char</a></div><div class="ttdeci">#define get_next_char()</div><div class="ttdoc">read the next characater from the virtual file</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00049">view_engine.c:49</a></div></div>
-<div class="ttc" id="aa02662_html_gadd75615038c32b4c07a6842dfe2fc37a"><div class="ttname"><a href="../../d3/dd0/a02662.html#gadd75615038c32b4c07a6842dfe2fc37a">increment_ln</a></div><div class="ttdeci">void increment_ln(View *)</div><div class="ttdoc">Increment Line Index and Update Line Table.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l02108">view_engine.c:2108</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00246">246</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  246</span>                              {</div>
+<div class="line"><span class="lineno">  247</span>    uint maxy, maxx;</div>
+<div class="line"><span class="lineno">  248</span>    uint whitespace_ratio = 15;</div>
+<div class="line"><span class="lineno">  249</span>    uint usable_lines;</div>
+<div class="line"><span class="lineno">  250</span>    uint pick_ratio = 50;</div>
+<div class="line"><span class="lineno">  251</span>    uint tbl_max_cols, pg_max_objs;</div>
+<div class="line"><span class="lineno">  252</span> </div>
+<div class="line"><span class="lineno">  253</span>    <a class="code hl_struct" href="../../d3/dff/a02976.html">Pick</a> *<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a> = init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#af3104cb96c60806b3e75cebad2d09ed9">pick</a>;</div>
+<div class="line"><span class="lineno">  254</span>    <a class="code hl_function" href="../../d0/d36/a01916.html#a995c30e2a903c8a14657cce90c4356b6">ui_get_screen_size</a>(&amp;maxy, &amp;maxx);</div>
+<div class="line"><span class="lineno">  255</span>    <span class="comment">// Screen Geometry</span></div>
+<div class="line"><span class="lineno">  256</span>    <span class="comment">// Calculate pick window size and position based on terminal size and pick</span></div>
+<div class="line"><span class="lineno">  257</span>    <span class="comment">// parameters</span></div>
+<div class="line"><span class="lineno">  258</span>    <span class="comment">//</span></div>
+<div class="line"><span class="lineno">  259</span>    <span class="comment">// Calculate line usage:</span></div>
+<div class="line"><span class="lineno">  260</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begy == 0)</div>
+<div class="line"><span class="lineno">  261</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begy = (maxy * whitespace_ratio) / 200;</div>
+<div class="line"><span class="lineno">  262</span>    usable_lines = maxy - (maxy * whitespace_ratio) / 100;</div>
+<div class="line"><span class="lineno">  263</span>    usable_lines -= <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begy;</div>
+<div class="line"><span class="lineno">  264</span>    usable_lines -= 5; <span class="comment">// Pick overhead lines</span></div>
+<div class="line"><span class="lineno">  265</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;p_view_files) {</div>
+<div class="line"><span class="lineno">  266</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines == 0) {</div>
+<div class="line"><span class="lineno">  267</span>            <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines = usable_lines * pick_ratio / 100;</div>
+<div class="line"><span class="lineno">  268</span>            usable_lines -= <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines;</div>
+<div class="line"><span class="lineno">  269</span>        }</div>
+<div class="line"><span class="lineno">  270</span>        init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#a67b93629afab1e40bcb4bc3649faf5cf">begy</a> = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begy + 5 + <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines;</div>
+<div class="line"><span class="lineno">  271</span>        init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#a0d978afa855525ab58010653ef1678db">begx</a> = 0;</div>
+<div class="line"><span class="lineno">  272</span>        usable_lines -= 3; <span class="comment">// View overhead lines</span></div>
+<div class="line"><span class="lineno">  273</span>        init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#ac4bf0f10f3b4af5f9bb1bf8fac26b1a5">lines</a> = usable_lines;</div>
+<div class="line"><span class="lineno">  274</span>        init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#a46836b8913a0bc9e458372ca749ebae4">cols</a> = maxx - 2;</div>
+<div class="line"><span class="lineno">  275</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines == 0)</div>
+<div class="line"><span class="lineno">  276</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines = usable_lines;</div>
+<div class="line"><span class="lineno">  277</span> </div>
+<div class="line"><span class="lineno">  278</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col_width = <a class="code hl_define" href="../../db/d8b/a02594.html#affe776513b24d84b39af8ab0930fef7f">max</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col_width, 4);</div>
+<div class="line"><span class="lineno">  279</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col_width = <a class="code hl_define" href="../../db/d8b/a02594.html#abb702d8b501669a23aa0ab3b281b9384">min</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col_width, (maxx - (2 + <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begx)));</div>
+<div class="line"><span class="lineno">  280</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;m_idx = 0; <span class="comment">// master index</span></div>
+<div class="line"><span class="lineno">  281</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx = 0; <span class="comment">// display index</span></div>
+<div class="line"><span class="lineno">  282</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;m_idx &lt; <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;m_cnt)</div>
+<div class="line"><span class="lineno">  283</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_object[<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx++] = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;m_object[<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;m_idx++];</div>
+<div class="line"><span class="lineno">  284</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx;</div>
+<div class="line"><span class="lineno">  285</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt &lt;= <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines) {</div>
+<div class="line"><span class="lineno">  286</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_lines = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt;</div>
+<div class="line"><span class="lineno">  287</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt;</div>
+<div class="line"><span class="lineno">  288</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_cols = 1;</div>
+<div class="line"><span class="lineno">  289</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  290</span>        tbl_max_cols = ((maxx - (2 + <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begx)) / (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col_width + 1));</div>
+<div class="line"><span class="lineno">  291</span>        pg_max_objs = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines * tbl_max_cols;</div>
+<div class="line"><span class="lineno">  292</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt &gt; pg_max_objs)</div>
+<div class="line"><span class="lineno">  293</span>            <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_cols = tbl_max_cols;</div>
+<div class="line"><span class="lineno">  294</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  295</span>            <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_cols = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt / <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines;</div>
+<div class="line"><span class="lineno">  296</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_lines = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt / tbl_max_cols;</div>
+<div class="line"><span class="lineno">  297</span>    }</div>
+<div class="line"><span class="lineno">  298</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_pages = (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_lines / (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines - 1)) + 1;</div>
+<div class="line"><span class="lineno">  299</span>    <span class="comment">// pick-&gt;lines = (pick-&gt;tbl_lines + pick-&gt;tbl_pages - 1) / pick-&gt;tbl_pages;</span></div>
+<div class="line"><span class="lineno">  300</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_page = 0;</div>
+<div class="line"><span class="lineno">  301</span>    <span class="comment">// if (pick-&gt;begy == 0)</span></div>
+<div class="line"><span class="lineno">  302</span>    <span class="comment">//     pick-&gt;begy = (LINES - pick-&gt;lines) / 5;</span></div>
+<div class="line"><span class="lineno">  303</span>    <span class="comment">// else if (pick-&gt;begy + pick-&gt;lines &gt; LINES - 4)</span></div>
+<div class="line"><span class="lineno">  304</span>    <span class="comment">//     pick-&gt;begy = LINES - pick-&gt;lines - 2;</span></div>
+<div class="line"><span class="lineno">  305</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;width = (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col_width + 1) * <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_cols;</div>
+<div class="line"><span class="lineno">  306</span> </div>
+<div class="line"><span class="lineno">  307</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;width = <a class="code hl_define" href="../../db/d8b/a02594.html#affe776513b24d84b39af8ab0930fef7f">max</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;width, 60);</div>
+<div class="line"><span class="lineno">  308</span>    <span class="keywordtype">char</span> tmp_str[<a class="code hl_define" href="../../d4/d61/a02588.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>];</div>
+<div class="line"><span class="lineno">  309</span> </div>
+<div class="line"><span class="lineno">  310</span>    <span class="keywordtype">int</span> ui_split_win_lines = 2;</div>
+<div class="line"><span class="lineno">  311</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="../../d8/dd8/a02685.html#ga1e2b4505fa2ecccaffb8d06d65935c3b">ui_tracked_sfc_split_box</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;width, ui_split_win_lines, 0, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begy, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begx, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;title)) {</div>
+<div class="line"><span class="lineno">  312</span>        <a class="code hl_function" href="../../de/dca/a01907.html#aacbb10d4b8fe2022fd277e3e2d94f7e2">ssnprintf</a>(tmp_str, <a class="code hl_define" href="../../d4/d61/a02588.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1, <span class="stringliteral">&quot;ui_tracked_sfc_split_box(%d, %d, %d, %d, %d, %d, %s) failed&quot;</span>,</div>
+<div class="line"><span class="lineno">  313</span>                  <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;width, ui_split_win_lines, 0, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begy, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;begx, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;title);</div>
+<div class="line"><span class="lineno">  314</span>        <a class="code hl_function" href="../../d4/dfe/a02688.html#ga4116e1ddb027fa6ecdad8c438e1aa244">ui_perror</a>(tmp_str);</div>
+<div class="line"><span class="lineno">  315</span>        <span class="keywordflow">return</span> (1);</div>
+<div class="line"><span class="lineno">  316</span>    }</div>
+<div class="line"><span class="lineno">  317</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;surface = <a class="code hl_variable" href="../../d0/d36/a01916.html#a8165e12a754304d517313c134485944a">ui_surface</a>[<a class="code hl_variable" href="../../d0/d36/a01916.html#aadb95339d79605a820662ff77af6b652">sfc_ptr</a>];</div>
+<div class="line"><span class="lineno">  318</span>    <a class="code hl_struct" href="../../dc/d80/a02756.html">UiSurface</a> *sfc = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;surface;</div>
+<div class="line"><span class="lineno">  319</span>    <a class="code hl_function" href="../../d0/d36/a01916.html#a26405767c81d97ce8cd4c5e5d08f3bfb">ui_setscrreg</a>(sfc, WIN, 0, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines - 1);</div>
+<div class="line"><span class="lineno">  320</span>    <a class="code hl_function" href="../../d0/d36/a01916.html#ad1cd7e4b0fdb0aa358ee36081fba2331">ui_scrollok</a>(sfc, WIN, <span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">  321</span>    <a class="code hl_function" href="../../d0/d36/a01916.html#afcd0cba0c62f0fee4adb4d081e728797">ui_keypad</a>(sfc, WIN, <span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">  322</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;separator_line = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines + 1;</div>
+<div class="line"><span class="lineno">  323</span> </div>
+<div class="line"><span class="lineno">  324</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;x = 1;</div>
+<div class="line"><span class="lineno">  325</span> </div>
+<div class="line"><span class="lineno">  326</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron = <a class="code hl_function" href="../../db/d84/a02686.html#ga3c26ced65607d420aeca166b6b33ae47">ui_new_chyron</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;surface, WIN2);</div>
+<div class="line"><span class="lineno">  327</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 1, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;F1 Help&quot;</span>), <a class="code hl_define" href="../../dd/d19/a01922.html#a829edebd2b32037d809c36b80d476a3c">UIKEY_F01</a>);</div>
+<div class="line"><span class="lineno">  328</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 2, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;F9 Cancel&quot;</span>),</div>
+<div class="line"><span class="lineno">  329</span>                      <a class="code hl_define" href="../../dd/d19/a01922.html#a60a2a6a06eb94ebea4d601584600c1f8">UIKEY_F09</a>);</div>
+<div class="line"><span class="lineno">  330</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 3, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;F10 Accept&quot;</span>),</div>
+<div class="line"><span class="lineno">  331</span>                      <a class="code hl_define" href="../../dd/d19/a01922.html#a9b514c25f7172ce9664f3bd21d0c9c19">UIKEY_F10</a>);</div>
+<div class="line"><span class="lineno">  332</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 4, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;F11 View&quot;</span>),</div>
+<div class="line"><span class="lineno">  333</span>                      <a class="code hl_define" href="../../dd/d19/a01922.html#adbc90fc3c702e8eba7fb2195536b820c">UIKEY_F11</a>);</div>
+<div class="line"><span class="lineno">  334</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 5, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;&lt;q&gt; Quit View&quot;</span>),</div>
+<div class="line"><span class="lineno">  335</span>                      <span class="charliteral">&#39;q&#39;</span>);</div>
+<div class="line"><span class="lineno">  336</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 6, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;&lt;Sp&gt; Process&quot;</span>), <span class="charliteral">&#39; &#39;</span>);</div>
+<div class="line"><span class="lineno">  337</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 7, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;&lt;Sp&gt; Edit&quot;</span>), <span class="charliteral">&#39; &#39;</span>);</div>
+<div class="line"><span class="lineno">  338</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 9, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;&lt;Tab&gt; Search&quot;</span>),</div>
+<div class="line"><span class="lineno">  339</span>                      <span class="charliteral">&#39;\t&#39;</span>);</div>
+<div class="line"><span class="lineno">  340</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 10, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;&lt;Tab&gt; Select&quot;</span>),</div>
+<div class="line"><span class="lineno">  341</span>                      <span class="charliteral">&#39;\t&#39;</span>);</div>
+<div class="line"><span class="lineno">  342</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 11, <span class="stringliteral">&quot;PgUp&quot;</span>,</div>
+<div class="line"><span class="lineno">  343</span>                      <a class="code hl_define" href="../../dd/d19/a01922.html#a6c9ae61520f9da1d121f40b0c6b77f42">UIKEY_PPAGE</a>);</div>
+<div class="line"><span class="lineno">  344</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 12, <span class="stringliteral">&quot;PgDn&quot;</span>,</div>
+<div class="line"><span class="lineno">  345</span>                      <a class="code hl_define" href="../../dd/d19/a01922.html#af84d760f284b95fd4bd0a0b38c6ff2ab">UIKEY_NPAGE</a>);</div>
+<div class="line"><span class="lineno">  346</span>    <a class="code hl_function" href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron, 13, <span class="stringliteral">&quot;INS&quot;</span>, <a class="code hl_define" href="../../dd/d19/a01922.html#a68b7a95c70f3533312c422c9db80114d">UIKEY_IC</a>);</div>
+<div class="line"><span class="lineno">  347</span>    <a class="code hl_function" href="../../de/dbb/a02679.html#ga6e4762c27b7409e55dcc20ff27aa30d5">pick_std_chyron</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>);</div>
+<div class="line"><span class="lineno">  348</span>    <a class="code hl_function" href="../../db/d84/a02686.html#gae7e998534ea17601ca473206547f1c15">ui_compile_chyron</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron);</div>
+<div class="line"><span class="lineno">  349</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  350</span>}</div>
+<div class="ttc" id="aa01907_html_aacbb10d4b8fe2022fd277e3e2d94f7e2"><div class="ttname"><a href="../../de/dca/a01907.html#aacbb10d4b8fe2022fd277e3e2d94f7e2">ssnprintf</a></div><div class="ttdeci">size_t ssnprintf(char *, size_t, const char *,...)</div><div class="ttdoc">Custom safe string formatting utility (Variadic version).</div><div class="ttdef"><b>Definition</b> <a href="../../df/de4/a02651_source.html#l00352">futil.c:352</a></div></div>
+<div class="ttc" id="aa01916_html_a26405767c81d97ce8cd4c5e5d08f3bfb"><div class="ttname"><a href="../../d0/d36/a01916.html#a26405767c81d97ce8cd4c5e5d08f3bfb">ui_setscrreg</a></div><div class="ttdeci">int ui_setscrreg(UiSurface *s, ss_t w, uint top, uint bottom)</div><div class="ttdoc">Set the scrolling region for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00877">ui_ncurses.c:877</a></div></div>
+<div class="ttc" id="aa01916_html_a8165e12a754304d517313c134485944a"><div class="ttname"><a href="../../d0/d36/a01916.html#a8165e12a754304d517313c134485944a">ui_surface</a></div><div class="ttdeci">UiSurface * ui_surface[UI_SFC_MAX]</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00045">ui_ncurses.c:45</a></div></div>
+<div class="ttc" id="aa01916_html_a995c30e2a903c8a14657cce90c4356b6"><div class="ttname"><a href="../../d0/d36/a01916.html#a995c30e2a903c8a14657cce90c4356b6">ui_get_screen_size</a></div><div class="ttdeci">void ui_get_screen_size(uint *lines, uint *cols)</div><div class="ttdoc">Get the current screen size (number of lines and columns).</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00761">ui_ncurses.c:761</a></div></div>
+<div class="ttc" id="aa01916_html_aadb95339d79605a820662ff77af6b652"><div class="ttname"><a href="../../d0/d36/a01916.html#aadb95339d79605a820662ff77af6b652">sfc_ptr</a></div><div class="ttdeci">int sfc_ptr</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00047">ui_ncurses.c:47</a></div></div>
+<div class="ttc" id="aa01916_html_ad1cd7e4b0fdb0aa358ee36081fba2331"><div class="ttname"><a href="../../d0/d36/a01916.html#ad1cd7e4b0fdb0aa358ee36081fba2331">ui_scrollok</a></div><div class="ttdeci">int ui_scrollok(UiSurface *s, ss_t w, bool enable)</div><div class="ttdoc">Enable or disable scrolling for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00808">ui_ncurses.c:808</a></div></div>
+<div class="ttc" id="aa01916_html_afcd0cba0c62f0fee4adb4d081e728797"><div class="ttname"><a href="../../d0/d36/a01916.html#afcd0cba0c62f0fee4adb4d081e728797">ui_keypad</a></div><div class="ttdeci">int ui_keypad(UiSurface *s, ss_t w, bool enable)</div><div class="ttdoc">Enable or disable the keypad for a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00824">ui_ncurses.c:824</a></div></div>
+<div class="ttc" id="aa01922_html_a60a2a6a06eb94ebea4d601584600c1f8"><div class="ttname"><a href="../../dd/d19/a01922.html#a60a2a6a06eb94ebea4d601584600c1f8">UIKEY_F09</a></div><div class="ttdeci">#define UIKEY_F09</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00056">ui_ncurses_internal.h:56</a></div></div>
+<div class="ttc" id="aa01922_html_a68b7a95c70f3533312c422c9db80114d"><div class="ttname"><a href="../../dd/d19/a01922.html#a68b7a95c70f3533312c422c9db80114d">UIKEY_IC</a></div><div class="ttdeci">#define UIKEY_IC</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00041">ui_ncurses_internal.h:41</a></div></div>
+<div class="ttc" id="aa01922_html_a6c9ae61520f9da1d121f40b0c6b77f42"><div class="ttname"><a href="../../dd/d19/a01922.html#a6c9ae61520f9da1d121f40b0c6b77f42">UIKEY_PPAGE</a></div><div class="ttdeci">#define UIKEY_PPAGE</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00045">ui_ncurses_internal.h:45</a></div></div>
+<div class="ttc" id="aa01922_html_a829edebd2b32037d809c36b80d476a3c"><div class="ttname"><a href="../../dd/d19/a01922.html#a829edebd2b32037d809c36b80d476a3c">UIKEY_F01</a></div><div class="ttdeci">#define UIKEY_F01</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00048">ui_ncurses_internal.h:48</a></div></div>
+<div class="ttc" id="aa01922_html_a9b514c25f7172ce9664f3bd21d0c9c19"><div class="ttname"><a href="../../dd/d19/a01922.html#a9b514c25f7172ce9664f3bd21d0c9c19">UIKEY_F10</a></div><div class="ttdeci">#define UIKEY_F10</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00057">ui_ncurses_internal.h:57</a></div></div>
+<div class="ttc" id="aa01922_html_adbc90fc3c702e8eba7fb2195536b820c"><div class="ttname"><a href="../../dd/d19/a01922.html#adbc90fc3c702e8eba7fb2195536b820c">UIKEY_F11</a></div><div class="ttdeci">#define UIKEY_F11</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00058">ui_ncurses_internal.h:58</a></div></div>
+<div class="ttc" id="aa01922_html_af84d760f284b95fd4bd0a0b38c6ff2ab"><div class="ttname"><a href="../../dd/d19/a01922.html#af84d760f284b95fd4bd0a0b38c6ff2ab">UIKEY_NPAGE</a></div><div class="ttdeci">#define UIKEY_NPAGE</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d19/a01922_source.html#l00044">ui_ncurses_internal.h:44</a></div></div>
+<div class="ttc" id="aa02576_html_ab3af3b483170c93daaa938e5ef9c8b07"><div class="ttname"><a href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></div><div class="ttdeci">Pick * pick</div><div class="ttdef"><b>Definition</b> <a href="../../d0/df5/a02576_source.html#l00036">mem.c:36</a></div></div>
+<div class="ttc" id="aa02588_html_ae6648cd71a8bd49d58ae8ed33ba910d1"><div class="ttname"><a href="../../d4/d61/a02588.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a></div><div class="ttdeci">#define MAXLEN</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d61/a02588_source.html#l00015">curskeys.c:15</a></div></div>
+<div class="ttc" id="aa02594_html_abb702d8b501669a23aa0ab3b281b9384"><div class="ttname"><a href="../../db/d8b/a02594.html#abb702d8b501669a23aa0ab3b281b9384">min</a></div><div class="ttdeci">#define min(x, y)</div><div class="ttdef"><b>Definition</b> <a href="../../db/d8b/a02594_source.html#l00227">lf.h:227</a></div></div>
+<div class="ttc" id="aa02594_html_affe776513b24d84b39af8ab0930fef7f"><div class="ttname"><a href="../../db/d8b/a02594.html#affe776513b24d84b39af8ab0930fef7f">max</a></div><div class="ttdeci">#define max(a, b)</div><div class="ttdef"><b>Definition</b> <a href="../../db/d8b/a02594_source.html#l00221">lf.h:221</a></div></div>
+<div class="ttc" id="aa02654_html_a32a3cf3d9dd914f5aeeca5423c157934"><div class="ttname"><a href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a></div><div class="ttdeci">#define _(String)</div><div class="ttdef"><b>Definition</b> <a href="../../db/d4d/a02654_source.html#l00023">amort.c:23</a></div></div>
+<div class="ttc" id="aa02679_html_ga6e4762c27b7409e55dcc20ff27aa30d5"><div class="ttname"><a href="../../de/dbb/a02679.html#ga6e4762c27b7409e55dcc20ff27aa30d5">pick_std_chyron</a></div><div class="ttdeci">void pick_std_chyron(Pick *)</div><div class="ttdoc">Sets standard chyron key states based on pick structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00401">pick_engine.c:401</a></div></div>
+<div class="ttc" id="aa02685_html_ga1e2b4505fa2ecccaffb8d06d65935c3b"><div class="ttname"><a href="../../d8/dd8/a02685.html#ga1e2b4505fa2ecccaffb8d06d65935c3b">ui_tracked_sfc_split_box</a></div><div class="ttdeci">int ui_tracked_sfc_split_box(uint wlines, uint wcols, uint split_y, uint split_x, uint wbegy, uint wbegx, const char *wtitle)</div><div class="ttdoc">Create a new surface with a split box window.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00484">ui_common.c:484</a></div></div>
+<div class="ttc" id="aa02686_html_ga0b2193e0b21a5c8d5952b4783c239b3c"><div class="ttname"><a href="../../db/d84/a02686.html#ga0b2193e0b21a5c8d5952b4783c239b3c">ui_set_chyron_key</a></div><div class="ttdeci">void ui_set_chyron_key(UiChyron *chyron, uint k, char *s, uint kc)</div><div class="ttdoc">Set chyron key with default color pair (cp_nt_rev).</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00795">ui_common.c:795</a></div></div>
+<div class="ttc" id="aa02686_html_ga3c26ced65607d420aeca166b6b33ae47"><div class="ttname"><a href="../../db/d84/a02686.html#ga3c26ced65607d420aeca166b6b33ae47">ui_new_chyron</a></div><div class="ttdeci">UiChyron * ui_new_chyron(UiSurface *sfc, ss_t w)</div><div class="ttdoc">Create new chyron structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00677">ui_common.c:677</a></div></div>
+<div class="ttc" id="aa02686_html_gae7e998534ea17601ca473206547f1c15"><div class="ttname"><a href="../../db/d84/a02686.html#gae7e998534ea17601ca473206547f1c15">ui_compile_chyron</a></div><div class="ttdeci">void ui_compile_chyron(UiChyron *)</div><div class="ttdoc">construct the chyron string from the chyron structure</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00859">ui_common.c:859</a></div></div>
+<div class="ttc" id="aa02688_html_ga4116e1ddb027fa6ecdad8c438e1aa244"><div class="ttname"><a href="../../d4/dfe/a02688.html#ga4116e1ddb027fa6ecdad8c438e1aa244">ui_perror</a></div><div class="ttdeci">int ui_perror(char *emsg_str)</div><div class="ttdoc">Display a simple error message window or print to stderr.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l01339">ui_common.c:1339</a></div></div>
+<div class="ttc" id="aa02756_html"><div class="ttname"><a href="../../dc/d80/a02756.html">UiSurface</a></div><div class="ttdef"><b>Definition</b> <a href="../../d0/d36/a01916_source.html#l00374">ui_backend.h:374</a></div></div>
+<div class="ttc" id="aa02956_html_a0d978afa855525ab58010653ef1678db"><div class="ttname"><a href="../../d5/d6c/a02956.html#a0d978afa855525ab58010653ef1678db">Init::begx</a></div><div class="ttdeci">int begx</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00121">common.h:121</a></div></div>
+<div class="ttc" id="aa02956_html_a46836b8913a0bc9e458372ca749ebae4"><div class="ttname"><a href="../../d5/d6c/a02956.html#a46836b8913a0bc9e458372ca749ebae4">Init::cols</a></div><div class="ttdeci">int cols</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00119">common.h:119</a></div></div>
+<div class="ttc" id="aa02956_html_a67b93629afab1e40bcb4bc3649faf5cf"><div class="ttname"><a href="../../d5/d6c/a02956.html#a67b93629afab1e40bcb4bc3649faf5cf">Init::begy</a></div><div class="ttdeci">int begy</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00120">common.h:120</a></div></div>
+<div class="ttc" id="aa02956_html_ac4bf0f10f3b4af5f9bb1bf8fac26b1a5"><div class="ttname"><a href="../../d5/d6c/a02956.html#ac4bf0f10f3b4af5f9bb1bf8fac26b1a5">Init::lines</a></div><div class="ttdeci">int lines</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00118">common.h:118</a></div></div>
+<div class="ttc" id="aa02956_html_af3104cb96c60806b3e75cebad2d09ed9"><div class="ttname"><a href="../../d5/d6c/a02956.html#af3104cb96c60806b3e75cebad2d09ed9">Init::pick</a></div><div class="ttdeci">Pick * pick</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00191">common.h:191</a></div></div>
+<div class="ttc" id="aa02976_html"><div class="ttname"><a href="../../d3/dff/a02976.html">Pick</a></div><div class="ttdoc">Pick data structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d0d/a01904_source.html#l00025">pick.h:25</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../de/d90/a01919_source.html#l00100">View::f_eod</a>, <a class="el" href="../../de/d90/a01919_source.html#l00085">View::f_squeeze</a>, <a class="el" href="../../de/d90/a01919_source.html#l00151">View::file_pos</a>, <a class="el" href="../../d1/de9/a02591_source.html#l02108">increment_ln()</a>, <a class="el" href="../../de/d90/a01919_source.html#l00120">View::line_in_beg_p</a>, <a class="el" href="../../de/d90/a01919_source.html#l00121">View::line_in_end_p</a>, <a class="el" href="../../de/d90/a01919_source.html#l00114">View::line_in_s</a>, <a class="el" href="../../de/d90/a01919_source.html#l00184">View::ln_no</a>, <a class="el" href="../../de/d90/a01919_source.html#l00188">View::ln_no_max</a>, and <a class="el" href="../../de/d90/a01919_source.html#l00186">View::ln_tbl</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d8e/a01898_source.html#l00121">Init::begx</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00032">Pick::begx</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00120">Init::begy</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00031">Pick::begy</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00094">Pick::chyron</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00119">Init::cols</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00076">Pick::d_cnt</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00078">Pick::d_idx</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00079">Pick::d_object</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00118">Init::lines</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00029">Pick::lines</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00075">Pick::m_cnt</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00077">Pick::m_idx</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00071">Pick::m_object</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00064">Pick::p_view_files</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00191">Init::pick</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00401">pick_std_chyron()</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00092">Pick::separator_line</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00047">sfc_ptr</a>, <a class="el" href="../../df/de4/a02651_source.html#l00352">ssnprintf()</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00040">Pick::surface</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00091">Pick::tbl_col_width</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00089">Pick::tbl_cols</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00088">Pick::tbl_lines</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00086">Pick::tbl_page</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00085">Pick::tbl_pages</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00041">Pick::title</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00859">ui_compile_chyron()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00761">ui_get_screen_size()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00824">ui_keypad()</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00677">ui_new_chyron()</a>, <a class="el" href="../../d5/dba/a01940_source.html#l01339">ui_perror()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00808">ui_scrollok()</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00795">ui_set_chyron_key()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00877">ui_setscrreg()</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00045">ui_surface</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00484">ui_tracked_sfc_split_box()</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00030">Pick::width</a>, and <a class="el" href="../../d4/d0d/a01904_source.html#l00034">Pick::x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l01330">page_prev()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l01595">scroll_next()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l01739">scroll_prev()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l01145">search()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l01421">view_display_page()</a>, and <a class="el" href="../../d1/de9/a02591_source.html#l01025">write_view_buffer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00067">init_pick()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_ab3b574fd6a4e4b0c053f1ca18218f331_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_a1746b889bc7fa07bbfa70ab65619f140_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_ab3b574fd6a4e4b0c053f1ca18218f331_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_a1746b889bc7fa07bbfa70ab65619f140_icgraph.svg" width="100%" height="377"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ac12629dcd0351687cf64aa1d53bccf0a" name="ac12629dcd0351687cf64aa1d53bccf0a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac12629dcd0351687cf64aa1d53bccf0a">&#9670;&#160;</a></span>sync_pos()</h2>
+<a id="ac128d5d082b52050e2e0b7fc0d611ab3" name="ac128d5d082b52050e2e0b7fc0d611ab3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac128d5d082b52050e2e0b7fc0d611ab3">&#9670;&#160;</a></span>pick_engine()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sync_pos </td>
+          <td class="memname">int pick_engine </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d1/d24/a02975.html">View</a> *</td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="../../d5/d6c/a02956.html">Init</a> *</td>          <td class="paramname"><span class="paramname"><em>init</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">off_t</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enter picker loop to handle user input and interactions</p>
+<p>&lt; Buffer for user input in the field</p>
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00352">352</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  352</span>                            {</div>
+<div class="line"><span class="lineno">  353</span>    <span class="keywordtype">int</span> rc = 0;</div>
+<div class="line"><span class="lineno">  354</span>    <span class="keywordtype">bool</span> f_processed = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  355</span>    <a class="code hl_struct" href="../../d3/dff/a02976.html">Pick</a> *<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a> = init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#af3104cb96c60806b3e75cebad2d09ed9">pick</a>;</div>
+<div class="line"><span class="lineno">  358</span>    <span class="keywordtype">char</span> field[<a class="code hl_define" href="../../d4/d61/a02588.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]; </div>
+<div class="line"><span class="lineno">  359</span>    field[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">  360</span>    <a class="code hl_function" href="../../de/dbb/a02679.html#gabdcc916b6e3ac452000c280ec5f0d3cc">display_pick_page</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>);</div>
+<div class="line"><span class="lineno">  361</span>    <span class="keywordflow">do</span> {</div>
+<div class="line"><span class="lineno">  362</span>        rc = <a class="code hl_function" href="../../de/dbb/a02679.html#ga0dae7df97392da1a79cba0f852c11f5f">picker</a>(init, field);</div>
+<div class="line"><span class="lineno">  363</span>        <span class="keywordflow">if</span> (rc == <a class="code hl_define" href="../../dd/d19/a01922.html#a60a2a6a06eb94ebea4d601584600c1f8">UIKEY_F09</a>)</div>
+<div class="line"><span class="lineno">  364</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  365</span>        <span class="keywordflow">if</span> (rc == -1)</div>
+<div class="line"><span class="lineno">  366</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  367</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  368</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;select_cnt &gt; 0) {</div>
+<div class="line"><span class="lineno">  369</span>                <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;f_out_spec &amp;&amp; <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;out_spec[0]) {</div>
+<div class="line"><span class="lineno">  370</span>                    <a class="code hl_function" href="../../de/dbb/a02679.html#ga8feb6cd586d503a676b831ec722576fb">output_objects</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>);</div>
+<div class="line"><span class="lineno">  371</span>                    f_processed = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  372</span>                }</div>
+<div class="line"><span class="lineno">  373</span>                <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;f_cmd &amp;&amp; <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;cmd[0]) {</div>
+<div class="line"><span class="lineno">  374</span>                    <a class="code hl_function" href="../../de/dbb/a02679.html#gaf7fcbb1c8b67a4d11c86ba7209f397c2">exec_objects</a>(init);</div>
+<div class="line"><span class="lineno">  375</span>                    f_processed = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  376</span>                }</div>
+<div class="line"><span class="lineno">  377</span>                <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;f_read_theme) {</div>
+<div class="line"><span class="lineno">  378</span>                    <a class="code hl_function" href="#a969bb5ac3fcb5f3565448e8d0da6efc4">read_theme</a>(init);</div>
+<div class="line"><span class="lineno">  379</span>                    f_processed = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  380</span>                }</div>
+<div class="line"><span class="lineno">  381</span>                <span class="keywordflow">if</span> (f_processed) {</div>
+<div class="line"><span class="lineno">  382</span>                    <a class="code hl_function" href="../../d0/d36/a01916.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;surface, WIN2, 0, 0, <a class="code hl_define" href="../../db/d4d/a02654.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Selection Processed&quot;</span>));</div>
+<div class="line"><span class="lineno">  383</span>                    <a class="code hl_function" href="../../d0/d36/a01916.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;surface, WIN2);</div>
+<div class="line"><span class="lineno">  384</span>                }</div>
+<div class="line"><span class="lineno">  385</span>            }</div>
+<div class="line"><span class="lineno">  386</span>        }</div>
+<div class="line"><span class="lineno">  387</span>        <a class="code hl_function" href="../../de/dbb/a02679.html#ga98b36615c0627c4195c40b6c23d6062a">deselect_object</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>);</div>
+<div class="line"><span class="lineno">  388</span>    } <span class="keywordflow">while</span> (1);</div>
+<div class="line"><span class="lineno">  389</span>    <a class="code hl_function" href="../../db/d84/a02686.html#gac1c60440992fcf0d19a88aa52303625b">ui_destroy_chyron</a>(<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;chyron);</div>
+<div class="line"><span class="lineno">  390</span>    <span class="keywordflow">return</span> (rc);</div>
+<div class="line"><span class="lineno">  391</span>}</div>
+<div class="ttc" id="aa01916_html_a86f4a553274bdacdf7e4cd98d6dc3e17"><div class="ttname"><a href="../../d0/d36/a01916.html#a86f4a553274bdacdf7e4cd98d6dc3e17">ui_mvwaddstr</a></div><div class="ttdeci">int ui_mvwaddstr(UiSurface *s, ss_t w, uint y, uint x, const char *text)</div><div class="ttdoc">Display a text string at a specific position in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d18/a01925_source.html#l00205">ui_ncurses_display.c:205</a></div></div>
+<div class="ttc" id="aa01916_html_ad6aa95dfbb37afc2abaca3f46248c5af"><div class="ttname"><a href="../../d0/d36/a01916.html#ad6aa95dfbb37afc2abaca3f46248c5af">ui_wclrtoeol</a></div><div class="ttdeci">int ui_wclrtoeol(UiSurface *s, ss_t w)</div><div class="ttdoc">Clear to the end of the line in a surface window.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d18/a01925_source.html#l00037">ui_ncurses_display.c:37</a></div></div>
+<div class="ttc" id="aa02591_html_a969bb5ac3fcb5f3565448e8d0da6efc4"><div class="ttname"><a href="#a969bb5ac3fcb5f3565448e8d0da6efc4">read_theme</a></div><div class="ttdeci">int read_theme(Init *)</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00613">pick_engine.c:613</a></div></div>
+<div class="ttc" id="aa02679_html_ga0dae7df97392da1a79cba0f852c11f5f"><div class="ttname"><a href="../../de/dbb/a02679.html#ga0dae7df97392da1a79cba0f852c11f5f">picker</a></div><div class="ttdeci">int picker(Init *, char *field)</div><div class="ttdoc">Main loop for handling user input and interactions in the pick interface.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00879">pick_engine.c:879</a></div></div>
+<div class="ttc" id="aa02679_html_ga8feb6cd586d503a676b831ec722576fb"><div class="ttname"><a href="../../de/dbb/a02679.html#ga8feb6cd586d503a676b831ec722576fb">output_objects</a></div><div class="ttdeci">int output_objects(Pick *)</div><div class="ttdoc">Outputs selected objects to specified output file.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00634">pick_engine.c:634</a></div></div>
+<div class="ttc" id="aa02679_html_ga98b36615c0627c4195c40b6c23d6062a"><div class="ttname"><a href="../../de/dbb/a02679.html#ga98b36615c0627c4195c40b6c23d6062a">deselect_object</a></div><div class="ttdeci">void deselect_object(Pick *)</div><div class="ttdoc">Deselects the currently selected object in pick window.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00604">pick_engine.c:604</a></div></div>
+<div class="ttc" id="aa02679_html_gabdcc916b6e3ac452000c280ec5f0d3cc"><div class="ttname"><a href="../../de/dbb/a02679.html#gabdcc916b6e3ac452000c280ec5f0d3cc">display_pick_page</a></div><div class="ttdeci">void display_pick_page(Pick *)</div><div class="ttdoc">Displays current page of objects in pick window.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00458">pick_engine.c:458</a></div></div>
+<div class="ttc" id="aa02679_html_gaf7fcbb1c8b67a4d11c86ba7209f397c2"><div class="ttname"><a href="../../de/dbb/a02679.html#gaf7fcbb1c8b67a4d11c86ba7209f397c2">exec_objects</a></div><div class="ttdeci">int exec_objects(Init *)</div><div class="ttdoc">Executes specified command with selected objects as arguments.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/de9/a02591_source.html#l00686">pick_engine.c:686</a></div></div>
+<div class="ttc" id="aa02686_html_gac1c60440992fcf0d19a88aa52303625b"><div class="ttname"><a href="../../db/d84/a02686.html#gac1c60440992fcf0d19a88aa52303625b">ui_destroy_chyron</a></div><div class="ttdeci">UiChyron * ui_destroy_chyron(UiChyron *chyron)</div><div class="ttdoc">Destroy UiChyron structure.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00734">ui_common.c:734</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="../../d4/d0d/a01904_source.html#l00094">Pick::chyron</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00054">Pick::cmd</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00604">deselect_object()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00458">display_pick_page()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00686">exec_objects()</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00069">Pick::f_cmd</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00058">Pick::f_out_spec</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00062">Pick::f_read_theme</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00050">Pick::out_spec</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00634">output_objects()</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00191">Init::pick</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00879">picker()</a>, <a class="el" href="../../d1/de9/a02591_source.html#l00613">read_theme()</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00073">Pick::select_cnt</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00040">Pick::surface</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00734">ui_destroy_chyron()</a>, <a class="el" href="../../d6/d18/a01925_source.html#l00205">ui_mvwaddstr()</a>, and <a class="el" href="../../d6/d18/a01925_source.html#l00037">ui_wclrtoeol()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00067">init_pick()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_ac128d5d082b52050e2e0b7fc0d611ab3_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_ac128d5d082b52050e2e0b7fc0d611ab3_icgraph.svg" width="100%" height="377"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a969bb5ac3fcb5f3565448e8d0da6efc4" name="a969bb5ac3fcb5f3565448e8d0da6efc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a969bb5ac3fcb5f3565448e8d0da6efc4">&#9670;&#160;</a></span>read_theme()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int read_theme </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d5/d6c/a02956.html">Init</a> *</td>          <td class="paramname"><span class="paramname"><em>init</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l02161">2161</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 2161</span>                                     {</div>
-<div class="line"><span class="lineno"> 2162</span>    <span class="keywordtype">int</span> c = 0;</div>
-<div class="line"><span class="lineno"> 2163</span>    <span class="comment">// Advance view-&gt;ln_tbl[view-&gt;ln_no] to view-&gt;file_pos if necessary</span></div>
-<div class="line"><span class="lineno"> 2164</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_tbl[<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no] &lt; pos) {</div>
-<div class="line"><span class="lineno"> 2165</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no &gt;= <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no_max) {</div>
-<div class="line"><span class="lineno"> 2166</span>            <a class="code hl_define" href="../../d8/d69/a02661.html#gafa98387c57104e28e438d8bbc23b26eb">get_next_char</a>();</div>
-<div class="line"><span class="lineno"> 2167</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;f_eod)</div>
-<div class="line"><span class="lineno"> 2168</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 2169</span>        } <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno"> 2170</span>            <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no++;</div>
-<div class="line"><span class="lineno"> 2171</span>    }</div>
-<div class="line"><span class="lineno"> 2172</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_tbl[<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no] &gt; pos) {</div>
-<div class="line"><span class="lineno"> 2173</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no == 0)</div>
-<div class="line"><span class="lineno"> 2174</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 2175</span>        <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no--;</div>
-<div class="line"><span class="lineno"> 2176</span>    }</div>
-<div class="line"><span class="lineno"> 2177</span>    <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;file_pos = <a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_tbl[<a class="code hl_variable" href="../../df/d23/a02558.html#a0526d3d7efdca175914b95c2a86286de">view</a>-&gt;ln_no];</div>
-<div class="line"><span class="lineno"> 2178</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00613">613</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  613</span>                           {</div>
+<div class="line"><span class="lineno">  614</span>    <span class="keywordtype">int</span> rc;</div>
+<div class="line"><span class="lineno">  615</span>    <a class="code hl_function" href="../../d8/dc9/a02671.html#ga7ca67564069cf6340f80974451e029fb">expand_tilde</a>(init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#acd8f36c2465e877388885166636d9978">mapp_theme</a>, <a class="code hl_define" href="../../d4/d61/a02588.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
+<div class="line"><span class="lineno">  616</span>    rc = <a class="code hl_function" href="../../d5/dc3/a02674.html#ga965b9c4492a281b7e5fa456bb6686be3">process_config_file</a>(init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#acd8f36c2465e877388885166636d9978">mapp_theme</a>, init);</div>
+<div class="line"><span class="lineno">  617</span>    <span class="keywordflow">if</span> (rc)</div>
+<div class="line"><span class="lineno">  618</span>        <span class="keywordflow">return</span> rc;</div>
+<div class="line"><span class="lineno">  619</span>    <a class="code hl_struct" href="../../df/de1/a02844.html">SIO</a> *sio = init-&gt;<a class="code hl_variable" href="../../d5/d6c/a02956.html#a1c8d511fb38a59bbd882552e2d7f6058">sio</a>;</div>
+<div class="line"><span class="lineno">  620</span>    <a class="code hl_function" href="../../d8/dd8/a02685.html#gaac6710be4b09e91557943595f8d1ce00">ui_initialize_sio</a>(sio);</div>
+<div class="line"><span class="lineno">  621</span>    <a class="code hl_function" href="../../d0/d36/a01916.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a>();</div>
+<div class="line"><span class="lineno">  622</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  623</span>}</div>
+<div class="ttc" id="aa01916_html_a0a06ae7bae8563b699ce712ec266fe6f"><div class="ttname"><a href="../../d0/d36/a01916.html#a0a06ae7bae8563b699ce712ec266fe6f">ui_render</a></div><div class="ttdeci">void ui_render()</div><div class="ttdoc">Render the UI by updating panels and refreshing the display.</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00957">ui_ncurses.c:957</a></div></div>
+<div class="ttc" id="aa02671_html_ga7ca67564069cf6340f80974451e029fb"><div class="ttname"><a href="../../d8/dc9/a02671.html#ga7ca67564069cf6340f80974451e029fb">expand_tilde</a></div><div class="ttdeci">bool expand_tilde(char *, uint)</div><div class="ttdoc">Replaces &quot;~/&quot; in string with the user&#39;s home directory.</div><div class="ttdef"><b>Definition</b> <a href="../../df/de4/a02651_source.html#l00966">futil.c:966</a></div></div>
+<div class="ttc" id="aa02674_html_ga965b9c4492a281b7e5fa456bb6686be3"><div class="ttname"><a href="../../d5/dc3/a02674.html#ga965b9c4492a281b7e5fa456bb6686be3">process_config_file</a></div><div class="ttdeci">int process_config_file(char *, Init *)</div><div class="ttdoc">parse the configuration file specified in config_file_name and set Init struct values accordingly</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d96/a02642_source.html#l00702">init.c:702</a></div></div>
+<div class="ttc" id="aa02685_html_gaac6710be4b09e91557943595f8d1ce00"><div class="ttname"><a href="../../d8/dd8/a02685.html#gaac6710be4b09e91557943595f8d1ce00">ui_initialize_sio</a></div><div class="ttdeci">void ui_initialize_sio(SIO *sio)</div><div class="ttdoc">Initialize the SIO structure and set up color pairs and UiCells.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00252">ui_common.c:252</a></div></div>
+<div class="ttc" id="aa02844_html"><div class="ttname"><a href="../../df/de1/a02844.html">SIO</a></div><div class="ttdoc">Shared Internal Objects (SIO) structure for terminal UI library.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/d36/a01916_source.html#l00740">ui_backend.h:740</a></div></div>
+<div class="ttc" id="aa02956_html_a1c8d511fb38a59bbd882552e2d7f6058"><div class="ttname"><a href="../../d5/d6c/a02956.html#a1c8d511fb38a59bbd882552e2d7f6058">Init::sio</a></div><div class="ttdeci">SIO * sio</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00117">common.h:117</a></div></div>
+<div class="ttc" id="aa02956_html_acd8f36c2465e877388885166636d9978"><div class="ttname"><a href="../../d5/d6c/a02956.html#acd8f36c2465e877388885166636d9978">Init::mapp_theme</a></div><div class="ttdeci">char mapp_theme[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d8e/a01898_source.html#l00155">common.h:155</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../de/d90/a01919_source.html#l00100">View::f_eod</a>, <a class="el" href="../../de/d90/a01919_source.html#l00151">View::file_pos</a>, <a class="el" href="../../de/d90/a01919_source.html#l00184">View::ln_no</a>, <a class="el" href="../../de/d90/a01919_source.html#l00188">View::ln_no_max</a>, and <a class="el" href="../../de/d90/a01919_source.html#l00186">View::ln_tbl</a>.</p>
+<p class="reference">References <a class="el" href="../../df/de4/a02651_source.html#l00966">expand_tilde()</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00155">Init::mapp_theme</a>, <a class="el" href="../../d5/d96/a02642_source.html#l00702">process_config_file()</a>, <a class="el" href="../../dd/d8e/a01898_source.html#l00117">Init::sio</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00252">ui_initialize_sio()</a>, and <a class="el" href="../../df/dd8/a01943_source.html#l00957">ui_render()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l01949">go_to_eof()</a>, and <a class="el" href="../../d1/de9/a02591_source.html#l02019">go_to_position()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00352">pick_engine()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_a969bb5ac3fcb5f3565448e8d0da6efc4_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_ac12629dcd0351687cf64aa1d53bccf0a_icgraph.svg" width="100%" height="575"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_a969bb5ac3fcb5f3565448e8d0da6efc4_icgraph.svg" width="100%" height="377"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="af8679455ae5abbc5160b15a3c065e451" name="af8679455ae5abbc5160b15a3c065e451"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8679455ae5abbc5160b15a3c065e451">&#9670;&#160;</a></span>remove_right_angle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void remove_right_angle </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/dff/a02976.html">Pick</a> *</td>          <td class="paramname"><span class="paramname"><em>pick</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00562">562</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  562</span>                                    {</div>
+<div class="line"><span class="lineno">  563</span>    <a class="code hl_struct" href="../../dc/d80/a02756.html">UiSurface</a> *sfc = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;surface;</div>
+<div class="line"><span class="lineno">  564</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx &gt;= <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt)</div>
+<div class="line"><span class="lineno">  565</span>        <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_cnt - 1;</div>
+<div class="line"><span class="lineno">  566</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_line = (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx / <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_cols) % <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines;</div>
+<div class="line"><span class="lineno">  567</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;y = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_line + <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;y_offset;</div>
+<div class="line"><span class="lineno">  568</span>    <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx = <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_page * <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines * <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_cols + <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_col * <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;lines + <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;tbl_line;</div>
+<div class="line"><span class="lineno">  569</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;f_selected[<a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;d_idx])</div>
+<div class="line"><span class="lineno">  570</span>        <a class="code hl_function" href="../../d0/d36/a01916.html#a0ee03238cd237be8a6d9450eaac2c205">ui_mvwadd_wchnstr</a>(sfc, WIN, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;y, 0, &amp;<a class="code hl_variable" href="../../d0/d36/a01916.html#af78f6d9fbf7720842877cc39c1dd1975">cell_chk</a>, 1);</div>
+<div class="line"><span class="lineno">  571</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  572</span>        <a class="code hl_function" href="../../d0/d36/a01916.html#a0ee03238cd237be8a6d9450eaac2c205">ui_mvwadd_wchnstr</a>(sfc, WIN, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;y, 0, &amp;<a class="code hl_variable" href="../../d0/d36/a01916.html#a07a7bdff27eff9dd5ce8bc47a10f123d">cell_sp</a>, 1);</div>
+<div class="line"><span class="lineno">  573</span>    <a class="code hl_function" href="../../d0/d36/a01916.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a>(sfc, WIN, <a class="code hl_variable" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a>-&gt;y, 0);</div>
+<div class="line"><span class="lineno">  574</span>}</div>
+<div class="ttc" id="aa01916_html_a07a7bdff27eff9dd5ce8bc47a10f123d"><div class="ttname"><a href="../../d0/d36/a01916.html#a07a7bdff27eff9dd5ce8bc47a10f123d">cell_sp</a></div><div class="ttdeci">UiCell cell_sp</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00180">ui_common.c:180</a></div></div>
+<div class="ttc" id="aa01916_html_a0ee03238cd237be8a6d9450eaac2c205"><div class="ttname"><a href="../../d0/d36/a01916.html#a0ee03238cd237be8a6d9450eaac2c205">ui_mvwadd_wchnstr</a></div><div class="ttdeci">int ui_mvwadd_wchnstr(UiSurface *s, ss_t w, uint y, uint x, const UiCell *cell, uint m)</div><div class="ttdoc">Display a complex character string at a specific position in a surface window, with a maximum length.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d18/a01925_source.html#l00394">ui_ncurses_display.c:394</a></div></div>
+<div class="ttc" id="aa01916_html_a59231dfa736bd1b8d43c716a22a75a47"><div class="ttname"><a href="../../d0/d36/a01916.html#a59231dfa736bd1b8d43c716a22a75a47">ui_cursor_move</a></div><div class="ttdeci">int ui_cursor_move(UiSurface *s, ss_t w, uint y, uint x)</div><div class="ttdoc">Move the cursor to a specified position within a UiSurface.</div><div class="ttdef"><b>Definition</b> <a href="../../df/dd8/a01943_source.html#l00699">ui_ncurses.c:699</a></div></div>
+<div class="ttc" id="aa01916_html_af78f6d9fbf7720842877cc39c1dd1975"><div class="ttname"><a href="../../d0/d36/a01916.html#af78f6d9fbf7720842877cc39c1dd1975">cell_chk</a></div><div class="ttdeci">UiCell cell_chk</div><div class="ttdef"><b>Definition</b> <a href="../../d5/dba/a01940_source.html#l00164">ui_common.c:164</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="../../d5/dba/a01940_source.html#l00164">cell_chk</a>, <a class="el" href="../../d5/dba/a01940_source.html#l00180">cell_sp</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00076">Pick::d_cnt</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00078">Pick::d_idx</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00065">Pick::f_selected</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00029">Pick::lines</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00040">Pick::surface</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00090">Pick::tbl_col</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00089">Pick::tbl_cols</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00087">Pick::tbl_line</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00086">Pick::tbl_page</a>, <a class="el" href="../../df/dd8/a01943_source.html#l00699">ui_cursor_move()</a>, <a class="el" href="../../d6/d18/a01925_source.html#l00394">ui_mvwadd_wchnstr()</a>, <a class="el" href="../../d4/d0d/a01904_source.html#l00033">Pick::y</a>, and <a class="el" href="../../d4/d0d/a01904_source.html#l00080">Pick::y_offset</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00879">picker()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_af8679455ae5abbc5160b15a3c065e451_cgraph.svg" width="502" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/de9/a02591_af8679455ae5abbc5160b15a3c065e451_icgraph.svg" width="100%" height="377"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a0d2021aec2119835899fa46bd5eaf599" name="a0d2021aec2119835899fa46bd5eaf599"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d2021aec2119835899fa46bd5eaf599">&#9670;&#160;</a></span>dbgfp</h2>
+<a id="acdb9de82d81b176784185dea9063b57c" name="acdb9de82d81b176784185dea9063b57c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdb9de82d81b176784185dea9063b57c">&#9670;&#160;</a></span>calculated_idx</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">FILE * dbgfp</td>
+          <td class="memname">int calculated_idx</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00113">113</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00023">23</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
 
 </div>
 </div>
-<a id="a2020a87ae37e9432d224e4902049e181" name="a2020a87ae37e9432d224e4902049e181"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2020a87ae37e9432d224e4902049e181">&#9670;&#160;</a></span>err_msg</h2>
+<a id="a4a50bfe3f8460978b34566ec3dff7adb" name="a4a50bfe3f8460978b34566ec3dff7adb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a50bfe3f8460978b34566ec3dff7adb">&#9670;&#160;</a></span>obj_idx</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char err_msg</td>
+          <td class="memname">int obj_idx</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00154">154</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00023">23</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
 
 </div>
 </div>
-<a id="a019f075679338aa122d9b3b4ca81e68d" name="a019f075679338aa122d9b3b4ca81e68d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a019f075679338aa122d9b3b4ca81e68d">&#9670;&#160;</a></span>prev_regex_pattern</h2>
+<a id="a75032ed794a050729806b69714945c38" name="a75032ed794a050729806b69714945c38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75032ed794a050729806b69714945c38">&#9670;&#160;</a></span>pagers_editors</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char prev_regex_pattern</td>
+          <td class="memname">char const pagers_editors</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= {<span class="stringliteral">&quot;view&quot;</span>, <span class="stringliteral">&quot;view&quot;</span>, <span class="stringliteral">&quot;less&quot;</span>, <span class="stringliteral">&quot;more&quot;</span>,</div>
+<div class="line">           <span class="stringliteral">&quot;vi&quot;</span>, <span class="stringliteral">&quot;vim&quot;</span>, <span class="stringliteral">&quot;nano&quot;</span>, <span class="stringliteral">&quot;nvim&quot;</span>,</div>
+<div class="line">           <span class="stringliteral">&quot;pico&quot;</span>, <span class="stringliteral">&quot;emacs&quot;</span>, <span class="stringliteral">&quot;edit&quot;</span>, <span class="stringliteral">&quot;&quot;</span>}</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00049">49</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   49</span>                                  {<span class="stringliteral">&quot;view&quot;</span>, <span class="stringliteral">&quot;view&quot;</span>, <span class="stringliteral">&quot;less&quot;</span>, <span class="stringliteral">&quot;more&quot;</span>,</div>
+<div class="line"><span class="lineno">   50</span>                                     <span class="stringliteral">&quot;vi&quot;</span>, <span class="stringliteral">&quot;vim&quot;</span>, <span class="stringliteral">&quot;nano&quot;</span>, <span class="stringliteral">&quot;nvim&quot;</span>,</div>
+<div class="line"><span class="lineno">   51</span>                                     <span class="stringliteral">&quot;pico&quot;</span>, <span class="stringliteral">&quot;emacs&quot;</span>, <span class="stringliteral">&quot;edit&quot;</span>, <span class="stringliteral">&quot;&quot;</span>};</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad1fb9a0ad82da1ad86d4b05b3f0b1f5d" name="ad1fb9a0ad82da1ad86d4b05b3f0b1f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1fb9a0ad82da1ad86d4b05b3f0b1f5d">&#9670;&#160;</a></span>pg_lines</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int pg_lines</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00112">112</a> of file <a class="el" href="../../d1/de9/a02591_source.html">view_engine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00022">22</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00225">view_cmd_processor()</a>.</p>
+</div>
+</div>
+<a id="afc201616d29b57b342b47a962dc4a2e1" name="afc201616d29b57b342b47a962dc4a2e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc201616d29b57b342b47a962dc4a2e1">&#9670;&#160;</a></span>pipe_fd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int pipe_fd</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00045">45</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00067">init_pick()</a>.</p>
+
+</div>
+</div>
+<a id="ab57f05e19e1e81af17fbbd3a766c405a" name="ab57f05e19e1e81af17fbbd3a766c405a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab57f05e19e1e81af17fbbd3a766c405a">&#9670;&#160;</a></span>tbl_col</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tbl_col</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00022">22</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+</div>
+</div>
+<a id="a7df4e526a3af8e113bbc05ca011c2341" name="a7df4e526a3af8e113bbc05ca011c2341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7df4e526a3af8e113bbc05ca011c2341">&#9670;&#160;</a></span>tbl_cols</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tbl_cols</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00022">22</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+</div>
+</div>
+<a id="a25fe2a76cfd155c51a46c99d6a1cf4d9" name="a25fe2a76cfd155c51a46c99d6a1cf4d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25fe2a76cfd155c51a46c99d6a1cf4d9">&#9670;&#160;</a></span>tbl_line</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tbl_line</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00022">22</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+</div>
+</div>
+<a id="ae7c3abf692920540a78bc3322d02828a" name="ae7c3abf692920540a78bc3322d02828a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7c3abf692920540a78bc3322d02828a">&#9670;&#160;</a></span>tbl_page</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tbl_page</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00022">22</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+</div>
+</div>
+<a id="acbe29ef30ea713ef47f3cd892310ca50" name="acbe29ef30ea713ef47f3cd892310ca50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbe29ef30ea713ef47f3cd892310ca50">&#9670;&#160;</a></span>tbl_pages</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tbl_pages</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00022">22</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+</div>
+</div>
+<a id="ad59d4e161acf3d7b4aaf250f6fece32d" name="ad59d4e161acf3d7b4aaf250f6fece32d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad59d4e161acf3d7b4aaf250f6fece32d">&#9670;&#160;</a></span>ui_mm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d6/dbe/a02848.html">UiMultiMedia</a> ui_mm</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/de9/a02591_source.html#l00047">47</a> of file <a class="el" href="../../d1/de9/a02591_source.html">pick_engine.c</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d1/de9/a02591_source.html#l00067">init_pick()</a>, and <a class="el" href="../../d1/de9/a02591_source.html#l01509">new_view_file()</a>.</p>
 
 </div>
 </div>
@@ -648,7 +757,7 @@ Here is the caller graph for this function:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="../../d1/de9/a02591.html">view_engine.c</a></li>
+    <li class="navelem"><a href="../../d1/de9/a02591.html">pick_engine.c</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
   </ul>
 </div>

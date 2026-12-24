@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['safe_5fstrerror_2eh_0',['safe_strerror.h',['../d5/d99/a01901.html',1,'']]],
-  ['scriou_2ec_1',['scriou.c',['../d5/d96/a02642.html',1,'']]],
-  ['sig_2ec_2',['sig.c',['../d2/dca/a02606.html',1,'']]],
-  ['snippets_2emd_3',['snippets.md',['../d1/df7/a02501.html',1,'']]],
-  ['stripansi_2ec_4',['stripansi.c',['../d6/d10/a02621.html',1,'']]]
+  ['readme_2emd_0',['README.md',['../d1/d24/a03301.html',1,'(Global Namespace)'],['../d2/d14/a03304.html',1,'(Global Namespace)']]],
+  ['roadmap_2emd_1',['ROADMAP.md',['../d1/d1a/a02546.html',1,'']]],
+  ['rsh_2e1_2emd_2',['rsh.1.md',['../dd/dd4/a02498.html',1,'']]],
+  ['rsh_2ec_3',['rsh.c',['../d0/dea/a02585.html',1,'']]],
+  ['rsh_2emd_4',['rsh.md',['../d9/dce/a02519.html',1,'']]]
 ];

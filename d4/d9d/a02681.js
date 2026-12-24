@@ -1,6 +1,7 @@
 var a02681 =
 [
-    [ "hh", "d4/d9d/a02681.html#a0af4ad09c1ac0a32164a679aa24ba2b7", null ],
-    [ "mm", "d4/d9d/a02681.html#abb1262fdb791db428832c331878c27de", null ],
-    [ "ss", "d4/d9d/a02681.html#ae14cc11b9517d2db42f1438f1d2bce2b", null ]
+    [ "handle_signal", "d4/d9d/a02681.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
+    [ "sig_dfl_mode", "d4/d9d/a02681.html#ga06c1eb6cf3649dc187115565409f91af", null ],
+    [ "sig_prog_mode", "d4/d9d/a02681.html#gaca2de03f6d52d4b11237990e4e605177", null ],
+    [ "signal_handler", "d4/d9d/a02681.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ]
 ];
