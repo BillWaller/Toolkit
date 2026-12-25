@@ -4,7 +4,7 @@ var searchData=
   ['mapp_5finitialization_1',['mapp_initialization',['../db/d84/a02686.html#gaccd65939c0ce6f0d940c5cf795a1e8fa',1,'mapp_initialization(Init *init, int argc, char **argv):&#160;init.c'],['../db/d84/a02686.html#gaccd65939c0ce6f0d940c5cf795a1e8fa',1,'mapp_initialization(Init *, int, char **):&#160;init.c']]],
   ['match_5fobjects_2',['match_objects',['../dc/d8b/a02691.html#ga91b2cda407803ee4367f7efd5487863c',1,'pick_engine.c']]],
   ['menu_5fcmd_5fprocessor_3',['menu_cmd_processor',['../df/dff/a02689.html#gaa5d0e30e7036b72b51c843d0a7e486a1',1,'menu_engine.c']]],
-  ['menu_5fengine_4',['menu_engine',['../df/dff/a02689.html#ga7d7973d7aac92759dcc86ec52bb038f4',1,'menu_engine(Init *init):&#160;menu_engine.c'],['../df/dff/a02689.html#ga7d7973d7aac92759dcc86ec52bb038f4',1,'menu_engine(Init *):&#160;menu_engine.c']]],
+  ['menu_5fengine_4',['menu_engine',['../df/dff/a02689.html#ga7d7973d7aac92759dcc86ec52bb038f4',1,'menu_engine(Init *):&#160;menu_engine.c'],['../df/dff/a02689.html#ga7d7973d7aac92759dcc86ec52bb038f4',1,'menu_engine(Init *init):&#160;menu_engine.c']]],
   ['mk_5fchimera_5',['mk_chimera',['../d3/d59/a01973.html#a4c22515d7a71486fbc576bdff6baf6b5',1,'ui_notcurses_display.c']]],
   ['mk_5fdir_6',['mk_dir',['../d3/d25/a02683.html#ga8d34fd1e4f0b6caab029f02814092794',1,'mk_dir(char *dir):&#160;futil.c'],['../d3/d25/a02683.html#ga8d34fd1e4f0b6caab029f02814092794',1,'mk_dir(char *dir):&#160;futil.c']]],
   ['mk_5ffiller_7',['mk_filler',['../dc/dcf/a02615.html#a625cbcfea0ff711a7c0544e27a75db7a',1,'form_engine.c']]],

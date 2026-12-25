@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['name_0',['NAME',['../d2/dd0/a03283.html#name-1',1,'NAME'],['../d4/d1b/a03282.html#name',1,'NAME'],['../db/de4/a03288.html#name-2',1,'NAME'],['../d2/d74/a03293.html#name-5',1,'NAME'],['../d7/d52/a03292.html#name-4',1,'NAME'],['../da/d1b/a03286.html#name-3',1,'NAME'],['../d6/d90/a03298.html#name-7',1,'NAME'],['../da/d0a/a03297.html#name-6',1,'NAME'],['../d1/d24/a03301.html#name-8',1,'NAME'],['../d8/d1e/a03309.html#name-9',1,'NAME'],['../d0/de4/a03308.html#name-11',1,'NAME'],['../dc/dc1/a03307.html#name-10',1,'NAME']]],
-  ['name_20c_20menu_20application_20builder_1',['NAME C Menu Application Builder',['../d0/ded/a03276.html#name-c-menu-application-builder',1,'NAME C-Menu Application Builder'],['../d8/dbf/a03275.html#name-c-menu-application-builder-1',1,'NAME C-Menu Application Builder'],['../da/deb/a03274.html#name-c-menu-application-builder-2',1,'NAME C-Menu Application Builder']]],
+  ['name_0',['NAME',['../d2/dd0/a03283.html#name',1,'NAME'],['../d4/d1b/a03282.html#name-1',1,'NAME'],['../db/de4/a03288.html#name-2',1,'NAME'],['../d2/d74/a03293.html#name-5',1,'NAME'],['../d7/d52/a03292.html#name-4',1,'NAME'],['../da/d1b/a03286.html#name-3',1,'NAME'],['../d6/d90/a03298.html#name-7',1,'NAME'],['../da/d0a/a03297.html#name-6',1,'NAME'],['../d1/d24/a03301.html#name-8',1,'NAME'],['../d8/d1e/a03309.html#name-10',1,'NAME'],['../dc/dc1/a03307.html#name-9',1,'NAME'],['../d0/de4/a03308.html#name-11',1,'NAME']]],
+  ['name_20c_20menu_20application_20builder_1',['NAME C Menu Application Builder',['../d8/dbf/a03275.html#name-c-menu-application-builder',1,'NAME C-Menu Application Builder'],['../da/deb/a03274.html#name-c-menu-application-builder-1',1,'NAME C-Menu Application Builder'],['../d0/ded/a03276.html#name-c-menu-application-builder-2',1,'NAME C-Menu Application Builder']]],
   ['names_2',['Decoding and Encoding UI Drawing Function Names',['../d5/d04/a03303.html#decoding-and-encoding-ui-drawing-function-names',1,'']]],
   ['names_20decoding_3',['UI Display Function Names - Decoding',['../d2/d14/a03304.html#ui-display-function-names---decoding',1,'']]],
   ['naming_20convention_4',['Naming Convention',['../d2/d14/a03304.html#ui-display-functions---naming-convention',1,'UI Display Functions - Naming Convention'],['../d5/d04/a03303.html#ui-drawing-functions-naming-convention',1,'UI Drawing Functions Naming Convention']]],
@@ -36,11 +36,10 @@ var searchData=
   ['notcurses_20uisurfacemeta_20structure_20internal_33',['NotCurses UiSurfaceMeta Structure (Internal)',['../d2/d14/a03304.html#notcurses-uisurfacemeta-structure-internal',1,'']]],
   ['note_34',['NOTE',['../d6/d90/a03298.html#note-1',1,'NOTE'],['../da/d0a/a03297.html#note',1,'NOTE']]],
   ['note_20about_20gmtime_5fr_35',['Important note about &lt;span class=&quot;tt&quot;&gt;gmtime_r()&lt;/span&gt;',['../d6/d25/a03284.html#important-note-about-gmtime_r',1,'']]],
-  ['notes_36',['Security Notes',['../d7/d35/a03295.html#security-notes',1,'']]],
-  ['notes_37',['notes',['../dc/de8/a03312.html',1,'']]],
-  ['notes_20and_20disclaimer_38',['Benchmark Notes and Disclaimer',['../d8/dcc/a03287.html#benchmark-notes-and-disclaimer',1,'']]],
-  ['numbering_39',['View Line Numbering',['../d6/d85/a03290.html#view-line-numbering',1,'']]],
-  ['nvim_40',['nvim',['../de/d7f/a03280.html#folkes-snacksnvim',1,'Folke&apos;s Snacks.nvim'],['../d6/d8d/a03266.html#folkes-snacksnvim-1',1,'Folke&apos;s Snacks.nvim'],['../de/d7f/a03280.html#to-use-the-neovim-unicode-art-in-snacksnvim',1,'To Use the Neovim Unicode Art in Snacks.nvim'],['../d6/d8d/a03266.html#to-use-the-neovim-unicode-art-in-snacksnvim-1',1,'To Use the Neovim Unicode Art in Snacks.nvim']]],
-  ['nvim_20colorizer_41',['nvim colorizer',['../de/d7f/a03280.html#to-install-folkes-snacksnvim-colorizer',1,'To Install Folke&apos;s Snacks.nvim-colorizer'],['../d6/d8d/a03266.html#to-install-folkes-snacksnvim-colorizer-1',1,'To Install Folke&apos;s Snacks.nvim-colorizer']]],
-  ['nvim_20colorizer_20lua_42',['nvim colorizer lua',['../de/d7f/a03280.html#to-install-norcallis-nvim-colorizerlua',1,'To Install Norcalli&apos;s nvim-colorizer.lua'],['../d6/d8d/a03266.html#to-install-norcallis-nvim-colorizerlua-1',1,'To Install Norcalli&apos;s nvim-colorizer.lua']]]
+  ['notes_36',['notes',['../dc/de8/a03312.html',1,'']]],
+  ['notes_20and_20disclaimer_37',['Benchmark Notes and Disclaimer',['../d8/dcc/a03287.html#benchmark-notes-and-disclaimer',1,'']]],
+  ['numbering_38',['View Line Numbering',['../d6/d85/a03290.html#view-line-numbering',1,'']]],
+  ['nvim_39',['nvim',['../de/d7f/a03280.html#folkes-snacksnvim',1,'Folke&apos;s Snacks.nvim'],['../d6/d8d/a03266.html#folkes-snacksnvim-1',1,'Folke&apos;s Snacks.nvim'],['../de/d7f/a03280.html#to-use-the-neovim-unicode-art-in-snacksnvim',1,'To Use the Neovim Unicode Art in Snacks.nvim'],['../d6/d8d/a03266.html#to-use-the-neovim-unicode-art-in-snacksnvim-1',1,'To Use the Neovim Unicode Art in Snacks.nvim']]],
+  ['nvim_20colorizer_40',['nvim colorizer',['../de/d7f/a03280.html#to-install-folkes-snacksnvim-colorizer',1,'To Install Folke&apos;s Snacks.nvim-colorizer'],['../d6/d8d/a03266.html#to-install-folkes-snacksnvim-colorizer-1',1,'To Install Folke&apos;s Snacks.nvim-colorizer']]],
+  ['nvim_20colorizer_20lua_41',['nvim colorizer lua',['../de/d7f/a03280.html#to-install-norcallis-nvim-colorizerlua',1,'To Install Norcalli&apos;s nvim-colorizer.lua'],['../d6/d8d/a03266.html#to-install-norcallis-nvim-colorizerlua-1',1,'To Install Norcalli&apos;s nvim-colorizer.lua']]]
 ];

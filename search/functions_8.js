@@ -4,7 +4,7 @@ var searchData=
   ['init_5fform_1',['init_form',['../df/dad/a02682.html#gae097ab59e3fbc4d861b04b076dfa8a3d',1,'init_form(Init *init, int argc, char **argv, uint begy, uint begx):&#160;form_engine.c'],['../df/dad/a02682.html#gae097ab59e3fbc4d861b04b076dfa8a3d',1,'init_form(Init *, int, char **, uint, uint):&#160;form_engine.c']]],
   ['init_5fform_5ffiles_2',['init_form_files',['../d4/dfe/a02688.html#ga4da25f98e58860d93b737cdc1997e9e9',1,'mem.c']]],
   ['init_5fmenu_5ffiles_3',['init_menu_files',['../d4/dfe/a02688.html#ga6a3ca11276b38608f15cef7c3962143e',1,'mem.c']]],
-  ['init_5fpick_4',['init_pick',['../dc/d8b/a02691.html#gaa4c8245bdd9e9c767f83eea931804c10',1,'init_pick(Init *init, int argc, char **argv, uint by, uint bx):&#160;pick_engine.c'],['../dc/d8b/a02691.html#gaa4c8245bdd9e9c767f83eea931804c10',1,'init_pick(Init *, int, char **, uint, uint):&#160;pick_engine.c']]],
+  ['init_5fpick_4',['init_pick',['../dc/d8b/a02691.html#gaa4c8245bdd9e9c767f83eea931804c10',1,'init_pick(Init *, int, char **, uint, uint):&#160;pick_engine.c'],['../dc/d8b/a02691.html#gaa4c8245bdd9e9c767f83eea931804c10',1,'init_pick(Init *init, int argc, char **argv, uint by, uint bx):&#160;pick_engine.c']]],
   ['init_5fpick_5ffiles_5',['init_pick_files',['../d4/dfe/a02688.html#gab40bb77758b149f33cbde8063f341b00',1,'mem.c']]],
   ['init_5fstdscr_6',['init_stdscr',['../de/dca/a01907.html#a202c0b53b78d917764a8d4aad0becab6',1,'cm.h']]],
   ['init_5fview_5fboxwin_7',['init_view_boxwin',['../d5/d25/a02687.html#ga5f2cb12614d84281e8141fb66153240c',1,'init_view_boxwin(Init *init):&#160;init_view.c'],['../d5/d25/a02687.html#ga5f2cb12614d84281e8141fb66153240c',1,'init_view_boxwin(Init *):&#160;init_view.c']]],

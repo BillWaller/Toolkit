@@ -37,7 +37,7 @@ var searchData=
   ['how_20c_20menu_20menu_20works_34',['How C-Menu Menu Works',['../d9/d33/a03269.html#how-c-menu-menu-works',1,'']]],
   ['how_20can_20lf_20be_20so_20fast_35',['How can lf be so fast?',['../d8/dcc/a03287.html#how-can-lf-be-so-fast',1,'']]],
   ['how_20do_20i_20get_20a_20list_20of_20hidden_20files_20in_20lf_36',['How do I get a list of hidden files in lf?',['../d0/d84/a03281.html#how-do-i-get-a-list-of-hidden-files-in-lf',1,'']]],
-  ['how_20it_20works_37',['How it Works',['../d3/d34/a03305.html#how-it-works',1,'How it Works'],['../d5/d04/a03303.html#how-it-works-1',1,'How it Works']]],
+  ['how_20it_20works_37',['How it Works',['../d5/d04/a03303.html#how-it-works',1,'How it Works'],['../d3/d34/a03305.html#how-it-works-1',1,'How it Works']]],
   ['how_20menu_20works_38',['How Menu Works',['../d0/d9d/a03289.html#how-menu-works',1,'']]],
   ['how_20to_20colorize_20html_20color_20codes_39',['View - How to Colorize HTML Color Codes',['../d0/d84/a03281.html#view---how-to-colorize-html-color-codes',1,'']]],
   ['how_20to_20colorize_20manual_20pages_40',['View - How to Colorize Manual Pages',['../d0/d84/a03281.html#view---how-to-colorize-manual-pages',1,'']]],
