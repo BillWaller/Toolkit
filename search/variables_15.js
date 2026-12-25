@@ -8,7 +8,7 @@ var searchData=
   ['when_5fcolors_5',['when_colors',['../db/d1b/a02960.html#a79dff0a3ba56ead8d4509ed756acf2a3',1,'GlobalContext']]],
   ['when_5ffast_5foutput_6',['when_fast_output',['../db/d1b/a02960.html#ac836960f929ed80d9c13619ee700118d',1,'GlobalContext']]],
   ['white_7',['white',['../d6/dbc/a02856.html#ad97df0d309007576a852b59d729c15a9',1,'SIO']]],
-  ['width_8',['width',['../d1/dd0/a02808.html#a00f0601b0f3ce4bb742bfb9396bd5656',1,'UiCell::width'],['../d6/db9/a02980.html#af4faa727171cbf3efe3acdf694a6c169',1,'Pick::width']]],
+  ['width_8',['width',['../d1/dd0/a02808.html#a00f0601b0f3ce4bb742bfb9396bd5656',1,'UiCell::width'],['../dd/d6f/a03000.html#af4faa727171cbf3efe3acdf694a6c169',1,'Pick::width']]],
   ['win_9',['win',['../d3/d7e/a02768.html#afa229d8f7bfc3de219096013e87f77f1',1,'UiSurface']]],
   ['win2_10',['win2',['../d3/d7e/a02768.html#aafcf9e71d7e190a903c0d0125e096017',1,'UiSurface']]],
   ['win_5fattr_11',['win_attr',['../de/dca/a01907.html#abc7719580a398045f575703b5e6c1eca',1,'win_attr:&#160;ui_common.c'],['../d5/dba/a01940.html#abc7719580a398045f575703b5e6c1eca',1,'win_attr:&#160;ui_common.c']]],
