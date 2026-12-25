@@ -1,5 +1,5 @@
 var examples =
 [
-    [ "/usr/local/src/C-Menu/src/enterchr.c", "df/d3a/a03014.html", null ],
-    [ "/usr/local/src/C-Menu/src/enterstr.c", "d0/d9d/a03016.html", null ]
+    [ "/usr/local/src/C-Menu/src/enterchr.c", "dd/da3/a03026.html", null ],
+    [ "/usr/local/src/C-Menu/src/enterstr.c", "de/dae/a03028.html", null ]
 ];

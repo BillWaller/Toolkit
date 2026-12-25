@@ -1,6 +1,5 @@
 var a02690 =
 [
-    [ "ui_ncurses_compat.h", "d2/d23/a01961.html", null ],
-    [ "ui_ncurses_internal.h", "dd/d19/a01922.html", null ],
-    [ "ui_get_backend", "df/d5e/a02690.html#gaea30042448fa943f23f9579a20524823", null ]
+    [ "get_command_type", "df/d5e/a02690.html#ga1989771e09ef0e00c4cec786094d1d26", null ],
+    [ "parse_menu_description", "df/d5e/a02690.html#gadd4bd5f0e9c89c717e460b2eb9952e6a", null ]
 ];

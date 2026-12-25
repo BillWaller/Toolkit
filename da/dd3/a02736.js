@@ -1,8 +1,7 @@
 var a02736 =
 [
-    [ "a", "da/dd3/a02736.html#a7680d17785b0c02981806e549f2981cb", null ],
-    [ "b", "da/dd3/a02736.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
-    [ "color", "da/dd3/a02736.html#a73312f771c3256312d5f03c11f1b7af9", null ],
-    [ "g", "da/dd3/a02736.html#af970a72243681add6fdab6f215568b05", null ],
-    [ "r", "da/dd3/a02736.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
+    [ "cols", "da/dd3/a02736.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
+    [ "lines", "da/dd3/a02736.html#ae745796aba96efedaa20c80f08e16ab4", null ],
+    [ "x", "da/dd3/a02736.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
+    [ "y", "da/dd3/a02736.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
 ];

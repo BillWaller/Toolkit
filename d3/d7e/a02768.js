@@ -1,17 +1,17 @@
 var a02768 =
 [
-    [ "active", "d3/d7e/a02768.html#a000217b4bc98633c7b6f1ee66d8a363a", null ],
-    [ "alt", "d3/d7e/a02768.html#ade92c3f0584d0fd7738b27d2a5cdbd44", null ],
-    [ "bstate", "d3/d7e/a02768.html#a532d6e82825a07b60de3ebde403d3133", null ],
-    [ "ch", "d3/d7e/a02768.html#a1bdc934f63956460595a1a366cf5fe1a", null ],
-    [ "chyron", "d3/d7e/a02768.html#a790618f8d73ae09e4054895acea2012b", null ],
-    [ "ctrl", "d3/d7e/a02768.html#a8c975ef5d23642307ec2f5897128029a", null ],
-    [ "in_win", "d3/d7e/a02768.html#a7c3740af17212322015843a47ab3a64b", null ],
-    [ "key", "d3/d7e/a02768.html#a9c0eb18f5d71125266c5662511f09bd8", null ],
-    [ "keybound", "d3/d7e/a02768.html#a72d84bc244fee4d28cea262d54109f21", null ],
-    [ "mouse_action", "d3/d7e/a02768.html#a231f86f2260e925351ef3e655d57bad3", null ],
-    [ "mouse_inside", "d3/d7e/a02768.html#aff08a9b47830423c166d4bf0064b6c0e", null ],
-    [ "shift", "d3/d7e/a02768.html#a2fabd5214af990a4cc94a6bd95a2daa9", null ],
-    [ "x", "d3/d7e/a02768.html#ab94334ecc966cb3af9d51cd363b4acda", null ],
-    [ "y", "d3/d7e/a02768.html#a672605a27ab0de7bb229dab49a9b892a", null ]
+    [ "box", "d3/d7e/a02768.html#aa95d191dfe4d4ed90e7558902c92e970", null ],
+    [ "cmdln", "d3/d7e/a02768.html#a2ddfe1efff2c6427d19423f72fab1df8", null ],
+    [ "lnno", "d3/d7e/a02768.html#a6ddadbaa39fedc91205fc30c46c94213", null ],
+    [ "meta", "d3/d7e/a02768.html#af39356128cae012e8bb5710bf7442007", null ],
+    [ "mplane", "d3/d7e/a02768.html#a5a0ee55953ea845de46ab20599223f1f", null ],
+    [ "pad", "d3/d7e/a02768.html#abb5d1f8c7bcd5a36a0b63588c47142c8", null ],
+    [ "parent", "d3/d7e/a02768.html#a3ff958d01cb09528c05d424b670bcb01", null ],
+    [ "plane2", "d3/d7e/a02768.html#aaa462bf117cfe360586fb64d4e09718a", null ],
+    [ "runtime", "d3/d7e/a02768.html#af75f738eaa479f42876845ff028dfa21", null ],
+    [ "sfc_idx", "d3/d7e/a02768.html#ac2eec2406e529f003773857490188690", null ],
+    [ "sub_cnt", "d3/d7e/a02768.html#a87d7aaf73bf418178f6f03dbbc332656", null ],
+    [ "viewport", "d3/d7e/a02768.html#a6b3aec5da7fa06f282fd89c3c504971c", null ],
+    [ "win", "d3/d7e/a02768.html#afa229d8f7bfc3de219096013e87f77f1", null ],
+    [ "win2", "d3/d7e/a02768.html#aafcf9e71d7e190a903c0d0125e096017", null ]
 ];

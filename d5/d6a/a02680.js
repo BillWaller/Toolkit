@@ -1,10 +1,8 @@
 var a02680 =
 [
-    [ "capture_program_tioctl", "d5/d6a/a02680.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
-    [ "capture_shell_tioctl", "d5/d6a/a02680.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
-    [ "di_getch", "d5/d6a/a02680.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
-    [ "mk_raw_tioctl", "d5/d6a/a02680.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
-    [ "restore_program_tioctl", "d5/d6a/a02680.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
-    [ "restore_shell_tioctl", "d5/d6a/a02680.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
-    [ "set_sane_tioctl", "d5/d6a/a02680.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ]
+    [ "fork_detach_execvp", "d5/d6a/a02680.html#gaf878519c68b24567c915493739b6e979", null ],
+    [ "fork_exec", "d5/d6a/a02680.html#ga386fad82c5208c7d3b2a5060882974f3", null ],
+    [ "full_screen_fork_exec", "d5/d6a/a02680.html#ga907dc4a5b8c29a03d23bdc87f41b5f1b", null ],
+    [ "full_screen_shell", "d5/d6a/a02680.html#gaeb3e7eb282467134ce50fde7d9ebd19d", null ],
+    [ "shell", "d5/d6a/a02680.html#ga5c3ffccf49f08359334198f7fce3f9df", null ]
 ];

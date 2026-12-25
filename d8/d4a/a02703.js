@@ -1,7 +1,7 @@
 var a02703 =
 [
-    [ "cols", "d8/d4a/a02703.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
-    [ "lines", "d8/d4a/a02703.html#ae745796aba96efedaa20c80f08e16ab4", null ],
-    [ "x", "d8/d4a/a02703.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
-    [ "y", "d8/d4a/a02703.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
+    [ "ui_notcurses_compat.h", "d6/d90/a01964.html", null ],
+    [ "ui_notcurses_internal.h", "d5/d31/a01931.html", null ],
+    [ "_GNU_SOURCE", "d8/d4a/a02703.html#ga369266c24eacffb87046522897a570d5", null ],
+    [ "_XOPEN_SOURCE_EXTENDED", "d8/d4a/a02703.html#gac7b30cf7f83588cb6bc1c716be66f5a2", null ]
 ];

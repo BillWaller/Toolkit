@@ -1,13 +1,8 @@
 var a02748 =
 [
-    [ "alt_screen", "d0/d1f/a02748.html#af0287deabe80d42c2dcba575e7668cee", null ],
-    [ "border_style", "d0/d1f/a02748.html#a91f3ab49728e4ba809f0796d42291066", null ],
-    [ "cols", "d0/d1f/a02748.html#a7df5fc3adde69b1d5d6dd8b6a738c17f", null ],
-    [ "cursor_visible", "d0/d1f/a02748.html#aa2dc7999656d86dc35f695d6f23af43c", null ],
-    [ "lines", "d0/d1f/a02748.html#ac4640ad255ce92e58a3a10d5daa3ad81", null ],
-    [ "mouse_enabled", "d0/d1f/a02748.html#af08332810a017306df606e3e2c0bb607", null ],
-    [ "nc", "d0/d1f/a02748.html#a5553a1629187286a644cfd1422633f2a", null ],
-    [ "sio", "d0/d1f/a02748.html#a3c481c5dd395d332b218ae98b03f27c5", null ],
-    [ "tty_fd", "d0/d1f/a02748.html#af79d1ef960990e4267281c5cca7c13f1", null ],
-    [ "tty_fp", "d0/d1f/a02748.html#acc3b3cf50d6e8a4d02be8b3692160298", null ]
+    [ "a", "d0/d1f/a02748.html#a7680d17785b0c02981806e549f2981cb", null ],
+    [ "b", "d0/d1f/a02748.html#abe4c6992a197eff41d9b4dedfb251c87", null ],
+    [ "color", "d0/d1f/a02748.html#a73312f771c3256312d5f03c11f1b7af9", null ],
+    [ "g", "d0/d1f/a02748.html#af970a72243681add6fdab6f215568b05", null ],
+    [ "r", "d0/d1f/a02748.html#ac06dc5fdbe17be3b71a5ba8866f23fea", null ]
 ];

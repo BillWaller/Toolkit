@@ -1,13 +1,12 @@
 var a02700 =
 [
-    [ "bstate", "dd/dee/a02700.html#a532d6e82825a07b60de3ebde403d3133", null ],
-    [ "ch", "dd/dee/a02700.html#a1bdc934f63956460595a1a366cf5fe1a", null ],
-    [ "chyron", "dd/dee/a02700.html#a790618f8d73ae09e4054895acea2012b", null ],
-    [ "in_win", "dd/dee/a02700.html#a7c3740af17212322015843a47ab3a64b", null ],
-    [ "key", "dd/dee/a02700.html#a9c0eb18f5d71125266c5662511f09bd8", null ],
-    [ "keybound", "dd/dee/a02700.html#a72d84bc244fee4d28cea262d54109f21", null ],
-    [ "mouse_action", "dd/dee/a02700.html#a231f86f2260e925351ef3e655d57bad3", null ],
-    [ "mouse_inside", "dd/dee/a02700.html#aff08a9b47830423c166d4bf0064b6c0e", null ],
-    [ "x", "dd/dee/a02700.html#ab94334ecc966cb3af9d51cd363b4acda", null ],
-    [ "y", "dd/dee/a02700.html#a672605a27ab0de7bb229dab49a9b892a", null ]
+    [ "ui_action_disposition", "dd/dee/a02700.html#gaabe8ec14b4317a8a56e108f669c66f6b", null ],
+    [ "ui_answer_yn", "dd/dee/a02700.html#gac7fd4b218e7342ef9de8eddffd21ed47", null ],
+    [ "ui_display_error", "dd/dee/a02700.html#gadbb5af31188d993cc9346275116bc4ba", null ],
+    [ "ui_perror", "dd/dee/a02700.html#ga4116e1ddb027fa6ecdad8c438e1aa244", null ],
+    [ "ui_poll_read_fd", "dd/dee/a02700.html#ga1f21ec2e3cebad7c9eb5779354b0b2f9", null ],
+    [ "ui_register_read_fd", "dd/dee/a02700.html#ga5b9b71bee92b7cc52e2507e7c87e4133", null ],
+    [ "ui_timeout_prompt", "dd/dee/a02700.html#ga64d0564db26d9e4d658cef00f18af9d6", null ],
+    [ "ui_unregister_read_fd", "dd/dee/a02700.html#ga52443b2e0da110dbc68653a4f604d68d", null ],
+    [ "ui_update_timeout_prompt", "dd/dee/a02700.html#ga66041e79f31ee28ae671dbc05bcda525", null ]
 ];

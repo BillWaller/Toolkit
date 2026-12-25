@@ -12,5 +12,5 @@ var searchData=
   ['key_5faltpgup_9',['KEY_ALTPGUP',['../d0/d36/a01916.html#aad065eab63ceb77e0e601dfdc9968d70',1,'ui_backend.h']]],
   ['key_5faltright_10',['KEY_ALTRIGHT',['../d0/d36/a01916.html#a8bfe766d44a69587427b117680587450',1,'ui_backend.h']]],
   ['key_5faltup_11',['KEY_ALTUP',['../d0/d36/a01916.html#aa7b7da4349b0bb40ec04e8de0e9bfd4b',1,'ui_backend.h']]],
-  ['kstrlen_12',['KSTRLEN',['../d4/d61/a02588.html#aa63e34e0555c7f92e84b59ec1a63fa3c',1,'KSTRLEN:&#160;curskeys.c'],['../d0/dce/a01946.html#aa63e34e0555c7f92e84b59ec1a63fa3c',1,'KSTRLEN:&#160;ui_conformance_test.c']]]
+  ['kstrlen_12',['KSTRLEN',['../d1/d88/a02600.html#aa63e34e0555c7f92e84b59ec1a63fa3c',1,'KSTRLEN:&#160;curskeys.c'],['../d0/dce/a01946.html#aa63e34e0555c7f92e84b59ec1a63fa3c',1,'KSTRLEN:&#160;ui_conformance_test.c']]]
 ];

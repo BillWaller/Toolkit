@@ -1,7 +1,6 @@
 var a02716 =
 [
-    [ "ext_fds", "db/d1d/a02716.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
-    [ "ext_nfds", "db/d1d/a02716.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
-    [ "input_fd", "db/d1d/a02716.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
-    [ "tty_fd", "db/d1d/a02716.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
+    [ "c", "db/d1d/a02716.html#aa600d2cee43b54e32c07f7d48e0c72c4", null ],
+    [ "u32", "db/d1d/a02716.html#ab7bf6dc536da423f3260689346b56ca4", null ],
+    [ "w32", "db/d1d/a02716.html#a8a7786659edb9c0449d2de42e32e156f", null ]
 ];

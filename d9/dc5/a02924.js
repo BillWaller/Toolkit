@@ -1,9 +1,11 @@
 var a02924 =
 [
-    [ "code", "d9/dc5/a02924.html#a4794fff7fafecc02d6d4aa375eaf6cda", null ],
-    [ "ext", "d9/dc5/a02924.html#a6e1f787da35c36ab87161fb030dc0e33", null ],
-    [ "ext_len", "d9/dc5/a02924.html#ae05bd04e2cb07ba2266e1dff947d3a62", null ],
-    [ "hash", "d9/dc5/a02924.html#a7034e89be8350cde570e7f92943954a8", null ],
-    [ "inline_ext", "d9/dc5/a02924.html#acb4af0730c43fab2a205793c8e8a2649", null ],
-    [ "inline_str", "d9/dc5/a02924.html#ad870125215773377782b9b89d5ef01f4", null ]
+    [ "child_dirs_remaining", "d9/dc5/a02924.html#a5d820a0e88cb63e3fddb290fc3686f11", null ],
+    [ "depth", "d9/dc5/a02924.html#a13a63ec7f70860c181680856fa970a26", null ],
+    [ "dev", "d9/dc5/a02924.html#a17aa7b9c4f0ab24b4c715e28f9744915", null ],
+    [ "ino", "d9/dc5/a02924.html#a6c93bcd2f307bfb1317cdf0db3653d55", null ],
+    [ "name", "d9/dc5/a02924.html#abcdadb57dad939c2d57316571c43eff0", null ],
+    [ "name_len", "d9/dc5/a02924.html#a22568dee1d013cfececcddcbe8c5398c", null ],
+    [ "next_free", "d9/dc5/a02924.html#a8c4bff68fd47fbc17afd1e32ad2dd42f", null ],
+    [ "parent_idx", "d9/dc5/a02924.html#a3afccdff9c59fa8d1a22cc300e5ccf60", null ]
 ];

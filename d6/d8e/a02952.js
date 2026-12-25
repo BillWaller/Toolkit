@@ -1,9 +1,22 @@
 var a02952 =
 [
-    [ "current_sp", "d6/d8e/a02952.html#a4bb356e894e13ba28ee7d4c7cc3bb069", null ],
-    [ "heap_base", "d6/d8e/a02952.html#ab0a2cdf81c2737e733d02b1436aa522c", null ],
-    [ "heap_used", "d6/d8e/a02952.html#a4ff4cce5a804816e941a69623da013a5", null ],
-    [ "stack_base", "d6/d8e/a02952.html#afe2cb497c67722927128b9f70f5b1507", null ],
-    [ "stack_max", "d6/d8e/a02952.html#a3483964f2af1a990ca970708927d0746", null ],
-    [ "stack_used", "d6/d8e/a02952.html#a5e0e733022c6e56265ba3d0b72d51931", null ]
+    [ "bd", "d6/d8e/a02952.html#a8ac8a513294e9f40c8fb99092c2bf7c6", null ],
+    [ "cd", "d6/d8e/a02952.html#a0a9fe1e742f15ac3c44883dc3d3ea22c", null ],
+    [ "di", "d6/d8e/a02952.html#a656762257fd472256a8fe1d70042732a", null ],
+    [ "ex", "d6/d8e/a02952.html#ab68000bb785aac3722476663dd5dd2bc", null ],
+    [ "ext_map", "d6/d8e/a02952.html#ad9d762a050a4d81236003a22b5a905cf", null ],
+    [ "fi", "d6/d8e/a02952.html#a2bb33145ffcda59e83950f2d20ce89ff", null ],
+    [ "glob_count", "d6/d8e/a02952.html#a99913c186e697bd870d19c96a03c49d8", null ],
+    [ "globs", "d6/d8e/a02952.html#a624df12885701fcf19a12eeb3a702e67", null ],
+    [ "ln", "d6/d8e/a02952.html#a4af06abd5e27f46dccd650173e054145", null ],
+    [ "or_code", "d6/d8e/a02952.html#a37102a9b6327dcd60979938fdb1504db", null ],
+    [ "ow", "d6/d8e/a02952.html#ade244bf2a2153c63e245e5c8e19b0af8", null ],
+    [ "pi", "d6/d8e/a02952.html#a5d166436e73f2499ce0c47b8f9f7466a", null ],
+    [ "raw_buf", "d6/d8e/a02952.html#ac040ab7c3f5c0518680c74a80fcc1989", null ],
+    [ "rs", "d6/d8e/a02952.html#abc674fc2fb0cede3ba702a2c1d5d4a9f", null ],
+    [ "sg", "d6/d8e/a02952.html#a6d53559f954301ec5fc1029278fd855b", null ],
+    [ "so", "d6/d8e/a02952.html#a7b5d508edf30c1fc68f1d4b1ea204314", null ],
+    [ "st", "d6/d8e/a02952.html#a3b30b679e6375654079dc190d3f91808", null ],
+    [ "su", "d6/d8e/a02952.html#a76c5881f71e7167437536746fbc28607", null ],
+    [ "tw", "d6/d8e/a02952.html#a4811f844cd282f87847ffa96d8386fe4", null ]
 ];

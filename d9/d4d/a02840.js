@@ -1,7 +1,10 @@
 var a02840 =
 [
-    [ "cols", "d9/d4d/a02840.html#a8e6e4f04b9f1f0aa48eaef2a6f0a6d02", null ],
-    [ "lines", "d9/d4d/a02840.html#ae745796aba96efedaa20c80f08e16ab4", null ],
-    [ "x", "d9/d4d/a02840.html#a8ca5369f3caee4a1aca2d295b2a3d95b", null ],
-    [ "y", "d9/d4d/a02840.html#a03824f3c5073f5bde5ad401eb9dcc449", null ]
+    [ "border_style", "d9/d4d/a02840.html#a48712f5cfff4be01fd6b1bc9cadc87f3", null ],
+    [ "cursor_visible", "d9/d4d/a02840.html#a6aa31a10e62f22bc154ccaf9765196ce", null ],
+    [ "enable_alt_screen", "d9/d4d/a02840.html#afc37edba9295b089b1dad90eb0d4b8aa", null ],
+    [ "enable_mouse", "d9/d4d/a02840.html#acdeb10ab4306706434b460279c4d9c4e", null ],
+    [ "log_file", "d9/d4d/a02840.html#a7d38d5c114a994945e32e7dd7d2a10e1", null ],
+    [ "log_level", "d9/d4d/a02840.html#abe1911fa6b624201eab46392e00023b3", null ],
+    [ "tty_path", "d9/d4d/a02840.html#ab5b6ec09d9616d3ac0aa7a693fcd71cb", null ]
 ];

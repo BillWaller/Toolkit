@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: Running Valgrind Against C-Menu</title>
+<title>C-Menu: C-Menu - A User Interface Toolkit</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,77 +110,141 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('df/d2e/a03294.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Running Valgrind Against C-Menu </div></div>
+  <div class="headertitle"><div class="title">C-Menu - A User Interface Toolkit </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="running-valgrind-against-c-menu"></a></p>
-<p>The "grind" is pronounced with a short 'i' &ndash; ie. "grinned" (rhymes with send, mend, tinned, friend, spend, lend, bend, fend, blend").
-
-This document explains how to run &lt;a href="<a href="https://valgrind.org/">https://valgrind.org/</a>" &gt;Valgrind&lt;/a&gt; against
-C-Menu and what to expect in its output.
-
-&lt;hr&gt;
-
-@section background Background
-
-Valgrind's &lt;tt&gt;--show-leak-kinds=all&lt;/tt&gt; mode reports four categories of memory at
-program exit:
-
-&lt;table class="markdownTable"&gt;
-  &lt;tr class="markdownTableHead"&gt;    &lt;th class="markdownTableHeadNone"&gt; Category  </p>
-<p>Meaning  </p>
-<p><b>definitely lost</b>  </p>
-<p>Memory that can no longer be reached — a true leak.  </p>
-<p><b>indirectly lost</b>  </p>
-<p>Memory reachable only through a definitely-lost block.  </p>
-<p><b>possibly lost</b>  </p>
-<p>Heuristic: may or may not be reachable.  </p>
-<p><b>still reachable</b>  </p>
-<p>Memory still pointed to by a live pointer at exit. Often intentional (library caches, global singletons, etc.).  </p>
-<p>C-Menu aims for <b>zero</b> <span class="tt">definitely lost</span> / <span class="tt">indirectly lost</span> / <span class="tt">possibly lost</span> bytes, and suppresses the known ncurses <span class="tt">still reachable</span> allocations that the ncurses library intentionally retains as global caches.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="suppression-file"></a>
-Suppression File</h1>
-<p><span class="tt">src/valgrind.supp</span> suppresses the following known-harmless ncurses <span class="tt">still reachable</span> records (all rooted in frames such as <span class="tt">_nc_first_db</span>, <span class="tt">_nc_setupterm</span>, <span class="tt">_nc_acs_map</span>, and <span class="tt">update_getenv</span> inside <span class="tt">libncursesw</span> / <span class="tt">libtinfo</span>). These allocations are reachable through ncurses global state and are freed by the OS on process exit; suppressing them keeps Valgrind output actionable.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="how-to-run"></a>
-How to Run</h1>
-<h2 class="doxsection"><a class="anchor" id="using-the-makefile-target-recommended"></a>
-Using the Makefile target (recommended)</h2>
-<div class="fragment"><div class="line">cd C-Menu/src</div>
-<div class="line">make valgrind</div>
-</div><!-- fragment --><p>This builds <span class="tt"><a class="el" href="../../d0/df5/a02576.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span> (if needed) and then runs:</p>
-<div class="fragment"><div class="line">valgrind --leak-check=full --show-leak-kinds=all \</div>
-<div class="line">         --leak-resolution=high --track-origins=yes \</div>
-<div class="line">         --suppressions=valgrind.supp \</div>
-<div class="line">         ./menu</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="running-manually"></a>
-Running manually</h2>
-<div class="fragment"><div class="line">cd C-Menu/src</div>
-<div class="line">valgrind --leak-check=full --show-leak-kinds=all \</div>
-<div class="line">         --leak-resolution=high --track-origins=yes \</div>
-<div class="line">         --suppressions=valgrind.supp \</div>
-<div class="line">         ./menu [your-menu-args]</div>
-</div><!-- fragment --><p>You can substitute <span class="tt"><a class="el" href="../../d0/df5/a02576.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span>, <span class="tt"><a class="el" href="../../d0/df5/a02576.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span>, <span class="tt"><a class="el" href="../../d0/df5/a02576.html#a0526d3d7efdca175914b95c2a86286de">view</a></span>, or <span class="tt"><a class="el" href="../../d0/dce/a01946.html#a1c7d21394df1723a0e9ad90087b6710f" title="Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description...">ckeys</a></span> in place of <span class="tt"><a class="el" href="../../d0/df5/a02576.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span>.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="expected-output"></a>
-Expected Output</h1>
-<p>With the suppression file applied, Valgrind should report:</p>
-<div class="fragment"><div class="line">LEAK SUMMARY:</div>
-<div class="line">   definitely lost: 0 bytes in 0 blocks</div>
-<div class="line">   indirectly lost: 0 bytes in 0 blocks</div>
-<div class="line">     possibly lost: 0 bytes in 0 blocks</div>
-<div class="line">   still reachable: 0 bytes in 0 blocks   (suppressed)</div>
-<div class="line">        suppressed: N bytes in N blocks</div>
-<div class="line">ERROR SUMMARY: 0 errors from 0 contexts (suppressed: N from N)</div>
-</div><!-- fragment --><p>Any non-zero <span class="tt">definitely lost</span>, <span class="tt">indirectly lost</span>, or <span class="tt">possibly lost</span> values indicate a real leak that should be investigated.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="reference"></a>
-Reference</h1>
+<div class="textblock"><p><a class="anchor" id="c-menu---a-user-interface-toolkit"></a></p>
+<div class="image">
+<img src="../../installation-guide.png" alt=""/>
+<div class="caption">
+Installation Guide</div></div>
+    <h1 class="doxsection"><a class="anchor" id="table-of-contents-5"></a>
+Table of Contents</h1>
 <ul>
-<li>Suppression file: <a href="../../../src/valgrind.supp"><span class="tt">src/valgrind.supp</span></a></li>
-<li>Sample Valgrind output (before fixes): <a href="../../../src/valgrind.out"><span class="tt">src/valgrind.out</span></a></li>
+<li><a class="el" href="../../d8/d81/a03265.html#introduction" title="Introduction">Introduction</a></li>
+<li><a class="el" href="#c-menu-previews" title="C-Menu Previews">C-Menu Previews</a><ul>
+<li><a class="el" href="#pick-and-view" title="Pick and View">Pick and View</a></li>
+<li><a class="el" href="#menu" title="Menu">Menu</a></li>
+<li><a class="el" href="#form" title="Form">Form</a></li>
+<li><a class="el" href="#view---a-pager-for-viewing-files" title="View - A pager for viewing files">View - A pager for viewing files</a></li>
+<li><a class="el" href="#rsh---a-root-shell-alternative" title="RSH - A Root Shell Alternative">RSH - A Root Shell Alternative</a></li>
+<li><a class="el" href="#lf---a-regular-expression-file-finder" title="lf - A Regular Expression File Finder">lf - A Regular Expression File Finder</a></li>
 </ul>
+</li>
+<li><a class="el" href="#api" title="API">API</a><ul>
+<li><a class="el" href="#completions-in-neovim" title="Completions in Neovim">Completions in Neovim</a></li>
+<li><a class="el" href="#performance-and-footprint" title="Performance and Footprint">Performance and Footprint</a></li>
+</ul>
+</li>
+</ul>
+<p>You may also be interested in the <a class="el" href="../../df/d13/a03271.html" title="C-Menu-UG">C-Menu User Guide</a></p>
+<h1 class="doxsection"><a class="anchor" id="introduction-6"></a>
+Introduction</h1>
+<p>C-Menu is a user interface development toolkit that gives you the ability to quickly and easily build functional, intuitive, and attractive applications with minimal effort and a tiny footprint. Because C-Menu is written in C and terminal-based, it is perfect for resource constrained environments such as embedded, server, SOC, IOT, DEVOPS, and CI/CD pipelines, or any other situations in which a GUI might be impractical or undesirable.</p>
+<p>C-Menu is also ideal for developers who prefer to work in a terminal environment and want to create powerful applications without the overhead of a GUI framework. C-Menu provides a wide range of components and tools for building menu-driven interfaces, including hierarchical menus, on-../screen forms, object selection, file viewing, and more. With C-Menu, you can create applications that are both efficient and user-friendly, making it a great choice for a wide range of use cases.</p>
+<p>You may also be interested in <a href="https://decision-inc.com">C-Menu Comprehensive HTML Documentation</a></p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="c-menu-previews"></a>
+C-Menu Previews</h1>
+<p>This preview contains screenshots of just a few of the many features included in C-Menu.</p>
+<h2 class="doxsection"><a class="anchor" id="pick-and-view"></a>
+Pick and View</h2>
+<p>Below are screenshots of the UAL features in view, which allow you to view not only text files, but multi-media files as well. As you move the selector bar a preview of each file is displayed on the screen. This includes text and image files. <a class="el" href="../../d8/dbd/a03008.html">View</a> is like a modern version of less.</p>
+<div class="image">
+<img src="../../rustlings-a2.png" alt=""/>
+<div class="caption">
+UAL View Feature - View Text Files in Pick</div></div>
+    <div class="image">
+<img src="../../View_Photos.png" alt=""/>
+<div class="caption">
+UAL New View Feature - Photos</div></div>
+    <h2 class="doxsection"><a class="anchor" id="menu"></a>
+Menu</h2>
+<p>In typical use, C-Menu requires only a few lines of code to create hierarchical menus with multiple levels of sub-menus. The Applications <a class="el" href="../../dd/d6f/a03000.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a> contains an eclectic set of selections designed to demonstrate the diversity of the C-Menu toolkit.</p>
+<div class="image">
+<img src="../../workstation_config.png" alt=""/>
+<div class="caption">
+Hierarchical Menus</div></div>
+    <p>C-Menu is highly customizable, and provides a wide range of options for creating unique and engaging interfaces. The help ../screens below show some of the options available for customizing the appearance and behavior of C-Menu's components.</p>
+<div class="image">
+<img src="../../C-Menu-help.png" alt=""/>
+<div class="caption">
+C-Menu-Help</div></div>
+    <hr  />
+<h2 class="doxsection"><a class="anchor" id="form"></a>
+Form</h2>
+<p>Enter, edit, validate, process, and submit data. Notice the chyron at the bottom of the ../screen, which provides helpful instructions and feedback to the user. Of course, all C-Menu components provide navigation by mouse and keyboard, and in many cases by the standard h, j, k, and l keys that programmers are accustomed to.</p>
+<div class="image">
+<img src="../../iloan.png" alt=""/>
+<div class="caption">
+On-Screen Forms</div></div>
+    <hr  />
+<h2 class="doxsection"><a class="anchor" id="view---a-pager-for-viewing-files"></a>
+View - A pager for viewing files</h2>
+<p><a class="el" href="../../d8/dbd/a03008.html">View</a> has Unicode support, line numbering, regular expression searching, and a large virtual pad for horizontal scrolling. <a class="el" href="../../d8/dbd/a03008.html">View</a> works great with tree-sitter, source-highlight, pygments, bat, manual pages, and other syntax highlighters. <a class="el" href="../../d8/dbd/a03008.html">View</a> doesn't alter the file you are viewing. It uses the highlighter in a pipe, and reads the output, so the original file is never changed. And, if you happen to have a file that has been highlighted by another application, view can strip the ANSI codes for convenient editing. <a class="el" href="../../d8/dbd/a03008.html">View</a> is lightning fast, especially with huge log files.</p>
+<p>Why is <a class="el" href="../../d8/dbd/a03008.html">View</a> so fast? Even if an application has a super-fast buffering scheme, it still has to wait on the kernel to provide data, and then copy data into it's own buffers, duplicating work the Kernel has already done. Why waste the time and memory? To be fair, we must appreciate that many applications were written before direct accesses to the Kernel's demand paged virtual address space was available. Whatever the reason, <a class="el" href="../../d8/dbd/a03008.html">View</a> takes advantage of direct-to-Kernel memory mapped files to achieve maximum performance, reliability, and resource economy. If you work with large datasets, you will love view. No fluff, no bloat, no nonsense, just blazing fast performance.</p>
+<div class="image">
+<img src="../../tree-sitter5.png" alt=""/>
+<div class="caption">
+C-Menu View with Syntax Highlighting</div></div>
+    <p><a class="el" href="../../d8/dbd/a03008.html">View</a> is great for viewing log files with horizontal scrolling or smart word wrapping.</p>
+<div class="image">
+<img src="../../ui_log.png" alt=""/>
+<div class="caption">
+NEW! UAL Logging</div></div>
+    <p><img src="../../screenshots/nvim-logg" alt="NVIM LSP log" class="inline"/></p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="rsh---a-root-shell-alternative"></a>
+RSH - A Root Shell Alternative</h2>
+<p><b><em>RSH</em></b> - RSH provides an alternative to su and sudo for executing commands with elevated privileges. It allows developers and system administrators to get in and out of root shells and execute commands with root privileges without the need for a password, for example, by authenticating with an ssh key as you would on gethub.</p>
+<p>In the following example, make install requires root privilege, so the user types xx, is authenticated with an ssh key, and then types make install. When the make install is finished, the user types x to exit the root shell and relinquish root privilege.</p>
+<div class="image">
+<img src="../../Makefile-out.png" alt=""/>
+<div class="caption">
+RSH SSH Authentication</div></div>
+    <ul>
+<li>The Green prompt indicates user privilege, and Red indicates root privilege.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="lf---a-regular-expression-file-finder"></a>
+lf - A Regular Expression File Finder</h2>
+<p><b><em>lf</em></b> - is a sleek, easy-to-use, and fast alternative to the Unix find command. The name, lf, can be thought of in the imperative sense as "list files", or in the noun sense, "lightweight find."</p>
+<div class="image">
+<img src="../../lf_help.png" alt=""/>
+<div class="caption">
+lf help</div></div>
+    <p>The ../screenshot above is the help output of lf -? (help) piped through bat and displayed in <a class="el" href="../../d8/dbd/a03008.html">View</a>.</p>
+<div class="image">
+<img src="../../lf-dates.png" alt=""/>
+<div class="caption">
+lf File Finder</div></div>
+    <p>The ../screenshot above is an example of how you might use the date-time options of lf to list files between two date-times (after and before) and the sample output. lf is definitely intuitive and very easy to use.</p>
+<p>There is certainly nothing wrong with find or fd. Both work great with C-Menu, so you can use whichever you prefer. However, lf is designed to be portable, super easy to use, and fast.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="api"></a>
+API</h1>
+<p><b><em>API</em></b> - C-Menu provides a simple and consistent API for creating menu-driven user interfaces in C. The API includes tools specific to C-Menu, but also many general purpose tools that can be used in a wide range of applications. The API documentation is available in html and integrated into Neovim's completion engine, making it convenient for developers to learn and use the API effectively.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="completions-in-neovim"></a>
+Completions in Neovim</h2>
+<div class="image">
+<img src="../../api-help1.png" alt=""/>
+<div class="caption">
+C-Menu Completions in Neovim</div></div>
+    <p>C-Menu's API documentation is integrated into Neovim's completion engine, providing developers with easy access to API information and examples while they code. This integration allows developers to quickly look up function signatures, parameter descriptions, and usage examples without leaving their coding environment, enhancing productivity and making it easier to learn and use the C-Menu API effectively.</p>
+<p>Hopefully, you will not find this plug for Neovim, LazyVim, and Lazy.Nvim too gratuitous as they are not prerequisites for C-Menu. Nevertheless, they do add considerably to the development experience. The ../screen below is the LazyVim dashboard in Neovim.</p>
+<div class="image">
+<img src="../../Neovim.png" alt=""/>
+<div class="caption">
+Neovim Integration</div></div>
+    <hr  />
+<h2 class="doxsection"><a class="anchor" id="performance-and-footprint"></a>
+Performance and Footprint</h2>
+<p>All of the C-Menu binaries, including executables and libcm.so are less than 350k, a tiny footprint for such powerful tools, and no GUI is required. The only dependencies are the GNU C Library, GNU Math Library, NCursesw, and a terminal emulator.</p>
+<p>Oh, and C-Menu is free, distributed under the MIT License.</p>
+<p>Are you ready to get started? Below, you will find several options for installing C-Menu on your Linux system. I haven't yet provided a packaged binary distribution, but that will be coming soon in version 0.3.0.</p>
+<p>Choose the option that best suits your needs and follow the instructions to get C-Menu up and running on your system.</p>
+<hr  />
 <div class="fragment"><div class="line">C-Menu - A User Interface Toolkit</div>
 <div class="line">Copyright © Bill Waller 2025, 2026</div>
 <div class="line">MIT License</div>

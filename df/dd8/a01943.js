@@ -23,7 +23,7 @@ var a01943 =
     [ "ui_doupdate", "df/dd8/a01943.html#ade5b2a2690427e9de8ac3451088b2868", null ],
     [ "ui_endwin", "df/dd8/a01943.html#abfda5a0a0772a2f5dc0baf9d9a196232", null ],
     [ "ui_erase", "df/dd8/a01943.html#a9ebc52f9edce95d47a2b8d5c959b9a86", null ],
-    [ "ui_get_backend", "df/d5e/a02690.html#gaea30042448fa943f23f9579a20524823", null ],
+    [ "ui_get_backend", "d7/d94/a02702.html#gaea30042448fa943f23f9579a20524823", null ],
     [ "ui_get_caps", "df/dd8/a01943.html#adc95c7b7abdcda7ad1d360cee1104ab3", null ],
     [ "ui_get_color", "df/dd8/a01943.html#a8b8a07f9d26ad75035fbdaed281c1e5d", null ],
     [ "ui_get_screen_size", "df/dd8/a01943.html#a995c30e2a903c8a14657cce90c4356b6", null ],

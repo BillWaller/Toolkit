@@ -1,9 +1,5 @@
 var a02884 =
 [
-    [ "cf_erase_remainder", "d8/d93/a02884.html#ad46407b34b3e180d31105c789593daba", null ],
-    [ "fcol", "d8/d93/a02884.html#ab6ba6e8afebf444396b0a7f4988e3711", null ],
-    [ "ff", "d8/d93/a02884.html#a39a4146c3bedeaae9059d8439bdbbbc2", null ],
-    [ "fill_char", "d8/d93/a02884.html#a352e44d275e8fbd5c382587b98ad7c4e", null ],
-    [ "flen", "d8/d93/a02884.html#a7c8228aab898dc1e5f020d55e5f710ee", null ],
-    [ "flin", "d8/d93/a02884.html#acde6b745653faf70be6d8a91c34bed46", null ]
+    [ "n", "d8/d93/a02884.html#ac4631c83bda44884c03470b9ed22cf7e", null ],
+    [ "v", "d8/d93/a02884.html#aa044ab06de65e1e9ecc89b07f3d71f71", null ]
 ];

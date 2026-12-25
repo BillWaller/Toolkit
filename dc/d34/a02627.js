@@ -1,5 +1,7 @@
 var a02627 =
 [
-    [ "get_command_type", "dc/d64/a02678.html#ga1989771e09ef0e00c4cec786094d1d26", null ],
-    [ "parse_menu_description", "dc/d64/a02678.html#gadd4bd5f0e9c89c717e460b2eb9952e6a", null ]
+    [ "_GNU_SOURCE", "dc/d34/a02627.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "MAXARGS", "dc/d34/a02627.html#a41101847771d39a4f0a7f9395061c629", null ],
+    [ "MAXLEN", "dc/d34/a02627.html#ae6648cd71a8bd49d58ae8ed33ba910d1", null ],
+    [ "main", "dc/d34/a02627.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
 ];

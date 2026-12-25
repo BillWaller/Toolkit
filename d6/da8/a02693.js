@@ -1,5 +1,7 @@
 var a02693 =
 [
-    [ "l", "d6/da8/a02693.html#a4aa4561aec0c1fdce969da7953bb7848", null ],
-    [ "s", "d6/da8/a02693.html#a8904978bb99a49a64f7e146a4ab7ff4d", null ]
+    [ "handle_signal", "d6/da8/a02693.html#ga79c3e22498eb2346543aa9c86fd22e58", null ],
+    [ "sig_dfl_mode", "d6/da8/a02693.html#ga06c1eb6cf3649dc187115565409f91af", null ],
+    [ "sig_prog_mode", "d6/da8/a02693.html#gaca2de03f6d52d4b11237990e4e605177", null ],
+    [ "signal_handler", "d6/da8/a02693.html#gaa08a9a8dede37c66c81c3f51a0f338a9", null ]
 ];

@@ -1,7 +1,20 @@
 var a02691 =
 [
-    [ "ui_notcurses_compat.h", "d6/d90/a01964.html", null ],
-    [ "ui_notcurses_internal.h", "d5/d31/a01931.html", null ],
-    [ "_GNU_SOURCE", "dc/d8b/a02691.html#ga369266c24eacffb87046522897a570d5", null ],
-    [ "_XOPEN_SOURCE_EXTENDED", "dc/d8b/a02691.html#gac7b30cf7f83588cb6bc1c716be66f5a2", null ]
+    [ "deselect_object", "dc/d8b/a02691.html#ga98b36615c0627c4195c40b6c23d6062a", null ],
+    [ "destroy_pick_view", "dc/d8b/a02691.html#ga6d6cf40c6027df6af085adaf52f35130", null ],
+    [ "display_pick_help", "dc/d8b/a02691.html#gaeebc4c0b94ca97d753e10a0cd1798730", null ],
+    [ "display_pick_page", "dc/d8b/a02691.html#gabdcc916b6e3ac452000c280ec5f0d3cc", null ],
+    [ "exec_objects", "dc/d8b/a02691.html#gaf7fcbb1c8b67a4d11c86ba7209f397c2", null ],
+    [ "init_pick", "dc/d8b/a02691.html#gaa4c8245bdd9e9c767f83eea931804c10", null ],
+    [ "match_objects", "dc/d8b/a02691.html#ga91b2cda407803ee4367f7efd5487863c", null ],
+    [ "new_pick_view", "dc/d8b/a02691.html#ga41d1534c1e985c35c7ca725f0b184e17", null ],
+    [ "new_view_file", "dc/d8b/a02691.html#gac22ea664b7423900ca62515098d8841a", null ],
+    [ "output_objects", "dc/d8b/a02691.html#ga8feb6cd586d503a676b831ec722576fb", null ],
+    [ "pick_std_chyron", "dc/d8b/a02691.html#ga6e4762c27b7409e55dcc20ff27aa30d5", null ],
+    [ "picker", "dc/d8b/a02691.html#ga0dae7df97392da1a79cba0f852c11f5f", null ],
+    [ "read_pick_input", "dc/d8b/a02691.html#gaabda879000cf8135245ef451de08f780", null ],
+    [ "reverse_object", "dc/d8b/a02691.html#gab2173ff8fb800d126c180487744672d5", null ],
+    [ "save_object", "dc/d8b/a02691.html#ga02f90007f2422dd2094ab64569e157f0", null ],
+    [ "toggle_object", "dc/d8b/a02691.html#ga036c2f9cdf302cced4d9b703022664c0", null ],
+    [ "unreverse_object", "dc/d8b/a02691.html#ga650262f8279502ebc73607394dd7af13", null ]
 ];

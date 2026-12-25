@@ -1,12 +1,18 @@
 var a02688 =
 [
-    [ "ui_action_disposition", "d4/dfe/a02688.html#gaabe8ec14b4317a8a56e108f669c66f6b", null ],
-    [ "ui_answer_yn", "d4/dfe/a02688.html#gac7fd4b218e7342ef9de8eddffd21ed47", null ],
-    [ "ui_display_error", "d4/dfe/a02688.html#gadbb5af31188d993cc9346275116bc4ba", null ],
-    [ "ui_perror", "d4/dfe/a02688.html#ga4116e1ddb027fa6ecdad8c438e1aa244", null ],
-    [ "ui_poll_read_fd", "d4/dfe/a02688.html#ga1f21ec2e3cebad7c9eb5779354b0b2f9", null ],
-    [ "ui_register_read_fd", "d4/dfe/a02688.html#ga5b9b71bee92b7cc52e2507e7c87e4133", null ],
-    [ "ui_timeout_prompt", "d4/dfe/a02688.html#ga64d0564db26d9e4d658cef00f18af9d6", null ],
-    [ "ui_unregister_read_fd", "d4/dfe/a02688.html#ga52443b2e0da110dbc68653a4f604d68d", null ],
-    [ "ui_update_timeout_prompt", "d4/dfe/a02688.html#ga66041e79f31ee28ae671dbc05bcda525", null ]
+    [ "destroy_form", "d4/dfe/a02688.html#ga8e0f566e6ae953068fec9e896ecb0123", null ],
+    [ "destroy_init", "d4/dfe/a02688.html#gaac196563b2f701fba2d1580ac8813de7", null ],
+    [ "destroy_menu", "d4/dfe/a02688.html#ga8708b20d5d31a2bd82d91d281236ce64", null ],
+    [ "destroy_pick", "d4/dfe/a02688.html#gaea01afdf2f6aa68b25d51a4b714ffec2", null ],
+    [ "destroy_view", "d4/dfe/a02688.html#ga519762bc6148577dc96caf851c3ebfe9", null ],
+    [ "init_form_files", "d4/dfe/a02688.html#ga4da25f98e58860d93b737cdc1997e9e9", null ],
+    [ "init_menu_files", "d4/dfe/a02688.html#ga6a3ca11276b38608f15cef7c3962143e", null ],
+    [ "init_pick_files", "d4/dfe/a02688.html#gab40bb77758b149f33cbde8063f341b00", null ],
+    [ "init_view_files", "d4/dfe/a02688.html#gac5213483d722f8f1bd5c28fbbb55369e", null ],
+    [ "new_form", "d4/dfe/a02688.html#gabea148e77436a6475ea63438e5c921b8", null ],
+    [ "new_init", "d4/dfe/a02688.html#ga75cffbfad8930c347fa9ae68b69f3bdf", null ],
+    [ "new_menu", "d4/dfe/a02688.html#ga53c1b7dfa61a627b874094a12da2d40e", null ],
+    [ "new_pick", "d4/dfe/a02688.html#ga2fe0f8ed8c8996826b6167aa109cd08a", null ],
+    [ "new_view", "d4/dfe/a02688.html#gaa46e79b1ded1c4de3bfabc5508c914c3", null ],
+    [ "verify_spec_arg", "d4/dfe/a02688.html#ga19e3bccd331a201ea6df17139be9b34c", null ]
 ];

@@ -1,9 +1,10 @@
 var a02692 =
 [
-    [ "cf_erase_remainder", "d2/dba/a02692.html#ad46407b34b3e180d31105c789593daba", null ],
-    [ "fcol", "d2/dba/a02692.html#ab6ba6e8afebf444396b0a7f4988e3711", null ],
-    [ "ff", "d2/dba/a02692.html#a39a4146c3bedeaae9059d8439bdbbbc2", null ],
-    [ "fill_char", "d2/dba/a02692.html#a352e44d275e8fbd5c382587b98ad7c4e", null ],
-    [ "flen", "d2/dba/a02692.html#a7c8228aab898dc1e5f020d55e5f710ee", null ],
-    [ "flin", "d2/dba/a02692.html#acde6b745653faf70be6d8a91c34bed46", null ]
+    [ "capture_program_tioctl", "d2/dba/a02692.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
+    [ "capture_shell_tioctl", "d2/dba/a02692.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
+    [ "di_getch", "d2/dba/a02692.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
+    [ "mk_raw_tioctl", "d2/dba/a02692.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
+    [ "restore_program_tioctl", "d2/dba/a02692.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
+    [ "restore_shell_tioctl", "d2/dba/a02692.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
+    [ "set_sane_tioctl", "d2/dba/a02692.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ]
 ];
