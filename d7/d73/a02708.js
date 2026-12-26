@@ -1,7 +1,8 @@
 var a02708 =
 [
-    [ "bits", "d7/d73/a02708.html#ad2cbec719b35c38f45c1db67d9639f5b", null ],
-    [ "key", "d7/d73/a02708.html#acca331f2b3d90dc6d818c81fb41d6981", null ],
-    [ "name", "d7/d73/a02708.html#a5f8d504cacf9d6746076542df82aeb6f", null ],
-    [ "SGR", "d7/d73/a02708.html#aef5b3c72b6581c73e0b3afb46388d87c", null ]
+    [ "init_view_boxwin", "d7/d73/a02708.html#ga5f2cb12614d84281e8141fb66153240c", null ],
+    [ "init_view_full_screen", "d7/d73/a02708.html#ga5d69ccbd704b60891cdc788693d436d4", null ],
+    [ "view_calc_boxwin_dimensions", "d7/d73/a02708.html#ga3995fd111304871f3379610fc4efed3c", null ],
+    [ "view_calc_full_screen_dimensions", "d7/d73/a02708.html#gaa64cfaf51c250788f093130763495ac4", null ],
+    [ "view_init_input", "d7/d73/a02708.html#gaf5c0f5ce53c064b0017d3de1d1d649ad", null ]
 ];

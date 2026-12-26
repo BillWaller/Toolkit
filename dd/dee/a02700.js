@@ -1,12 +1,12 @@
 var a02700 =
 [
-    [ "ui_action_disposition", "dd/dee/a02700.html#gaabe8ec14b4317a8a56e108f669c66f6b", null ],
-    [ "ui_answer_yn", "dd/dee/a02700.html#gac7fd4b218e7342ef9de8eddffd21ed47", null ],
-    [ "ui_display_error", "dd/dee/a02700.html#gadbb5af31188d993cc9346275116bc4ba", null ],
-    [ "ui_perror", "dd/dee/a02700.html#ga4116e1ddb027fa6ecdad8c438e1aa244", null ],
-    [ "ui_poll_read_fd", "dd/dee/a02700.html#ga1f21ec2e3cebad7c9eb5779354b0b2f9", null ],
-    [ "ui_register_read_fd", "dd/dee/a02700.html#ga5b9b71bee92b7cc52e2507e7c87e4133", null ],
-    [ "ui_timeout_prompt", "dd/dee/a02700.html#ga64d0564db26d9e4d658cef00f18af9d6", null ],
-    [ "ui_unregister_read_fd", "dd/dee/a02700.html#ga52443b2e0da110dbc68653a4f604d68d", null ],
-    [ "ui_update_timeout_prompt", "dd/dee/a02700.html#ga66041e79f31ee28ae671dbc05bcda525", null ]
+    [ "NCurses UI Backend", "d4/dff/a02723.html", "d4/dff/a02723" ],
+    [ "ui_backend.h", "d0/d36/a01916.html", null ],
+    [ "ui_layout.h", "d1/db0/a01928.html", null ],
+    [ "UiFramedSurface", "db/ddb/a03037.html", [
+      [ "inner", "db/ddb/a03037.html#a9c4324332c5f305d3b5090023448b534", null ],
+      [ "outer", "db/ddb/a03037.html#ab9acd9902a56a8627117a5cd927af38f", null ]
+    ] ],
+    [ "ui_framed_surface_destroy", "dd/dee/a02700.html#gafa5c28ac5692fdbb5931d41a4e76b572", null ],
+    [ "ui_framed_surface_new", "dd/dee/a02700.html#ga951fca51a2cf4181d2297fa985087536", null ]
 ];

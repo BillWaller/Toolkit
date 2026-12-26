@@ -1,8 +1,10 @@
 var a02861 =
 [
-    [ "channels", "de/d09/a02861.html#a13835ef7e8614b364798c0869ebf9087", null ],
-    [ "gcluster", "de/d09/a02861.html#a654b978e841657dd619d882b0d839df2", null ],
-    [ "gcluster_backstop", "de/d09/a02861.html#a560347402ce647a6ff64bde9f5057439", null ],
-    [ "stylemask", "de/d09/a02861.html#a29ddb78d9fe318b12b6c8662f54f175d", null ],
-    [ "width", "de/d09/a02861.html#a5e9f0ae8259cbd36ea8f1f68d2ca75e9", null ]
+    [ "border_style", "de/d09/a02861.html#a48712f5cfff4be01fd6b1bc9cadc87f3", null ],
+    [ "cursor_visible", "de/d09/a02861.html#a6aa31a10e62f22bc154ccaf9765196ce", null ],
+    [ "enable_alt_screen", "de/d09/a02861.html#afc37edba9295b089b1dad90eb0d4b8aa", null ],
+    [ "enable_mouse", "de/d09/a02861.html#acdeb10ab4306706434b460279c4d9c4e", null ],
+    [ "log_file", "de/d09/a02861.html#a7d38d5c114a994945e32e7dd7d2a10e1", null ],
+    [ "log_level", "de/d09/a02861.html#abe1911fa6b624201eab46392e00023b3", null ],
+    [ "tty_path", "de/d09/a02861.html#ab5b6ec09d9616d3ac0aa7a693fcd71cb", null ]
 ];

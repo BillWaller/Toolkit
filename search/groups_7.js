@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['logging_20functions_0',['Logging functions',['../da/dd2/a02701.html',1,'']]]
+  ['logging_20functions_0',['Logging functions',['../df/d84/a02722.html',1,'']]]
 ];

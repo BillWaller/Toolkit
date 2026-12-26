@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: Running Valgrind Against C-Menu</title>
+<title>C-Menu: INSTALL</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,83 +110,97 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dd/d7a/a03306.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Running Valgrind Against C-Menu </div></div>
+  <div class="headertitle"><div class="title">INSTALL </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="running-valgrind-against-c-menu"></a></p>
-<p>The "grind" is pronounced with a short 'i' &ndash; ie. "grinned" (rhymes with send, mend, tinned, friend, spend, lend, bend, fend, blend").
-
-This document explains how to run &lt;a href="<a href="https://valgrind.org/">https://valgrind.org/</a>" &gt;Valgrind&lt;/a&gt; against
-C-Menu and what to expect in its output.
-
-&lt;hr&gt;
-
-@section background Background
-
-Valgrind's &lt;tt&gt;--show-leak-kinds=all&lt;/tt&gt; mode reports four categories of memory at
-program exit:
-
-&lt;table class="markdownTable"&gt;
-  &lt;tr class="markdownTableHead"&gt;    &lt;th class="markdownTableHeadNone"&gt; Category  </p>
-<p>Meaning  </p>
-<p><b>definitely lost</b>  </p>
-<p>Memory that can no longer be reached — a true leak.  </p>
-<p><b>indirectly lost</b>  </p>
-<p>Memory reachable only through a definitely-lost block.  </p>
-<p><b>possibly lost</b>  </p>
-<p>Heuristic: may or may not be reachable.  </p>
-<p><b>still reachable</b>  </p>
-<p>Memory still pointed to by a live pointer at exit. Often intentional (library caches, global singletons, etc.).  </p>
-<p>C-Menu aims for <b>zero</b> <span class="tt">definitely lost</span> / <span class="tt">indirectly lost</span> / <span class="tt">possibly lost</span> bytes, and suppresses the known ncurses <span class="tt">still reachable</span> allocations that the ncurses library intentionally retains as global caches.</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md46"></a> <img src="../../Installation_hdr.png" alt="" class="inline" title="C-Menu Installation"/>    </p>
+<h1 class="doxsection"><a class="anchor" id="installation"></a>
+Installation</h1>
+<h3 class="doxsection"><a class="anchor" id="install-the-c-menu-application-directory"></a>
+Install the C-Menu Application Directory</h3>
+<p>Follow these steps to install the example C-Menu application directory:</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="suppression-file"></a>
-Suppression File</h1>
-<p><span class="tt">src/valgrind.supp</span> suppresses the following known-harmless ncurses <span class="tt">still reachable</span> records (all rooted in frames such as <span class="tt">_nc_first_db</span>, <span class="tt">_nc_setupterm</span>, <span class="tt">_nc_acs_map</span>, and <span class="tt">update_getenv</span> inside <span class="tt">libncursesw</span> / <span class="tt">libtinfo</span>). These allocations are reachable through ncurses global state and are freed by the OS on process exit; suppressing them keeps Valgrind output actionable.</p>
+<p> 1. Download the C-Menu source code from the github repository.</p>
+<div class="fragment"><div class="line">gh repo clone BillWaller/C-Menu</div>
+</div><!-- fragment --><p>For the purpose of these instructions, we will make the following assumptions.</p>
+<p>C-Menu distribution is installed in /usr/local/src/C-Menu C-Menu home will be ~/menuapp SHELL: bash The C-Menu distribution is in its default state (NCURSES_UI is selected), and the NCursesw library is installed.</p>
+<p>If you use different directories or a different shell, adjust the instructions accordingly. See step 3 below to switch between NCurses and Notcurses libraries.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="how-to-run"></a>
-How to Run</h1>
-<h2 class="doxsection"><a class="anchor" id="using-the-makefile-target-recommended"></a>
-Using the Makefile target (recommended)</h2>
-<div class="fragment"><div class="line">cd C-Menu/src</div>
-<div class="line">make valgrind</div>
-</div><!-- fragment --><p>This builds <span class="tt"><a class="el" href="../../d4/d61/a02588.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span> (if needed) and then runs:</p>
-<div class="fragment"><div class="line">valgrind --leak-check=full --show-leak-kinds=all \</div>
-<div class="line">         --leak-resolution=high --track-origins=yes \</div>
-<div class="line">         --suppressions=valgrind.supp \</div>
-<div class="line">         ./menu</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="running-manually"></a>
-Running manually</h2>
-<div class="fragment"><div class="line">cd C-Menu/src</div>
-<div class="line">valgrind --leak-check=full --show-leak-kinds=all \</div>
-<div class="line">         --leak-resolution=high --track-origins=yes \</div>
-<div class="line">         --suppressions=valgrind.supp \</div>
-<div class="line">         ./menu [your-menu-args]</div>
-</div><!-- fragment --><p>You can substitute <span class="tt"><a class="el" href="../../d4/d61/a02588.html#a1d9b6214fb1f6074eac081a477f67f24">form</a></span>, <span class="tt"><a class="el" href="../../d4/d61/a02588.html#ab3af3b483170c93daaa938e5ef9c8b07">pick</a></span>, <span class="tt"><a class="el" href="../../d4/d61/a02588.html#a0526d3d7efdca175914b95c2a86286de">view</a></span>, or <span class="tt"><a class="el" href="../../d0/dce/a01946.html#a1c7d21394df1723a0e9ad90087b6710f" title="Display Curses Keys Responds to curses keys and mouse events, displaying the key code and description...">ckeys</a></span> in place of <span class="tt"><a class="el" href="../../d4/d61/a02588.html#a73c056324a819a5b45dd7ee410c0c992">menu</a></span>.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="expected-output"></a>
-Expected Output</h1>
-<p>With the suppression file applied, Valgrind should report:</p>
-<div class="fragment"><div class="line">LEAK SUMMARY:</div>
-<div class="line">   definitely lost: 0 bytes in 0 blocks</div>
-<div class="line">   indirectly lost: 0 bytes in 0 blocks</div>
-<div class="line">     possibly lost: 0 bytes in 0 blocks</div>
-<div class="line">   still reachable: 0 bytes in 0 blocks   (suppressed)</div>
-<div class="line">        suppressed: N bytes in N blocks</div>
-<div class="line">ERROR SUMMARY: 0 errors from 0 contexts (suppressed: N from N)</div>
-</div><!-- fragment --><p>Any non-zero <span class="tt">definitely lost</span>, <span class="tt">indirectly lost</span>, or <span class="tt">possibly lost</span> values indicate a real leak that should be investigated.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="reference"></a>
-Reference</h1>
+<p> 2. Add the following lines to ~/.bashrc and source it:</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶echo &quot;export CMENU_HOME=~/menuapp&quot; &gt;&gt; ~/.bashrc</div>
+<div class="line">bill@bw1(1)~▶echo &quot;export PATH=$CMENU_HOME/bin:$PATH&quot; ~/.bashrc</div>
+<div class="line">bill@bw1(1)~▶source ~/.bashrc</div>
+</div><!-- fragment --><hr  />
+<p> 3. Change to the C-Menu distribution directory and copy the menuapp directory to your home directory:</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶cd /usr/local/src/C-Menu</div>
+<div class="line">bill@bw1(1)~▶cp -Rpdu menuapp $CMENU_HOME</div>
+</div><!-- fragment --><hr  />
+<h3 class="doxsection"><a class="anchor" id="check-build-requirements"></a>
+Check Build Requirements</h3>
 <ul>
-<li>Suppression file: <a href="../../../src/valgrind.supp"><span class="tt">src/valgrind.supp</span></a></li>
-<li>Sample Valgrind output (before fixes): <a href="../../../src/valgrind.out"><span class="tt">src/valgrind.out</span></a></li>
+<li>CMake 3.10 or higher, or GNU Make 4.0 or higher</li>
+<li>A C compiler that supports C23 (e.g., GCC or Clang)</li>
+<li>NCursesw v6.1 or higher, or Notcurses v3.0 or higher</li>
+<li>A terminal that supports 256 colors and mouse input</li>
+<li>Recommended terminals: Ghostty, Kitty, or Alacritty</li>
 </ul>
-<div class="fragment"><div class="line">C-Menu - A User Interface Toolkit</div>
-<div class="line">Copyright © Bill Waller 2025, 2026</div>
-<div class="line">MIT License</div>
-<div class="line">billxwaller@gmail.com</div>
-<div class="line">7t5x0xbwlf</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+<hr  />
+ <h3 class="doxsection"><a class="anchor" id="prepare-the-build-environment"></a>
+Prepare the Build Environment</h3>
+<p>Change to the C-Menu source directory, and verify the build type. If NCURSES_UI is selected, the ./chkbuild will respond with a message similar to the following:</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶cd src</div>
+<div class="line">bill@bw1(1)~▶./chkbuild</div>
+<div class="line">menu linked with ncurses</div>
+<div class="line">CMake - NCURSES</div>
+<div class="line">Makefile - NCURSES</div>
+<div class="line">CMENU_HOME=/home/user/menuapp</div>
+<div class="line">CMENU_SRC=/usr/local/src/C-Menu</div>
+<div class="line">PREFIX=/home/user/menuapp</div>
+</div><!-- fragment --><p>The first time you run the script, or after make clean, it will return a message saying, "menu not found - linkage check not possible". This is normal, as there is no menu executable yet. The script will also check for the presence of the ncurses and notcurses libraries, and will report which one is being used.</p>
+<p>If the NCURSES_UI is selected, and you want to build with the NOTCURSES library, run the ./chkbuild script again with the "-s" option. This toggles the build type to NOTCURSES.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶./chkbuild -s</div>
+<div class="line">menu linked with ncurses</div>
+<div class="line">CMake - NCURSES</div>
+<div class="line">Makefile - NCURSES</div>
+<div class="line">CMake switching to NOTCURSES</div>
+<div class="line">Makefile switching to NOTCURSES</div>
+<div class="line">CMENU_HOME=/home/user/menuapp</div>
+<div class="line">CMENU_SRC=/usr/local/src/C-Menu</div>
+<div class="line">PREFIX=/home/user/menuapp</div>
+</div><!-- fragment --><p>If you want to switch back to NCURSES later, run the script again with the "-s" option.</p>
+<h3 class="doxsection"><a class="anchor" id="build-and-install"></a>
+Build and Install</h3>
+<hr  />
+ <h4 class="doxsection"><a class="anchor" id="cmake-1"></a>
+CMake</h4>
+<p>Change to the C-Menu source directory:</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶cd /usr/local/src/C-Menu/src</div>
+</div><!-- fragment --><p>If the C-Menu/src/build directory already exists:</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶rm -r build</div>
+</div><!-- fragment --><p>Then run the cmake.sh script:</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶./cmake.sh</div>
+</div><!-- fragment --><p>This will create a build directory. Change to the build directory make the executables and C-Menu library.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶cd build</div>
+<div class="line">bill@bw1(1)~▶make</div>
+</div><!-- fragment --><p>When the build is complete, install.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶sudo make install</div>
+</div><!-- fragment --><hr  />
+ <h4 class="doxsection"><a class="anchor" id="makefile"></a>
+Makefile</h4>
+<p>To build with GNU Makefile, change to the C-Menu source directory.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶cd /usr/local/src/C-Menu/src</div>
+</div><!-- fragment --><p>If C-Menu executables, C-Menu library, or *.o files already exist, remove them.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶make clean</div>
+</div><!-- fragment --><p>Make the executables and C-Menu library.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶make</div>
+</div><!-- fragment --><p>When the build is complete, install.</p>
+<div class="fragment"><div class="line">bill@bw1(1)~▶sudo make install</div>
+</div><!-- fragment --><hr  />
+ <h3 class="doxsection"><a class="anchor" id="start-c-menu"></a>
+Start C-Menu</h3>
+<div class="fragment"><div class="line">bill@bw1(1)~▶menu</div>
+</div><!-- fragment --><p>Enjoy your C-Menu experience! </p>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

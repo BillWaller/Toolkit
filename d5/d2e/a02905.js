@@ -1,6 +1,5 @@
 var a02905 =
 [
-    [ "border_style", "d5/d2e/a02905.html#a48712f5cfff4be01fd6b1bc9cadc87f3", null ],
-    [ "log_file", "d5/d2e/a02905.html#a7d38d5c114a994945e32e7dd7d2a10e1", null ],
-    [ "log_level", "d5/d2e/a02905.html#abe1911fa6b624201eab46392e00023b3", null ]
+    [ "n", "d5/d2e/a02905.html#ac4631c83bda44884c03470b9ed22cf7e", null ],
+    [ "v", "d5/d2e/a02905.html#aa044ab06de65e1e9ecc89b07f3d71f71", null ]
 ];

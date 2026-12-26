@@ -1,6 +1,6 @@
 var a01934 =
 [
-    [ "_XOPEN_SOURCE_EXTENDED", "d8/d4a/a02703.html#gac7b30cf7f83588cb6bc1c716be66f5a2", null ],
+    [ "_XOPEN_SOURCE_EXTENDED", "d7/deb/a02724.html#gac7b30cf7f83588cb6bc1c716be66f5a2", null ],
     [ "fast_exit", "de/da9/a01934.html#a9bdd6decf7baf81956762eba1368b7c6", null ],
     [ "ui_abs_yx", "de/da9/a01934.html#a26910965ca3b549b018452211817aff1", null ],
     [ "ui_add_pair", "de/da9/a01934.html#a79f44b36b1028e6f250584768221cd77", null ],
@@ -21,7 +21,7 @@ var a01934 =
     [ "ui_def_prog_mode", "de/da9/a01934.html#adf7c5584066b9eff13ffead0469df309", null ],
     [ "ui_endwin", "de/da9/a01934.html#abfda5a0a0772a2f5dc0baf9d9a196232", null ],
     [ "ui_erase", "de/da9/a01934.html#a9ebc52f9edce95d47a2b8d5c959b9a86", null ],
-    [ "ui_get_backend", "d7/d94/a02702.html#gaea30042448fa943f23f9579a20524823", null ],
+    [ "ui_get_backend", "d4/dff/a02723.html#gaea30042448fa943f23f9579a20524823", null ],
     [ "ui_get_caps", "de/da9/a01934.html#adc95c7b7abdcda7ad1d360cee1104ab3", null ],
     [ "ui_get_channels_from_pair", "de/da9/a01934.html#ac08ee5153b0305bb475791ef4a833f46", null ],
     [ "ui_get_nccell", "de/da9/a01934.html#a9d37807a03927fa745711391551c7243", null ],

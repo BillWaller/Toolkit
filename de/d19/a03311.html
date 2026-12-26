@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: File Finder Benchmarks - The Contenders</title>
+<title>C-Menu: merge_ls_colors</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,32 +110,83 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('de/d19/a03311.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">File Finder Benchmarks - The Contenders </div></div>
+  <div class="headertitle"><div class="title">merge_ls_colors </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="file-finder-benchmarks---the-contenders"></a></p>
-<h2 class="doxsection"><a class="anchor" id="gnu-find---considered-to-be-the-gold-standard-of-file-finders-it-is-the"></a>
-GNU find - Considered to be the Gold standard of file finders. It is the</h2>
-<p>most widely used and has been around for decades. It is very reliable and has a lot of options.</p>
-<h2 class="doxsection"><a class="anchor" id="fd---a-modern-alternative-to-find-it-is-written-in-rust-and-is-designed-to-be-fast-and-user-friendly-it-has-a-simpler-syntax-and-is-easier-to-use-than-find-fd-is-renowned-for-its-incredible-speed-and-efficiency-making-it-a-popular-choice-for-developers-and-system-administrators"></a>
-fd - A modern alternative to find. It is written in Rust and is designed to be fast and user-friendly. It has a simpler syntax and is easier to use than find. fd is renowned for its incredible speed and efficiency, making it a popular choice for developers and system administrators.</h2>
-<h2 class="doxsection"><a class="anchor" id="lf---a-new-and-modern-file-finder-it-is-written-in-c23-and-is-designed-to-be-ridiculously-fast-and-efficient-it-has-a-simple-syntax-and-is-easy-to-use-with-many-powerful-features-lf-is-designed-to-be-a-drop-in-replacement-for-find-and-fd-and-it-is-compatible-with-both-probably-borrowing-more-from-fd-than-find-lf-is-designed-to-be-the-fastest-file-finder-available-nearing-the-absolute-capability-of-the-machine-ten-times-faster-than-find-and-three-times-faster-than-fd-lf-is-the-fastest-file-finder-available"></a>
-lf - A new and modern file finder. It is written in C23 and is designed to be ridiculously fast and efficient. It has a simple syntax and is easy to use with many powerful features. lf is designed to be a drop-in replacement for find and fd, and it is compatible with both, probably borrowing more from fd than find. lf is designed to be the fastest file finder available, nearing the absolute capability of the machine. Ten times faster than find and three times faster than fd, lf is the fastest file finder available.</h2>
-<h1 class="doxsection"><a class="anchor" id="lf-benchmarks"></a>
-lf Benchmarks</h1>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="find-homebill"></a>
-find /home/bill</h2>
-<p>0.40user 0.45system 0:00.86elapsed 99CPU (0avgtext+0avgdata 35108maxresident)k 0inputs+0outputs (0major+12116minor)pagefaults 0swaps found 451127 files</p>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="lf--f--h-homebill"></a>
-./lf -F -H /home/bill</h2>
-<p>0.19user 0.59system 0:00.07elapsed 1038CPU (0avgtext+0avgdata 62348maxresident)k 0inputs+0outputs (0major+998minor)pagefaults 0swaps expected 451126 files, found 451126 files</p>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="fd---h--i-homebill"></a>
-fd . -H -I /home/bill</h2>
-<p>0.93user 0.67system 0:00.28elapsed 567CPU (0avgtext+0avgdata 46828maxresident)k 0inputs+0outputs (0major+13412minor)pagefaults 0swaps expected 451126 files, found 451126 files </p>
-</div></div><!-- contents -->
+<div class="textblock"><p><a class="anchor" id="autotoc_md122"></a> <img src="../../C-Menu_ls_colors_hdr.png" alt="" class="inline" title="merge_ls_colors"/>    </p>
+<p>Merge ls_colors is a script that merges your custom ls_colors with color entries from the dircolors command, or the file, ~/.ls_colors. This is desirable because the ls_colors available in many distributions are incomplete, outdated, and don't contain color codes for many popular file types on today's Linux systems. The merge_ls_colors script will create a new file, ~/.ls_colors, which contains all of your custom color codes, as well as the color codes from the dircolors command or your previous ~/.ls_colors.</p>
+<p>First, create a file named ~/.my_ls_colors, and add your custom color codes to it. The following list contains some example color codes that you may want to use in your ~/.my_ls_colors file. The format is simple, *.ext;ansi_color_code, where *.ext is the file extension and ansi_color code is a standard ANSI color code.</p>
+<p>In this example below, the particular type of ANSI color code used is the 256-color code, which is supported by most modern Linux terminals. The color codes are separated by a semicolon. Those beginning with 38 are foreground colors, and those beginning with 48 are background colors.</p>
+<p>The sequence, 38;5;45, for example represents a foreground color of cyan, while 48;5;208 represents a background color of orange. The sequence 0;38;5;45 represents a foreground color of cyan with no additional attributes, while 1;38;5;45 represents a foreground color of cyan with bold text.</p>
+<p>On the left below is the file C-Menu/scripts/colors.txt, and on the right, an image of ~/.my_ls_colors in <a class="el" href="../../df/d1b/a03029.html">View</a>. A text .ls_colors that can be clipped appears at the end of this document.</p>
+<div class="image">
+<img src="../../color_chart2.png" alt=""/>
+<div class="caption">
+ls_colors</div></div>
+    <p>A few examples of color codes that you may want to add to your ~/.my_ls_colors are provided in C-Menu/src/scripts/my_ls_colors. You can copy it to your home directory as follows:</p>
+<div class="fragment"><div class="line">cp C-Menu/src/scripts/my_ls_colors ~/.my_ls_colors</div>
+</div><!-- fragment --><p>You can edit ~/my_ls_colors with a text editor. For example:</p>
+<div class="fragment"><div class="line">nvim ~/.my_ls_colors</div>
+</div><!-- fragment --><p>If you haven't memorized the ANSI color codes, you can refer to the color chart above, or you can use the following command to display a list of all 256 ANSI color codes in your terminal:</p>
+<div class="fragment"><div class="line">view -L50 -C40 C-Menu/src/work/colors.txt</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="merging-ls_colors"></a>
+Merging ls_colors</h2>
+<p>While merging, duplicate color codes will be removed, with the codes from ~./my_ls_colors taking precedence over the codes from the dircolors command or ~/.ls_colors.</p>
+<p>To merge your custom ~/.my_ls_colors with the color codes from the dircolors command or ~/.ls_colors, run the following command:</p>
+<div class="fragment"><div class="line">C-Menu/src/scripts/merge_ls_colors</div>
+</div><!-- fragment --><p> Then:</p>
+<div class="fragment"><div class="line">source ~/.ls_colors</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="text-my_ls_colors"></a>
+Text .my_ls_colors</h2>
+<div class="fragment"><div class="line">*.avi=0;38;5;208</div>
+<div class="line">*.awk=00;33</div>
+<div class="line">*.c=00;33</div>
+<div class="line">*.c++=0;38;5;48</div>
+<div class="line">*.clang-format=0;38;5;45</div>
+<div class="line">*CMakeLists.txt=0;38;5;45</div>
+<div class="line">*.conf=0;38;5;45</div>
+<div class="line">*configure=0;38;5;45</div>
+<div class="line">*COPYRIGHT=0;38;5;252</div>
+<div class="line">*.cpp=00;33</div>
+<div class="line">*.diff=0;38;5;48</div>
+<div class="line">*.flac=0;38;5;208</div>
+<div class="line">*.gdb=00;35</div>
+<div class="line">*.gitconfig=0;38;5;45</div>
+<div class="line">*.gitignore=0;38;5;45</div>
+<div class="line">*.go=00;33</div>
+<div class="line">*.h=00;33</div>
+<div class="line">*.h++=0;38;5;48</div>
+<div class="line">*.h264=0;38;5;208</div>
+<div class="line">*.hpp=00;33</div>
+<div class="line">*.html=0;38;5;202</div>
+<div class="line">*.css=0;38;5;45</div>
+<div class="line">*.idx=00;36</div>
+<div class="line">*.ignore=0;38;5;45</div>
+<div class="line">*INSTALL=0;38;5;16;48;5;166</div>
+<div class="line">*INSTALL.md=0;38;5;16;48;5;166</div>
+<div class="line">*INSTALL.txt=0;38;5;16;48;5;166</div>
+<div class="line">*.java=0;38;5;48</div>
+<div class="line">*.jpeg=0;38;5;208</div>
+<div class="line">*.jpg=0;38;5;208</div>
+<div class="line">*.json=0;38;5;45</div>
+<div class="line">*LICENSE=0;38;5;252</div>
+<div class="line">*Makefile=0;38;5;45</div>
+<div class="line">*.md=00;35</div>
+<div class="line">*.mpeg=0;38;5;208</div>
+<div class="line">*package-lock.json=0;38;5;248</div>
+<div class="line">*README=0;38;5;16;48;5;166</div>
+<div class="line">*README.md=0;38;5;16;48;5;166</div>
+<div class="line">*README.txt=0;38;5;16;48;5;166</div>
+<div class="line">*.rs=00;33</div>
+<div class="line">*.sh=00;33</div>
+<div class="line">*.tiff=0;38;5;208</div>
+<div class="line">*.toml=0;38;5;45</div>
+<div class="line">*.ttf=0;38;5;208</div>
+<div class="line">*.yaml=0;38;5;45</div>
+<div class="line">*.zig=00;33</div>
+<div class="line">*.zip=4;38;5;203</div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

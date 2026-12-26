@@ -1,6 +1,7 @@
 var a02720 =
 [
-    [ "attrs", "d5/d95/a02720.html#a0fbd4c3a4134c1ed5e98301aa46a18f8", null ],
-    [ "color_pair", "d5/d95/a02720.html#ada44d438a1b20ebca07db129f6276679", null ],
-    [ "wc", "d5/d95/a02720.html#a036f2d44527785e9c7c601d5709f7dff", null ]
+    [ "ui_apply_gamma", "d5/d95/a02720.html#gad517a462fd1094a3bb4c1a5458ed2582", null ],
+    [ "ui_rgb_to_xterm256_idx", "d5/d95/a02720.html#gae6d44dd6cc453b6121d412499ae3556b", null ],
+    [ "ui_xterm256_idx_to_rgb", "d5/d95/a02720.html#ga59dc02fd167c03eed717ed399a2ba2c6", null ],
+    [ "unstr_hex_clr", "d5/d95/a02720.html#gafef26be92c373fb1e1cab24b49ef451c", null ]
 ];

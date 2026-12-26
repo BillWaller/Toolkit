@@ -1,6 +1,9 @@
 var a02705 =
 [
-    [ "bg", "da/d28/a02705.html#a1c58ec191e0e3aeded42d89de4ed38df", null ],
-    [ "fg", "da/d28/a02705.html#ae832d84f4e9395e11fb4aac69e7fd92a", null ],
-    [ "pair_id", "da/d28/a02705.html#aacbc1ad519055e9e7497a14abca279bf", null ]
+    [ "free_string", "da/d28/a02705.html#ga9733005966bd730252e081c3ef9bb2c2", null ],
+    [ "string_cat", "da/d28/a02705.html#ga8e2af68338c74351899a7a35adc6cda0", null ],
+    [ "string_cpy", "da/d28/a02705.html#ga1d8368ef59a9e415c859d20794d6b26d", null ],
+    [ "string_ncat", "da/d28/a02705.html#gae86995f3322d0448e2890ecb7d3624dc", null ],
+    [ "string_ncpy", "da/d28/a02705.html#ga5ea62e2fba431b9cecaac045daff6105", null ],
+    [ "to_string", "da/d28/a02705.html#ga3e61ddee7c9ff9a346d3656d0054615f", null ]
 ];

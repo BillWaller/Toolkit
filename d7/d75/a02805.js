@@ -1,10 +1,14 @@
 var a02805 =
 [
-    [ "color", "d7/d75/a02805.html#a383548208fbbaf6855cbe4579d3120a8", null ],
-    [ "fd", "d7/d75/a02805.html#a0cbe41d137f6ea6d638e93f065ee1860", null ],
-    [ "file_spec", "d7/d75/a02805.html#a39a3171dc88c10ba393741baf63233c8", null ],
-    [ "level", "d7/d75/a02805.html#adc6fbd9c5daf6b3c02e7df315a299b08", null ],
-    [ "localtime", "d7/d75/a02805.html#a62fae27dd40415bcb4a3431d11f52fad", null ],
-    [ "min_level", "d7/d75/a02805.html#a5ce89a9738759044e9c854d9d2660267", null ],
-    [ "timestamp", "d7/d75/a02805.html#a3c334f6a68d9ee425cfcfaacd1a6ce1b", null ]
+    [ "b_a", "d7/d75/a02805.html#af0d1b0eaa549b534bd641ccec9881f73", null ],
+    [ "b_b", "d7/d75/a02805.html#af265ae60d5a308b2bc9d362639d92aa8", null ],
+    [ "b_g", "d7/d75/a02805.html#ae025a44354fd7036bfd1b5b8a5a1d6fd", null ],
+    [ "b_r", "d7/d75/a02805.html#a695f2a4ac18785fdb148f005b4ee482e", null ],
+    [ "bargb", "d7/d75/a02805.html#a5f384887e1b046acb2edbcb905f2803c", null ],
+    [ "f_a", "d7/d75/a02805.html#a04f0d4a447fa10628f125917e6946d2b", null ],
+    [ "f_b", "d7/d75/a02805.html#a56093c1c658cae35e79c81dfae3c1d2b", null ],
+    [ "f_g", "d7/d75/a02805.html#a40f9c2463bef4327f7cbc6af46bdce14", null ],
+    [ "f_r", "d7/d75/a02805.html#ad29918f7f27ac76c59a9c9839c36f146", null ],
+    [ "fargb", "d7/d75/a02805.html#a5cb932397da368db30e3c9615370328c", null ],
+    [ "fb", "d7/d75/a02805.html#a7b669ad86f4f2731cef3529d1f6f2767", null ]
 ];

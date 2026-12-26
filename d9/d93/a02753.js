@@ -1,7 +1,6 @@
 var a02753 =
 [
-    [ "code", "d9/d93/a02753.html#af31ef35f85ce548c0d9e08473be3f1a4", null ],
-    [ "kind", "d9/d93/a02753.html#a56e09ae245aa92039a7f1fd3ad7e6355", null ],
-    [ "len", "d9/d93/a02753.html#a9c82af714b447a6eff0bbfe047fc7a30", null ],
-    [ "pattern", "d9/d93/a02753.html#aa3b57e92fd2ee84d8bb068923badb867", null ]
+    [ "attrs", "d9/d93/a02753.html#a0fbd4c3a4134c1ed5e98301aa46a18f8", null ],
+    [ "color_pair", "d9/d93/a02753.html#ada44d438a1b20ebca07db129f6276679", null ],
+    [ "wc", "d9/d93/a02753.html#a036f2d44527785e9c7c601d5709f7dff", null ]
 ];

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: whence.c File Reference</title>
+<title>C-Menu: rsh.c File Reference</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,22 +110,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d7/df0/a02618.
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">whence.c File Reference</div></div>
+  <div class="headertitle"><div class="title">rsh.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;argp.h&gt;</code><br />
-<code>#include &lt;fcntl.h&gt;</code><br />
-<code>#include &lt;limits.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;limits.h&gt;</code><br />
 <code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
-<code>#include &lt;sys/stat.h&gt;</code><br />
+<code>#include &lt;sys/resource.h&gt;</code><br />
 <code>#include &lt;sys/types.h&gt;</code><br />
+<code>#include &lt;sys/wait.h&gt;</code><br />
+<code>#include &lt;syslog.h&gt;</code><br />
+<code>#include &lt;termios.h&gt;</code><br />
 <code>#include &lt;unistd.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for whence.c:</div>
+Include dependency graph for rsh.c:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../da/dfd/a02619.svg" width="100%" height="386"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
@@ -134,63 +135,47 @@ Include dependency graph for whence.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:a32a3cf3d9dd914f5aeeca5423c157934" id="r_a32a3cf3d9dd914f5aeeca5423c157934"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<a class="el" href="../../dc/d86/a02909.html">String</a>)</td></tr>
 <tr class="memitem:a369266c24eacffb87046522897a570d5" id="r_a369266c24eacffb87046522897a570d5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a369266c24eacffb87046522897a570d5">_GNU_SOURCE</a></td></tr>
-<tr class="memitem:a41101847771d39a4f0a7f9395061c629" id="r_a41101847771d39a4f0a7f9395061c629"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a41101847771d39a4f0a7f9395061c629">MAXARGS</a>&#160;&#160;&#160;100</td></tr>
+<tr class="memitem:a19d270d34b833dec51cd00fd788010da" id="r_a19d270d34b833dec51cd00fd788010da"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a19d270d34b833dec51cd00fd788010da">bindtextdomain</a>(Package,  Directory)</td></tr>
+<tr class="memitem:abbbcf3c42c997889127cc676754a6fea" id="r_abbbcf3c42c997889127cc676754a6fea"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abbbcf3c42c997889127cc676754a6fea">HOST</a>&#160;&#160;&#160;&quot;localhost&quot;</td></tr>
 <tr class="memitem:ae6648cd71a8bd49d58ae8ed33ba910d1" id="r_ae6648cd71a8bd49d58ae8ed33ba910d1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>&#160;&#160;&#160;256</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
-Enumerations</h2></td></tr>
-<tr class="memitem:abee6bb472179eda34f888dd556d60f1c" id="r_abee6bb472179eda34f888dd556d60f1c"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a> { <br />
-&#160;&#160;<a class="el" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a> = 1
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a> = 2
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a> = 4
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a> = 8
-, <br />
-&#160;&#160;<a class="el" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a> = 1
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a> = 2
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a> = 4
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a> = 8
-<br />
- }</td></tr>
-<tr class="memitem:abee6bb472179eda34f888dd556d60f1c" id="r_abee6bb472179eda34f888dd556d60f1c"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a> { <br />
-&#160;&#160;<a class="el" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a> = 1
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a> = 2
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a> = 4
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a> = 8
-, <br />
-&#160;&#160;<a class="el" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a> = 1
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a> = 2
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a> = 4
-, <a class="el" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a> = 8
-<br />
- }</td></tr>
+<tr class="memitem:a75278405e7f034d2b1af80bfd94675fe" id="r_a75278405e7f034d2b1af80bfd94675fe"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a75278405e7f034d2b1af80bfd94675fe">N_</a>(<a class="el" href="../../dc/d86/a02909.html">String</a>)</td></tr>
+<tr class="memitem:a3adff4c69f0a5613a459ff23d749166c" id="r_a3adff4c69f0a5613a459ff23d749166c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3adff4c69f0a5613a459ff23d749166c">textdomain</a>(Domain)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a4f226af0b5469cf62b0f04d52813c800" id="r_a4f226af0b5469cf62b0f04d52813c800"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4f226af0b5469cf62b0f04d52813c800">ABEND</a> (char *pgmid, int rc, char *err_msg)</td></tr>
-<tr class="memdesc:a4f226af0b5469cf62b0f04d52813c800"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exit the program with an error message.  <br /></td></tr>
-<tr class="memitem:ab7a6465a15ab53a9885da8d4db187066" id="r_ab7a6465a15ab53a9885da8d4db187066"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab7a6465a15ab53a9885da8d4db187066">file_spec_parts</a> (char *file_spec, char *file_path, char *file_name)</td></tr>
-<tr class="memdesc:ab7a6465a15ab53a9885da8d4db187066"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split a file specification into directory and file name components.  <br /></td></tr>
+<tr class="memitem:a1a86fc228ccdbf7d9cd46d250ecf9bd4" id="r_a1a86fc228ccdbf7d9cd46d250ecf9bd4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a> (int e, char const *)</td></tr>
+<tr class="memdesc:a1a86fc228ccdbf7d9cd46d250ecf9bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abnormal termination - print an error message and exit.  <br /></td></tr>
 <tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627" id="r_a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
-<tr class="memitem:a3ad751d49315b1fd623601a1cac6cb6b" id="r_a3ad751d49315b1fd623601a1cac6cb6b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a> (char *dp, char **pp)</td></tr>
-<tr class="memdesc:a3ad751d49315b1fd623601a1cac6cb6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the next directory path from a colon-separated list of paths.  <br /></td></tr>
-<tr class="memitem:gaa0145c044cfdde3a1c83323410a59f25" id="r_gaa0145c044cfdde3a1c83323410a59f25"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a> (char *, const char *, size_t)</td></tr>
-<tr class="memdesc:gaa0145c044cfdde3a1c83323410a59f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">safer alternative to strncat  <br /></td></tr>
-<tr class="memitem:gaa0145c044cfdde3a1c83323410a59f25" id="r_gaa0145c044cfdde3a1c83323410a59f25"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a> (char *d, const char *s, size_t max_len)</td></tr>
-<tr class="memdesc:gaa0145c044cfdde3a1c83323410a59f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">safer alternative to strncat  <br /></td></tr>
-<tr class="memitem:ga0de2e40df9bd7efc8fd9afb8ad2257e6" id="r_ga0de2e40df9bd7efc8fd9afb8ad2257e6"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a> (char *, const char *, size_t)</td></tr>
-<tr class="memdesc:ga0de2e40df9bd7efc8fd9afb8ad2257e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">safer alternative to strncpy  <br /></td></tr>
-<tr class="memitem:ga0de2e40df9bd7efc8fd9afb8ad2257e6" id="r_ga0de2e40df9bd7efc8fd9afb8ad2257e6"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a> (char *d, const char *s, size_t max_len)</td></tr>
-<tr class="memdesc:ga0de2e40df9bd7efc8fd9afb8ad2257e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">safer alternative to strncpy  <br /></td></tr>
-<tr class="memitem:aed90c2e2986558832dd4ea7d65b67221" id="r_aed90c2e2986558832dd4ea7d65b67221"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aed90c2e2986558832dd4ea7d65b67221">whence</a> (char *file_spec_p, int flags, char *path_p)</td></tr>
-<tr class="memdesc:aed90c2e2986558832dd4ea7d65b67221"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the full path of a file in the directories specified by the PATH environment variable.  <br /></td></tr>
+<tr class="memdesc:a3c04138a5bfe5d72780bb7e82a18e627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main function for rsh.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aaa037e59f26a80a8a2e35e6f2364004d" id="r_aaa037e59f26a80a8a2e35e6f2364004d"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aaa037e59f26a80a8a2e35e6f2364004d">argp_program_bug_address</a> = &quot;billxwaller@gmail.com&quot;</td></tr>
-<tr class="memitem:a62f73ea01c816f1996aed4c66f57c4fb" id="r_a62f73ea01c816f1996aed4c66f57c4fb"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a62f73ea01c816f1996aed4c66f57c4fb">argp_program_version</a> = &quot;v1.0&quot;</td></tr>
+<tr class="memitem:a9ea122171989176bc07376ae1eefc5c7" id="r_a9ea122171989176bc07376ae1eefc5c7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9ea122171989176bc07376ae1eefc5c7">F_VERBOSE</a> = false</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a32a3cf3d9dd914f5aeeca5423c157934" name="a32a3cf3d9dd914f5aeeca5423c157934"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32a3cf3d9dd914f5aeeca5423c157934">&#9670;&#160;</a></span>_</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define _</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em><a class="el" href="../../dc/d86/a02909.html">String</a></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_struct" href="../../dc/d86/a02909.html">String</a>)</div>
+<div class="ttc" id="aa02909_html"><div class="ttname"><a href="../../dc/d86/a02909.html">String</a></div><div class="ttdef"><b>Definition</b> <a href="../../de/dca/a01907_source.html#l00406">cm.h:406</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00034">34</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
+
+</div>
+</div>
 <a id="a369266c24eacffb87046522897a570d5" name="a369266c24eacffb87046522897a570d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a369266c24eacffb87046522897a570d5">&#9670;&#160;</a></span>_GNU_SOURCE</h2>
 
@@ -203,23 +188,46 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00010">10</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00010">10</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
 
 </div>
 </div>
-<a id="a41101847771d39a4f0a7f9395061c629" name="a41101847771d39a4f0a7f9395061c629"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41101847771d39a4f0a7f9395061c629">&#9670;&#160;</a></span>MAXARGS</h2>
+<a id="a19d270d34b833dec51cd00fd788010da" name="a19d270d34b833dec51cd00fd788010da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19d270d34b833dec51cd00fd788010da">&#9670;&#160;</a></span>bindtextdomain</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MAXARGS&#160;&#160;&#160;100</td>
+          <td class="memname">#define bindtextdomain</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Package</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Directory</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00024">24</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00037">37</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
+
+</div>
+</div>
+<a id="abbbcf3c42c997889127cc676754a6fea" name="abbbcf3c42c997889127cc676754a6fea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbbcf3c42c997889127cc676754a6fea">&#9670;&#160;</a></span>HOST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HOST&#160;&#160;&#160;&quot;localhost&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00040">40</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
 
 </div>
 </div>
@@ -235,79 +243,52 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00025">25</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00042">42</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
 
 </div>
 </div>
-<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
-<a id="abee6bb472179eda34f888dd556d60f1c" name="abee6bb472179eda34f888dd556d60f1c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abee6bb472179eda34f888dd556d60f1c">&#9670;&#160;</a></span>WhenceFlags <span class="overload">[1/2]</span></h2>
+<a id="a75278405e7f034d2b1af80bfd94675fe" name="a75278405e7f034d2b1af80bfd94675fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75278405e7f034d2b1af80bfd94675fe">&#9670;&#160;</a></span>N_</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">enum <a class="el" href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a></td>
+          <td class="memname">#define N_</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em><a class="el" href="../../dc/d86/a02909.html">String</a></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1" name="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1"></a>WH_ALL&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063" name="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063"></a>WH_VERBOSE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe" name="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe"></a>WH_EXECUTABLE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a" name="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a"></a>WH_SETUID&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1" name="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1"></a>WH_ALL&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063" name="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063"></a>WH_VERBOSE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe" name="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe"></a>WH_EXECUTABLE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a" name="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a"></a>WH_SETUID&#160;</td><td class="fielddoc"></td></tr>
-</table>
-
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00035">35</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   35</span>             { <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a> = 1,</div>
-<div class="line"><span class="lineno">   36</span>               <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a> = 2,</div>
-<div class="line"><span class="lineno">   37</span>               <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a> = 4,</div>
-<div class="line"><span class="lineno">   38</span>               <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a> = 8 } <a class="code hl_enumeration" href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a>;</div>
-<div class="ttc" id="aa02618_html_abee6bb472179eda34f888dd556d60f1c"><div class="ttname"><a href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a></div><div class="ttdeci">WhenceFlags</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00035">whence.c:35</a></div></div>
-<div class="ttc" id="aa02618_html_abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a"><div class="ttname"><a href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a></div><div class="ttdeci">@ WH_SETUID</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00038">whence.c:38</a></div></div>
-<div class="ttc" id="aa02618_html_abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1"><div class="ttname"><a href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a></div><div class="ttdeci">@ WH_ALL</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00035">whence.c:35</a></div></div>
-<div class="ttc" id="aa02618_html_abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063"><div class="ttname"><a href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a></div><div class="ttdeci">@ WH_VERBOSE</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00036">whence.c:36</a></div></div>
-<div class="ttc" id="aa02618_html_abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe"><div class="ttname"><a href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a></div><div class="ttdeci">@ WH_EXECUTABLE</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00037">whence.c:37</a></div></div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_struct" href="../../dc/d86/a02909.html">String</a></div>
 </div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00035">35</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
+
 </div>
 </div>
-<a id="abee6bb472179eda34f888dd556d60f1c" name="abee6bb472179eda34f888dd556d60f1c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abee6bb472179eda34f888dd556d60f1c">&#9670;&#160;</a></span>WhenceFlags <span class="overload">[2/2]</span></h2>
+<a id="a3adff4c69f0a5613a459ff23d749166c" name="a3adff4c69f0a5613a459ff23d749166c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3adff4c69f0a5613a459ff23d749166c">&#9670;&#160;</a></span>textdomain</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">enum <a class="el" href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a></td>
+          <td class="memname">#define textdomain</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Domain</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1" name="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1"></a>WH_ALL&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063" name="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063"></a>WH_VERBOSE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe" name="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe"></a>WH_EXECUTABLE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a" name="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a"></a>WH_SETUID&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1" name="abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1"></a>WH_ALL&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063" name="abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063"></a>WH_VERBOSE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe" name="abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe"></a>WH_EXECUTABLE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a" name="abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a"></a>WH_SETUID&#160;</td><td class="fielddoc"></td></tr>
-</table>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00035">35</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   35</span>             { <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a> = 1,</div>
-<div class="line"><span class="lineno">   36</span>               <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a> = 2,</div>
-<div class="line"><span class="lineno">   37</span>               <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a> = 4,</div>
-<div class="line"><span class="lineno">   38</span>               <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a> = 8 } <a class="code hl_enumeration" href="#abee6bb472179eda34f888dd556d60f1c">WhenceFlags</a>;</div>
-</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00036">36</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a4f226af0b5469cf62b0f04d52813c800" name="a4f226af0b5469cf62b0f04d52813c800"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f226af0b5469cf62b0f04d52813c800">&#9670;&#160;</a></span>ABEND()</h2>
+<a id="a1a86fc228ccdbf7d9cd46d250ecf9bd4" name="a1a86fc228ccdbf7d9cd46d250ecf9bd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">&#9670;&#160;</a></span>ABEND()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -315,146 +296,32 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">void ABEND </td>
           <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>pgmid</em></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>err_msg</em></span>&#160;)</td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Exit the program with an error message. </p>
+<p>Abnormal termination - print an error message and exit. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pgmid</td><td>The name of the program </td></tr>
-    <tr><td class="paramname">rc</td><td>The return code to exit with </td></tr>
-    <tr><td class="paramname">err_msg</td><td>The error message to display</td></tr>
+    <tr><td class="paramname">e</td><td>Error code </td></tr>
+    <tr><td class="paramname">s</td><td>Error message</td></tr>
   </table>
   </dd>
 </dl>
-<p>This function is called to exit the program with an error status. It prints the program name, return code, and error message to the standard error stream, and then exits with the specified return code. </p>
+<p>This function prints the provided error message along with the error code and its corresponding string representation, then exits the program with a failure status. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00277">277</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  277</span>                                               {</div>
-<div class="line"><span class="lineno">  278</span>    fprintf(stderr, <span class="stringliteral">&quot;%s; error %d; %s\n&quot;</span>, pgmid, rc, <a class="code hl_variable" href="../../d6/d10/a02621.html#a2020a87ae37e9432d224e4902049e181">err_msg</a>);</div>
-<div class="line"><span class="lineno">  279</span>    exit(EXIT_FAILURE);</div>
-<div class="line"><span class="lineno">  280</span>}</div>
-<div class="ttc" id="aa02621_html_a2020a87ae37e9432d224e4902049e181"><div class="ttname"><a href="../../d6/d10/a02621.html#a2020a87ae37e9432d224e4902049e181">err_msg</a></div><div class="ttdeci">char err_msg[MAXLEN]</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d10/a02621_source.html#l00151">view_engine.c:151</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00196">196</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  196</span>                                 {</div>
+<div class="line"><span class="lineno">  197</span>    fprintf(stderr, <span class="stringliteral">&quot;%s: %d %s\n&quot;</span>, s, e, strerror(e));</div>
+<div class="line"><span class="lineno">  198</span>    exit(EXIT_FAILURE);</div>
+<div class="line"><span class="lineno">  199</span>}</div>
 </div><!-- fragment -->
-</div>
-</div>
-<a id="ab7a6465a15ab53a9885da8d4db187066" name="ab7a6465a15ab53a9885da8d4db187066"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab7a6465a15ab53a9885da8d4db187066">&#9670;&#160;</a></span>file_spec_parts()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int file_spec_parts </td>
-          <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>file_spec</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>file_path</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>file_name</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Split a file specification into directory and file name components. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">file_spec</td><td>The full file specification to split </td></tr>
-    <tr><td class="paramname">file_path</td><td>A buffer to store the extracted directory path </td></tr>
-    <tr><td class="paramname">file_name</td><td>A buffer to store the extracted file name </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success</dd></dl>
-<p>This function takes a file specification, checks if it is a directory, and if so, it sets the file path accordingly. If the file specification is empty, it defaults to the current directory. Otherwise, it splits the file specification into the directory and file name components based on the last occurrence of a slash ('/'). </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00220">220</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  220</span>                                                                       {</div>
-<div class="line"><span class="lineno">  221</span>    <span class="keywordtype">int</span> i, last_slash;</div>
-<div class="line"><span class="lineno">  222</span>    <span class="keywordtype">char</span> tmp_file_spec[PATH_MAX];</div>
-<div class="line"><span class="lineno">  223</span>    <span class="keywordtype">int</span> file_spec_l;</div>
-<div class="line"><span class="lineno">  224</span>    <span class="keyword">struct </span>stat stat_struct;</div>
-<div class="line"><span class="lineno">  225</span> </div>
-<div class="line"><span class="lineno">  226</span>    <span class="keywordflow">if</span> (stat(file_spec, &amp;stat_struct) != -1)</div>
-<div class="line"><span class="lineno">  227</span>        <span class="keywordflow">if</span> ((stat_struct.st_mode &amp; S_IFMT) == S_IFDIR) {</div>
-<div class="line"><span class="lineno">  228</span>            <span class="keywordflow">if</span> (file_spec[strlen(file_path)] != <span class="charliteral">&#39;/&#39;</span>)</div>
-<div class="line"><span class="lineno">  229</span>                <a class="code hl_function" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a>(file_spec, <span class="stringliteral">&quot;/&quot;</span>, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  230</span>            <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_path, file_spec, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  231</span>            file_name[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">  232</span>            <span class="keywordflow">return</span> (0);</div>
-<div class="line"><span class="lineno">  233</span>        }</div>
-<div class="line"><span class="lineno">  234</span>    <span class="keywordflow">if</span> (strlen(file_spec) == 0) {</div>
-<div class="line"><span class="lineno">  235</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_spec, <span class="stringliteral">&quot;./&quot;</span>, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  236</span>        file_name[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">  237</span>        <span class="keywordflow">return</span> (0);</div>
-<div class="line"><span class="lineno">  238</span>    }</div>
-<div class="line"><span class="lineno">  239</span>    <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(tmp_file_spec, file_spec, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  240</span>    last_slash = -1;</div>
-<div class="line"><span class="lineno">  241</span>    file_spec_l = strlen(tmp_file_spec);</div>
-<div class="line"><span class="lineno">  242</span>    <span class="keywordflow">if</span> (file_spec_l &gt; 0) {</div>
-<div class="line"><span class="lineno">  243</span>        i = 0;</div>
-<div class="line"><span class="lineno">  244</span>        <span class="keywordflow">while</span> (i &lt; file_spec_l &amp;&amp; tmp_file_spec[i] != <span class="charliteral">&#39;\0&#39;</span>) {</div>
-<div class="line"><span class="lineno">  245</span>            <span class="keywordflow">if</span> (tmp_file_spec[i] == <span class="charliteral">&#39;/&#39;</span>) {</div>
-<div class="line"><span class="lineno">  246</span>                last_slash = i;</div>
-<div class="line"><span class="lineno">  247</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  248</span>            }</div>
-<div class="line"><span class="lineno">  249</span>            i++;</div>
-<div class="line"><span class="lineno">  250</span>        }</div>
-<div class="line"><span class="lineno">  251</span>    }</div>
-<div class="line"><span class="lineno">  252</span>    <span class="keywordflow">if</span> (last_slash &lt; 0) {</div>
-<div class="line"><span class="lineno">  253</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_path, <span class="stringliteral">&quot;./&quot;</span>, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  254</span>        <span class="keywordflow">if</span> (strcmp(file_spec, <span class="stringliteral">&quot;.&quot;</span>) == 0)</div>
-<div class="line"><span class="lineno">  255</span>            file_name[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">  256</span>        <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  257</span>            <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_name, tmp_file_spec, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  258</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_spec, file_path, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  259</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a>(file_spec, file_name, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  260</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  261</span>        tmp_file_spec[last_slash] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">  262</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_path, tmp_file_spec, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  263</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a>(file_path, <span class="stringliteral">&quot;/&quot;</span>, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  264</span>        <span class="keywordflow">if</span> (last_slash &lt; file_spec_l)</div>
-<div class="line"><span class="lineno">  265</span>            last_slash++;</div>
-<div class="line"><span class="lineno">  266</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_name, tmp_file_spec + last_slash, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  267</span>    }</div>
-<div class="line"><span class="lineno">  268</span>    <span class="keywordflow">return</span> (0);</div>
-<div class="line"><span class="lineno">  269</span>}</div>
-<div class="ttc" id="aa02600_html_ae6648cd71a8bd49d58ae8ed33ba910d1"><div class="ttname"><a href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a></div><div class="ttdeci">#define MAXLEN</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d88/a02600_source.html#l00015">curskeys.c:15</a></div></div>
-<div class="ttc" id="aa02683_html_ga0de2e40df9bd7efc8fd9afb8ad2257e6"><div class="ttname"><a href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a></div><div class="ttdeci">size_t strnz__cpy(char *, const char *, size_t)</div><div class="ttdoc">safer alternative to strncpy</div><div class="ttdef"><b>Definition</b> <a href="../../db/d86/a02663_source.html#l00480">futil.c:480</a></div></div>
-<div class="ttc" id="aa02683_html_gaa0145c044cfdde3a1c83323410a59f25"><div class="ttname"><a href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a></div><div class="ttdeci">size_t strnz__cat(char *, const char *, size_t)</div><div class="ttdoc">safer alternative to strncat</div><div class="ttdef"><b>Definition</b> <a href="../../db/d86/a02663_source.html#l00512">futil.c:512</a></div></div>
-</div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../d7/df0/a02618_source.html#l00323">strnz__cat()</a>, and <a class="el" href="../../d7/df0/a02618_source.html#l00294">strnz__cpy()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="../../d7/df0/a02618_source.html#l00129">whence()</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_ab7a6465a15ab53a9885da8d4db187066_cgraph.svg" width="268" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_ab7a6465a15ab53a9885da8d4db187066_icgraph.svg" width="352" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
 </div>
 </div>
 <a id="a3c04138a5bfe5d72780bb7e82a18e627" name="a3c04138a5bfe5d72780bb7e82a18e627"></a>
@@ -476,238 +343,158 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00096">96</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   96</span>                                {</div>
-<div class="line"><span class="lineno">   97</span>    <span class="keywordtype">char</span> *path_p = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">   98</span>    <span class="keyword">struct </span>wh_opts wh_opts = {};</div>
-<div class="line"><span class="lineno">   99</span>    wh_opts.flags = 0;</div>
-<div class="line"><span class="lineno">  100</span>    wh_opts.argv[0] = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  101</span>    wh_opts.path_env = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  102</span>    <span class="keywordtype">int</span> i = 0;</div>
-<div class="line"><span class="lineno">  103</span>    <span class="keywordtype">int</span> found = 0;</div>
-<div class="line"><span class="lineno">  104</span>    argp_parse(&amp;argp, argc, argv, 0, 0, &amp;wh_opts);</div>
-<div class="line"><span class="lineno">  105</span>    <span class="keywordflow">if</span> (wh_opts.path_env != <span class="keyword">nullptr</span>)</div>
-<div class="line"><span class="lineno">  106</span>        path_p = wh_opts.path_env;</div>
-<div class="line"><span class="lineno">  107</span>    <span class="keywordflow">if</span> (path_p == <span class="keyword">nullptr</span>)</div>
-<div class="line"><span class="lineno">  108</span>        path_p = getenv(<span class="stringliteral">&quot;PATH&quot;</span>);</div>
-<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">if</span> (path_p == <span class="keyword">nullptr</span>)</div>
-<div class="line"><span class="lineno">  110</span>        <a class="code hl_function" href="#a4f226af0b5469cf62b0f04d52813c800">ABEND</a>(argv[0], 0, <span class="stringliteral">&quot;Search PATH not set&quot;</span>);</div>
-<div class="line"><span class="lineno">  111</span>    <span class="keywordflow">if</span> (wh_opts.flags &amp; <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a>)</div>
-<div class="line"><span class="lineno">  112</span>        printf(<span class="stringliteral">&quot;%s\n&quot;</span>, path_p);</div>
-<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">while</span> (i &lt; wh_opts.argc)</div>
-<div class="line"><span class="lineno">  114</span>        found = <a class="code hl_function" href="#aed90c2e2986558832dd4ea7d65b67221">whence</a>(wh_opts.argv[i++], wh_opts.flags, path_p);</div>
-<div class="line"><span class="lineno">  115</span>    exit(found);</div>
-<div class="line"><span class="lineno">  116</span>}</div>
-<div class="ttc" id="aa02618_html_a4f226af0b5469cf62b0f04d52813c800"><div class="ttname"><a href="#a4f226af0b5469cf62b0f04d52813c800">ABEND</a></div><div class="ttdeci">void ABEND(char *, int, char *)</div><div class="ttdoc">Exit the program with an error message.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00277">whence.c:277</a></div></div>
-<div class="ttc" id="aa02618_html_aed90c2e2986558832dd4ea7d65b67221"><div class="ttname"><a href="#aed90c2e2986558832dd4ea7d65b67221">whence</a></div><div class="ttdeci">int whence(char *, int, char *path_p)</div><div class="ttdoc">Find the full path of a file in the directories specified by the PATH environment variable.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00129">whence.c:129</a></div></div>
-</div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../db/d8b/a02594_source.html#l00429">ABEND()</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00036">WH_VERBOSE</a>, and <a class="el" href="../../d7/df0/a02618_source.html#l00129">whence()</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_a3c04138a5bfe5d72780bb7e82a18e627_cgraph.svg" width="491" height="178"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a3ad751d49315b1fd623601a1cac6cb6b" name="a3ad751d49315b1fd623601a1cac6cb6b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ad751d49315b1fd623601a1cac6cb6b">&#9670;&#160;</a></span>next_path()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int next_path </td>
-          <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>dp</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>pp</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Get the next directory path from a colon-separated list of paths. </p>
+<p>Main function for rsh. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dp</td><td>A buffer to store the extracted directory path </td></tr>
-    <tr><td class="paramname">pp</td><td>A pointer to the current position in the path string </td></tr>
+    <tr><td class="paramname">argc</td><td>Argument count </td></tr>
+    <tr><td class="paramname">argv</td><td>Argument vector</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The length of the extracted directory path</dd></dl>
-<p>This function takes a pointer to a colon-separated list of paths and extracts the next directory path from it. If the current character is a colon, it retrieves the current working directory instead. The extracted directory path is stored in the provided buffer, and the function returns the length of the extracted path. </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00191">191</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  191</span>                                   {</div>
-<div class="line"><span class="lineno">  192</span>    <span class="keywordtype">int</span> dl;</div>
-<div class="line"><span class="lineno">  193</span> </div>
-<div class="line"><span class="lineno">  194</span>    <span class="keywordflow">if</span> (**pp == <span class="charliteral">&#39;:&#39;</span>) {</div>
-<div class="line"><span class="lineno">  195</span>        (*pp)++;</div>
-<div class="line"><span class="lineno">  196</span>        getcwd(dp, PATH_MAX);</div>
-<div class="line"><span class="lineno">  197</span>        <span class="keywordflow">return</span> (strlen(dp));</div>
-<div class="line"><span class="lineno">  198</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  199</span>        dl = 0;</div>
-<div class="line"><span class="lineno">  200</span>        <span class="keywordflow">while</span> (**pp != <span class="charliteral">&#39;\0&#39;</span> &amp;&amp; **pp != <span class="charliteral">&#39;\n&#39;</span> &amp;&amp; **pp != <span class="charliteral">&#39;\r&#39;</span> &amp;&amp; **pp != <span class="charliteral">&#39;:&#39;</span>) {</div>
-<div class="line"><span class="lineno">  201</span>            *dp++ = *(*pp)++;</div>
-<div class="line"><span class="lineno">  202</span>            dl++;</div>
-<div class="line"><span class="lineno">  203</span>        }</div>
-<div class="line"><span class="lineno">  204</span>        *dp = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">  205</span>        <span class="keywordflow">if</span> (**pp == <span class="charliteral">&#39;:&#39;</span> &amp;&amp; *++(*pp) == <span class="charliteral">&#39;\0&#39;</span>)</div>
-<div class="line"><span class="lineno">  206</span>            (*pp)--;</div>
-<div class="line"><span class="lineno">  207</span>        <span class="keywordflow">return</span> (dl);</div>
-<div class="line"><span class="lineno">  208</span>    }</div>
-<div class="line"><span class="lineno">  209</span>}</div>
-</div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="../../d7/df0/a02618_source.html#l00129">whence()</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_a3ad751d49315b1fd623601a1cac6cb6b_icgraph.svg" width="319" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="aed90c2e2986558832dd4ea7d65b67221" name="aed90c2e2986558832dd4ea7d65b67221"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aed90c2e2986558832dd4ea7d65b67221">&#9670;&#160;</a></span>whence()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int whence </td>
-          <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>file_spec_p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>flags</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>path_p</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Find the full path of a file in the directories specified by the PATH environment variable. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">file_spec_p</td><td>The file specification to search for </td></tr>
-    <tr><td class="paramname">flags</td><td>Flags to control the behavior of the search (e.g., verbose </td></tr>
-    <tr><td class="paramname">path_p</td><td>The PATH environment variable string to search through mode, list all matches)</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>This function takes a file specification, extracts the directory and file name components, and searches through the directories specified in the PATH environment variable to find matches. It prints the full path of each match found, and if verbose mode is enabled, it also indicates whether each attempted path was found or not. </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00129">129</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  129</span>                                                       {</div>
-<div class="line"><span class="lineno">  130</span>    <span class="keywordtype">char</span> path_s[PATH_MAX];</div>
-<div class="line"><span class="lineno">  131</span>    <span class="keywordtype">char</span> file_spec[PATH_MAX];</div>
-<div class="line"><span class="lineno">  132</span>    <span class="keywordtype">char</span> file_dir[PATH_MAX];</div>
-<div class="line"><span class="lineno">  133</span>    <span class="keywordtype">char</span> file_name[PATH_MAX];</div>
-<div class="line"><span class="lineno">  134</span>    <span class="keywordtype">char</span> try_spec[PATH_MAX];</div>
-<div class="line"><span class="lineno">  135</span>    <span class="keywordtype">char</span> try_dir[PATH_MAX];</div>
-<div class="line"><span class="lineno">  136</span>    <span class="keywordtype">int</span> path_l;</div>
-<div class="line"><span class="lineno">  137</span>    <span class="keywordtype">int</span> found = 0;</div>
-<div class="line"><span class="lineno">  138</span>    <span class="keyword">struct </span>stat stat_struct;</div>
-<div class="line"><span class="lineno">  139</span> </div>
-<div class="line"><span class="lineno">  140</span>    <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(file_spec, file_spec_p, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  141</span>    <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(path_s, path_p, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  142</span>    <a class="code hl_function" href="#ab7a6465a15ab53a9885da8d4db187066">file_spec_parts</a>(file_spec, file_dir, file_name);</div>
-<div class="line"><span class="lineno">  143</span>    path_p = path_s;</div>
-<div class="line"><span class="lineno">  144</span>    path_l = <a class="code hl_function" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a>(try_dir, &amp;path_p);</div>
-<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">while</span> (path_l != 0) {</div>
-<div class="line"><span class="lineno">  146</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#ga0de2e40df9bd7efc8fd9afb8ad2257e6">strnz__cpy</a>(try_spec, try_dir, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  147</span>        <span class="keywordflow">if</span> (try_spec[path_l] != <span class="charliteral">&#39;/&#39;</span>)</div>
-<div class="line"><span class="lineno">  148</span>            <a class="code hl_function" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a>(try_spec, <span class="stringliteral">&quot;/&quot;</span>, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  149</span>        <a class="code hl_function" href="../../d3/d25/a02683.html#gaa0145c044cfdde3a1c83323410a59f25">strnz__cat</a>(try_spec, file_name, <a class="code hl_define" href="../../d1/d88/a02600.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
-<div class="line"><span class="lineno">  150</span>        <span class="keywordflow">if</span> (stat(try_spec, &amp;stat_struct) != 0) {</div>
-<div class="line"><span class="lineno">  151</span>            <span class="keywordflow">if</span> (flags &amp; <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a>)</div>
-<div class="line"><span class="lineno">  152</span>                printf(<span class="stringliteral">&quot;-      %s\n&quot;</span>, try_spec);</div>
-<div class="line"><span class="lineno">  153</span>            path_l = <a class="code hl_function" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a>(try_dir, &amp;path_p);</div>
-<div class="line"><span class="lineno">  154</span>            <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  155</span>        }</div>
-<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">if</span> (flags &amp; <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca552030cc6de0ea87b5ad3149e8c6611a">WH_SETUID</a>)</div>
-<div class="line"><span class="lineno">  157</span>            <span class="keywordflow">if</span> (!(stat_struct.st_mode &amp; S_ISUID)) {</div>
-<div class="line"><span class="lineno">  158</span>                path_l = <a class="code hl_function" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a>(try_dir, &amp;path_p);</div>
-<div class="line"><span class="lineno">  159</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  160</span>            }</div>
-<div class="line"><span class="lineno">  161</span>        <span class="keywordflow">if</span> (flags &amp; <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca7560d181899ba3b1374326ecd7e6f3fe">WH_EXECUTABLE</a>)</div>
-<div class="line"><span class="lineno">  162</span>            <span class="keywordflow">if</span> (!(stat_struct.st_mode &amp; S_ISUID)) {</div>
-<div class="line"><span class="lineno">  163</span>                path_l = <a class="code hl_function" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a>(try_dir, &amp;path_p);</div>
-<div class="line"><span class="lineno">  164</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  165</span>            }</div>
-<div class="line"><span class="lineno">  166</span>        <span class="keywordflow">if</span> (!(stat_struct.st_mode &amp; S_IXUSR)) {</div>
-<div class="line"><span class="lineno">  167</span>            path_l = <a class="code hl_function" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a>(try_dir, &amp;path_p);</div>
-<div class="line"><span class="lineno">  168</span>            <span class="keywordflow">continue</span>;</div>
+<p>If executed as 'rsh', this program sets the user ID and group ID to 0 (root) and then executes the user's default shell (or /usr/bin/bash if SHELL is not set) with the provided arguments. If no arguments are given, it runs the shell in interactive mode. To work properly, this program must be compiled and set with the setuid bit: </p><div class="fragment"><div class="line">$ sudo -s</div>
+<div class="line">cc rsh.c -o rsh</div>
+<div class="line">sudo chown root:root rsh</div>
+<div class="line">sudo chmod 4755 rsh</div>
+<div class="line">exit</div>
+</div><!-- fragment --><p> to verify proper operation: </p><div class="fragment"><div class="line">$ rsh</div>
+<div class="line">$ whoami</div>
+<div class="line">root</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00088">88</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   88</span>                                {</div>
+<div class="line"><span class="lineno">   89</span>    <span class="keywordtype">char</span> *cargv[30];</div>
+<div class="line"><span class="lineno">   90</span>    <span class="keywordtype">char</span> exec_cmd[<a class="code hl_define" href="../../d6/d10/a02621.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>] = <span class="stringliteral">&quot;/usr/bin/bash&quot;</span>;</div>
+<div class="line"><span class="lineno">   91</span>    <span class="keywordtype">char</span> *p;</div>
+<div class="line"><span class="lineno">   92</span>    <span class="keywordtype">int</span> c;</div>
+<div class="line"><span class="lineno">   93</span>    <span class="keywordtype">bool</span> ssh_login = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   94</span>    <span class="keywordtype">int</span> status;</div>
+<div class="line"><span class="lineno">   95</span>    pid_t pid;</div>
+<div class="line"><span class="lineno">   96</span> </div>
+<div class="line"><span class="lineno">   97</span><span class="preprocessor">#ifdef RSH_PAM</span></div>
+<div class="line"><span class="lineno">   98</span>    pam_handle_t *pamh = NULL;</div>
+<div class="line"><span class="lineno">   99</span>    <span class="keywordtype">int</span> retval;</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordtype">char</span> *username = getenv(<span class="stringliteral">&quot;USER&quot;</span>);</div>
+<div class="line"><span class="lineno">  101</span>    <span class="keywordflow">if</span> (username == NULL) {</div>
+<div class="line"><span class="lineno">  102</span>        syslog(LOG_ERR, <span class="stringliteral">&quot;USER environment variable not set&quot;</span>);</div>
+<div class="line"><span class="lineno">  103</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: USER environment variable not set\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  104</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  105</span>    }</div>
+<div class="line"><span class="lineno">  106</span>    retval = pam_start(<span class="stringliteral">&quot;rsh-auth&quot;</span>, username, &amp;conv, &amp;pamh);</div>
+<div class="line"><span class="lineno">  107</span>    <span class="keywordflow">if</span> (retval != PAM_SUCCESS) {</div>
+<div class="line"><span class="lineno">  108</span>        syslog(LOG_ERR, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;PAM start failed: %s&quot;</span>), pam_strerror(pamh, retval));</div>
+<div class="line"><span class="lineno">  109</span>        fprintf(stderr, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;PAM start failed: %s\n&quot;</span>), pam_strerror(pamh, retval));</div>
+<div class="line"><span class="lineno">  110</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  111</span>    }</div>
+<div class="line"><span class="lineno">  112</span> </div>
+<div class="line"><span class="lineno">  113</span>    <span class="comment">// Authenticate the user using PAM. The configuration for this PAM service should</span></div>
+<div class="line"><span class="lineno">  114</span>    <span class="comment">// be set to allow passwordless authentication, for example by using pam_permit.so.</span></div>
+<div class="line"><span class="lineno">  115</span>    <span class="comment">// You can create a PAM configuration file named /etc/pam.d/pam_nopass with the</span></div>
+<div class="line"><span class="lineno">  116</span>    <span class="comment">// following content:</span></div>
+<div class="line"><span class="lineno">  117</span>    <span class="comment">//</span></div>
+<div class="line"><span class="lineno">  118</span>    <span class="comment">// /etc/pam.d/pam_nopass:</span></div>
+<div class="line"><span class="lineno">  119</span>    <span class="comment">// auth required pam_permit.so</span></div>
+<div class="line"><span class="lineno">  120</span>    <span class="comment">//</span></div>
+<div class="line"><span class="lineno">  121</span>    <span class="comment">//</span></div>
+<div class="line"><span class="lineno">  122</span>    retval = pam_authenticate(pamh, 0);</div>
+<div class="line"><span class="lineno">  123</span>    <span class="keywordflow">if</span> (retval == PAM_SUCCESS) {</div>
+<div class="line"><span class="lineno">  124</span>        syslog(LOG_AUTH, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Authentication succeeded for user &#39;%s&#39;: %s&quot;</span>), username, pam_strerror(pamh, retval));</div>
+<div class="line"><span class="lineno">  125</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  126</span>        syslog(LOG_AUTH, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Authentication failed for user &#39;%s&#39;: %s&quot;</span>), username, pam_strerror(pamh, retval));</div>
+<div class="line"><span class="lineno">  127</span>        fprintf(stderr, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Failure: Authentication failed: %s\n&quot;</span>), pam_strerror(pamh, retval));</div>
+<div class="line"><span class="lineno">  128</span>    }</div>
+<div class="line"><span class="lineno">  129</span> </div>
+<div class="line"><span class="lineno">  130</span>    <span class="comment">// It&#39;s a wrap</span></div>
+<div class="line"><span class="lineno">  131</span>    pam_end(pamh, retval);</div>
+<div class="line"><span class="lineno">  132</span> </div>
+<div class="line"><span class="lineno">  133</span>    <span class="keywordflow">if</span> (retval != PAM_SUCCESS) {</div>
+<div class="line"><span class="lineno">  134</span>        fprintf(stderr, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;PAM authentication failed: %s\n&quot;</span>), pam_strerror(pamh, retval));</div>
+<div class="line"><span class="lineno">  135</span>        exit(EXIT_FAILURE);</div>
+<div class="line"><span class="lineno">  136</span>    }</div>
+<div class="line"><span class="lineno">  137</span> </div>
+<div class="line"><span class="lineno">  138</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">if</span> ((p = getenv(<span class="stringliteral">&quot;SHELL&quot;</span>)))</div>
+<div class="line"><span class="lineno">  140</span>        strncpy(exec_cmd, p, <a class="code hl_define" href="../../d6/d10/a02621.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a> - 1);</div>
+<div class="line"><span class="lineno">  141</span>    cargv[0] = strdup(exec_cmd);</div>
+<div class="line"><span class="lineno">  142</span>    c = 1;</div>
+<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">if</span> (argc &gt; 0) {</div>
+<div class="line"><span class="lineno">  144</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; argc; i++) {</div>
+<div class="line"><span class="lineno">  145</span>            <span class="keywordflow">if</span> (strcmp(argv[i], <span class="stringliteral">&quot;-i&quot;</span>) == 0) {</div>
+<div class="line"><span class="lineno">  146</span>                cargv[c++] = strdup(<span class="stringliteral">&quot;-i&quot;</span>);</div>
+<div class="line"><span class="lineno">  147</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (strcmp(argv[i], <span class="stringliteral">&quot;-D1&quot;</span>) == 0 &amp;&amp; ssh_login) {</div>
+<div class="line"><span class="lineno">  148</span>                fprintf(stderr, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;SSH authentication succeeded\n&quot;</span>));</div>
+<div class="line"><span class="lineno">  149</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  150</span>                cargv[c++] = strdup(argv[i]);</div>
+<div class="line"><span class="lineno">  151</span>            }</div>
+<div class="line"><span class="lineno">  152</span>        }</div>
+<div class="line"><span class="lineno">  153</span>    }</div>
+<div class="line"><span class="lineno">  154</span>    cargv[c] = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  155</span>    pid = fork();</div>
+<div class="line"><span class="lineno">  156</span>    <span class="keywordflow">switch</span> (pid) {</div>
+<div class="line"><span class="lineno">  157</span>    <span class="keywordflow">case</span> -1:</div>
+<div class="line"><span class="lineno">  158</span>        <a class="code hl_function" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a>(EXIT_FAILURE, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;fork() fatal error&quot;</span>));</div>
+<div class="line"><span class="lineno">  159</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  160</span>    <span class="keywordflow">case</span> 0: <span class="comment">// Child</span></div>
+<div class="line"><span class="lineno">  161</span>        <span class="keywordflow">if</span> (argv[0] &amp;&amp; strstr(argv[0], <span class="stringliteral">&quot;rsh&quot;</span>)) {</div>
+<div class="line"><span class="lineno">  162</span>            <span class="keywordflow">if</span> (setuid(0) || setgid(0))</div>
+<div class="line"><span class="lineno">  163</span>                <a class="code hl_function" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a>(EXIT_FAILURE, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;setuid(0) fatal error&quot;</span>));</div>
+<div class="line"><span class="lineno">  164</span>            <span class="keyword">struct </span>rlimit rl;</div>
+<div class="line"><span class="lineno">  165</span>            getrlimit(RLIMIT_FSIZE, &amp;rl);</div>
+<div class="line"><span class="lineno">  166</span>            rl.rlim_cur = RLIM_INFINITY;</div>
+<div class="line"><span class="lineno">  167</span>            rl.rlim_max = RLIM_INFINITY;</div>
+<div class="line"><span class="lineno">  168</span>            setrlimit(RLIMIT_FSIZE, &amp;rl);</div>
 <div class="line"><span class="lineno">  169</span>        }</div>
-<div class="line"><span class="lineno">  170</span>        found++;</div>
-<div class="line"><span class="lineno">  171</span>        <span class="keywordflow">if</span> (flags &amp; <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca73cdd9896fac48ee15a9673e75941063">WH_VERBOSE</a>)</div>
-<div class="line"><span class="lineno">  172</span>            printf(<span class="stringliteral">&quot;found  %s\n&quot;</span>, try_spec);</div>
-<div class="line"><span class="lineno">  173</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  174</span>            printf(<span class="stringliteral">&quot;%s\n&quot;</span>, try_spec);</div>
-<div class="line"><span class="lineno">  175</span>            <span class="keywordflow">if</span> (!(flags &amp; <a class="code hl_enumvalue" href="#abee6bb472179eda34f888dd556d60f1ca566189e9bb794537e26be05fb91f1dc1">WH_ALL</a>))</div>
-<div class="line"><span class="lineno">  176</span>                <span class="keywordflow">return</span> found;</div>
-<div class="line"><span class="lineno">  177</span>        }</div>
-<div class="line"><span class="lineno">  178</span>        path_l = <a class="code hl_function" href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a>(try_dir, &amp;path_p);</div>
-<div class="line"><span class="lineno">  179</span>    }</div>
-<div class="line"><span class="lineno">  180</span>    <span class="keywordflow">return</span> found;</div>
-<div class="line"><span class="lineno">  181</span>}</div>
-<div class="ttc" id="aa02618_html_a3ad751d49315b1fd623601a1cac6cb6b"><div class="ttname"><a href="#a3ad751d49315b1fd623601a1cac6cb6b">next_path</a></div><div class="ttdeci">int next_path(char *, char **)</div><div class="ttdoc">Get the next directory path from a colon-separated list of paths.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00191">whence.c:191</a></div></div>
-<div class="ttc" id="aa02618_html_ab7a6465a15ab53a9885da8d4db187066"><div class="ttname"><a href="#ab7a6465a15ab53a9885da8d4db187066">file_spec_parts</a></div><div class="ttdeci">int file_spec_parts(char *, char *, char *)</div><div class="ttdoc">Split a file specification into directory and file name components.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00220">whence.c:220</a></div></div>
+<div class="line"><span class="lineno">  170</span>        setenv(<span class="stringliteral">&quot;USER&quot;</span>, <span class="stringliteral">&quot;root&quot;</span>, 1);</div>
+<div class="line"><span class="lineno">  171</span>        execvp(exec_cmd, cargv);</div>
+<div class="line"><span class="lineno">  172</span>        <a class="code hl_function" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a>(EXIT_FAILURE, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;execvp() fatal error&quot;</span>));</div>
+<div class="line"><span class="lineno">  173</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  174</span>    <span class="keywordflow">default</span>: <span class="comment">// Parent</span></div>
+<div class="line"><span class="lineno">  175</span>        waitpid(pid, &amp;status, 0);</div>
+<div class="line"><span class="lineno">  176</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; c; i++)</div>
+<div class="line"><span class="lineno">  177</span>            free(cargv[i]);</div>
+<div class="line"><span class="lineno">  178</span><span class="preprocessor">#ifdef F_VERBOSE</span></div>
+<div class="line"><span class="lineno">  179</span>        <span class="keywordflow">if</span> (WIFEXITED(status)) {</div>
+<div class="line"><span class="lineno">  180</span>            rc = WEXITSTATUS(status);</div>
+<div class="line"><span class="lineno">  181</span>            <span class="keywordflow">if</span> (rc != 0)</div>
+<div class="line"><span class="lineno">  182</span>                <a class="code hl_function" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a>(rc, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Child process exited&quot;</span>));</div>
+<div class="line"><span class="lineno">  183</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  184</span>            <span class="keywordflow">if</span> (WIFSIGNALED(status)) {</div>
+<div class="line"><span class="lineno">  185</span>                rc = WTERMSIG(status);</div>
+<div class="line"><span class="lineno">  186</span>                <a class="code hl_function" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a>(rc, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Child process terminated by signal&quot;</span>));</div>
+<div class="line"><span class="lineno">  187</span>            } <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  188</span>                <a class="code hl_function" href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a>(EXIT_FAILURE, <a class="code hl_define" href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Child process terminated abnormally&quot;</span>));</div>
+<div class="line"><span class="lineno">  189</span>        }</div>
+<div class="line"><span class="lineno">  190</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  191</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  192</span>    }</div>
+<div class="line"><span class="lineno">  193</span>    exit(EXIT_SUCCESS);</div>
+<div class="line"><span class="lineno">  194</span>}</div>
+<div class="ttc" id="aa02618_html_a1a86fc228ccdbf7d9cd46d250ecf9bd4"><div class="ttname"><a href="#a1a86fc228ccdbf7d9cd46d250ecf9bd4">ABEND</a></div><div class="ttdeci">void ABEND(int e, char const *)</div><div class="ttdoc">Abnormal termination - print an error message and exit.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00196">rsh.c:196</a></div></div>
+<div class="ttc" id="aa02618_html_a32a3cf3d9dd914f5aeeca5423c157934"><div class="ttname"><a href="#a32a3cf3d9dd914f5aeeca5423c157934">_</a></div><div class="ttdeci">#define _(String)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df0/a02618_source.html#l00034">rsh.c:34</a></div></div>
+<div class="ttc" id="aa02621_html_ae6648cd71a8bd49d58ae8ed33ba910d1"><div class="ttname"><a href="../../d6/d10/a02621.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a></div><div class="ttdeci">#define MAXLEN</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d10/a02621_source.html#l00015">curskeys.c:15</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="../../d7/df0/a02618_source.html#l00220">file_spec_parts()</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00191">next_path()</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00323">strnz__cat()</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00294">strnz__cpy()</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00035">WH_ALL</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00037">WH_EXECUTABLE</a>, <a class="el" href="../../d7/df0/a02618_source.html#l00038">WH_SETUID</a>, and <a class="el" href="../../d7/df0/a02618_source.html#l00036">WH_VERBOSE</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="../../d7/df0/a02618_source.html#l00096">main()</a>.</p>
+<p class="reference">References <a class="el" href="../../dc/dcf/a02615_source.html#l00429">ABEND()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_aed90c2e2986558832dd4ea7d65b67221_cgraph.svg" width="388" height="178"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_aed90c2e2986558832dd4ea7d65b67221_icgraph.svg" width="184" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d7/df0/a02618_a3c04138a5bfe5d72780bb7e82a18e627_cgraph.svg" width="180" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="aaa037e59f26a80a8a2e35e6f2364004d" name="aaa037e59f26a80a8a2e35e6f2364004d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa037e59f26a80a8a2e35e6f2364004d">&#9670;&#160;</a></span>argp_program_bug_address</h2>
+<a id="a9ea122171989176bc07376ae1eefc5c7" name="a9ea122171989176bc07376ae1eefc5c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea122171989176bc07376ae1eefc5c7">&#9670;&#160;</a></span>F_VERBOSE</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char* argp_program_bug_address = &quot;billxwaller@gmail.com&quot;</td>
+          <td class="memname">bool F_VERBOSE = false</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00041">41</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
-
-</div>
-</div>
-<a id="a62f73ea01c816f1996aed4c66f57c4fb" name="a62f73ea01c816f1996aed4c66f57c4fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62f73ea01c816f1996aed4c66f57c4fb">&#9670;&#160;</a></span>argp_program_version</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* argp_program_version = &quot;v1.0&quot;</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00040">40</a> of file <a class="el" href="../../d7/df0/a02618_source.html">whence.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df0/a02618_source.html#l00048">48</a> of file <a class="el" href="../../d7/df0/a02618_source.html">rsh.c</a>.</p>
 
 </div>
 </div>
@@ -724,7 +511,7 @@ Here is the caller graph for this function:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="../../d7/df0/a02618.html">whence.c</a></li>
+    <li class="navelem"><a href="../../d7/df0/a02618.html">rsh.c</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
   </ul>
 </div>

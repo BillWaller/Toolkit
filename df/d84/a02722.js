@@ -1,10 +1,7 @@
 var a02722 =
 [
-    [ "p_int_nsec", "df/d84/a02722.html#a13ccc560c9a0b369a1f0bb9c83dde682", null ],
-    [ "p_int_sec", "df/d84/a02722.html#a00698b3228d81fec4259be25f0c329b8", null ],
-    [ "record", "df/d84/a02722.html#a1499b7c5272d6264bd2e9c63731ef05d", null ],
-    [ "start_nsec", "df/d84/a02722.html#ae257bea479d1b3a7ce54f7f83eea5727", null ],
-    [ "start_sec", "df/d84/a02722.html#a383d8be3902f51586c4f7c0a8c6a54ba", null ],
-    [ "thread_id", "df/d84/a02722.html#a40affad4d93434b34d8cbf7c5b33c8cd", null ],
-    [ "time_buf", "df/d84/a02722.html#a9c692c76affd258a48f774d0bb376953", null ]
+    [ "ui_iso8601_timestamp", "df/d84/a02722.html#ga4c0f914aa0e24fe38b3abfe689662f9c", null ],
+    [ "ui_log_write", "df/d84/a02722.html#gaef1d854af274c38ccd270612ad80b1ec", null ],
+    [ "ui_open_log", "df/d84/a02722.html#gaeeb45a687c9c4df445e6092e81d75d1e", null ],
+    [ "ui_sub_surface_str", "df/d84/a02722.html#ga456d784c19c4f4cd8dbb68a3cd8d994b", null ]
 ];

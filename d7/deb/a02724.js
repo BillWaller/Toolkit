@@ -1,5 +1,7 @@
 var a02724 =
 [
-    [ "fd", "d7/deb/a02724.html#a9de134d1dc6e6e64d92fe3839d509ebc", null ],
-    [ "token_id", "d7/deb/a02724.html#a7e7a65da93418cbf2a67728aaa585944", null ]
+    [ "ui_notcurses_compat.h", "d6/d90/a01964.html", null ],
+    [ "ui_notcurses_internal.h", "d5/d31/a01931.html", null ],
+    [ "_GNU_SOURCE", "d7/deb/a02724.html#ga369266c24eacffb87046522897a570d5", null ],
+    [ "_XOPEN_SOURCE_EXTENDED", "d7/deb/a02724.html#gac7b30cf7f83588cb6bc1c716be66f5a2", null ]
 ];

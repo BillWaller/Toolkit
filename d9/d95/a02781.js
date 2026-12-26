@@ -1,6 +1,13 @@
 var a02781 =
 [
-    [ "c", "d9/d95/a02781.html#aa600d2cee43b54e32c07f7d48e0c72c4", null ],
-    [ "u32", "d9/d95/a02781.html#ab7bf6dc536da423f3260689346b56ca4", null ],
-    [ "w32", "d9/d95/a02781.html#a8a7786659edb9c0449d2de42e32e156f", null ]
+    [ "alt_screen", "d9/d95/a02781.html#af0287deabe80d42c2dcba575e7668cee", null ],
+    [ "border_style", "d9/d95/a02781.html#a91f3ab49728e4ba809f0796d42291066", null ],
+    [ "cols", "d9/d95/a02781.html#a7df5fc3adde69b1d5d6dd8b6a738c17f", null ],
+    [ "cursor_visible", "d9/d95/a02781.html#aa2dc7999656d86dc35f695d6f23af43c", null ],
+    [ "lines", "d9/d95/a02781.html#ac4640ad255ce92e58a3a10d5daa3ad81", null ],
+    [ "mouse_enabled", "d9/d95/a02781.html#af08332810a017306df606e3e2c0bb607", null ],
+    [ "nc", "d9/d95/a02781.html#a5553a1629187286a644cfd1422633f2a", null ],
+    [ "sio", "d9/d95/a02781.html#a3c481c5dd395d332b218ae98b03f27c5", null ],
+    [ "tty_fd", "d9/d95/a02781.html#af79d1ef960990e4267281c5cca7c13f1", null ],
+    [ "tty_fp", "d9/d95/a02781.html#acc3b3cf50d6e8a4d02be8b3692160298", null ]
 ];

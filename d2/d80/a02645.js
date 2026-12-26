@@ -1,5 +1,8 @@
 var a02645 =
 [
-    [ "BUFSIZ", "d2/d80/a02645.html#a72a591cf0a96cf23c63df5c78712dabe", null ],
-    [ "main", "d2/d80/a02645.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
+    [ "translate_po.ask_ollama", "df/d50/a02725.html#aa4ba37bdee2e1c97dc1fee50af24ed98", null ],
+    [ "translate_po.parse_and_translate_po", "df/d50/a02725.html#abd7bac3e2e57ab74dd649dbea094dcc7", null ],
+    [ "translate_po.split_to_po_format", "df/d50/a02725.html#aa70609ac22677487c5db5ea077aa6973", null ],
+    [ "translate_po.MODEL_NAME", "df/d50/a02725.html#ae6836a4e8ebb61302b5322fe4ec527da", null ],
+    [ "translate_po.OLLAMA_API_URL", "df/d50/a02725.html#a4ed585d09e8732c05d1d5800a0021516", null ]
 ];

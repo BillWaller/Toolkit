@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: /usr/local/src/C-Menu/src/enterchr.c</title>
+<title>C-Menu: ThreadLocal Struct Reference</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,91 +110,699 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/dc5/a02977.
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">/usr/local/src/C-Menu/src/enterchr.c</div></div>
+  <div class="headertitle"><div class="title">ThreadLocal Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line">key=$(enterchr <span class="stringliteral">&quot;Are you sure?: &quot;</span>)</div>
-<div class="line"><span class="preprocessor"># echo $key displays the answer and advances to the next line. If you want to</span></div>
-<div class="line"><span class="preprocessor"># display the answer and stay on the same line, use echo -n $key</span></div>
-<div class="line">echo $key</div>
-<div class="line"><span class="keywordflow">if</span> [ <span class="stringliteral">&quot;$key&quot;</span> = <span class="stringliteral">&quot;Y&quot;</span> ] || [ <span class="stringliteral">&quot;$key&quot;</span> = <span class="stringliteral">&quot;y&quot;</span> ]; then</div>
-<div class="line">    echo <span class="stringliteral">&quot;You entered Y&quot;</span></div>
-<div class="line"><span class="keywordflow">else</span></div>
-<div class="line">    echo <span class="stringliteral">&quot;You did not enter Y&quot;</span></div>
-<div class="line">fi</div>
-</div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">/*  enterchr.c</span></div>
-<div class="line"><span class="comment">    Enter a single character from keyboard</span></div>
-<div class="line"><span class="comment">    C-Menu - A User Interface Toolkit</span></div>
-<div class="line"><span class="comment">    Copyright © Bill Waller 2025, 2026</span></div>
-<div class="line"><span class="comment">    MIT License</span></div>
-<div class="line"><span class="comment">    billxwaller@gmail.com</span></div>
-<div class="line"><span class="comment">    7t5x0xbwlf</span></div>
-<div class="line"><span class="comment"> */</span></div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// #include &quot;include/cm.h&quot;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;fcntl.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;sys/ioctl.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;termios.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#ifdef __USE_GNU_GETTEXT</span></div>
-<div class="line"><span class="preprocessor">#include &lt;libintl.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#define _(String) gettext(String)</span></div>
-<div class="line"><span class="preprocessor">#define gettext_noop(String) String</span></div>
-<div class="line"><span class="preprocessor">#define N_(String) gettext_noop(String)</span></div>
-<div class="line"><span class="preprocessor">#else</span></div>
-<div class="line"><span class="preprocessor">#define _(String) (String)</span></div>
-<div class="line"><span class="preprocessor">#define N_(String) String</span></div>
-<div class="line"><span class="preprocessor">#define textdomain(Domain)</span></div>
-<div class="line"><span class="preprocessor">#define bindtextdomain(Package, Directory)</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line"><span class="keywordtype">int</span> <a id="a0" name="a0"></a><a class="code hl_function" href="../../d4/dec/a01952.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
-<div class="line">    <span class="keywordtype">char</span> c = <span class="charliteral">&#39;Y&#39;</span>;</div>
-<div class="line">    <span class="keywordtype">char</span> *msg;</div>
-<div class="line">    <span class="keywordtype">char</span> emsg[128];</div>
-<div class="line">    <span class="keyword">struct </span>termios <a id="_a1" name="_a1"></a><a class="code hl_variable" href="../../dd/d75/a02639.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>, raw_tioctl;</div>
-<div class="line">    <span class="keyword">struct </span>termios *t_p = &amp;raw_tioctl;</div>
-<div class="line">    <span class="keywordflow">if</span> (argc &lt; 2)</div>
-<div class="line">        strcpy(emsg, <a id="a2" name="a2"></a><a class="code hl_define" href="../../d0/d3f/a02630.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a>(<span class="stringliteral">&quot;Press any key&quot;</span>));</div>
-<div class="line">    <span class="keywordflow">else</span></div>
-<div class="line">        strcpy(emsg, argv[1]);</div>
-<div class="line">    tcflush(0, TCOFLUSH);</div>
-<div class="line">    tcgetattr(0, &amp;<a class="code hl_variable" href="../../dd/d75/a02639.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>);</div>
-<div class="line">    raw_tioctl = <a class="code hl_variable" href="../../dd/d75/a02639.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>;</div>
-<div class="line">    tcgetattr(0, t_p);</div>
-<div class="line">    t_p-&gt;c_lflag |= ISIG;</div>
-<div class="line">    t_p-&gt;c_lflag &amp;= ~(ECHO | ICANON);</div>
-<div class="line">    t_p-&gt;c_cc[VMIN] = 1;</div>
-<div class="line">    t_p-&gt;c_cc[VTIME] = 0;</div>
-<div class="line">    tcsetattr(0, TCSAFLUSH, t_p);</div>
-<div class="line">    <span class="keywordflow">while</span> (1) {</div>
-<div class="line">        msg = emsg;</div>
-<div class="line">        <span class="keywordflow">while</span> (*msg) {</div>
-<div class="line">            write(2, msg++, 1);</div>
-<div class="line">        }</div>
-<div class="line">        <span class="keywordflow">if</span> (read(0, &amp;c, 1) &gt; 0) {</div>
-<div class="line">            write(1, &amp;c, 1);</div>
-<div class="line">            <span class="keywordflow">break</span>;</div>
-<div class="line">        }</div>
-<div class="line">    }</div>
-<div class="line">    tcsetattr(0, TCSAFLUSH, &amp;<a class="code hl_variable" href="../../dd/d75/a02639.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>);</div>
-<div class="line">    <span class="keywordflow">if</span> (c == (<span class="keywordtype">char</span>)0x1b)</div>
-<div class="line">        <span class="keywordflow">return</span> (1);</div>
-<div class="line">    <span class="keywordflow">return</span> (0);</div>
-<div class="line">}</div>
-<div class="ttc" id="aa01952_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="../../d4/dec/a01952.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdoc">This is a simple example of how to use notcurses to display an image.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dec/a01952_source.html#l00029">ui_notcurses_img.c:29</a></div></div>
-<div class="ttc" id="aa02630_html_a32a3cf3d9dd914f5aeeca5423c157934"><div class="ttname"><a href="../../d0/d3f/a02630.html#a32a3cf3d9dd914f5aeeca5423c157934">_</a></div><div class="ttdeci">#define _(String)</div><div class="ttdef"><b>Definition</b> <a href="../../d0/d3f/a02630_source.html#l00023">amort.c:23</a></div></div>
-<div class="ttc" id="aa02639_html_a6683c571cfe7d874546506ebf41fc3d3"><div class="ttname"><a href="../../dd/d75/a02639.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a></div><div class="ttdeci">struct termios shell_tioctl</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d75/a02639_source.html#l00022">scriou.c:22</a></div></div>
-</div><!-- fragment --> </div><!-- contents -->
+
+<p><a class="el" href="../../dc/dc5/a02977.html" title="ThreadLocal structure for managing thread-local data.">ThreadLocal</a> structure for managing thread-local data.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../dc/d34/a02627_source.html">/usr/local/src/C-Menu/src/lf.h</a>&gt;</code></p>
+<div class="dynheader">
+Collaboration diagram for ThreadLocal:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d1/d24/a02975.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<center><span class="legend">[<a target="top" href="../../graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Data Fields</h2></td></tr>
+<tr class="memitem:a772a16908ef20104f877f1dad943bad5" id="r_a772a16908ef20104f877f1dad943bad5"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a772a16908ef20104f877f1dad943bad5">child_dirs_remaining</a></td></tr>
+<tr class="memitem:abbb73b44635c4cba516cf9bfc1ac57f5" id="r_abbb73b44635c4cba516cf9bfc1ac57f5"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#abbb73b44635c4cba516cf9bfc1ac57f5">cum_path_offset</a></td></tr>
+<tr class="memitem:a066ee106416505407338ddadf0da7729" id="r_a066ee106416505407338ddadf0da7729"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a066ee106416505407338ddadf0da7729">d_name</a></td></tr>
+<tr class="memitem:a26737095a989975f575d786483559425" id="r_a26737095a989975f575d786483559425"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a26737095a989975f575d786483559425">d_name_len</a></td></tr>
+<tr class="memitem:ad133a9f6e88907986f18e0a015de7e09" id="r_ad133a9f6e88907986f18e0a015de7e09"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ad133a9f6e88907986f18e0a015de7e09">depth</a></td></tr>
+<tr class="memitem:a80861ad29ae04a3ebb6e05c7665637b7" id="r_a80861ad29ae04a3ebb6e05c7665637b7"><td class="memItemLeft">dev_t&#160;</td><td class="memItemRight"><a class="el" href="#a80861ad29ae04a3ebb6e05c7665637b7">dev</a></td></tr>
+<tr class="memitem:a19743deca9b75ff6ef4ae8d94ca333c2" id="r_a19743deca9b75ff6ef4ae8d94ca333c2"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a19743deca9b75ff6ef4ae8d94ca333c2">dir_buf</a></td></tr>
+<tr class="memitem:a10b3559570c6cbd24063e87084952479" id="r_a10b3559570c6cbd24063e87084952479"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a10b3559570c6cbd24063e87084952479">dir_code</a></td></tr>
+<tr class="memitem:ae128ab3ff22fc18a22b9d755d78949dd" id="r_ae128ab3ff22fc18a22b9d755d78949dd"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae128ab3ff22fc18a22b9d755d78949dd">dir_code_len</a></td></tr>
+<tr class="memitem:ac9439bd362c59130e8e6ab86da958441" id="r_ac9439bd362c59130e8e6ab86da958441"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac9439bd362c59130e8e6ab86da958441">dir_fd</a></td></tr>
+<tr class="memitem:ace45062fdc1aeb48ba6ef3cba54e5879" id="r_ace45062fdc1aeb48ba6ef3cba54e5879"><td class="memItemLeft">unsigned char&#160;</td><td class="memItemRight"><a class="el" href="#ace45062fdc1aeb48ba6ef3cba54e5879">effective_type</a></td></tr>
+<tr class="memitem:a03de440e8c4b50b594f549f972a6e2e4" id="r_a03de440e8c4b50b594f549f972a6e2e4"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a03de440e8c4b50b594f549f972a6e2e4">emsg</a> [<a class="el" href="../../dc/d34/a02627.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
+<tr class="memitem:a94c94944a71674cbbcdea8b38d44f649" id="r_a94c94944a71674cbbcdea8b38d44f649"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a94c94944a71674cbbcdea8b38d44f649">ext_uppercase</a></td></tr>
+<tr class="memitem:a8965539280944dd985b21583220aae1d" id="r_a8965539280944dd985b21583220aae1d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8965539280944dd985b21583220aae1d">f_colors</a></td></tr>
+<tr class="memitem:aad9d7d34076cb592f128af596dc0c4f5" id="r_aad9d7d34076cb592f128af596dc0c4f5"><td class="memItemLeft">ino_t&#160;</td><td class="memItemRight"><a class="el" href="#aad9d7d34076cb592f128af596dc0c4f5">ino</a></td></tr>
+<tr class="memitem:a42b21b5d5f3b0982e255817bb6f2f199" id="r_a42b21b5d5f3b0982e255817bb6f2f199"><td class="memItemLeft"><a class="el" href="../../d2/d46/a02937.html">LogCtx</a>&#160;</td><td class="memItemRight"><a class="el" href="#a42b21b5d5f3b0982e255817bb6f2f199">log_ctx</a></td></tr>
+<tr class="memitem:a8d212688f60fcd06e7afe551a2353a75" id="r_a8d212688f60fcd06e7afe551a2353a75"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a8d212688f60fcd06e7afe551a2353a75">name_len</a></td></tr>
+<tr class="memitem:aab5ebb7ad0343a0bf284d5ed1ee7baec" id="r_aab5ebb7ad0343a0bf284d5ed1ee7baec"><td class="memItemLeft"><a class="el" href="../../dd/d72/a02953.html">OutputBuffer</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aab5ebb7ad0343a0bf284d5ed1ee7baec">output_buffer</a></td></tr>
+<tr class="memdesc:aab5ebb7ad0343a0bf284d5ed1ee7baec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the output buffer for managing output data.  <br /></td></tr>
+<tr class="memitem:a7301ccd4dc6030a50b9dabb571404c71" id="r_a7301ccd4dc6030a50b9dabb571404c71"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a7301ccd4dc6030a50b9dabb571404c71">parent_idx</a></td></tr>
+<tr class="memitem:a3f83932d106ebdc0cf4093ef35eeba5f" id="r_a3f83932d106ebdc0cf4093ef35eeba5f"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a3f83932d106ebdc0cf4093ef35eeba5f">parent_path</a> [<a class="el" href="../../dc/d34/a02627.html#abdd33f362ae3bbdacb5de76473aa8a2f">MAX_PATH_LEN</a>]</td></tr>
+<tr class="memitem:af9ca5d34dd8d156543d2c3c291d256af" id="r_af9ca5d34dd8d156543d2c3c291d256af"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#af9ca5d34dd8d156543d2c3c291d256af">parent_path_len</a></td></tr>
+<tr class="memitem:a9c32224f7281cfd9960ace5135634e6a" id="r_a9c32224f7281cfd9960ace5135634e6a"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a9c32224f7281cfd9960ace5135634e6a">path</a></td></tr>
+<tr class="memitem:a7222d0d2c4f63536dee6660f578629b5" id="r_a7222d0d2c4f63536dee6660f578629b5"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#a7222d0d2c4f63536dee6660f578629b5">path_data</a></td></tr>
+<tr class="memitem:a4a92ca0e1958786d895980d882c49997" id="r_a4a92ca0e1958786d895980d882c49997"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a4a92ca0e1958786d895980d882c49997">path_len</a></td></tr>
+<tr class="memitem:aeb75a497b03a5c8d3a84b0d7a8e7cbe5" id="r_aeb75a497b03a5c8d3a84b0d7a8e7cbe5"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aeb75a497b03a5c8d3a84b0d7a8e7cbe5">queue_idx</a></td></tr>
+<tr class="memitem:a6ac0696744ae2591654bb874081fc5f5" id="r_a6ac0696744ae2591654bb874081fc5f5"><td class="memItemLeft">struct stat *&#160;</td><td class="memItemRight"><a class="el" href="#a6ac0696744ae2591654bb874081fc5f5">sb</a></td></tr>
+<tr class="memitem:a42928a0071855436b951c17d6709d9bc" id="r_a42928a0071855436b951c17d6709d9bc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a42928a0071855436b951c17d6709d9bc">sb_cached</a></td></tr>
+<tr class="memitem:ae1d91aac0777a5627aed3b50741e3951" id="r_ae1d91aac0777a5627aed3b50741e3951"><td class="memItemLeft"><a class="el" href="../../d7/d6b/a02945.html">QueueNode</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae1d91aac0777a5627aed3b50741e3951">stage</a></td></tr>
+<tr class="memdesc:ae1d91aac0777a5627aed3b50741e3951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the current stage node in the queue.  <br /></td></tr>
+<tr class="memitem:ada94bfc350cf67ef912c98611a9514dc" id="r_ada94bfc350cf67ef912c98611a9514dc"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ada94bfc350cf67ef912c98611a9514dc">stage_arena</a></td></tr>
+<tr class="memitem:a266566db9d0b83f7d7fa3b6919a4022e" id="r_a266566db9d0b83f7d7fa3b6919a4022e"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a266566db9d0b83f7d7fa3b6919a4022e">stage_arena_size</a></td></tr>
+<tr class="memitem:a5947342de1264db44de7616579776b44" id="r_a5947342de1264db44de7616579776b44"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a5947342de1264db44de7616579776b44">stage_idx</a></td></tr>
+<tr class="memitem:ada4133fd0af3f4845a56b3cb16137a3e" id="r_ada4133fd0af3f4845a56b3cb16137a3e"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ada4133fd0af3f4845a56b3cb16137a3e">stage_name_size</a></td></tr>
+<tr class="memitem:a0d30fd7146d832a556707f11bb149b5b" id="r_a0d30fd7146d832a556707f11bb149b5b"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a0d30fd7146d832a556707f11bb149b5b">stage_queue_size</a></td></tr>
+<tr class="memitem:a592c37d30dbb61654c0a1f9786715a88" id="r_a592c37d30dbb61654c0a1f9786715a88"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a592c37d30dbb61654c0a1f9786715a88">thread_id</a></td></tr>
+<tr class="memitem:a27a8d43721b6717e7065ea0ac30442e5" id="r_a27a8d43721b6717e7065ea0ac30442e5"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a27a8d43721b6717e7065ea0ac30442e5">tmp_name</a> [NAME_MAX]</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="../../dc/dc5/a02977.html" title="ThreadLocal structure for managing thread-local data.">ThreadLocal</a> structure for managing thread-local data. </p>
+<p>This structure is used to manage thread-local data. It contains various fields related to the thread's state, including pointers to the stage arena, stage queue, path data, output buffer, and other relevant information. The structure also includes fields for tracking the thread's ID, depth, device ID, inode number, and other details. Additionally, it contains a <a class="el" href="../../d2/d46/a02937.html">LogCtx</a> structure for logging purposes. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00482">482</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a772a16908ef20104f877f1dad943bad5" name="a772a16908ef20104f877f1dad943bad5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a772a16908ef20104f877f1dad943bad5">&#9670;&#160;</a></span>child_dirs_remaining</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::child_dirs_remaining</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00506">506</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="abbb73b44635c4cba516cf9bfc1ac57f5" name="abbb73b44635c4cba516cf9bfc1ac57f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbb73b44635c4cba516cf9bfc1ac57f5">&#9670;&#160;</a></span>cum_path_offset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::cum_path_offset</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00510">510</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a066ee106416505407338ddadf0da7729" name="a066ee106416505407338ddadf0da7729"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a066ee106416505407338ddadf0da7729">&#9670;&#160;</a></span>d_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* ThreadLocal::d_name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00514">514</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01395">append_output_buffer_with_color()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>.</p>
+
+</div>
+</div>
+<a id="a26737095a989975f575d786483559425" name="a26737095a989975f575d786483559425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26737095a989975f575d786483559425">&#9670;&#160;</a></span>d_name_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::d_name_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00515">515</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01395">append_output_buffer_with_color()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>.</p>
+
+</div>
+</div>
+<a id="ad133a9f6e88907986f18e0a015de7e09" name="ad133a9f6e88907986f18e0a015de7e09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad133a9f6e88907986f18e0a015de7e09">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::depth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00507">507</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>.</p>
+
+</div>
+</div>
+<a id="a80861ad29ae04a3ebb6e05c7665637b7" name="a80861ad29ae04a3ebb6e05c7665637b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80861ad29ae04a3ebb6e05c7665637b7">&#9670;&#160;</a></span>dev</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">dev_t ThreadLocal::dev</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00508">508</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a19743deca9b75ff6ef4ae8d94ca333c2" name="a19743deca9b75ff6ef4ae8d94ca333c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19743deca9b75ff6ef4ae8d94ca333c2">&#9670;&#160;</a></span>dir_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* ThreadLocal::dir_buf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00529">529</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a10b3559570c6cbd24063e87084952479" name="a10b3559570c6cbd24063e87084952479"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10b3559570c6cbd24063e87084952479">&#9670;&#160;</a></span>dir_code</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* ThreadLocal::dir_code</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00523">523</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01395">append_output_buffer_with_color()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="ae128ab3ff22fc18a22b9d755d78949dd" name="ae128ab3ff22fc18a22b9d755d78949dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae128ab3ff22fc18a22b9d755d78949dd">&#9670;&#160;</a></span>dir_code_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ThreadLocal::dir_code_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00524">524</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01395">append_output_buffer_with_color()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="ac9439bd362c59130e8e6ab86da958441" name="ac9439bd362c59130e8e6ab86da958441"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9439bd362c59130e8e6ab86da958441">&#9670;&#160;</a></span>dir_fd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ThreadLocal::dir_fd</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00522">522</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>.</p>
+
+</div>
+</div>
+<a id="ace45062fdc1aeb48ba6ef3cba54e5879" name="ace45062fdc1aeb48ba6ef3cba54e5879"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace45062fdc1aeb48ba6ef3cba54e5879">&#9670;&#160;</a></span>effective_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char ThreadLocal::effective_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00528">528</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01395">append_output_buffer_with_color()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l02218">print_file()</a>.</p>
+
+</div>
+</div>
+<a id="a03de440e8c4b50b594f549f972a6e2e4" name="a03de440e8c4b50b594f549f972a6e2e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03de440e8c4b50b594f549f972a6e2e4">&#9670;&#160;</a></span>emsg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char ThreadLocal::emsg[<a class="el" href="../../dc/d34/a02627.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00531">531</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>.</p>
+
+</div>
+</div>
+<a id="a94c94944a71674cbbcdea8b38d44f649" name="a94c94944a71674cbbcdea8b38d44f649"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94c94944a71674cbbcdea8b38d44f649">&#9670;&#160;</a></span>ext_uppercase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ThreadLocal::ext_uppercase</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00518">518</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a8965539280944dd985b21583220aae1d" name="a8965539280944dd985b21583220aae1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8965539280944dd985b21583220aae1d">&#9670;&#160;</a></span>f_colors</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ThreadLocal::f_colors</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00525">525</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02218">print_file()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="aad9d7d34076cb592f128af596dc0c4f5" name="aad9d7d34076cb592f128af596dc0c4f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad9d7d34076cb592f128af596dc0c4f5">&#9670;&#160;</a></span>ino</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ino_t ThreadLocal::ino</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00509">509</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a42b21b5d5f3b0982e255817bb6f2f199" name="a42b21b5d5f3b0982e255817bb6f2f199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42b21b5d5f3b0982e255817bb6f2f199">&#9670;&#160;</a></span>log_ctx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d2/d46/a02937.html">LogCtx</a> ThreadLocal::log_ctx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00530">530</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02174">flush_stage_buffer()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a8d212688f60fcd06e7afe551a2353a75" name="a8d212688f60fcd06e7afe551a2353a75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d212688f60fcd06e7afe551a2353a75">&#9670;&#160;</a></span>name_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::name_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00505">505</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="aab5ebb7ad0343a0bf284d5ed1ee7baec" name="aab5ebb7ad0343a0bf284d5ed1ee7baec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab5ebb7ad0343a0bf284d5ed1ee7baec">&#9670;&#160;</a></span>output_buffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../dd/d72/a02953.html">OutputBuffer</a>* ThreadLocal::output_buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pointer to the output buffer for managing output data. </p>
+<p>This pointer points to the output buffer used for managing output data. It is used to store and manage the output generated by the thread. The pointer is aligned to 64 bytes for efficient memory access. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00503">503</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01513">append_output_buffer()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01395">append_output_buffer_with_color()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01364">flush_output_buffer()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a7301ccd4dc6030a50b9dabb571404c71" name="a7301ccd4dc6030a50b9dabb571404c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7301ccd4dc6030a50b9dabb571404c71">&#9670;&#160;</a></span>parent_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::parent_idx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00504">504</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a3f83932d106ebdc0cf4093ef35eeba5f" name="a3f83932d106ebdc0cf4093ef35eeba5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f83932d106ebdc0cf4093ef35eeba5f">&#9670;&#160;</a></span>parent_path</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char ThreadLocal::parent_path[<a class="el" href="../../dc/d34/a02627.html#abdd33f362ae3bbdacb5de76473aa8a2f">MAX_PATH_LEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00516">516</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>.</p>
+
+</div>
+</div>
+<a id="af9ca5d34dd8d156543d2c3c291d256af" name="af9ca5d34dd8d156543d2c3c291d256af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9ca5d34dd8d156543d2c3c291d256af">&#9670;&#160;</a></span>parent_path_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::parent_path_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00519">519</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a9c32224f7281cfd9960ace5135634e6a" name="a9c32224f7281cfd9960ace5135634e6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c32224f7281cfd9960ace5135634e6a">&#9670;&#160;</a></span>path</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* ThreadLocal::path</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00520">520</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02174">flush_stage_buffer()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02218">print_file()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a7222d0d2c4f63536dee6660f578629b5" name="a7222d0d2c4f63536dee6660f578629b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7222d0d2c4f63536dee6660f578629b5">&#9670;&#160;</a></span>path_data</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* ThreadLocal::path_data</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00492">492</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a4a92ca0e1958786d895980d882c49997" name="a4a92ca0e1958786d895980d882c49997"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a92ca0e1958786d895980d882c49997">&#9670;&#160;</a></span>path_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::path_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00521">521</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l02197">build_path()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02218">print_file()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="aeb75a497b03a5c8d3a84b0d7a8e7cbe5" name="aeb75a497b03a5c8d3a84b0d7a8e7cbe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb75a497b03a5c8d3a84b0d7a8e7cbe5">&#9670;&#160;</a></span>queue_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::queue_idx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00511">511</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02174">flush_stage_buffer()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a6ac0696744ae2591654bb874081fc5f5" name="a6ac0696744ae2591654bb874081fc5f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ac0696744ae2591654bb874081fc5f5">&#9670;&#160;</a></span>sb</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct stat* ThreadLocal::sb</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00526">526</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l02218">print_file()</a>.</p>
+
+</div>
+</div>
+<a id="a42928a0071855436b951c17d6709d9bc" name="a42928a0071855436b951c17d6709d9bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42928a0071855436b951c17d6709d9bc">&#9670;&#160;</a></span>sb_cached</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ThreadLocal::sb_cached</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00527">527</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02218">print_file()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="ae1d91aac0777a5627aed3b50741e3951" name="ae1d91aac0777a5627aed3b50741e3951"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1d91aac0777a5627aed3b50741e3951">&#9670;&#160;</a></span>stage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d7/d6b/a02945.html">QueueNode</a>* ThreadLocal::stage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pointer to the current stage node in the queue. </p>
+<p>This pointer points to the current stage node in the queue. It is used to manage the processing of directory nodes in a thread-local manner. The pointer is aligned to 64 bytes for efficient memory access. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00491">491</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01719">mpmc_bulk_enqueue()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="ada94bfc350cf67ef912c98611a9514dc" name="ada94bfc350cf67ef912c98611a9514dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada94bfc350cf67ef912c98611a9514dc">&#9670;&#160;</a></span>stage_arena</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* ThreadLocal::stage_arena</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00483">483</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a266566db9d0b83f7d7fa3b6919a4022e" name="a266566db9d0b83f7d7fa3b6919a4022e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a266566db9d0b83f7d7fa3b6919a4022e">&#9670;&#160;</a></span>stage_arena_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ThreadLocal::stage_arena_size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00493">493</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a5947342de1264db44de7616579776b44" name="a5947342de1264db44de7616579776b44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5947342de1264db44de7616579776b44">&#9670;&#160;</a></span>stage_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::stage_idx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00512">512</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01958">finder()</a>, <a class="el" href="../../db/d86/a02663_source.html#l02174">flush_stage_buffer()</a>, <a class="el" href="../../db/d86/a02663_source.html#l01719">mpmc_bulk_enqueue()</a>, and <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="ada4133fd0af3f4845a56b3cb16137a3e" name="ada4133fd0af3f4845a56b3cb16137a3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada4133fd0af3f4845a56b3cb16137a3e">&#9670;&#160;</a></span>stage_name_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ThreadLocal::stage_name_size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00495">495</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a0d30fd7146d832a556707f11bb149b5b" name="a0d30fd7146d832a556707f11bb149b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d30fd7146d832a556707f11bb149b5b">&#9670;&#160;</a></span>stage_queue_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ThreadLocal::stage_queue_size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00494">494</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<a id="a592c37d30dbb61654c0a1f9786715a88" name="a592c37d30dbb61654c0a1f9786715a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a592c37d30dbb61654c0a1f9786715a88">&#9670;&#160;</a></span>thread_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ThreadLocal::thread_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00513">513</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../db/d86/a02663_source.html#l01828">worker()</a>.</p>
+
+</div>
+</div>
+<a id="a27a8d43721b6717e7065ea0ac30442e5" name="a27a8d43721b6717e7065ea0ac30442e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27a8d43721b6717e7065ea0ac30442e5">&#9670;&#160;</a></span>tmp_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char ThreadLocal::tmp_name[NAME_MAX]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d34/a02627_source.html#l00517">517</a> of file <a class="el" href="../../dc/d34/a02627_source.html">lf.h</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li><a class="el" href="../../dc/d34/a02627_source.html">lf.h</a></li>
+</ul>
+</div><!-- contents -->
 </div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
+    <li class="navelem"><a href="../../dc/dc5/a02977.html">ThreadLocal</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
   </ul>
 </div>

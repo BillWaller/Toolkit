@@ -1,7 +1,8 @@
 var a02941 =
 [
-    [ "col", "df/d7d/a02941.html#a402c5571abf450a7da3695700b51245f", null ],
-    [ "len", "df/d7d/a02941.html#aa831aa70015df13f1fbd635612d920c3", null ],
-    [ "line", "df/d7d/a02941.html#add5c9525f6c0aed76cc433fba0951890", null ],
-    [ "str", "df/d7d/a02941.html#a639b26c7f0903f268998f88470840ba0", null ]
+    [ "d_ino", "df/d7d/a02941.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
+    [ "d_name", "df/d7d/a02941.html#aa4e3670a5b0696ef29712b3e1522af61", null ],
+    [ "d_off", "df/d7d/a02941.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
+    [ "d_reclen", "df/d7d/a02941.html#a588b714138a6a1415a0e880f9471fd02", null ],
+    [ "d_type", "df/d7d/a02941.html#aa069f4029719943bd781c04dd5e5f45a", null ]
 ];
