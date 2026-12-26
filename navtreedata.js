@@ -140,9 +140,9 @@ var NAVTREE =
           [ "Ghostty On macOS", "d8/dcc/a03287.html#ghostty-on-macos-1", null ],
           [ "Ghostty On Windows", "d8/dcc/a03287.html#ghostty-on-windows-1", null ]
         ] ],
-        [ "Useful Configurations", "d8/dcc/a03287.html#useful-configurations-1", [
+        [ "Useful Configurations", "d8/dcc/a03287.html#useful-configurations", [
           [ "Alternate Bash Executable", "d8/dcc/a03287.html#alternate-bash-executable-1", null ],
-          [ "Shell Configuration", "d8/dcc/a03287.html#shell-configuration-1", null ],
+          [ "Shell Configuration", "d8/dcc/a03287.html#shell-configuration", null ],
           [ "Safe File Deletion", "d8/dcc/a03287.html#safe-file-deletion", null ],
           [ "Customize Your Terminal Emulator", "d8/dcc/a03287.html#customize-your-terminal-emulator-1", [
             [ "Fonts", "d8/dcc/a03287.html#fonts-1", null ],
@@ -153,12 +153,12 @@ var NAVTREE =
             ] ]
           ] ]
         ] ],
-        [ "Additional Resources", "d8/dcc/a03287.html#additional-resources-1", [
-          [ "Let's Get Rusty", "d8/dcc/a03287.html#lets-get-rusty-1", null ],
-          [ "Folke", "d8/dcc/a03287.html#folke-1", null ],
-          [ "Other Resources", "d8/dcc/a03287.html#other-resources-1", null ]
+        [ "Additional Resources", "d8/dcc/a03287.html#additional-resources", [
+          [ "Let's Get Rusty", "d8/dcc/a03287.html#lets-get-rusty", null ],
+          [ "Folke", "d8/dcc/a03287.html#folke", null ],
+          [ "Other Resources", "d8/dcc/a03287.html#other-resources", null ]
         ] ],
-        [ "Conclusion", "d8/dcc/a03287.html#conclusion-2", null ],
+        [ "Conclusion", "d8/dcc/a03287.html#conclusion-1", null ],
         [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d8/dcc/a03287.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-3", null ]
       ] ]
     ] ],
@@ -173,7 +173,7 @@ var NAVTREE =
     [ "C-Menu-Addendum", "d6/d85/a03290.html", [
       [ "How to get C-Menu", "d6/d85/a03290.html#how-to-get-c-menu-1", [
         [ "Get C-Menu on Github", "d6/d85/a03290.html#get-c-menu-on-github-1", null ],
-        [ "Table of Contents", "d6/d85/a03290.html#table-of-contents-2", null ],
+        [ "Table of Contents", "d6/d85/a03290.html#table-of-contents-1", null ],
         [ "Introduction", "d6/d85/a03290.html#introduction-3", null ],
         [ "Prerequisites", "d6/d85/a03290.html#prerequisites-1", [
           [ "Not Required, But Recommended", "d6/d85/a03290.html#not-required-but-recommended", null ]
@@ -193,7 +193,7 @@ var NAVTREE =
           [ "Form field editor", "d6/d85/a03290.html#form-field-editor", [
             [ "Form Line Type Specifiers", "d6/d85/a03290.html#form-line-type-specifiers", null ],
             [ "Form Field Delimiters", "d6/d85/a03290.html#form-field-delimiters", null ],
-            [ "Form Data Types", "d6/d85/a03290.html#form-data-types-1", null ],
+            [ "Form Data Types", "d6/d85/a03290.html#form-data-types-2", null ],
             [ "Form Line Syntax", "d6/d85/a03290.html#form-line-syntax", null ],
             [ "Form Options", "d6/d85/a03290.html#form-options", null ]
           ] ]
@@ -214,7 +214,7 @@ var NAVTREE =
           ] ],
           [ "C-Menu Options", "d6/d85/a03290.html#c-menu-options", null ],
           [ "C-Menu configuration file example", "d6/d85/a03290.html#c-menu-configuration-file-example", null ],
-          [ "lf", "d6/d85/a03290.html#lf", null ],
+          [ "lf", "d6/d85/a03290.html#lf-1", null ],
           [ "whence", "d6/d85/a03290.html#whence-1", null ]
         ] ],
         [ "Troubleshooting", "d6/d85/a03290.html#troubleshooting", null ],
@@ -252,7 +252,7 @@ var NAVTREE =
     ] ],
     [ "C-Menu-UG", "d7/d52/a03292.html", [
       [ "C-Menu - How to Make Menus", "d7/d52/a03292.html#c-menu---how-to-make-menus", [
-        [ "See Also", "d7/d52/a03292.html#see-also", null ],
+        [ "See Also", "d7/d52/a03292.html#see-also-1", null ],
         [ "cmenu_chk", "d7/d52/a03292.html#cmenu_chk", null ],
         [ "Starting C-Menu", "d7/d52/a03292.html#starting-c-menu", null ],
         [ "C-Menu Start-up Options", "d7/d52/a03292.html#c-menu-start-up-options", null ],
@@ -268,8 +268,8 @@ var NAVTREE =
         [ "Workstation Configuration", "d7/d52/a03292.html#workstation-configuration", null ],
         [ "C-Menu Themes", "d7/d52/a03292.html#c-menu-themes", null ],
         [ "Diagnostic Utilities", "d7/d52/a03292.html#diagnostic-utilities", null ],
-        [ "Installment Loan Calculations", "d7/d52/a03292.html#installment-loan-calculations", null ],
-        [ "Cash Receipts", "d7/d52/a03292.html#cash-receipts", null ],
+        [ "Installment Loan Calculations", "d7/d52/a03292.html#installment-loan-calculations-2", null ],
+        [ "Cash Receipts", "d7/d52/a03292.html#cash-receipts-2", null ],
         [ "Rustlings Source", "d7/d52/a03292.html#rustlings-source", null ],
         [ "View Manual Pages", "d7/d52/a03292.html#view-manual-pages", null ],
         [ "Edit C-Menu Description Files", "d7/d52/a03292.html#edit-c-menu-description-files", null ],
@@ -298,66 +298,66 @@ var NAVTREE =
       [ "C-Menu-0.2.9", "df/d2e/a03294.html#c-menu-029", null ]
     ] ],
     [ "cmenu.1", "d7/d35/a03295.html", [
-      [ "NAME C-Menu Application Builder", "d7/d35/a03295.html#name-c-menu-application-builder-1", null ],
-      [ "SYNOPSIS", "d7/d35/a03295.html#synopsis-2", null ],
-      [ "DESCRIPTION", "d7/d35/a03295.html#description-2", null ],
-      [ "ANCILLARY COMPONENTS", "d7/d35/a03295.html#ancillary-components-1", null ],
-      [ "COMPONENTS", "d7/d35/a03295.html#components-1", null ],
+      [ "NAME C-Menu Application Builder", "d7/d35/a03295.html#name-c-menu-application-builder", null ],
+      [ "SYNOPSIS", "d7/d35/a03295.html#synopsis-1", null ],
+      [ "DESCRIPTION", "d7/d35/a03295.html#description-1", null ],
+      [ "ANCILLARY COMPONENTS", "d7/d35/a03295.html#ancillary-components", null ],
+      [ "COMPONENTS", "d7/d35/a03295.html#components", null ],
       [ "OPTIONS", "d7/d35/a03295.html#options-1", [
-        [ "ianchor-autotoc_md26ilinebr", "d7/d35/a03295.html#ianchor-autotoc_md26ilinebr", null ],
-        [ "date: June 2026", "d7/d35/a03295.html#date-june-2026-2", null ],
+        [ "ianchor-autotoc_md11ilinebr", "d7/d35/a03295.html#ianchor-autotoc_md11ilinebr", null ],
+        [ "date: June 2026", "d7/d35/a03295.html#date-june-2026-1", null ],
         [ "THEME", "d7/d35/a03295.html#theme-1", null ],
         [ "GAMMA", "d7/d35/a03295.html#gamma-1", null ],
         [ "STANDARD COLORS", "d7/d35/a03295.html#standard-colors-1", null ]
       ] ],
       [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "d7/d35/a03295.html#function-call-vs-direct-execution-vs-shell-1", null ],
-      [ "EXAMPLES", "d7/d35/a03295.html#examples-2", null ],
+      [ "EXAMPLES", "d7/d35/a03295.html#examples-3", null ],
       [ "CMENU MENU COMMAND SYNTAX", "d7/d35/a03295.html#cmenu-menu-command-syntax-1", null ],
-      [ "EXAMPLES", "d7/d35/a03295.html#examples-5", null ],
+      [ "EXAMPLES", "d7/d35/a03295.html#examples-4", null ],
       [ "COPYRIGHT", "d7/d35/a03295.html#copyright-3", null ],
       [ "LICENSE", "d7/d35/a03295.html#license-3", null ],
-      [ "SEE ALSO", "d7/d35/a03295.html#see-also-4", null ]
+      [ "SEE ALSO", "d7/d35/a03295.html#see-also-3", null ]
     ] ],
     [ "cmenu", "d2/d76/a03296.html", [
-      [ "NAME C-Menu Application Builder", "d2/d76/a03296.html#name-c-menu-application-builder", null ],
-      [ "SYNOPSIS", "d2/d76/a03296.html#synopsis-1", null ],
-      [ "DESCRIPTION", "d2/d76/a03296.html#description-1", null ],
-      [ "ANCILLARY COMPONENTS", "d2/d76/a03296.html#ancillary-components", null ],
-      [ "COMPONENTS", "d2/d76/a03296.html#components", null ],
-      [ "OPTIONS", "d2/d76/a03296.html#options", [
-        [ "ianchor-autotoc_md35ilinebr", "d2/d76/a03296.html#ianchor-autotoc_md35ilinebr", null ],
-        [ "date: June 2026", "d2/d76/a03296.html#date-june-2026-3", null ],
-        [ "THEME", "d2/d76/a03296.html#theme", null ],
-        [ "GAMMA", "d2/d76/a03296.html#gamma", null ],
-        [ "STANDARD COLORS", "d2/d76/a03296.html#standard-colors", null ]
+      [ "NAME C-Menu Application Builder", "d2/d76/a03296.html#name-c-menu-application-builder-2", null ],
+      [ "SYNOPSIS", "d2/d76/a03296.html#synopsis-4", null ],
+      [ "DESCRIPTION", "d2/d76/a03296.html#description-4", null ],
+      [ "ANCILLARY COMPONENTS", "d2/d76/a03296.html#ancillary-components-2", null ],
+      [ "COMPONENTS", "d2/d76/a03296.html#components-1", null ],
+      [ "OPTIONS", "d2/d76/a03296.html#options-2", [
+        [ "ianchor-autotoc_md20ilinebr", "d2/d76/a03296.html#ianchor-autotoc_md20ilinebr", null ],
+        [ "date: June 2026", "d2/d76/a03296.html#date-june-2026-4", null ],
+        [ "THEME", "d2/d76/a03296.html#theme-2", null ],
+        [ "GAMMA", "d2/d76/a03296.html#gamma-2", null ],
+        [ "STANDARD COLORS", "d2/d76/a03296.html#standard-colors-2", null ]
       ] ],
-      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "d2/d76/a03296.html#function-call-vs-direct-execution-vs-shell", null ],
-      [ "EXAMPLES", "d2/d76/a03296.html#examples-1", null ],
-      [ "CMENU MENU COMMAND SYNTAX", "d2/d76/a03296.html#cmenu-menu-command-syntax", null ],
-      [ "EXAMPLES", "d2/d76/a03296.html#examples-3", null ],
-      [ "COPYRIGHT", "d2/d76/a03296.html#copyright-1", null ],
-      [ "LICENSE", "d2/d76/a03296.html#license-1", null ],
-      [ "SEE ALSO", "d2/d76/a03296.html#see-also-2", null ]
+      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "d2/d76/a03296.html#function-call-vs-direct-execution-vs-shell-2", null ],
+      [ "EXAMPLES", "d2/d76/a03296.html#examples-6", null ],
+      [ "CMENU MENU COMMAND SYNTAX", "d2/d76/a03296.html#cmenu-menu-command-syntax-2", null ],
+      [ "EXAMPLES", "d2/d76/a03296.html#examples-7", null ],
+      [ "COPYRIGHT", "d2/d76/a03296.html#copyright-4", null ],
+      [ "LICENSE", "d2/d76/a03296.html#license-4", null ],
+      [ "SEE ALSO", "d2/d76/a03296.html#see-also-5", null ]
     ] ],
     [ "cmenu_manpage", "da/d0a/a03297.html", [
-      [ "NAME C-Menu Application Builder", "da/d0a/a03297.html#name-c-menu-application-builder-2", null ],
+      [ "NAME C-Menu Application Builder", "da/d0a/a03297.html#name-c-menu-application-builder-1", null ],
       [ "SYNOPSIS", "da/d0a/a03297.html#synopsis-3", null ],
       [ "DESCRIPTION", "da/d0a/a03297.html#description-3", null ],
-      [ "ANCILLARY COMPONENTS", "da/d0a/a03297.html#ancillary-components-2", null ],
-      [ "OPTIONS", "da/d0a/a03297.html#options-2", [
-        [ "ianchor-autotoc_md28ilinebr", "da/d0a/a03297.html#ianchor-autotoc_md28ilinebr", null ],
-        [ "date: June 2026", "da/d0a/a03297.html#date-june-2026-1", null ],
-        [ "THEME", "da/d0a/a03297.html#theme-2", null ],
-        [ "GAMMA", "da/d0a/a03297.html#gamma-2", null ],
-        [ "STANDARD COLORS", "da/d0a/a03297.html#standard-colors-2", null ]
+      [ "ANCILLARY COMPONENTS", "da/d0a/a03297.html#ancillary-components-1", null ],
+      [ "OPTIONS", "da/d0a/a03297.html#options", [
+        [ "ianchor-autotoc_md13ilinebr", "da/d0a/a03297.html#ianchor-autotoc_md13ilinebr", null ],
+        [ "date: June 2026", "da/d0a/a03297.html#date-june-2026-3", null ],
+        [ "THEME", "da/d0a/a03297.html#theme", null ],
+        [ "GAMMA", "da/d0a/a03297.html#gamma", null ],
+        [ "STANDARD COLORS", "da/d0a/a03297.html#standard-colors", null ]
       ] ],
-      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "da/d0a/a03297.html#function-call-vs-direct-execution-vs-shell-2", null ],
-      [ "EXAMPLES", "da/d0a/a03297.html#examples-6", null ],
-      [ "CMENU MENU COMMAND SYNTAX", "da/d0a/a03297.html#cmenu-menu-command-syntax-2", null ],
-      [ "COPYRIGHT", "da/d0a/a03297.html#copyright-4", null ],
-      [ "LICENSE", "da/d0a/a03297.html#license-4", null ],
-      [ "EXAMPLES", "da/d0a/a03297.html#examples-7", null ],
-      [ "SEE ALSO", "da/d0a/a03297.html#see-also-5", null ]
+      [ "FUNCTION CALL VS DIRECT EXECUTION VS SHELL", "da/d0a/a03297.html#function-call-vs-direct-execution-vs-shell", null ],
+      [ "EXAMPLES", "da/d0a/a03297.html#examples-2", null ],
+      [ "CMENU MENU COMMAND SYNTAX", "da/d0a/a03297.html#cmenu-menu-command-syntax", null ],
+      [ "COPYRIGHT", "da/d0a/a03297.html#copyright-2", null ],
+      [ "LICENSE", "da/d0a/a03297.html#license-2", null ],
+      [ "EXAMPLES", "da/d0a/a03297.html#examples-5", null ],
+      [ "SEE ALSO", "da/d0a/a03297.html#see-also-4", null ]
     ] ],
     [ "Community Code of Conduct", "d6/d90/a03298.html", [
       [ "Our Pledge", "d6/d90/a03298.html#our-pledge", null ],
@@ -448,9 +448,9 @@ var NAVTREE =
           [ "Ghostty On macOS", "d1/d24/a03301.html#ghostty-on-macos", null ],
           [ "Ghostty On Windows", "d1/d24/a03301.html#ghostty-on-windows", null ]
         ] ],
-        [ "Useful Configurations", "d1/d24/a03301.html#useful-configurations", [
+        [ "Useful Configurations", "d1/d24/a03301.html#useful-configurations-1", [
           [ "Alternate Bash Executable", "d1/d24/a03301.html#alternate-bash-executable", null ],
-          [ "Shell Configuration", "d1/d24/a03301.html#shell-configuration", null ],
+          [ "Shell Configuration", "d1/d24/a03301.html#shell-configuration-1", null ],
           [ "Customize Your Terminal Emulator", "d1/d24/a03301.html#customize-your-terminal-emulator", [
             [ "Fonts", "d1/d24/a03301.html#fonts", null ],
             [ "Example Terminal Configurations", "d1/d24/a03301.html#example-terminal-configurations", [
@@ -460,17 +460,17 @@ var NAVTREE =
             ] ]
           ] ]
         ] ],
-        [ "Additional Resources", "d1/d24/a03301.html#additional-resources", [
-          [ "Let's Get Rusty", "d1/d24/a03301.html#lets-get-rusty", null ],
-          [ "Folke", "d1/d24/a03301.html#folke", null ],
-          [ "Other Resources", "d1/d24/a03301.html#other-resources", null ]
+        [ "Additional Resources", "d1/d24/a03301.html#additional-resources-1", [
+          [ "Let's Get Rusty", "d1/d24/a03301.html#lets-get-rusty-1", null ],
+          [ "Folke", "d1/d24/a03301.html#folke-1", null ],
+          [ "Other Resources", "d1/d24/a03301.html#other-resources-1", null ]
         ] ],
-        [ "Conclusion", "d1/d24/a03301.html#conclusion-1", null ],
+        [ "Conclusion", "d1/d24/a03301.html#conclusion-2", null ],
         [ "🐸 Enjoy using C-Menu! If you encounter any issues or have questions, feel free to open an issue on the C-Menu GitHub repository.", "d1/d24/a03301.html#autotoc_md-enjoy-using-c-menu-if-you-encounter-any-issues-or-have-questions-feel-free-to-open-an-issue-on-the-c-menu-github-repository-2", null ]
       ] ]
     ] ],
     [ "FAQ", "d5/da8/a03302.html", [
-      [ "Table of Contents", "d5/da8/a03302.html#table-of-contents-1", [
+      [ "Table of Contents", "d5/da8/a03302.html#table-of-contents-2", [
         [ "", "d5/da8/a03302.html#autotoc_md---mtoc-end---", null ],
         [ "Clipboard in View", "d5/da8/a03302.html#clipboard-in-view", null ],
         [ "Where am I?", "d5/da8/a03302.html#where-am-i", null ],
@@ -518,27 +518,27 @@ var NAVTREE =
       [ "Directives", "d5/d04/a03303.html#directives", null ],
       [ "Form Data Types", "d5/d04/a03303.html#form-data-types", null ],
       [ "Examples", "d5/d04/a03303.html#examples", null ],
-      [ "Installment Loan Calculations", "d5/d04/a03303.html#installment-loan-calculations-1", null ],
-      [ "Cash Receipts", "d5/d04/a03303.html#cash-receipts-1", null ],
+      [ "Installment Loan Calculations", "d5/d04/a03303.html#installment-loan-calculations", null ],
+      [ "Cash Receipts", "d5/d04/a03303.html#cash-receipts", null ],
       [ "COPYRIGHT", "d5/d04/a03303.html#copyright", null ],
       [ "LICENSE", "d5/d04/a03303.html#license", null ],
-      [ "SEE ALSO", "d5/d04/a03303.html#see-also-1", null ]
+      [ "SEE ALSO", "d5/d04/a03303.html#see-also", null ]
     ] ],
     [ "form", "d2/d14/a03304.html", [
       [ "NAME", "d2/d14/a03304.html#name-1", null ],
-      [ "SYNOPSIS", "d2/d14/a03304.html#synopsis-4", null ],
-      [ "DESCRIPTION", "d2/d14/a03304.html#description-4", null ],
+      [ "SYNOPSIS", "d2/d14/a03304.html#synopsis-2", null ],
+      [ "DESCRIPTION", "d2/d14/a03304.html#description-2", null ],
       [ "Form Description File", "d2/d14/a03304.html#form-description-file-1", null ],
       [ "Text", "d2/d14/a03304.html#text-1", null ],
       [ "Fields", "d2/d14/a03304.html#fields-1", null ],
       [ "Directives", "d2/d14/a03304.html#directives-1", null ],
-      [ "Form Data Types", "d2/d14/a03304.html#form-data-types-2", null ],
-      [ "Examples", "d2/d14/a03304.html#examples-4", null ],
-      [ "Installment Loan Calculations", "d2/d14/a03304.html#installment-loan-calculations-2", null ],
-      [ "Cash Receipts", "d2/d14/a03304.html#cash-receipts-2", null ],
-      [ "COPYRIGHT", "d2/d14/a03304.html#copyright-2", null ],
-      [ "LICENSE", "d2/d14/a03304.html#license-2", null ],
-      [ "SEE ALSO", "d2/d14/a03304.html#see-also-3", null ]
+      [ "Form Data Types", "d2/d14/a03304.html#form-data-types-1", null ],
+      [ "Examples", "d2/d14/a03304.html#examples-1", null ],
+      [ "Installment Loan Calculations", "d2/d14/a03304.html#installment-loan-calculations-1", null ],
+      [ "Cash Receipts", "d2/d14/a03304.html#cash-receipts-1", null ],
+      [ "COPYRIGHT", "d2/d14/a03304.html#copyright-1", null ],
+      [ "LICENSE", "d2/d14/a03304.html#license-1", null ],
+      [ "SEE ALSO", "d2/d14/a03304.html#see-also-2", null ]
     ] ],
     [ "DATE/TIME CONUNDRUM", "d3/d34/a03305.html", [
       [ "Overview", "d3/d34/a03305.html#overview", null ],
@@ -553,10 +553,10 @@ var NAVTREE =
       [ "Installation", "dd/d7a/a03306.html#installation", null ]
     ] ],
     [ "lf.1", "dc/dc1/a03307.html", [
-      [ "NAME", "dc/dc1/a03307.html#name-2", null ],
-      [ "SYNOPSIS", "dc/dc1/a03307.html#synopsis-5", null ],
-      [ "DESCRIPTION", "dc/dc1/a03307.html#description-5", null ],
-      [ "OPTIONS", "dc/dc1/a03307.html#options-3", null ],
+      [ "NAME", "dc/dc1/a03307.html#name-5", null ],
+      [ "SYNOPSIS", "dc/dc1/a03307.html#synopsis-8", null ],
+      [ "DESCRIPTION", "dc/dc1/a03307.html#description-7", null ],
+      [ "OPTIONS", "dc/dc1/a03307.html#options-4", null ],
       [ "GENERAL OPTIONS", "dc/dc1/a03307.html#general-options", null ],
       [ "DATE-RANGES", "dc/dc1/a03307.html#date-ranges", null ],
       [ "SELECTION CRITERIA", "dc/dc1/a03307.html#selection-criteria", null ],
@@ -564,8 +564,8 @@ var NAVTREE =
       [ "OUTPUT", "dc/dc1/a03307.html#output", null ],
       [ "LOGGING", "dc/dc1/a03307.html#logging", null ],
       [ "OTHER OPTIONS", "dc/dc1/a03307.html#other-options", [
-        [ "ianchor-autotoc_md94ilinebr", "dc/dc1/a03307.html#ianchor-autotoc_md94ilinebr", null ],
-        [ "date: June 2026", "dc/dc1/a03307.html#date-june-2026-5", null ],
+        [ "ianchor-autotoc_md91ilinebr", "dc/dc1/a03307.html#ianchor-autotoc_md91ilinebr", null ],
+        [ "date: June 2026", "dc/dc1/a03307.html#date-june-2026-8", null ],
         [ "lfmp lf multi-path", "dc/dc1/a03307.html#lfmp-lf-multi-path", null ]
       ] ],
       [ "OUTPUT", "dc/dc1/a03307.html#output-1", null ],
@@ -573,12 +573,12 @@ var NAVTREE =
       [ "EXAMPLES", "dc/dc1/a03307.html#examples-9", null ],
       [ "TROUBLESHOOTING", "dc/dc1/a03307.html#troubleshooting-1", null ],
       [ "REPORTING BUGS", "dc/dc1/a03307.html#reporting-bugs-1", null ],
-      [ "COPYRIGHT", "dc/dc1/a03307.html#copyright-6", null ],
-      [ "LICENSE", "dc/dc1/a03307.html#license-6", null ],
-      [ "SEE ALSO", "dc/dc1/a03307.html#see-also-7", null ]
+      [ "COPYRIGHT", "dc/dc1/a03307.html#copyright-8", null ],
+      [ "LICENSE", "dc/dc1/a03307.html#license-8", null ],
+      [ "SEE ALSO", "dc/dc1/a03307.html#see-also-9", null ]
     ] ],
     [ "lf", "d0/de4/a03308.html", [
-      [ "lf", "d0/de4/a03308.html#lf-1", [
+      [ "lf", "d0/de4/a03308.html#lf", [
         [ "Building lf", "d0/de4/a03308.html#building-lf", null ],
         [ "Augmentation", "d0/de4/a03308.html#augmentation", null ],
         [ "lf Examples:", "d0/de4/a03308.html#lf-examples", [
@@ -628,12 +628,12 @@ var NAVTREE =
       ] ]
     ] ],
     [ "man_template", "d8/d1e/a03309.html", [
-      [ "NAME", "d8/d1e/a03309.html#name-3", null ],
-      [ "SYNOPSIS", "d8/d1e/a03309.html#synopsis-6", null ],
-      [ "DESCRIPTION", "d8/d1e/a03309.html#description-6", null ],
-      [ "OPTIONS", "d8/d1e/a03309.html#options-4", [
-        [ "ianchor-autotoc_md115ilinebr", "d8/d1e/a03309.html#ianchor-autotoc_md115ilinebr", null ],
-        [ "date: June 2026", "d8/d1e/a03309.html#date-june-2026-6", null ],
+      [ "NAME", "d8/d1e/a03309.html#name-2", null ],
+      [ "SYNOPSIS", "d8/d1e/a03309.html#synopsis-5", null ],
+      [ "DESCRIPTION", "d8/d1e/a03309.html#description-5", null ],
+      [ "OPTIONS", "d8/d1e/a03309.html#options-3", [
+        [ "ianchor-autotoc_md78ilinebr", "d8/d1e/a03309.html#ianchor-autotoc_md78ilinebr", null ],
+        [ "date: June 2026", "d8/d1e/a03309.html#date-june-2026-5", null ],
         [ "GEOMETRY", "d8/d1e/a03309.html#geometry", null ],
         [ "CONFIGURATION", "d8/d1e/a03309.html#configuration", null ],
         [ "INPUT/OUTPUT", "d8/d1e/a03309.html#inputoutput", [
@@ -647,9 +647,9 @@ var NAVTREE =
       ] ],
       [ "EXAMPLES", "d8/d1e/a03309.html#examples-8", null ],
       [ "REPORTING BUGS", "d8/d1e/a03309.html#reporting-bugs", null ],
-      [ "COPYRIGHT", "d8/d1e/a03309.html#copyright-5", null ],
-      [ "LICENSE", "d8/d1e/a03309.html#license-5", null ],
-      [ "SEE ALSO", "d8/d1e/a03309.html#see-also-6", null ]
+      [ "COPYRIGHT", "d8/d1e/a03309.html#copyright-7", null ],
+      [ "LICENSE", "d8/d1e/a03309.html#license-7", null ],
+      [ "SEE ALSO", "d8/d1e/a03309.html#see-also-8", null ]
     ] ],
     [ "C-Menu Start-up Options", "d7/d2e/a03310.html", null ],
     [ "merge_ls_colors", "de/d19/a03311.html", null ],
@@ -677,7 +677,7 @@ var NAVTREE =
           [ "Form Key Features", "dc/de8/a03312.html#form-key-features", null ],
           [ "Form Data Types", "dc/de8/a03312.html#form-data-types-4", null ],
           [ "Sample Menu Description File", "dc/de8/a03312.html#sample-menu-description-file", null ],
-          [ "View", "dc/de8/a03312.html#view-1", [
+          [ "View", "dc/de8/a03312.html#view-2", [
             [ "Log File With Editor", "dc/de8/a03312.html#log-file-with-editor", null ],
             [ "Screenshot of the Same File With View", "dc/de8/a03312.html#screenshot-of-the-same-file-with-view", null ]
           ] ],
@@ -688,7 +688,7 @@ var NAVTREE =
           [ "View - Other Features", "dc/de8/a03312.html#view---other-features", null ],
           [ "3-Channel Gamma Correction", "dc/de8/a03312.html#autotoc_md3-channel-gamma-correction", null ],
           [ "Gray Gamma", "dc/de8/a03312.html#gray-gamma", null ],
-          [ "RSH", "dc/de8/a03312.html#rsh", null ],
+          [ "RSH", "dc/de8/a03312.html#rsh-1", null ],
           [ "Maintaining Security with RSH", "dc/de8/a03312.html#maintaining-security-with-rsh", null ],
           [ "lf - List Files Using Regular Expressions", "dc/de8/a03312.html#lf---list-files-using-regular-expressions", null ]
         ] ],
@@ -711,20 +711,20 @@ var NAVTREE =
       ] ]
     ] ],
     [ "pick.1", "da/d6e/a03314.html", [
-      [ "NAME", "da/d6e/a03314.html#name-4", null ],
+      [ "NAME", "da/d6e/a03314.html#name-3", null ],
       [ "SYNOPSIS", "da/d6e/a03314.html#synopsis-7", null ],
-      [ "DESCRIPTION", "da/d6e/a03314.html#description-7", null ],
-      [ "COPYRIGHT", "da/d6e/a03314.html#copyright-7", null ],
-      [ "LICENSE", "da/d6e/a03314.html#license-7", null ],
-      [ "SEE ALSO", "da/d6e/a03314.html#see-also-8", null ]
+      [ "DESCRIPTION", "da/d6e/a03314.html#description-8", null ],
+      [ "COPYRIGHT", "da/d6e/a03314.html#copyright-6", null ],
+      [ "LICENSE", "da/d6e/a03314.html#license-6", null ],
+      [ "SEE ALSO", "da/d6e/a03314.html#see-also-7", null ]
     ] ],
     [ "pick", "dd/d6f/a03315.html", [
-      [ "NAME", "dd/d6f/a03315.html#name-5", null ],
-      [ "SYNOPSIS", "dd/d6f/a03315.html#synopsis-8", null ],
-      [ "DESCRIPTION", "dd/d6f/a03315.html#description-8", null ],
-      [ "COPYRIGHT", "dd/d6f/a03315.html#copyright-8", null ],
-      [ "LICENSE", "dd/d6f/a03315.html#license-8", null ],
-      [ "SEE ALSO", "dd/d6f/a03315.html#see-also-9", null ]
+      [ "NAME", "dd/d6f/a03315.html#name-4", null ],
+      [ "SYNOPSIS", "dd/d6f/a03315.html#synopsis-6", null ],
+      [ "DESCRIPTION", "dd/d6f/a03315.html#description-6", null ],
+      [ "COPYRIGHT", "dd/d6f/a03315.html#copyright-5", null ],
+      [ "LICENSE", "dd/d6f/a03315.html#license-5", null ],
+      [ "SEE ALSO", "dd/d6f/a03315.html#see-also-6", null ]
     ] ],
     [ "C-Menu - A User Interface Toolkit", "df/daa/a03316.html", [
       [ "Table of Contents", "df/daa/a03316.html#table-of-contents-5", null ],
@@ -762,13 +762,13 @@ var NAVTREE =
         [ "Components", "d8/ddd/a03317.html#components-2", null ],
         [ "Quick Start", "d8/ddd/a03317.html#quick-start", null ],
         [ "Core Concepts", "d8/ddd/a03317.html#core-concepts", null ],
-        [ "Examples", "d8/ddd/a03317.html#examples-12", [
+        [ "Examples", "d8/ddd/a03317.html#examples-11", [
           [ "Menu", "d8/ddd/a03317.html#menu-2", null ],
           [ "Form", "d8/ddd/a03317.html#form-2", null ],
           [ "Pick", "d8/ddd/a03317.html#pick-1", null ],
-          [ "View", "d8/ddd/a03317.html#view-2", null ],
+          [ "View", "d8/ddd/a03317.html#view-1", null ],
           [ "lf", "d8/ddd/a03317.html#lf-2", null ],
-          [ "rsh", "d8/ddd/a03317.html#rsh-1", null ]
+          [ "rsh", "d8/ddd/a03317.html#rsh", null ]
         ] ],
         [ "Documentation", "d8/ddd/a03317.html#documentation-1", null ],
         [ "Why the Design Works", "d8/ddd/a03317.html#why-the-design-works", null ],
@@ -780,9 +780,9 @@ var NAVTREE =
         ] ],
         [ "Platform and Requirements", "d8/ddd/a03317.html#platform-and-requirements", null ],
         [ "Contributing", "d8/ddd/a03317.html#contributing", null ],
-        [ "See also", "d8/ddd/a03317.html#see-also-14", null ],
+        [ "See also", "d8/ddd/a03317.html#see-also-12", null ],
         [ "Provenance", "d8/ddd/a03317.html#provenance", null ],
-        [ "License", "d8/ddd/a03317.html#license-13", null ]
+        [ "License", "d8/ddd/a03317.html#license-11", null ]
       ] ]
     ] ],
     [ "C-Menu ROADMAP", "d0/d7c/a03318.html", [
@@ -805,46 +805,46 @@ var NAVTREE =
       ] ]
     ] ],
     [ "rsh.1", "d6/d05/a03319.html", [
-      [ "NAME", "d6/d05/a03319.html#name-8", null ],
-      [ "SYNOPSIS", "d6/d05/a03319.html#synopsis-11", null ],
-      [ "DESCRIPTION", "d6/d05/a03319.html#description-11", null ],
-      [ "NOTE", "d6/d05/a03319.html#note-1", null ],
-      [ "ROOT SHELL", "d6/d05/a03319.html#root-shell-1", null ],
-      [ "SHELL MODE", "d6/d05/a03319.html#shell-mode-1", null ],
-      [ "ROOT AUTHORITY", "d6/d05/a03319.html#root-authority-1", null ],
-      [ "USER ENVIRONMENT VARIABLE", "d6/d05/a03319.html#user-environment-variable-1", null ],
-      [ "RED ROOT PROMPT", "d6/d05/a03319.html#red-root-prompt-1", null ],
-      [ "RESTRICT ACCESS TO RSH", "d6/d05/a03319.html#restrict-access-to-rsh-1", null ],
-      [ "MONITOR RSH USAGE", "d6/d05/a03319.html#monitor-rsh-usage-1", null ],
-      [ "PAM", "d6/d05/a03319.html#pam-1", null ],
-      [ "USAGE", "d6/d05/a03319.html#usage-1", null ],
-      [ "OPTIONS", "d6/d05/a03319.html#options-7", null ],
-      [ "EXAMPLES", "d6/d05/a03319.html#examples-11", null ],
-      [ "REPORTING BUGS", "d6/d05/a03319.html#reporting-bugs-4", null ],
-      [ "COPYRIGHT", "d6/d05/a03319.html#copyright-11", null ],
-      [ "LICENSE", "d6/d05/a03319.html#license-11", null ],
-      [ "SEE ALSO", "d6/d05/a03319.html#see-also-12", null ]
+      [ "NAME", "d6/d05/a03319.html#name-6", null ],
+      [ "SYNOPSIS", "d6/d05/a03319.html#synopsis-9", null ],
+      [ "DESCRIPTION", "d6/d05/a03319.html#description-9", null ],
+      [ "NOTE", "d6/d05/a03319.html#note", null ],
+      [ "ROOT SHELL", "d6/d05/a03319.html#root-shell", null ],
+      [ "SHELL MODE", "d6/d05/a03319.html#shell-mode", null ],
+      [ "ROOT AUTHORITY", "d6/d05/a03319.html#root-authority", null ],
+      [ "USER ENVIRONMENT VARIABLE", "d6/d05/a03319.html#user-environment-variable", null ],
+      [ "RED ROOT PROMPT", "d6/d05/a03319.html#red-root-prompt", null ],
+      [ "RESTRICT ACCESS TO RSH", "d6/d05/a03319.html#restrict-access-to-rsh", null ],
+      [ "MONITOR RSH USAGE", "d6/d05/a03319.html#monitor-rsh-usage", null ],
+      [ "PAM", "d6/d05/a03319.html#pam", null ],
+      [ "USAGE", "d6/d05/a03319.html#usage", null ],
+      [ "OPTIONS", "d6/d05/a03319.html#options-5", null ],
+      [ "EXAMPLES", "d6/d05/a03319.html#examples-10", null ],
+      [ "REPORTING BUGS", "d6/d05/a03319.html#reporting-bugs-2", null ],
+      [ "COPYRIGHT", "d6/d05/a03319.html#copyright-9", null ],
+      [ "LICENSE", "d6/d05/a03319.html#license-9", null ],
+      [ "SEE ALSO", "d6/d05/a03319.html#see-also-10", null ]
     ] ],
     [ "rsh", "db/d69/a03320.html", [
-      [ "NAME", "db/d69/a03320.html#name-6", null ],
-      [ "SYNOPSIS", "db/d69/a03320.html#synopsis-9", null ],
-      [ "DESCRIPTION", "db/d69/a03320.html#description-9", null ],
-      [ "NOTE", "db/d69/a03320.html#note", null ],
-      [ "ROOT SHELL", "db/d69/a03320.html#root-shell", null ],
-      [ "SHELL MODE", "db/d69/a03320.html#shell-mode", null ],
-      [ "ROOT AUTHORITY", "db/d69/a03320.html#root-authority", null ],
-      [ "USER ENVIRONMENT VARIABLE", "db/d69/a03320.html#user-environment-variable", null ],
-      [ "RED ROOT PROMPT", "db/d69/a03320.html#red-root-prompt", null ],
-      [ "RESTRICT ACCESS TO RSH", "db/d69/a03320.html#restrict-access-to-rsh", null ],
-      [ "MONITOR RSH USAGE", "db/d69/a03320.html#monitor-rsh-usage", null ],
-      [ "PAM", "db/d69/a03320.html#pam", null ],
-      [ "USAGE", "db/d69/a03320.html#usage", null ],
-      [ "OPTIONS", "db/d69/a03320.html#options-5", null ],
-      [ "EXAMPLES", "db/d69/a03320.html#examples-10", null ],
-      [ "REPORTING BUGS", "db/d69/a03320.html#reporting-bugs-2", null ],
-      [ "COPYRIGHT", "db/d69/a03320.html#copyright-9", null ],
-      [ "LICENSE", "db/d69/a03320.html#license-9", null ],
-      [ "SEE ALSO", "db/d69/a03320.html#see-also-10", null ]
+      [ "NAME", "db/d69/a03320.html#name-7", null ],
+      [ "SYNOPSIS", "db/d69/a03320.html#synopsis-10", null ],
+      [ "DESCRIPTION", "db/d69/a03320.html#description-10", null ],
+      [ "NOTE", "db/d69/a03320.html#note-1", null ],
+      [ "ROOT SHELL", "db/d69/a03320.html#root-shell-1", null ],
+      [ "SHELL MODE", "db/d69/a03320.html#shell-mode-1", null ],
+      [ "ROOT AUTHORITY", "db/d69/a03320.html#root-authority-1", null ],
+      [ "USER ENVIRONMENT VARIABLE", "db/d69/a03320.html#user-environment-variable-1", null ],
+      [ "RED ROOT PROMPT", "db/d69/a03320.html#red-root-prompt-1", null ],
+      [ "RESTRICT ACCESS TO RSH", "db/d69/a03320.html#restrict-access-to-rsh-1", null ],
+      [ "MONITOR RSH USAGE", "db/d69/a03320.html#monitor-rsh-usage-1", null ],
+      [ "PAM", "db/d69/a03320.html#pam-1", null ],
+      [ "USAGE", "db/d69/a03320.html#usage-1", null ],
+      [ "OPTIONS", "db/d69/a03320.html#options-6", null ],
+      [ "EXAMPLES", "db/d69/a03320.html#examples-12", null ],
+      [ "REPORTING BUGS", "db/d69/a03320.html#reporting-bugs-3", null ],
+      [ "COPYRIGHT", "db/d69/a03320.html#copyright-10", null ],
+      [ "LICENSE", "db/d69/a03320.html#license-10", null ],
+      [ "SEE ALSO", "db/d69/a03320.html#see-also-11", null ]
     ] ],
     [ "rsh_how_to", "df/d15/a03321.html", [
       [ "RSH Introduction", "df/d15/a03321.html#rsh-introduction", [
@@ -900,19 +900,19 @@ var NAVTREE =
       ] ]
     ] ],
     [ "timer.1", "df/d3e/a03324.html", [
-      [ "NAME", "df/d3e/a03324.html#name-7", null ],
-      [ "SYNOPSIS", "df/d3e/a03324.html#synopsis-10", null ],
-      [ "DESCRIPTION", "df/d3e/a03324.html#description-10", null ],
+      [ "NAME", "df/d3e/a03324.html#name-8", null ],
+      [ "SYNOPSIS", "df/d3e/a03324.html#synopsis-11", null ],
+      [ "DESCRIPTION", "df/d3e/a03324.html#description-11", null ],
       [ "WHY TIMER?", "df/d3e/a03324.html#why-timer", null ],
-      [ "OPTIONS", "df/d3e/a03324.html#options-6", null ],
+      [ "OPTIONS", "df/d3e/a03324.html#options-7", null ],
       [ "SAMPLE OUTPUT", "df/d3e/a03324.html#sample-output", null ],
       [ "STATISTICS REPORTED BY TIMER", "df/d3e/a03324.html#statistics-reported-by-timer", null ],
       [ "STATISTICS NOT REPORTED BY TIMER", "df/d3e/a03324.html#statistics-not-reported-by-timer", null ],
       [ "OPTIONS NOT SUPPORTED BY TIMER", "df/d3e/a03324.html#options-not-supported-by-timer", null ],
-      [ "REPORTING BUGS", "df/d3e/a03324.html#reporting-bugs-3", null ],
-      [ "COPYRIGHT", "df/d3e/a03324.html#copyright-10", null ],
-      [ "LICENSE", "df/d3e/a03324.html#license-10", null ],
-      [ "SEE ALSO", "df/d3e/a03324.html#see-also-11", null ]
+      [ "REPORTING BUGS", "df/d3e/a03324.html#reporting-bugs-4", null ],
+      [ "COPYRIGHT", "df/d3e/a03324.html#copyright-11", null ],
+      [ "LICENSE", "df/d3e/a03324.html#license-12", null ],
+      [ "SEE ALSO", "df/d3e/a03324.html#see-also-13", null ]
     ] ],
     [ "UAL_UI", "d8/d12/a03325.html", [
       [ "Uniform Abstraction Layer for User Interfaces (UAL_UI)", "d8/d12/a03325.html#uniform-abstraction-layer-for-user-interfaces-ual_ui", [
@@ -932,7 +932,7 @@ var NAVTREE =
       [ "Uniform Abstraction Layer for User Interfaces (UAL_UI)", "dc/de3/a03326.html#uniform-abstraction-layer-for-user-interfaces-ual_ui-2", [
         [ "Introduction", "dc/de3/a03326.html#introduction-9", null ],
         [ "How it Works", "dc/de3/a03326.html#how-it-works-1", null ],
-        [ "Concepts", "dc/de3/a03326.html#concepts", null ],
+        [ "Concepts", "dc/de3/a03326.html#concepts-1", null ],
         [ "Data Structures", "dc/de3/a03326.html#data-structures", null ],
         [ "UiRuntime", "dc/de3/a03326.html#uiruntime", [
           [ "UiSurfaceMeta", "dc/de3/a03326.html#uisurfacemeta", null ],
@@ -1194,7 +1194,7 @@ var NAVTREE =
         [ "How it Works", "d3/d5d/a03328.html#how-it-works", null ],
         [ "UAL_UI Example 1", "d3/d5d/a03328.html#ual_ui-example-1", null ],
         [ "UAL_UI Example 2", "d3/d5d/a03328.html#ual_ui-example-2", null ],
-        [ "Concepts", "d3/d5d/a03328.html#concepts-1", null ],
+        [ "Concepts", "d3/d5d/a03328.html#concepts", null ],
         [ "UAL_UI Sequence of Operations", "d3/d5d/a03328.html#ual_ui-sequence-of-operations", null ],
         [ "CONFIGURATION INFORMATION", "d3/d5d/a03328.html#configuration-information", [
           [ "Configuration File", "d3/d5d/a03328.html#configuration-file", null ]
@@ -1212,9 +1212,9 @@ var NAVTREE =
       [ "Reference", "d8/d5d/a03329.html#reference", null ]
     ] ],
     [ "view.1", "de/d93/a03330.html", [
-      [ "NAME", "de/d93/a03330.html#name-9", null ],
-      [ "SYNOPSIS", "de/d93/a03330.html#synopsis-12", null ],
-      [ "DESCRIPTION", "de/d93/a03330.html#description-12", null ],
+      [ "NAME", "de/d93/a03330.html#name-10", null ],
+      [ "SYNOPSIS", "de/d93/a03330.html#synopsis-13", null ],
+      [ "DESCRIPTION", "de/d93/a03330.html#description-13", null ],
       [ "OPTIONS", "de/d93/a03330.html#options-9", null ],
       [ "TIPS", "de/d93/a03330.html#tips", null ],
       [ "GEOMETRY", "de/d93/a03330.html#geometry-1", null ],
@@ -1238,16 +1238,16 @@ var NAVTREE =
       [ "Overview of View", "df/de2/a03331.html#overview-of-view-1", null ]
     ] ],
     [ "whence.1", "d6/d83/a03332.html", [
-      [ "NAME", "d6/d83/a03332.html#name-10", null ],
-      [ "SYNOPSIS", "d6/d83/a03332.html#synopsis-13", null ],
-      [ "DESCRIPTION", "d6/d83/a03332.html#description-13", null ],
+      [ "NAME", "d6/d83/a03332.html#name-9", null ],
+      [ "SYNOPSIS", "d6/d83/a03332.html#synopsis-12", null ],
+      [ "DESCRIPTION", "d6/d83/a03332.html#description-12", null ],
       [ "OPTIONS", "d6/d83/a03332.html#options-8", null ],
       [ "OUTPUT", "d6/d83/a03332.html#output-2", null ],
       [ "EXAMPLES", "d6/d83/a03332.html#examples-13", null ],
       [ "REPORTING BUGS", "d6/d83/a03332.html#reporting-bugs-5", null ],
       [ "COPYRIGHT", "d6/d83/a03332.html#copyright-12", null ],
-      [ "LICENSE", "d6/d83/a03332.html#license-12", null ],
-      [ "SEE ALSO", "d6/d83/a03332.html#see-also-13", null ]
+      [ "LICENSE", "d6/d83/a03332.html#license-13", null ],
+      [ "SEE ALSO", "d6/d83/a03332.html#see-also-14", null ]
     ] ],
     [ "INSTALLATION", "d7/d2c/a03333.html", [
       [ "Installation", "d7/d2c/a03333.html#installation-2", null ]
@@ -1299,19 +1299,19 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d1/dc2/a02877.html#a8782c5f191035df99592f0aa17b7f0d5",
-"d4/d07/a01913.html#a9195bb80c2888f3629800633d42d848ba46da97eccfb2fb3202f004fe1c204789",
-"d5/d7a/a03327.html#ui-display-function-names---decoding",
-"d5/dba/a01940.html#a2eb0044739b76c2106665cee36b4aff7",
-"d7/d2c/a03333.html#installation-2",
-"d8/d01/a02675.html#a964fa61be5e30597c14ae6b1e24a7994a20382248eb6c36c07e4c824359bac7ac",
-"d8/d1e/a03309.html#license-5",
-"da/d3c/a02881.html#ab64fba44dafc546bc09b6e48f0cf8b0a",
-"db/dc5/a03009.html",
-"dc/d34/a02627.html#ab979d9d4b4923f7c54d6caa6e1a61936",
-"dd/d44/a02893.html#ae1211f3e54dfb60f12092c58ff86f344",
-"de/da9/a01934.html#a357e28c86c23e87023e3dbbc7ae46bec",
-"df/d1b/a03029.html#a18bde5d8928ed5adfc03533cecfde052",
+"d1/dc2/a02877.html#a8d4024b1293732ceb723f63cd6980834",
+"d4/d07/a01913_source.html",
+"d5/d7a/a03327.html#ui_action_disposition",
+"d5/dba/a01940.html#a5fae3e3607c7eaf816019e202e6736ac",
+"d6/def/a03033.html#a8db53def74699e3363063a4baa549d65",
+"d8/d01/a02675.html#a964fa61be5e30597c14ae6b1e24a7994",
+"d8/d09/a02624.html#afc201616d29b57b342b47a962dc4a2e1",
+"da/d0a/a03297.html#ancillary-components-1",
+"db/d86/a02663.html#aaa037e59f26a80a8a2e35e6f2364004d",
+"dc/d34/a02627.html#ab97e3b6598cde58aa3c7e80a729ec4d6a8a77d14b9a0b63a9799d1749f2e17c35",
+"dd/d4a/a02761.html#a0cbe41d137f6ea6d638e93f065ee1860",
+"de/da4/a03005.html#a3ea01883b84a16b95bd725981e538d3a",
+"de/dca/a01907.html#a748d644fe5e7cd87d4a846fc32da5a4f",
 "df/dd8/a01943.html#a3fec4323d4ec5f6160bcf599833bb458",
 "globals_w.html"
 ];

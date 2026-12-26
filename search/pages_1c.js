@@ -3,7 +3,7 @@ var searchData=
   ['valgrind_20against_20c_20menu_0',['Running Valgrind Against C-Menu',['../d8/d5d/a03329.html',1,'']]],
   ['valgrind_20and_20helgrind_1',['Valgrind and Helgrind',['../d0/de4/a03308.html#valgrind-and-helgrind',1,'']]],
   ['value_20pairs_2',['Key Value Pairs',['../d4/d00/a03323.html#key-value-pairs',1,'']]],
-  ['variable_3',['VARIABLE',['../db/d69/a03320.html#user-environment-variable',1,'USER ENVIRONMENT VARIABLE'],['../d6/d05/a03319.html#user-environment-variable-1',1,'USER ENVIRONMENT VARIABLE']]],
+  ['variable_3',['VARIABLE',['../d6/d05/a03319.html#user-environment-variable',1,'USER ENVIRONMENT VARIABLE'],['../db/d69/a03320.html#user-environment-variable-1',1,'USER ENVIRONMENT VARIABLE']]],
   ['variables_4',['Variables',['../d6/d85/a03290.html#c-menu-environment-variables',1,'C-Menu Environment Variables'],['../da/d5b/a03322.html#helpful-c-menu-environment-variables',1,'Helpful C-Menu Environment Variables'],['../da/d5b/a03322.html#system-specific-environment-variables',1,'System Specific Environment Variables']]],
   ['version_200_203_203_5',['lf version 0.3.3',['../d0/de4/a03308.html#lf-version-033',1,'']]],
   ['version_2010_205_200_6',['fd version 10.5.0',['../d0/de4/a03308.html#fd-version-1050',1,'']]],
@@ -12,7 +12,7 @@ var searchData=
   ['version_20h_9',['include/version.h and version.h',['../da/d1b/a03286.html#includeversionh-and-versionh',1,'']]],
   ['version_20h_20and_20version_20h_10',['include/version.h and version.h',['../da/d1b/a03286.html#includeversionh-and-versionh',1,'']]],
   ['vi_11',['If You Can&apos;t Stop Typing &quot;vi&quot;',['../da/d5b/a03322.html#if-you-cant-stop-typing-vi',1,'']]],
-  ['view_12',['View',['../d6/d85/a03290.html#c-menu-view',1,'C-Menu View'],['../d5/da8/a03302.html#clipboard-in-view',1,'Clipboard in View'],['../d7/d52/a03292.html#file-browser-pick-lf-and-view',1,'File Browser Pick, LF, and View'],['../dc/de8/a03312.html#large-log-file-in-view',1,'Large Log File in View'],['../de/d93/a03330.html#overview-of-view',1,'Overview of View'],['../df/de2/a03331.html#overview-of-view-1',1,'Overview of View'],['../df/daa/a03316.html#pick-and-view',1,'Pick and View'],['../dc/de8/a03312.html#screenshot-of-the-same-file-with-view',1,'Screenshot of the Same File With View'],['../d0/d7c/a03318.html#view',1,'View'],['../dc/de8/a03312.html#view-1',1,'View'],['../d8/ddd/a03317.html#view-2',1,'View'],['../index.html#view-3',1,'View'],['../d5/da8/a03302.html#view---how-to-use-tree-sitter-with-view',1,'View - How to Use Tree-Sitter with View']]],
+  ['view_12',['View',['../d6/d85/a03290.html#c-menu-view',1,'C-Menu View'],['../d5/da8/a03302.html#clipboard-in-view',1,'Clipboard in View'],['../d7/d52/a03292.html#file-browser-pick-lf-and-view',1,'File Browser Pick, LF, and View'],['../dc/de8/a03312.html#large-log-file-in-view',1,'Large Log File in View'],['../df/de2/a03331.html#overview-of-view-1',1,'Overview of View'],['../de/d93/a03330.html#overview-of-view',1,'Overview of View'],['../df/daa/a03316.html#pick-and-view',1,'Pick and View'],['../dc/de8/a03312.html#screenshot-of-the-same-file-with-view',1,'Screenshot of the Same File With View'],['../d0/d7c/a03318.html#view',1,'View'],['../d8/ddd/a03317.html#view-1',1,'View'],['../dc/de8/a03312.html#view-2',1,'View'],['../index.html#view-3',1,'View'],['../d5/da8/a03302.html#view---how-to-use-tree-sitter-with-view',1,'View - How to Use Tree-Sitter with View']]],
   ['view_13',['view',['../df/de2/a03331.html',1,'']]],
   ['view_201_14',['view.1',['../de/d93/a03330.html',1,'']]],
   ['view_20a_20pager_20for_20viewing_20files_15',['View - A pager for viewing files',['../df/daa/a03316.html#view---a-pager-for-viewing-files',1,'']]],
@@ -31,7 +31,7 @@ var searchData=
   ['view_20in_20a_20box_20window_28',['View In a Box Window',['../d5/da8/a03302.html#view-in-a-box-window',1,'']]],
   ['view_20line_20numbering_29',['View Line Numbering',['../dc/de8/a03312.html#view-line-numbering',1,'']]],
   ['view_20lsp_20log_30',['View LSP Log',['../d7/d52/a03292.html#view-lsp-log',1,'']]],
-  ['view_20manual_20pages_31',['View Manual Pages',['../d7/d52/a03292.html#view-manual-pages',1,'View Manual Pages'],['../d7/d2e/a03310.html#view-manual-pages-1',1,'View Manual Pages']]],
+  ['view_20manual_20pages_31',['View Manual Pages',['../d7/d2e/a03310.html#view-manual-pages-1',1,'View Manual Pages'],['../d7/d52/a03292.html#view-manual-pages',1,'View Manual Pages']]],
   ['view_20navigation_32',['View Navigation',['../d6/d85/a03290.html#view-navigation',1,'']]],
   ['view_20options_33',['View Options',['../d6/d85/a03290.html#view-options',1,'']]],
   ['view_20other_20features_34',['View - Other Features',['../dc/de8/a03312.html#view---other-features',1,'']]],
@@ -44,6 +44,6 @@ var searchData=
   ['views_20ckeys_20etc_41',['Drop-down and Pop-up Menus, Forms, Pickers, Views, Ckeys, etc',['../d5/da8/a03302.html#drop-down-and-pop-up-menus-forms-pickers-views-ckeys-etc',1,'']]],
   ['virtual_20address_20space_42',['Demand Paged Virtual Address Space',['../dc/de8/a03312.html#demand-paged-virtual-address-space',1,'']]],
   ['visual_20aids_20soap_20box_43',['Visual Aids Soap-box',['../d5/da8/a03302.html#visual-aids-soap-box',1,'']]],
-  ['vs_20direct_20execution_20vs_20shell_44',['VS DIRECT EXECUTION VS SHELL',['../d2/d76/a03296.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../d7/d35/a03295.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../da/d0a/a03297.html#function-call-vs-direct-execution-vs-shell-2',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]],
-  ['vs_20shell_45',['VS SHELL',['../d2/d76/a03296.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../d7/d35/a03295.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../da/d0a/a03297.html#function-call-vs-direct-execution-vs-shell-2',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]]
+  ['vs_20direct_20execution_20vs_20shell_44',['VS DIRECT EXECUTION VS SHELL',['../da/d0a/a03297.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../d7/d35/a03295.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../d2/d76/a03296.html#function-call-vs-direct-execution-vs-shell-2',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]],
+  ['vs_20shell_45',['VS SHELL',['../da/d0a/a03297.html#function-call-vs-direct-execution-vs-shell',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../d7/d35/a03295.html#function-call-vs-direct-execution-vs-shell-1',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL'],['../d2/d76/a03296.html#function-call-vs-direct-execution-vs-shell-2',1,'FUNCTION CALL VS DIRECT EXECUTION VS SHELL']]]
 ];

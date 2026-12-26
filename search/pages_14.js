@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['name_0',['NAME',['../d5/d04/a03303.html#name',1,'NAME'],['../d2/d14/a03304.html#name-1',1,'NAME'],['../d8/d1e/a03309.html#name-3',1,'NAME'],['../dc/dc1/a03307.html#name-2',1,'NAME'],['../da/d6e/a03314.html#name-4',1,'NAME'],['../dd/d6f/a03315.html#name-5',1,'NAME'],['../db/d69/a03320.html#name-6',1,'NAME'],['../df/d3e/a03324.html#name-7',1,'NAME'],['../d6/d05/a03319.html#name-8',1,'NAME'],['../d6/d83/a03332.html#name-10',1,'NAME'],['../de/d93/a03330.html#name-9',1,'NAME'],['../df/de2/a03331.html#name-11',1,'NAME']]],
-  ['name_20c_20menu_20application_20builder_1',['NAME C Menu Application Builder',['../d2/d76/a03296.html#name-c-menu-application-builder',1,'NAME C-Menu Application Builder'],['../d7/d35/a03295.html#name-c-menu-application-builder-1',1,'NAME C-Menu Application Builder'],['../da/d0a/a03297.html#name-c-menu-application-builder-2',1,'NAME C-Menu Application Builder']]],
+  ['name_0',['NAME',['../d5/d04/a03303.html#name',1,'NAME'],['../d2/d14/a03304.html#name-1',1,'NAME'],['../dd/d6f/a03315.html#name-4',1,'NAME'],['../da/d6e/a03314.html#name-3',1,'NAME'],['../d8/d1e/a03309.html#name-2',1,'NAME'],['../dc/dc1/a03307.html#name-5',1,'NAME'],['../d6/d05/a03319.html#name-6',1,'NAME'],['../db/d69/a03320.html#name-7',1,'NAME'],['../df/d3e/a03324.html#name-8',1,'NAME'],['../d6/d83/a03332.html#name-9',1,'NAME'],['../df/de2/a03331.html#name-11',1,'NAME'],['../de/d93/a03330.html#name-10',1,'NAME']]],
+  ['name_20c_20menu_20application_20builder_1',['NAME C Menu Application Builder',['../da/d0a/a03297.html#name-c-menu-application-builder-1',1,'NAME C-Menu Application Builder'],['../d7/d35/a03295.html#name-c-menu-application-builder',1,'NAME C-Menu Application Builder'],['../d2/d76/a03296.html#name-c-menu-application-builder-2',1,'NAME C-Menu Application Builder']]],
   ['names_2',['Decoding and Encoding UI Drawing Function Names',['../dc/de3/a03326.html#decoding-and-encoding-ui-drawing-function-names',1,'']]],
   ['names_20decoding_3',['UI Display Function Names - Decoding',['../d5/d7a/a03327.html#ui-display-function-names---decoding',1,'']]],
   ['naming_20convention_4',['Naming Convention',['../d5/d7a/a03327.html#ui-display-functions---naming-convention',1,'UI Display Functions - Naming Convention'],['../dc/de3/a03326.html#ui-drawing-functions-naming-convention',1,'UI Drawing Functions Naming Convention']]],
@@ -35,7 +35,7 @@ var searchData=
   ['notcurses_20uiruntime_20internal_32',['Notcurses UiRuntime (Internal)',['../d5/d7a/a03327.html#notcurses-uiruntime-internal',1,'']]],
   ['notcurses_20uisurface_20structure_20internal_33',['Notcurses UiSurface Structure (Internal)',['../d5/d7a/a03327.html#notcurses-uisurface-structure-internal',1,'']]],
   ['notcurses_20uisurfacemeta_20structure_20internal_34',['NotCurses UiSurfaceMeta Structure (Internal)',['../d5/d7a/a03327.html#notcurses-uisurfacemeta-structure-internal',1,'']]],
-  ['note_35',['NOTE',['../db/d69/a03320.html#note',1,'NOTE'],['../d6/d05/a03319.html#note-1',1,'NOTE']]],
+  ['note_35',['NOTE',['../d6/d05/a03319.html#note',1,'NOTE'],['../db/d69/a03320.html#note-1',1,'NOTE']]],
   ['note_20about_20gmtime_5fr_36',['Important note about &lt;span class=&quot;tt&quot;&gt;gmtime_r()&lt;/span&gt;',['../d3/d34/a03305.html#important-note-about-gmtime_r',1,'']]],
   ['notes_37',['notes',['../d9/db1/a03335.html',1,'']]],
   ['notes_20and_20disclaimer_38',['Benchmark Notes and Disclaimer',['../d0/de4/a03308.html#benchmark-notes-and-disclaimer',1,'']]],
