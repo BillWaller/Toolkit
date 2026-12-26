@@ -1,8 +1,7 @@
 var a02725 =
 [
-    [ "d_ino", "df/d50/a02725.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
-    [ "d_name", "df/d50/a02725.html#a6c236d4e7d873e5893aa1ea7f3737321", null ],
-    [ "d_off", "df/d50/a02725.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
-    [ "d_reclen", "df/d50/a02725.html#a588b714138a6a1415a0e880f9471fd02", null ],
-    [ "d_type", "df/d50/a02725.html#aa069f4029719943bd781c04dd5e5f45a", null ]
+    [ "ui_iso8601_timestamp", "df/d50/a02725.html#ga4c0f914aa0e24fe38b3abfe689662f9c", null ],
+    [ "ui_log_write", "df/d50/a02725.html#gaef1d854af274c38ccd270612ad80b1ec", null ],
+    [ "ui_open_log", "df/d50/a02725.html#gaeeb45a687c9c4df445e6092e81d75d1e", null ],
+    [ "ui_sub_surface_str", "df/d50/a02725.html#ga456d784c19c4f4cd8dbb68a3cd8d994b", null ]
 ];

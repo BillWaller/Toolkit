@@ -1,11 +1,7 @@
 var a02752 =
 [
-    [ "bkgd_cell", "dc/d3d/a02752.html#a7428bdff38e1e4e0a4ce980e43e238d5", null ],
-    [ "cols", "dc/d3d/a02752.html#a419f2274d4a108adaaa612d2e6d8f67e", null ],
-    [ "hidden", "dc/d3d/a02752.html#ab3f5e35c03c0137f2c4691b66f3b842f", null ],
-    [ "lines", "dc/d3d/a02752.html#a32a2d48c3977e3df73913be4aa94b90b", null ],
-    [ "name", "dc/d3d/a02752.html#aea00bafb75da02f68447f018bb6f00fa", null ],
-    [ "title", "dc/d3d/a02752.html#ad49f4b06a31ef506aea3294717a41f84", null ],
-    [ "x", "dc/d3d/a02752.html#a42b307f044b94c4124c7cd43fdf9a3b1", null ],
-    [ "y", "dc/d3d/a02752.html#a1a9a0c1c2215f1fb65020b6882050056", null ]
+    [ "ext_fds", "dc/d3d/a02752.html#a8ccb718ce1a9dce6cfb13f71e12a58e6", null ],
+    [ "ext_nfds", "dc/d3d/a02752.html#a0d2970ccd70cf16cdb1fddbe4e2b8115", null ],
+    [ "input_fd", "dc/d3d/a02752.html#a4b9f2443e9480caf3fefa5e958831b28", null ],
+    [ "tty_fd", "dc/d3d/a02752.html#a6bcf72e1770d0e3377e0354d5159469f", null ]
 ];

@@ -1,11 +1,23 @@
 var a02612 =
 [
-    [ "init_view_boxwin", "d7/d73/a02708.html#ga5f2cb12614d84281e8141fb66153240c", null ],
-    [ "init_view_full_screen", "d7/d73/a02708.html#ga5d69ccbd704b60891cdc788693d436d4", null ],
-    [ "view_boxwin_resize", "d9/db1/a02718.html#ga6a25dfdf332647ee271a731fd6556459", null ],
-    [ "view_calc_boxwin_dimensions", "d7/d73/a02708.html#ga3995fd111304871f3379610fc4efed3c", null ],
-    [ "view_calc_full_screen_dimensions", "d7/d73/a02708.html#gaa64cfaf51c250788f093130763495ac4", null ],
-    [ "view_full_screen_resize", "d9/db1/a02718.html#ga62d3266bd187c1e3cc267b6cbb60982e", null ],
-    [ "view_init_input", "d7/d73/a02708.html#gaf5c0f5ce53c064b0017d3de1d1d649ad", null ],
-    [ "view_stack", "d6/dfc/a02612.html#ac7f5b6614c7f476026767c4f3e1bde23", null ]
+    [ "destroy_form", "df/dc7/a02712.html#ga8e0f566e6ae953068fec9e896ecb0123", null ],
+    [ "destroy_init", "df/dc7/a02712.html#gaac196563b2f701fba2d1580ac8813de7", null ],
+    [ "destroy_menu", "df/dc7/a02712.html#ga8708b20d5d31a2bd82d91d281236ce64", null ],
+    [ "destroy_pick", "df/dc7/a02712.html#gaea01afdf2f6aa68b25d51a4b714ffec2", null ],
+    [ "destroy_view", "df/dc7/a02712.html#ga519762bc6148577dc96caf851c3ebfe9", null ],
+    [ "init_form_files", "df/dc7/a02712.html#ga4da25f98e58860d93b737cdc1997e9e9", null ],
+    [ "init_menu_files", "df/dc7/a02712.html#ga6a3ca11276b38608f15cef7c3962143e", null ],
+    [ "init_pick_files", "df/dc7/a02712.html#gab40bb77758b149f33cbde8063f341b00", null ],
+    [ "init_view_files", "df/dc7/a02712.html#gac5213483d722f8f1bd5c28fbbb55369e", null ],
+    [ "new_form", "df/dc7/a02712.html#gabea148e77436a6475ea63438e5c921b8", null ],
+    [ "new_init", "df/dc7/a02712.html#ga75cffbfad8930c347fa9ae68b69f3bdf", null ],
+    [ "new_menu", "df/dc7/a02712.html#ga53c1b7dfa61a627b874094a12da2d40e", null ],
+    [ "new_pick", "df/dc7/a02712.html#ga2fe0f8ed8c8996826b6167aa109cd08a", null ],
+    [ "new_view", "df/dc7/a02712.html#gaa46e79b1ded1c4de3bfabc5508c914c3", null ],
+    [ "verify_spec_arg", "df/dc7/a02712.html#ga19e3bccd331a201ea6df17139be9b34c", null ],
+    [ "form", "d6/dfc/a02612.html#a1d9b6214fb1f6074eac081a477f67f24", null ],
+    [ "init_cnt", "d6/dfc/a02612.html#aebf4d07ed1f6b95d160f8a2f5a4d2e32", null ],
+    [ "menu", "d6/dfc/a02612.html#a73c056324a819a5b45dd7ee410c0c992", null ],
+    [ "pick", "d6/dfc/a02612.html#ab3af3b483170c93daaa938e5ef9c8b07", null ],
+    [ "view", "d6/dfc/a02612.html#a0526d3d7efdca175914b95c2a86286de", null ]
 ];

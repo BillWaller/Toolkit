@@ -1,16 +1,14 @@
 var a02718 =
 [
-    [ "ui_abend", "d9/db1/a02718.html#gaa5b858d9eb6bf3eed86c22684ea27a62", null ],
-    [ "ui_border_display", "d9/db1/a02718.html#gade7ec9db562861772b19617a28c185a9", null ],
-    [ "ui_border_title", "d9/db1/a02718.html#gaae491f75e56f2b79c127e4365df17c67", null ],
-    [ "ui_border_ysplit", "d9/db1/a02718.html#gab3d8aea92d157da64a5af1c0b4d21bde", null ],
-    [ "ui_border_ysplit_text", "d9/db1/a02718.html#ga8a1a2b7ab4b72d1e74d89fc1f16a985a", null ],
-    [ "ui_cm_surface_destroy", "d9/db1/a02718.html#ga5fedc2905d6f4eac2a0d98584c3e8809", null ],
-    [ "ui_init_clr_palette", "d9/db1/a02718.html#ga8480330c3e91aeedebeb32d2756faf9e", null ],
-    [ "ui_initialize_sio", "d9/db1/a02718.html#gaac6710be4b09e91557943595f8d1ce00", null ],
-    [ "ui_mbc_to_wc", "d9/db1/a02718.html#gac5aaf90a1adb250529989f426dc75858", null ],
-    [ "ui_tracked_sfc_box", "d9/db1/a02718.html#gabfde9af99a2bcc7affc911c289cd752f", null ],
-    [ "ui_tracked_sfc_split_box", "d9/db1/a02718.html#ga1e2b4505fa2ecccaffb8d06d65935c3b", null ],
-    [ "view_boxwin_resize", "d9/db1/a02718.html#ga6a25dfdf332647ee271a731fd6556459", null ],
-    [ "view_full_screen_resize", "d9/db1/a02718.html#ga62d3266bd187c1e3cc267b6cbb60982e", null ]
+    [ "get_next_char", "d9/db1/a02718.html#gafa98387c57104e28e438d8bbc23b26eb", null ],
+    [ "get_prev_char", "d9/db1/a02718.html#ga56a278d5d4b1808207f550ee3a61c476", null ],
+    [ "build_prompt", "d9/db1/a02718.html#gaf01721a6369d49d9f1eebfc4ba6d0a95", null ],
+    [ "cat_file", "d9/db1/a02718.html#ga6543444a87ef174a7b63fa3adcb16c58", null ],
+    [ "enter_file_spec", "d9/db1/a02718.html#ga2ffea5674e85f124a70e19f745a66583", null ],
+    [ "get_cmd_arg", "d9/db1/a02718.html#ga8e98d9f33c5f6aa78ea2fbc13c75b3a9", null ],
+    [ "get_cmd_char", "d9/db1/a02718.html#gab3d3c80c5b7bb6dc461a8e5746be7690", null ],
+    [ "lp", "d9/db1/a02718.html#ga4e2304ed84ba722af119774caef42090", null ],
+    [ "view_cmd_processor", "d9/db1/a02718.html#ga9c4b3ba5f73c18b486646c62b933972a", null ],
+    [ "view_file", "d9/db1/a02718.html#ga0bd4dc056ab5010547129bb87819789b", null ],
+    [ "write_view_buffer", "d9/db1/a02718.html#ga30ab3b4282eabd18619c5b053ff8b0b1", null ]
 ];

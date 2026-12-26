@@ -1,10 +1,10 @@
 var a02868 =
 [
-    [ "cmplx_buf", "d9/df0/a02868.html#a54763bb00f6883f5a27d049f6d8c123b", null ],
-    [ "key", "d9/df0/a02868.html#aae381da0af3a92f6d57038d818e0733b", null ],
-    [ "l", "d9/df0/a02868.html#a6a92714d1777e93b2d24f0cf1b4eb4ff", null ],
-    [ "s", "d9/df0/a02868.html#ad283ae9a9ca900831b3dbd058a02f9c5", null ],
-    [ "sfc", "d9/df0/a02868.html#a2352e138045e6874d208de1f84fe73e4", null ],
-    [ "w", "d9/df0/a02868.html#a203f81e6e12677b03eef2d4589a0c039", null ],
-    [ "y", "d9/df0/a02868.html#a94d9a4885ea3ae93fcab7200adb15dec", null ]
+    [ "color_pairs", "d9/df0/a02868.html#aa56a3f1781839d74b6b868d0a8f8cf67", null ],
+    [ "mouse", "d9/df0/a02868.html#a3daacae1fd6133ff0a03d14eff2f48d3", null ],
+    [ "pad_relative_yx", "d9/df0/a02868.html#aa024c884cca2e3a3c12f794b9031b632", null ],
+    [ "palette256", "d9/df0/a02868.html#a39bee1dcb7c6daa189aa1e6c236446a8", null ],
+    [ "resize", "d9/df0/a02868.html#ae8d0e88761c5960620aeefbfe29872ae", null ],
+    [ "truecolor", "d9/df0/a02868.html#aba1f766c6d1357c46f2497099b61ec59", null ],
+    [ "unicode", "d9/df0/a02868.html#adab3332ad70a03519b3af0fe08eb95ab", null ]
 ];

@@ -1,7 +1,13 @@
 var a02621 =
 [
-    [ "KSTRLEN", "d6/d10/a02621.html#aa63e34e0555c7f92e84b59ec1a63fa3c", null ],
+    [ "_", "d6/d10/a02621.html#a32a3cf3d9dd914f5aeeca5423c157934", null ],
+    [ "_GNU_SOURCE", "d6/d10/a02621.html#a369266c24eacffb87046522897a570d5", null ],
+    [ "bindtextdomain", "d6/d10/a02621.html#a19d270d34b833dec51cd00fd788010da", null ],
+    [ "HOST", "d6/d10/a02621.html#abbbcf3c42c997889127cc676754a6fea", null ],
     [ "MAXLEN", "d6/d10/a02621.html#ae6648cd71a8bd49d58ae8ed33ba910d1", null ],
-    [ "notcurses_input", "d6/d10/a02621.html#a2eb73591d93778a59609052b2307f2e8", null ],
-    [ "popup_ckeys", "d6/d10/a02621.html#a483e450445eab0cfdef426ba3f027c6f", null ]
+    [ "N_", "d6/d10/a02621.html#a75278405e7f034d2b1af80bfd94675fe", null ],
+    [ "textdomain", "d6/d10/a02621.html#a3adff4c69f0a5613a459ff23d749166c", null ],
+    [ "ABEND", "d6/d10/a02621.html#a1a86fc228ccdbf7d9cd46d250ecf9bd4", null ],
+    [ "main", "d6/d10/a02621.html#a3c04138a5bfe5d72780bb7e82a18e627", null ],
+    [ "F_VERBOSE", "d6/d10/a02621.html#a9ea122171989176bc07376ae1eefc5c7", null ]
 ];

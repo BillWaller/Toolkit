@@ -1,17 +1,18 @@
 var a02719 =
 [
-    [ "ui_activate_all_chyron_keys", "d5/d55/a02719.html#gad7b578b8cfd8382b73e44272d1a5ca8c", null ],
-    [ "ui_activate_chyron_key", "d5/d55/a02719.html#ga5ba4973dff975f729781f23a06cfa6eb", null ],
-    [ "ui_assign_chyron_win", "d5/d55/a02719.html#ga8091f5fa0ddb889ed2a0c6ba6d291579", null ],
-    [ "ui_compile_chyron", "d5/d55/a02719.html#gae7e998534ea17601ca473206547f1c15", null ],
-    [ "ui_deactivate_all_chyron_keys", "d5/d55/a02719.html#ga16193415f78c4cc0366884f318729e0b", null ],
-    [ "ui_deactivate_chyron_key", "d5/d55/a02719.html#gacc5aab6e3f9d56b328535ebdae8913a8", null ],
-    [ "ui_destroy_chyron", "d5/d55/a02719.html#gac1c60440992fcf0d19a88aa52303625b", null ],
-    [ "ui_display_chyron", "d5/d55/a02719.html#ga6b49882bc95f73a3465cbab9252bb1ab", null ],
-    [ "ui_get_chyron_key", "d5/d55/a02719.html#gac50923021890fb1a1895392312872150", null ],
-    [ "ui_is_set_chyron_key", "d5/d55/a02719.html#ga879ae56b99e81720ce08cb1bb92982ed", null ],
-    [ "ui_new_chyron", "d5/d55/a02719.html#ga3c26ced65607d420aeca166b6b33ae47", null ],
-    [ "ui_set_chyron_key", "d5/d55/a02719.html#ga0b2193e0b21a5c8d5952b4783c239b3c", null ],
-    [ "ui_set_chyron_key_cb", "d5/d55/a02719.html#ga7cb9d1a305e5c62b5288043905293521", null ],
-    [ "ui_unset_chyron_key", "d5/d55/a02719.html#ga08a24c759382063bd3cf217d63dcf080", null ]
+    [ "destroy_line_table", "d5/d55/a02719.html#gab47072beeeb9c3ca9a7133e1209dbc59", null ],
+    [ "go_to_eof", "d5/d55/a02719.html#ga46145f1d3680a48cb9391a8ae95db9ad", null ],
+    [ "go_to_line", "d5/d55/a02719.html#gac81796e830049e74987a6b526cfc296f", null ],
+    [ "go_to_mark", "d5/d55/a02719.html#ga71c989aca1d2113d32285ea04738ab51", null ],
+    [ "go_to_percent", "d5/d55/a02719.html#ga199876923d587e8a9adf5e8139c6b9d4", null ],
+    [ "go_to_position", "d5/d55/a02719.html#ga89447d379a90ef2520a8c7bec52e8384", null ],
+    [ "increment_ln", "d5/d55/a02719.html#gadd75615038c32b4c07a6842dfe2fc37a", null ],
+    [ "initialize_line_table", "d5/d55/a02719.html#gaa260d59836439e16d00ad5a6bc4b4829", null ],
+    [ "line_number", "d5/d55/a02719.html#ga20387bbb58db085686c2c5f5b77e49d8", null ],
+    [ "page_next", "d5/d55/a02719.html#gacaf97f85a80c4cd5ea89f748fe2fb24a", null ],
+    [ "page_prev", "d5/d55/a02719.html#ga79a3b99666f62774079c6b9ac43c3320", null ],
+    [ "scroll_next", "d5/d55/a02719.html#gad7970bc5a1552794438b80555f7e48b6", null ],
+    [ "scroll_prev", "d5/d55/a02719.html#gae070d33d24cfaa1e1ea05bd657c1cbc7", null ],
+    [ "search", "d5/d55/a02719.html#gaa5f3994ba79fc02afc19b6b76b2a645f", null ],
+    [ "sync_ln", "d5/d55/a02719.html#gaf7ff75efdf19c2ce9f426098a79af55c", null ]
 ];

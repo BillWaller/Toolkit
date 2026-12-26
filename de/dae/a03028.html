@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: /usr/local/src/C-Menu/src/enterstr.c</title>
+<title>C-Menu: SplitLine Struct Reference</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,68 +110,174 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('de/dae/a03028.
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">/usr/local/src/C-Menu/src/enterstr.c</div></div>
+  <div class="headertitle"><div class="title">SplitLine Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line">USERNAME=$(enterstr <span class="stringliteral">&quot;Enter your username: &quot;</span>)</div>
-<div class="line">PASSWORD=$(enterstr <span class="stringliteral">&quot;Enter your password: &quot;</span>)</div>
-<div class="line">echo <span class="stringliteral">&quot;Username: $USERNAME&quot;</span></div>
-<div class="line">echo <span class="stringliteral">&quot;Password: $PASSWORD&quot;</span></div>
-</div><!-- fragment --><div class="fragment"><div class="line"><span class="comment">/*  enterstr.c</span></div>
-<div class="line"><span class="comment">    Enter a string from keyboard</span></div>
-<div class="line"><span class="comment">    C-Menu - A User Interface Toolkit</span></div>
-<div class="line"><span class="comment">    Copyright © Bill Waller 2025, 2026</span></div>
-<div class="line"><span class="comment">    MIT License</span></div>
-<div class="line"><span class="comment">    billxwaller@gmail.com</span></div>
-<div class="line"><span class="comment">    7t5x0xbwlf</span></div>
-<div class="line"><span class="comment"> */</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;sys/ioctl.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;termios.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#define BUFSIZ 256</span></div>
-<div class="line"></div>
-<div class="line"></div>
-<div class="line"><span class="keywordtype">int</span> <a id="a0" name="a0"></a><a class="code hl_function" href="../../d4/dec/a01952.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
-<div class="line">    <span class="keyword">struct </span>termios <a id="_a1" name="_a1"></a><a class="code hl_variable" href="../../d8/d01/a02675.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>, new_tioctl;</div>
-<div class="line">    <span class="keywordtype">char</span> <a id="_a2" name="_a2"></a><a class="code hl_variable" href="../../db/d8b/a02594.html#ad9854984c9ecaa7cda3ee0a55c168df3">in_str</a>[<a id="_a3" name="_a3"></a><a class="code hl_define" href="../../d2/d80/a02645.html#a72a591cf0a96cf23c63df5c78712dabe">BUFSIZ</a>];</div>
-<div class="line">    <span class="keywordtype">char</span> *in_ptr = <a class="code hl_variable" href="../../db/d8b/a02594.html#ad9854984c9ecaa7cda3ee0a55c168df3">in_str</a>;</div>
-<div class="line">    <span class="keywordtype">char</span> *msg;</div>
-<div class="line">    <span class="keywordtype">char</span> emsg[128];</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> (argc &lt; 2)</div>
-<div class="line">        strcpy(emsg, <span class="stringliteral">&quot;input:&quot;</span>);</div>
-<div class="line">    <span class="keywordflow">else</span></div>
-<div class="line">        strcpy(emsg, argv[1]);</div>
-<div class="line">    tcgetattr(0, &amp;<a class="code hl_variable" href="../../d8/d01/a02675.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>);</div>
-<div class="line">    new_tioctl = <a class="code hl_variable" href="../../d8/d01/a02675.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>;</div>
-<div class="line">    new_tioctl.c_lflag |= ICANON;</div>
-<div class="line">    tcsetattr(2, TCSAFLUSH, &amp;new_tioctl);</div>
-<div class="line">    <span class="keywordflow">while</span> (1) {</div>
-<div class="line">        msg = emsg;</div>
-<div class="line">        <span class="keywordflow">while</span> (*msg)</div>
-<div class="line">            write(2, msg++, 1);</div>
-<div class="line">        <span class="keywordflow">if</span> (read(2, <a class="code hl_variable" href="../../db/d8b/a02594.html#ad9854984c9ecaa7cda3ee0a55c168df3">in_str</a>, <a class="code hl_define" href="../../d2/d80/a02645.html#a72a591cf0a96cf23c63df5c78712dabe">BUFSIZ</a>) &gt; -1)</div>
-<div class="line">            <span class="keywordflow">break</span>;</div>
-<div class="line">    }</div>
-<div class="line">    <span class="keywordflow">while</span> (*in_ptr)</div>
-<div class="line">        write(1, in_ptr++, 1);</div>
-<div class="line">    tcsetattr(2, TCSAFLUSH, &amp;<a class="code hl_variable" href="../../d8/d01/a02675.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a>);</div>
-<div class="line">    <span class="keywordflow">return</span> 0;</div>
-<div class="line">}</div>
-<div class="ttc" id="aa01952_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="../../d4/dec/a01952.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdoc">This is a simple example of how to use notcurses to display an image.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dec/a01952_source.html#l00029">ui_notcurses_img.c:29</a></div></div>
-<div class="ttc" id="aa02594_html_ad9854984c9ecaa7cda3ee0a55c168df3"><div class="ttname"><a href="../../db/d8b/a02594.html#ad9854984c9ecaa7cda3ee0a55c168df3">in_str</a></div><div class="ttdeci">char in_str[BUFSIZ+1]</div><div class="ttdef"><b>Definition</b> <a href="../../db/d8b/a02594_source.html#l00032">iloan.c:32</a></div></div>
-<div class="ttc" id="aa02645_html_a72a591cf0a96cf23c63df5c78712dabe"><div class="ttname"><a href="../../d2/d80/a02645.html#a72a591cf0a96cf23c63df5c78712dabe">BUFSIZ</a></div><div class="ttdeci">#define BUFSIZ</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d80/a02645_source.html#l00016">enterstr.c:16</a></div></div>
-<div class="ttc" id="aa02675_html_a6683c571cfe7d874546506ebf41fc3d3"><div class="ttname"><a href="../../d8/d01/a02675.html#a6683c571cfe7d874546506ebf41fc3d3">shell_tioctl</a></div><div class="ttdeci">struct termios shell_tioctl</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d01/a02675_source.html#l00022">scriou.c:22</a></div></div>
-</div><!-- fragment --> </div><!-- contents -->
+
+<p><code>#include &lt;<a class="el" href="../../de/d90/a01919_source.html">view.h</a>&gt;</code></p>
+<div class="dynheader">
+Collaboration diagram for SplitLine:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../dd/da3/a03026.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<center><span class="legend">[<a target="top" href="../../graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Data Fields</h2></td></tr>
+<tr class="memitem:aa541bc013b4b808262ee26bf3382354a" id="r_aa541bc013b4b808262ee26bf3382354a"><td class="memItemLeft"><a class="el" href="../../dd/d9b/a02832.html">UiCell</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa541bc013b4b808262ee26bf3382354a">sl_cc</a> [<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
+<tr class="memitem:ac36ec62b31c40714c75ad0ed7e445de3" id="r_ac36ec62b31c40714c75ad0ed7e445de3"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#ac36ec62b31c40714c75ad0ed7e445de3">sl_cells</a> [<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
+<tr class="memitem:a1a85d5dca1c0f71f0214d1645a552807" id="r_a1a85d5dca1c0f71f0214d1645a552807"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#a1a85d5dca1c0f71f0214d1645a552807">sl_cnt</a></td></tr>
+<tr class="memitem:a44a3e2f37d5fc3dab3ce807437d6cde1" id="r_a44a3e2f37d5fc3dab3ce807437d6cde1"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#a44a3e2f37d5fc3dab3ce807437d6cde1">sl_cols</a> [<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
+<tr class="memitem:a6a1eaaa11b23afec7fa7309fd1df251f" id="r_a6a1eaaa11b23afec7fa7309fd1df251f"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#a6a1eaaa11b23afec7fa7309fd1df251f">sl_idx</a></td></tr>
+<tr class="memitem:a060e1dfe836b0124c9aecbecd64433a3" id="r_a060e1dfe836b0124c9aecbecd64433a3"><td class="memItemLeft">off_t&#160;</td><td class="memItemRight"><a class="el" href="#a060e1dfe836b0124c9aecbecd64433a3">sl_ln_no</a></td></tr>
+<tr class="memitem:ae78ccff231c4252aa0b070e4c6a6ba62" id="r_ae78ccff231c4252aa0b070e4c6a6ba62"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#ae78ccff231c4252aa0b070e4c6a6ba62">sl_s</a> [<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock">
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00049">49</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="aa541bc013b4b808262ee26bf3382354a" name="aa541bc013b4b808262ee26bf3382354a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa541bc013b4b808262ee26bf3382354a">&#9670;&#160;</a></span>sl_cc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../dd/d9b/a02832.html">UiCell</a>* SplitLine::sl_cc[<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00052">52</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l01465">display_split_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>, and <a class="el" href="../../d2/d80/a02645_source.html#l02472">log_cc_buf()</a>.</p>
+
+</div>
+</div>
+<a id="ac36ec62b31c40714c75ad0ed7e445de3" name="ac36ec62b31c40714c75ad0ed7e445de3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac36ec62b31c40714c75ad0ed7e445de3">&#9670;&#160;</a></span>sl_cells</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint SplitLine::sl_cells[<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00054">54</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l01465">display_split_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>, and <a class="el" href="../../d2/d80/a02645_source.html#l02472">log_cc_buf()</a>.</p>
+
+</div>
+</div>
+<a id="a1a85d5dca1c0f71f0214d1645a552807" name="a1a85d5dca1c0f71f0214d1645a552807"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a85d5dca1c0f71f0214d1645a552807">&#9670;&#160;</a></span>sl_cnt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint SplitLine::sl_cnt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00056">56</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l01423">display_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01465">display_split_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02472">log_cc_buf()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02511">log_split_lines()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02452">log_stripped_line_out()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01285">page_prev()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01532">scroll_next()</a>, and <a class="el" href="../../d2/d80/a02645_source.html#l01673">scroll_prev()</a>.</p>
+
+</div>
+</div>
+<a id="a44a3e2f37d5fc3dab3ce807437d6cde1" name="a44a3e2f37d5fc3dab3ce807437d6cde1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44a3e2f37d5fc3dab3ce807437d6cde1">&#9670;&#160;</a></span>sl_cols</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint SplitLine::sl_cols[<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00053">53</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02511">log_split_lines()</a>, and <a class="el" href="../../d2/d80/a02645_source.html#l02452">log_stripped_line_out()</a>.</p>
+
+</div>
+</div>
+<a id="a6a1eaaa11b23afec7fa7309fd1df251f" name="a6a1eaaa11b23afec7fa7309fd1df251f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a1eaaa11b23afec7fa7309fd1df251f">&#9670;&#160;</a></span>sl_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint SplitLine::sl_idx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00055">55</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l01423">display_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01465">display_split_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01285">page_prev()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01532">scroll_next()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l01673">scroll_prev()</a>, and <a class="el" href="../../d2/d80/a02645_source.html#l01370">view_display_page()</a>.</p>
+
+</div>
+</div>
+<a id="a060e1dfe836b0124c9aecbecd64433a3" name="a060e1dfe836b0124c9aecbecd64433a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a060e1dfe836b0124c9aecbecd64433a3">&#9670;&#160;</a></span>sl_ln_no</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">off_t SplitLine::sl_ln_no</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00050">50</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>.</p>
+
+</div>
+</div>
+<a id="ae78ccff231c4252aa0b070e4c6a6ba62" name="ae78ccff231c4252aa0b070e4c6a6ba62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae78ccff231c4252aa0b070e4c6a6ba62">&#9670;&#160;</a></span>sl_s</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* SplitLine::sl_s[<a class="el" href="../../de/d90/a01919.html#ae6648cd71a8bd49d58ae8ed33ba910d1">MAXLEN</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../de/d90/a01919_source.html#l00051">51</a> of file <a class="el" href="../../de/d90/a01919_source.html">view.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d2/d80/a02645_source.html#l02125">fmt_line()</a>, <a class="el" href="../../d2/d80/a02645_source.html#l02511">log_split_lines()</a>, and <a class="el" href="../../d2/d80/a02645_source.html#l02452">log_stripped_line_out()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>include/<a class="el" href="../../de/d90/a01919_source.html">view.h</a></li>
+</ul>
+</div><!-- contents -->
 </div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
+    <li class="navelem"><a href="../../de/dae/a03028.html">SplitLine</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
   </ul>
 </div>

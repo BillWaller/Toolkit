@@ -1,10 +1,9 @@
 var a02988 =
 [
-    [ "sl_cc", "d8/d7d/a02988.html#aa541bc013b4b808262ee26bf3382354a", null ],
-    [ "sl_cells", "d8/d7d/a02988.html#ac36ec62b31c40714c75ad0ed7e445de3", null ],
-    [ "sl_cnt", "d8/d7d/a02988.html#a1a85d5dca1c0f71f0214d1645a552807", null ],
-    [ "sl_cols", "d8/d7d/a02988.html#a44a3e2f37d5fc3dab3ce807437d6cde1", null ],
-    [ "sl_idx", "d8/d7d/a02988.html#a6a1eaaa11b23afec7fa7309fd1df251f", null ],
-    [ "sl_ln_no", "d8/d7d/a02988.html#a060e1dfe836b0124c9aecbecd64433a3", null ],
-    [ "sl_s", "d8/d7d/a02988.html#ae78ccff231c4252aa0b070e4c6a6ba62", null ]
+    [ "current_sp", "d8/d7d/a02988.html#a4bb356e894e13ba28ee7d4c7cc3bb069", null ],
+    [ "heap_base", "d8/d7d/a02988.html#ab0a2cdf81c2737e733d02b1436aa522c", null ],
+    [ "heap_used", "d8/d7d/a02988.html#a4ff4cce5a804816e941a69623da013a5", null ],
+    [ "stack_base", "d8/d7d/a02988.html#afe2cb497c67722927128b9f70f5b1507", null ],
+    [ "stack_max", "d8/d7d/a02988.html#a3483964f2af1a990ca970708927d0746", null ],
+    [ "stack_used", "d8/d7d/a02988.html#a5e0e733022c6e56265ba3d0b72d51931", null ]
 ];

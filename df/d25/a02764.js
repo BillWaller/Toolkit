@@ -1,11 +1,10 @@
 var a02764 =
 [
-    [ "bkgd_cell", "df/d25/a02764.html#a7428bdff38e1e4e0a4ce980e43e238d5", null ],
-    [ "cols", "df/d25/a02764.html#a419f2274d4a108adaaa612d2e6d8f67e", null ],
-    [ "hidden", "df/d25/a02764.html#ab3f5e35c03c0137f2c4691b66f3b842f", null ],
-    [ "lines", "df/d25/a02764.html#a32a2d48c3977e3df73913be4aa94b90b", null ],
-    [ "name", "df/d25/a02764.html#aea00bafb75da02f68447f018bb6f00fa", null ],
-    [ "title", "df/d25/a02764.html#ad49f4b06a31ef506aea3294717a41f84", null ],
-    [ "x", "df/d25/a02764.html#a42b307f044b94c4124c7cd43fdf9a3b1", null ],
-    [ "y", "df/d25/a02764.html#a1a9a0c1c2215f1fb65020b6882050056", null ]
+    [ "color", "df/d25/a02764.html#a383548208fbbaf6855cbe4579d3120a8", null ],
+    [ "fd", "df/d25/a02764.html#a0cbe41d137f6ea6d638e93f065ee1860", null ],
+    [ "file_spec", "df/d25/a02764.html#a39a3171dc88c10ba393741baf63233c8", null ],
+    [ "level", "df/d25/a02764.html#adc6fbd9c5daf6b3c02e7df315a299b08", null ],
+    [ "localtime", "df/d25/a02764.html#a62fae27dd40415bcb4a3431d11f52fad", null ],
+    [ "min_level", "df/d25/a02764.html#a5ce89a9738759044e9c854d9d2660267", null ],
+    [ "timestamp", "df/d25/a02764.html#a3c334f6a68d9ee425cfcfaacd1a6ce1b", null ]
 ];

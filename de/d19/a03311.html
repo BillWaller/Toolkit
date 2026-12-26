@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: merge_ls_colors</title>
+<title>C-Menu: lf</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,82 +110,359 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('de/d19/a03311.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">merge_ls_colors </div></div>
+  <div class="headertitle"><div class="title">lf </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md72"></a> <img src="../../C-Menu_ls_colors_hdr.png" alt="" class="inline" title="merge_ls_colors"/>    </p>
-<p>Merge ls_colors is a script that merges your custom ls_colors with color entries from the dircolors command, or the file, ~/.ls_colors. This is desirable because the ls_colors available in many distributions are incomplete, outdated, and don't contain color codes for many popular file types on today's Linux systems. The merge_ls_colors script will create a new file, ~/.ls_colors, which contains all of your custom color codes, as well as the color codes from the dircolors command or your previous ~/.ls_colors.</p>
-<p>First, create a file named ~/.my_ls_colors, and add your custom color codes to it. The following list contains some example color codes that you may want to use in your ~/.my_ls_colors file. The format is simple, *.ext;ansi_color_code, where *.ext is the file extension and ansi_color code is a standard ANSI color code.</p>
-<p>In this example below, the particular type of ANSI color code used is the 256-color code, which is supported by most modern Linux terminals. The color codes are separated by a semicolon. Those beginning with 38 are foreground colors, and those beginning with 48 are background colors.</p>
-<p>The sequence, 38;5;45, for example represents a foreground color of cyan, while 48;5;208 represents a background color of orange. The sequence 0;38;5;45 represents a foreground color of cyan with no additional attributes, while 1;38;5;45 represents a foreground color of cyan with bold text.</p>
-<p>On the left below is the file C-Menu/scripts/colors.txt, and on the right, an image of ~/.my_ls_colors in <a class="el" href="../../de/da4/a03005.html">View</a>. A text .ls_colors that can be clipped appears at the end of this document.</p>
-<div class="image">
-<img src="../../color_chart2.png" alt=""/>
-<div class="caption">
-ls_colors</div></div>
-    <p>A few examples of color codes that you may want to add to your ~/.my_ls_colors are provided in C-Menu/src/scripts/my_ls_colors. You can copy it to your home directory as follows:</p>
-<div class="fragment"><div class="line">cp C-Menu/src/scripts/my_ls_colors ~/.my_ls_colors</div>
-</div><!-- fragment --><p>You can edit ~/my_ls_colors with a text editor. For example:</p>
-<div class="fragment"><div class="line">nvim ~/.my_ls_colors</div>
-</div><!-- fragment --><p>If you haven't memorized the ANSI color codes, you can refer to the color chart above, or you can use the following command to display a list of all 256 ANSI color codes in your terminal:</p>
-<div class="fragment"><div class="line">view -L50 -C40 C-Menu/src/work/colors.txt</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="merging-ls_colors"></a>
-Merging ls_colors</h2>
-<p>While merging, duplicate color codes will be removed, with the codes from ~./my_ls_colors taking precedence over the codes from the dircolors command or ~/.ls_colors.</p>
-<p>To merge your custom ~/.my_ls_colors with the color codes from the dircolors command or ~/.ls_colors, run the following command:</p>
-<div class="fragment"><div class="line">C-Menu/src/scripts/merge_ls_colors</div>
-</div><!-- fragment --><p> Then:</p>
-<div class="fragment"><div class="line">source ~/.ls_colors</div>
+<div class="textblock"><p><a class="anchor" id="autotoc_md71"></a> <img src="../../lf_banner.png" alt="" class="inline" title="lf A New Lightning Fast File Finder"/>    </p>
+<ul>
+<li><a class="el" href="#lf" title="lf">lf</a><ul>
+<li><a class="el" href="#building-lf" title="Building lf">Building lf</a></li>
+<li><a class="el" href="#augmentation" title="Augmentation">Augmentation</a></li>
+<li><a class="el" href="#lf-examples" title="lf Examples:">lf Examples:</a><ul>
+<li><a class="el" href="#short-format-sorted" title="Short format sorted">Short format sorted</a></li>
+<li><a class="el" href="#long-format-sorted" title="Long format sorted">Long format sorted</a></li>
+<li><a class="el" href="#lf-as-pick-input" title="lf as Pick input">lf as Pick input</a></li>
+<li><a class="el" href="#lf-with-c-menu-pick" title="lf with C-Menu Pick">lf with C-Menu Pick</a><ul>
+<li><a class="el" href="#lf-and-pick-with-rustlings-exercises" title="lf and Pick with Rustlings Exercises">lf and Pick with Rustlings Exercises</a></li>
+<li><a class="el" href="#lf-and-pick-with-gimp" title="lf and Pick with Gimp">lf and Pick with Gimp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="el" href="#lf-help" title="lf Help">lf Help</a></li>
+<li><a class="el" href="#how-can-lf-be-so-fast" title="How can lf be so fast?">How can lf be so fast?</a></li>
+<li><a class="el" href="#what-does-lf-stand-for" title="What Does lf Stand For?">What Does lf Stand For?</a></li>
+<li><a class="el" href="#file-finders---a-brief-comparison-of-find-fd-and-lf" title="File Finders - A brief Comparison of Find, fd, and lf">File Finders - A brief Comparison of Find, fd, and lf</a><ul>
+<li><a class="el" href="#find-gnu-findutils-version-4110" title="find (GNU findutils) version 4.11.0">find (GNU findutils) version 4.11.0</a></li>
+<li><a class="el" href="#fd-version-1050" title="fd version 10.5.0">fd version 10.5.0</a></li>
+<li><a class="el" href="#lf-version-033" title="lf version 0.3.3">lf version 0.3.3</a></li>
+</ul>
+</li>
+<li><a class="el" href="#summary-of-the-three-file-finders" title="Summary of The Three File Finders">Summary of The Three File Finders</a></li>
+<li><a class="el" href="#why-lf" title="Why lf?">Why lf?</a></li>
+<li><a class="el" href="#benchmarks" title="Benchmarks">Benchmarks</a></li>
+<li><a class="el" href="#benchmark-comparison---set-a" title="Benchmark Comparison - Set A">Benchmark Comparison - Set A</a><ul>
+<li><a class="el" href="#a1---find-homebill" title="A1 - find /home/bill">A1 - find /home/bill</a></li>
+<li><a class="el" href="#a2---lf--f--h-homebill" title="A2 - ./lf -F -H /home/bill">A2 - ./lf -F -H /home/bill</a></li>
+<li><a class="el" href="#a3---fd---h--i-homebill" title="A3 - fd . -H -I /home/bill">A3 - fd . -H -I /home/bill</a></li>
+</ul>
+</li>
+<li><a class="el" href="#benchmark-comparison---set-b" title="Benchmark Comparison - Set B">Benchmark Comparison - Set B</a><ul>
+<li><a class="el" href="#b1---find-homebill" title="B1 - find /home/bill">B1 - find /home/bill</a></li>
+<li><a class="el" href="#b2---lf--f--h-homebill" title="B2 - ./lf -F -H /home/bill">B2 - ./lf -F -H /home/bill</a></li>
+<li><a class="el" href="#b3---fd---h--i-homebill" title="B3 - fd . -H -I /home/bill">B3 - fd . -H -I /home/bill</a></li>
+</ul>
+</li>
+<li><a class="el" href="#benchmark-notes-and-disclaimer" title="Benchmark Notes and Disclaimer">Benchmark Notes and Disclaimer</a></li>
+<li><a class="el" href="#comparative-executable-sizes" title="Comparative Executable Sizes">Comparative Executable Sizes</a><ul>
+<li><a class="el" href="#find" title="Find">Find</a></li>
+<li><a class="el" href="#fd" title="fd">fd</a></li>
+</ul>
+</li>
+<li><a class="el" href="#for-advanced-developers" title="For Advanced Developers">For Advanced Developers</a><ul>
+<li><a class="el" href="#lf-memory-and-thread-safety" title="lf Memory and Thread Safety">lf Memory and Thread Safety</a></li>
+<li><a class="el" href="#autotoc_md-fsanitizethread-and--fsanitizeaddress" title="-fsanitize=thread and -fsanitize=address">-fsanitize=thread and -fsanitize=address</a></li>
+<li><a class="el" href="#valgrind-and-helgrind" title="Valgrind and Helgrind">Valgrind and Helgrind</a></li>
+<li><a class="el" href="#helgrind-condensed-format" title="Helgrind Condensed Format">Helgrind Condensed Format</a></li>
+<li><a class="el" href="../../d7/d2e/a03310.html#logging" title="LOGGING">Logging</a></li>
+<li><a class="el" href="#build-shortcuts" title="Build Shortcuts">Build Shortcuts</a></li>
+</ul>
+</li>
+<li><a class="el" href="#limitations" title="Limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="lf"></a>
+lf</h1>
+<h2 class="doxsection"><a class="anchor" id="building-lf"></a>
+Building lf</h2>
+<p>Initial build:</p>
+<p>Change to the source directory, lf/src, and:</p>
+<ol type="1">
+<li>Generate the Build system inside the "build" folder.</li>
+</ol>
+<div class="fragment"><div class="line">cmake -B build -DCMAKE_BUILD_TYPE=Release</div>
+</div><!-- fragment --><ol type="1">
+<li>Compile the project</li>
+</ol>
+<div class="fragment"><div class="line">cmake --build build</div>
+</div><!-- fragment --><ol type="1">
+<li>Install the binaries (Default prefix is /usr/local)</li>
+</ol>
+<div class="fragment"><div class="line">sudo cmake --install build</div>
+</div><!-- fragment --><ol type="1">
+<li>If you want to make sure that the lf you just installed is the same one in your PATH, from lf/src, run the following command:</li>
+</ol>
+<div class="fragment"><div class="line">which lf</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="text-my_ls_colors"></a>
-Text .my_ls_colors</h2>
-<div class="fragment"><div class="line">*.avi=0;38;5;208</div>
-<div class="line">*.awk=00;33</div>
-<div class="line">*.c=00;33</div>
-<div class="line">*.c++=0;38;5;48</div>
-<div class="line">*.clang-format=0;38;5;45</div>
-<div class="line">*CMakeLists.txt=0;38;5;45</div>
-<div class="line">*.conf=0;38;5;45</div>
-<div class="line">*configure=0;38;5;45</div>
-<div class="line">*COPYRIGHT=0;38;5;252</div>
-<div class="line">*.cpp=00;33</div>
-<div class="line">*.diff=0;38;5;48</div>
-<div class="line">*.flac=0;38;5;208</div>
-<div class="line">*.gdb=00;35</div>
-<div class="line">*.gitconfig=0;38;5;45</div>
-<div class="line">*.gitignore=0;38;5;45</div>
-<div class="line">*.go=00;33</div>
-<div class="line">*.h=00;33</div>
-<div class="line">*.h++=0;38;5;48</div>
-<div class="line">*.h264=0;38;5;208</div>
-<div class="line">*.hpp=00;33</div>
-<div class="line">*.html=0;38;5;202</div>
-<div class="line">*.css=0;38;5;45</div>
-<div class="line">*.idx=00;36</div>
-<div class="line">*.ignore=0;38;5;45</div>
-<div class="line">*INSTALL=0;38;5;16;48;5;166</div>
-<div class="line">*INSTALL.md=0;38;5;16;48;5;166</div>
-<div class="line">*INSTALL.txt=0;38;5;16;48;5;166</div>
-<div class="line">*.java=0;38;5;48</div>
-<div class="line">*.jpeg=0;38;5;208</div>
-<div class="line">*.jpg=0;38;5;208</div>
-<div class="line">*.json=0;38;5;45</div>
-<div class="line">*LICENSE=0;38;5;252</div>
-<div class="line">*Makefile=0;38;5;45</div>
-<div class="line">*.md=00;35</div>
-<div class="line">*.mpeg=0;38;5;208</div>
-<div class="line">*package-lock.json=0;38;5;248</div>
-<div class="line">*README=0;38;5;16;48;5;166</div>
-<div class="line">*README.md=0;38;5;16;48;5;166</div>
-<div class="line">*README.txt=0;38;5;16;48;5;166</div>
-<div class="line">*.rs=00;33</div>
-<div class="line">*.sh=00;33</div>
-<div class="line">*.tiff=0;38;5;208</div>
-<div class="line">*.toml=0;38;5;45</div>
-<div class="line">*.ttf=0;38;5;208</div>
-<div class="line">*.yaml=0;38;5;45</div>
-<div class="line">*.zig=00;33</div>
-<div class="line">*.zip=4;38;5;203</div>
+<ul>
+<li>To install lf in a custom path (the PREFIX variable from your Makefile), swap step 1 with:</li>
+</ul>
+<div class="fragment"><div class="line">cmake -B build -DCMAKE_INSTALL_PREFIX=/your/custom/path \</div>
+<div class="line">      -DCMAKE_BUILD_TYPE=Release</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="augmentation"></a>
+Augmentation</h2>
+<p>For shell scripting, it is strongly recommended that you augment lf with xargs, an application that builds and executes command lines from standard input. See:</p>
+<div class="fragment"><div class="line">man xargs.</div>
+</div><!-- fragment --><p>Usage:</p>
+<div class="fragment"><div class="line">lf [option ...] [path] | xargs [option ...] [command] [initial-argument ...]</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="lf-examples"></a>
+lf Examples:</h2>
+<p><a class="el" href="../../d7/d2e/a03310.html" title="lf.1">lf manual page</a></p>
+<h3 class="doxsection"><a class="anchor" id="short-format-sorted"></a>
+Short format sorted</h3>
+<p>A simple lf command on a small subdirectory.</p>
+<p>-CA Colorize Always (including when STDOUT is redirected) -S Sort alphabetically</p>
+<div class="fragment"><div class="line">lf -C -S</div>
+</div><!-- fragment --><div class="image">
+<img src="../../lf_dircolors.png" alt=""/>
+<div class="caption">
+lf Screenshot</div></div>
+    <h3 class="doxsection"><a class="anchor" id="long-format-sorted"></a>
+Long format sorted</h3>
+<div class="image">
+<img src="../../lf_dircolors2.png" alt=""/>
+<div class="caption">
+lf long form</div></div>
+    <h3 class="doxsection"><a class="anchor" id="lf-as-pick-input"></a>
+lf as Pick input</h3>
+<p>For a tui interface, augment lf with C-Menu <a class="el" href="../../d4/dc8/a03024.html" title="Pick data structure.">Pick</a>, which allows you to select individual or multiple files from the output of lf. See:</p>
+<div class="fragment"><div class="line">man pick</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="lf-with-c-menu-pick"></a>
+lf with C-Menu Pick</h3>
+<ul>
+<li>If you have C-Menu installed, you can use pick to select files from the output of lf.</li>
+</ul>
+<p>This pick command displays lf output in pick window, and a preview of each file is displayed in a separate window as you move the selector bar. When you find the file you want, press the space bar to open in your editor. This makes going through the Rustlings exercises a breeze. The following command displays all Rust source files in the exercises directory, and opens the selected file in nvim.</p>
+<div class="fragment"><div class="line">!pick -S &quot;lf rustlings -L \&quot;.*exercises.*\.rs$\&quot; -d4 -S -T9&quot; -v -n 1 -T &quot;Rustlings Source - Edit&quot; -c &quot;nvim %%&quot;</div>
+</div><!-- fragment --><h4 class="doxsection"><a class="anchor" id="lf-and-pick-with-rustlings-exercises"></a>
+lf and Pick with Rustlings Exercises</h4>
+<div class="image">
+<img src="../../rustlings-a2.png" alt=""/>
+<div class="caption">
+lf Rustlings Exercises</div></div>
+    <h4 class="doxsection"><a class="anchor" id="lf-and-pick-with-gimp"></a>
+lf and Pick with Gimp</h4>
+<p>In the C-Menu description file, main.m, the following line displays lf output in a pick window previews each file in a separate window as you move the selector bar. To edit the file highlighted by the selector bar, press the space bar.</p>
+<div class="fragment"><div class="line">!pick -S &quot;lf -S photos -d3&quot; -v -n 1 -T &quot;Mixed Files&quot; -c &quot;gimp %%&quot;</div>
+</div><!-- fragment --><div class="image">
+<img src="../../View_Photos.png" alt=""/>
+<div class="caption">
+lf with pick</div></div>
+    <h2 class="doxsection"><a class="anchor" id="lf-help"></a>
+lf Help</h2>
+<p>The following is the output of the lf help command in C-Menu <a class="el" href="../../d1/d60/a03032.html">View</a>:</p>
+<div class="fragment"><div class="line">lf --help</div>
+</div><!-- fragment --><div class="image">
+<img src="../../lf_help.png" alt=""/>
+<div class="caption">
+lf help Screenshot</div></div>
+    <p><a class="el" href="../../d7/d2e/a03310.html" title="lf.1">lf manual page</a></p>
+<h2 class="doxsection"><a class="anchor" id="how-can-lf-be-so-fast"></a>
+How can lf be so fast?</h2>
+<p>Some of the optimizations that make lf so fast:</p>
+<ul>
+<li>Written in C23, the latest version of the C programming language</li>
+<li>Vyukov lock-free MPMC ring buffer</li>
+<li>Atomic Compare and Switch (CAS) logic</li>
+<li>Spin-locks with exponential backoff</li>
+<li>Thread local staging and bulk enqueueing</li>
+<li>Lock-free Treiber stack recycles free nodes</li>
+<li>Demand paged virtual Arena memory management</li>
+<li>Thread local memory pools</li>
+<li>Branch prediction and CPU cache optimization</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="what-does-lf-stand-for"></a>
+What Does lf Stand For?</h2>
+<p>Some have suggested that lf stands for "lightweight finder", "lightning fast file finder", or "list files", while others have suggested that the name is derived from the "lock-free" structures that compose its memory model. The name is not an acronym, but rather a play on words. It is pronounced "el-eff", and it is a nod to the fact that lf is a file finder that is fast, efficient, and easy to use.</p>
+<h2 class="doxsection"><a class="anchor" id="file-finders---a-brief-comparison-of-find-fd-and-lf"></a>
+File Finders - A brief Comparison of Find, fd, and lf</h2>
+<h3 class="doxsection"><a class="anchor" id="find-gnu-findutils-version-4110"></a>
+find (GNU findutils) version 4.11.0</h3>
+<p>Considered to be the Gold standard, Find It is the most widely used file finder on the planet. It's rock-solid stability and exceptional speed for a single-threaded finder make it the top choice of millions of users worldwide. Find is a great choice when reliability, compatibility, and a full set of features is important. Literally every Unix and Linux distribution ships with find, and it is the default file finder on most systems. No matter which distribution you use, many if its scripts and utilities rely on find. This is what you call a no-brainer. You must have find installed on your system, and that is not debatable. You might as well embrace it. kkkk</p>
+<h3 class="doxsection"><a class="anchor" id="fd-version-1050"></a>
+fd version 10.5.0</h3>
+<p>A modern and capable alternative to find, fd is written in Rust and is designed to be fast and user-friendly. fd's command line syntax is different from find, and it is much easier to learn and use, yet it also has a rich feature set. It is a good choice for users who want a fast, multi-threaded file finder. Renowned for its incredible speed, fd is a popular choice for developers and system administrators who appreciate the time value of compute. Don't overlook one of fd's most outstanding feature, and that is its ability to ignore files and directories that are specified in .gitignore files. This makes it a good choice for developers who want to search for files in a git repository without having to worry about the files that are ignored by git.</p>
+<h3 class="doxsection"><a class="anchor" id="lf-version-033"></a>
+lf version 0.3.3</h3>
+<p>lf is a new file finder that is designed to be fast, efficient, and easy to use. It is written in C23, the latest version of the C programming language, and it uses advanced software technologies to achieve its speed and efficiency. lf is a good choice for users who want a fast, multi-threaded file finder that is easy to use and has a small footprint.</p>
+<h2 class="doxsection"><a class="anchor" id="summary-of-the-three-file-finders"></a>
+Summary of The Three File Finders</h2>
+<p>At the present time, each of these three file finders is at their lowest price ever, exactly $0.00, and they come with a money-back guarantee. With very large file trees, it is comforting to double-check the results of one file finder with another. I have found that all three finders are very reliable, and they will produce identical results, assuming I don't make a mistake in the command line syntax.</p>
+<p>So, get all three file finders and try them out for yourself. You will find that each one has its own strong points. You will be pleasantly surprised at how fast they are, and you will be able to compare their features and performance for yourself.</p>
+<h2 class="doxsection"><a class="anchor" id="why-lf"></a>
+Why lf?</h2>
+<p>We can't rely on the next generation of hardware to magically make our software faster. If we want more for our money, we must recapture some of our hardware investment through software performance. It's not just about how long it takes a particular program to run, but how reducing the load frees up system resources so every other program can run faster. The hardware has carried the software for too long, and it's time for the software to carry the hardware.</p>
+<p>We saw an opportunity using landmark C23 tools, to create a file finder that is ten times faster than find and three times faster than fd. That was the easy part. Because the competition is so good, it had to be easy to use, reliable, and useful. And because SSD's are no longer cheap, it is Just as important that it is small, and not just small, but ultra-small. We wanted a file finder so small it could be easily installed on any system, and would consume minimal disk space and memory. If we could do that, we knew it would be a winner. We concentrated on building and streamlining rock-solid core-logic, packed in the most advanced software technologies, and optimized it to be extremely performant.</p>
+<p>At the present time, lf conspicuously does not have an ignore files feature, and it's not because we don't think it's a good feature. We simply haven't settled on a design, and there are several ways we can go. We expect to add an ignore files in the not too distant future, but we will choose right over fast. In the meantime, there is certainly nothing wrong with fd if you need an ignore files feature. fd's ignore files feature is a well-designed and widely used implementation.</p>
+<p>lf provides an extremely useful and unique feature, the ability check for and report cyclic symbolic links while traversing directories, with barely any impact on performance. If you have ever had a cyclic symbolic link in your directory tree, you know how frustrating it can be to have a file finder get stuck in an infinite loop. Cyclic symbolic links are a common problem, and they can be difficult to detect. If you want a file finder that can perform a complete and thorough scan of your directory tree, reporting not only links to nowhere, but cyclic symbolic links as well, then you will want lf.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="benchmarks"></a>
+Benchmarks</h2>
+<p>Always take benchmarks with a grain of salt. The results can vary depending on the hardware, operating system, and other factors. The following benchmarks were run on a Linux system with a 16 × Intel® Xeon® CPU E5-2670 0 @ 2.60GHz with 32 GiB of RAM and an Intel Optane NVMEe drive.</p>
+<h2 class="doxsection"><a class="anchor" id="benchmark-comparison---set-a"></a>
+Benchmark Comparison - Set A</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Run  </th><th class="markdownTableHeadNone">Command  </th><th class="markdownTableHeadNone">Centiseconds  </th><th class="markdownTableHeadNone">CPU%  </th><th class="markdownTableHeadNone">Memory  </th><th class="markdownTableHeadNone">Faults  </th><th class="markdownTableHeadNone">Files  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A1  </td><td class="markdownTableBodyNone">find /home/bill  </td><td class="markdownTableBodyNone">86  </td><td class="markdownTableBodyNone">99  </td><td class="markdownTableBodyNone">35,108  </td><td class="markdownTableBodyNone">12,116  </td><td class="markdownTableBodyNone">451,127  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A3  </td><td class="markdownTableBodyNone">fd . -H -I /home/bill  </td><td class="markdownTableBodyNone">28  </td><td class="markdownTableBodyNone">567  </td><td class="markdownTableBodyNone">46,828  </td><td class="markdownTableBodyNone">13,412  </td><td class="markdownTableBodyNone">451,126  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A2  </td><td class="markdownTableBodyNone">lf -F -H /home/bill  </td><td class="markdownTableBodyNone">7  </td><td class="markdownTableBodyNone">1038  </td><td class="markdownTableBodyNone">62,348  </td><td class="markdownTableBodyNone">998  </td><td class="markdownTableBodyNone">451,126  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="a1---find-homebill"></a>
+A1 - find /home/bill</h3>
+<p>0.40user 0.45system 0:00.86elapsed 99CPU (0avgtext+0avgdata 35108maxresident)k 0inputs+0outputs (0major+12116minor)pagefaults 0swaps found 451127 files</p>
+<h3 class="doxsection"><a class="anchor" id="a2---lf--f--h-homebill"></a>
+A2 - ./lf -F -H /home/bill</h3>
+<p>0.19user 0.59system 0:00.07elapsed 1038CPU (0avgtext+0avgdata 62348maxresident)k 0inputs+0outputs (0major+998minor)pagefaults 0swaps expected 451126 files, found 451126 files</p>
+<h3 class="doxsection"><a class="anchor" id="a3---fd---h--i-homebill"></a>
+A3 - fd . -H -I /home/bill</h3>
+<p>0.93user 0.67system 0:00.28elapsed 567CPU (0avgtext+0avgdata 46828maxresident)k 0inputs+0outputs (0major+13412minor)pagefaults 0swaps expected 451126 files, found 451126 files</p>
+<h2 class="doxsection"><a class="anchor" id="benchmark-comparison---set-b"></a>
+Benchmark Comparison - Set B</h2>
+<p>This second set demonstrates the variability that should be expected when running benchmarks on a multi-tasking operating system. The results are similar to the first set, but the times are slightly different. This is due to the fact that the operating system is running other processes in the background, which can affect performance measurement.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Run  </th><th class="markdownTableHeadNone">Command  </th><th class="markdownTableHeadNone">Centiseconds  </th><th class="markdownTableHeadNone">CPU%  </th><th class="markdownTableHeadNone">Memory  </th><th class="markdownTableHeadNone">Faults  </th><th class="markdownTableHeadNone">Files  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B1  </td><td class="markdownTableBodyNone">find /home/bill  </td><td class="markdownTableBodyNone">75  </td><td class="markdownTableBodyNone">99  </td><td class="markdownTableBodyNone">35,244  </td><td class="markdownTableBodyNone">12,231  </td><td class="markdownTableBodyNone">456,485  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">B3  </td><td class="markdownTableBodyNone">fd . -H -I /home/bill  </td><td class="markdownTableBodyNone">24  </td><td class="markdownTableBodyNone">582  </td><td class="markdownTableBodyNone">50,404  </td><td class="markdownTableBodyNone">12,931  </td><td class="markdownTableBodyNone">456,484  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">B2  </td><td class="markdownTableBodyNone">lf -F -H /home/bill  </td><td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">1028  </td><td class="markdownTableBodyNone">62,472  </td><td class="markdownTableBodyNone">966  </td><td class="markdownTableBodyNone">456,484  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="b1---find-homebill"></a>
+B1 - find /home/bill</h3>
+<p>0.34user 0.40system 0:00.75elapsed 99CPU (0avgtext+0avgdata 35244maxresident)k 0inputs+0outputs (0major+12231minor)pagefaults 0swaps found 456485 files</p>
+<h3 class="doxsection"><a class="anchor" id="b2---lf--f--h-homebill"></a>
+B2 - ./lf -F -H /home/bill</h3>
+<p>0.17user 0.53system 0:00.06elapsed 1028CPU (0avgtext+0avgdata 62472maxresident)k 0inputs+0outputs (0major+966minor)pagefaults 0swaps expected 456484 files, found 456484 files</p>
+<h3 class="doxsection"><a class="anchor" id="b3---fd---h--i-homebill"></a>
+B3 - fd . -H -I /home/bill</h3>
+<p>0.80user 0.59system 0:00.24elapsed 582CPU (0avgtext+0avgdata 50404maxresident)k 0inputs+0outputs (0major+12931minor)pagefaults 0swaps expected 456484 files, found 456484 files</p>
+<h2 class="doxsection"><a class="anchor" id="benchmark-notes-and-disclaimer"></a>
+Benchmark Notes and Disclaimer</h2>
+<p>1. find counts the root directory as a file, while fd and lf do not. This accounts for the one-file difference in the file counts. This is not necessarily an error. Just subtract 1 from the find count to get an accurate result.</p>
+<p>2. By default, fd ignores errors, while find and lf report errors to stderr so that they do not get mixed in with normal output on stdout. A permission denied error, for example, means that the user running the command does not have permission to access the directory. This is helpful information for the user, as it indicates that there may be files in that directory that are not being counted.</p>
+<p>3. We now use centiseconds (hundredths of a second) as the unit of time measurement for the benchmarks. That's because we used /bin/time, which reports elapsed time in centiseconds. In earlier benchmarks, we used milliseconds because centiseconds sounds odd, but we concluded that sounding odd was better than implying more precision than we actually had.</p>
+<p>4. fd was run after lf, just in case there was some caching effect, but it didn't seem to make much difference.</p>
+<p>5. These benchmarks were run with the script, benchlf, located in lf/src. It is a simple shell script that runs the three file finders in sequence and reports the results. It is not a rigorous benchmark, but it is sufficient to demonstrate the relative performance of the three file finders.</p>
+<h2 class="doxsection"><a class="anchor" id="comparative-executable-sizes"></a>
+Comparative Executable Sizes</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Binary  </th><th class="markdownTableHeadNone">Size in Bytes  </th><th class="markdownTableHeadNone">Notes  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">find  </td><td class="markdownTableBodyNone">221,480  </td><td class="markdownTableBodyNone">stripped  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">fd  </td><td class="markdownTableBodyNone">3,644,336  </td><td class="markdownTableBodyNone">stripped  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">lf  </td><td class="markdownTableBodyNone">75,456  </td><td class="markdownTableBodyNone">stripped  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="find"></a>
+Find</h3>
+<p>The find executable is more than three times the size of lf. That is neither objectionable nor surprising, given the incredibly generous feature set of find.</p>
+<h3 class="doxsection"><a class="anchor" id="fd"></a>
+fd</h3>
+<p>This is the one thing about fd that is a little surprising. Notice that the fd executable is roughly 60 times that of lf. That is a significant difference in size, ~and it is a testament to the efficiency of the lf implementation~ [sic]. I struck the second part of that sentence for fear someone might not realize it was tongue-in-cheek. However, the first part is true. The size differential here has nothing to do with programmer skill or coding efficiency. It's simply because fd was written in Rust and lf was written in C.</p>
+<p>Don't get me wrong. I read the Rust book and worked all of the Rustlings exercises more than once. I have written several programs from scratch in Rust. Rust is a great language, but in its present state, it is not ideal for low-level system engineering applications such as file finders. One needs only to extrapolate the size of a Linux Kernel written in Rust to see that.</p>
+<h2 class="doxsection"><a class="anchor" id="for-advanced-developers"></a>
+For Advanced Developers</h2>
+<ul>
+<li>To build a Debug variant, toggle the build flag:</li>
+</ul>
+<div class="fragment"><div class="line">cmake -B build -DCMAKE_BUILD_TYPE=Debug</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="lf-memory-and-thread-safety"></a>
+lf Memory and Thread Safety</h3>
+<p>If you want to contribute code to lf, you must certify that your patches have been applied to the appropriate lf branch, and that you have successfully tested the merged code with -fsanitize=thread and -fsanitize=address. This is to ensure that the code is free of memory leaks and race conditions.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md-fsanitizethread-and--fsanitizeaddress"></a>
+-fsanitize=thread and -fsanitize=address</h3>
+<p>The gold standard for determining if a C program has concurrency conflicts is to run the code after compilation with -fsanitize=thread and -fsanitize=address, as these tools are aware of compiler and runtime internals.</p>
+<ul>
+<li>To run with -fsanitize=thread or -fsanitize=address, edit lf/src/build.sh, change the build type to "Debug" and uncomment the appropriate line.</li>
+</ul>
+<div class="fragment"><div class="line">EXTRA=&quot;-DFSANITIZE_THREAD=ON&quot;</div>
+<div class="line"># EXTRA=&quot;-DFSANITIZE_ADDRESS=ON&quot;</div>
+<div class="line">cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON $EXTRA</div>
+<div class="line">cmake --build build</div>
+</div><!-- fragment --><p>then:</p>
+<div class="fragment"><div class="line">./lf -H</div>
+</div><!-- fragment --><p>If there are concurrency conflicts, you will see a report of the errors.</p>
+<h3 class="doxsection"><a class="anchor" id="valgrind-and-helgrind"></a>
+Valgrind and Helgrind</h3>
+<ul>
+<li>To run Valgrind:</li>
+</ul>
+<div class="fragment"><div class="line">cmake --build build --target valgrind</div>
+</div><!-- fragment --><ul>
+<li>To run helgrind:</li>
+</ul>
+<div class="fragment"><div class="line">cmake --build build --target helgrind</div>
+</div><!-- fragment --><p>After running Helgrind, you will find the output in src/helgrind/helgrind.out.</p>
+<h3 class="doxsection"><a class="anchor" id="helgrind-condensed-format"></a>
+Helgrind Condensed Format</h3>
+<p>Because the Helgrind report is notoriously voluminous, circuitous, and difficult to read, we have provided our Condensed Format Helgrind Report with lf. After running Helgrind, chdir to the lf/src/helgrind directory and run the following command:</p>
+<div class="fragment"><div class="line">./fmt_helgrind.sh</div>
+</div><!-- fragment --><p>This script takes the native Helgrind output, often 10s of pages, and condenses it into a concise and readable format. The Condensed Format includes a convenient cross reference of conflicts and matching numbered code lines.</p>
+<p>The script creates a sequentially numbered report named helgrind_s[n].out in the src/Helgrind directory and make backup copies of <a class="el" href="../../d1/d0c/a02666.html">lf.c</a> and <a class="el" href="../../d0/d3f/a02630.html">lf.h</a> as lf_[n].c and lf_[n].h respectively. This is helpful in the event that modifications break lf and the developer needs to revert to a previous iteration.</p>
+<div class="fragment"><div class="line">Helgrind, a thread error detector</div>
+<div class="line">Copyright (C) 2007-2026, and GNU GPL&#39;d, by OpenWorks LLP et al.</div>
+<div class="line">Using Valgrind-3.29.0.GIT and LibVEX; rerun with -h for copyright info</div>
+<div class="line">Command: ./lf4 -H</div>
+<div class="line">2026-11-26T23:17:34Z Condensed Format by Bill Waller</div>
+<div class="line"> </div>
+<div class="line">Helgrind Condensed Format - Cross Reference</div>
+<div class="line"> </div>
+<div class="line">line_no errors Conflicts</div>
+<div class="line">------- ------ -------------------------------------------------</div>
+<div class="line">   995r      2  1011w</div>
+<div class="line">  1011w      8  1011w  995r</div>
+<div class="line">  1078w    123  1078w 1206r 1211r 1213r 1214r 1225r 1238r 1261r 1268r 1392r</div>
+<div class="line">  1092w      3  1134r</div>
+<div class="line">  1093w     11  1123r 1135w</div>
+<div class="line">  1123r      8  1093w</div>
+<div class="line">  1134r      3  1092w</div>
+<div class="line">  1135w      3  1093w</div>
+<div class="line">  1206r      3  1078w</div>
+<div class="line">  1211r      3  1078w</div>
+<div class="line">  1213r      1  1078w</div>
+<div class="line">  1214r      1  1078w</div>
+<div class="line">  1225r     12  1078w</div>
+<div class="line">  1238r      2  1078w</div>
+<div class="line">  1261r      5  1078w</div>
+<div class="line">  1268r      3  1078w</div>
+<div class="line">  1392r      3  1078w</div>
+<div class="line">        ------ </div>
+<div class="line">total      194 (2 x 97) </div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="logging-1"></a>
+Logging</h3>
+<div class="image">
+<img src="../../lf_log.png" alt=""/>
+<div class="caption">
+lf3 logging</div></div>
+    <p>Above is a screenshot of an lf debugging log in view. Notice that it uses a "Coders Timestamp" instead of the usual ISO_8601 timestamp. The Coders Timestamp is a pair of 64-bit integers that represent the number of milliseconds, microseconds, and nanoseconds elapsed since the program was started as well as an interval timer to track time between log entries. It is used for high-resolution timing and logging in lf, and it provides a far more precise measure of time than the standard ISO_8601 format. Most importantly, it contains meaningful information for developers who are debugging and profiling the performance of lf.</p>
+<p><em><b>NOTE:</b></em> Each thread has it's own interval timer, so the Coders Timestamp is not a global timer. It is a per-thread timer that is used to track the time between log entries for each thread. This allows developers to see how long each thread is taking to execute, and to identify any threads that are taking longer than expected. The Coders Timestamp is a valuable tool for debugging and profiling the performance of lf, and it can help developers optimize their code for maximum performance.</p>
+<h3 class="doxsection"><a class="anchor" id="build-shortcuts"></a>
+Build Shortcuts</h3>
+<p>Note: You can build lf with a simple compile command such as:</p>
+<div class="fragment"><div class="line">clang -std=c23 lf.c -o lf</div>
+</div><!-- fragment --><p>or</p>
+<div class="fragment"><div class="line">cc -std=gnu2y lf.c -o lf</div>
+</div><!-- fragment --><p>However, you wont get the benefits of the CMake build system, such as easy configuration, dependency management, cross-platform support, integrated Valgrind and Helgrind actions, and language support.</p>
+<p>The CMake build creates a file in the lf/src directory named compile_commands.json which is used by many IDEs and code editors to provide code completion, navigation, and other features. And, you can also use the CMake build system to generate project files for your IDE or code editor, so that you can use its built-in build and run features.</p>
+<p>Therefore, it is recommended to use CMake for building lf, at least initially. Once the compile_commands.json file is generated, you can use your favorite IDE or code editor to build and run lf, and to debug and profile it.</p>
+<h2 class="doxsection"><a class="anchor" id="limitations"></a>
+Limitations</h2>
+<p>The restriction of ~10 million files has been removed.</p>
+<div class="fragment"><div class="line">lf - A lightning fast, lock-free, multi-threaded file finder for linux</div>
+<div class="line">Copyright © Bill Waller 2025, 2026</div>
+<div class="line">MIT_LICENSE</div>
+<div class="line">billxwaller@gmail.com</div>
+<div class="line">7t5v3xbwlf</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

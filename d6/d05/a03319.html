@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: rsh.1</title>
+<title>C-Menu: C-Menu - A User Interface Toolkit</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,100 +110,141 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d6/d05/a03319.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">rsh.1 </div></div>
+  <div class="headertitle"><div class="title">C-Menu - A User Interface Toolkit </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h2 class="doxsection"><a class="anchor" id="ianchor-autotoc_md152ilinebr"></a>
-ianchor-autotoc_md152ilinebr</h2>
-<p>title: "rsh" section: 1 header: User Manuals footer: C-Menu Version 0.2.9 author: Bill Waller </p>
-<h2 class="doxsection"><a class="anchor" id="date-june-2026-9"></a>
-date: June 2026</h2>
-<h1 class="doxsection"><a class="anchor" id="name-6"></a>
-NAME</h1>
-<p>rsh - Root Shell Helper</p>
-<h1 class="doxsection"><a class="anchor" id="synopsis-9"></a>
-SYNOPSIS</h1>
-<p>rsh [-i] [-D] [COMMAND_ARGUMENTS...]</p>
-<h1 class="doxsection"><a class="anchor" id="description-9"></a>
-DESCRIPTION</h1>
-<p>Type xx&lt;enter&gt; to assume root authority. Your shell prompts will become and remain bright red until you type x&lt;enter&gt; to exit the root shell. This will serve to keep you mindful of your elevated privileges. Total time to switch from user to root and back is no longer several precious concentration breaking seconds, but nanoseconds. It's so natural, it will become a habit you barely even think about, allowing you to minimize your exposure. Mistakes made with root authority may have severe consequences.</p>
-<p>Although outside threats to systems security are sensational and newsworthy, the truth is that some of the most destructive events are of internal origin, and not born of malice, but of momentary lapses of attention. No one wants to be the person who deletes company records, wipes out a critical database, or removes the boss's user account by mistake. rsh is designed to help administrators and developers minimize exposure to disasters that could ruin a day, a career, or a life.</p>
-<h1 class="doxsection"><a class="anchor" id="note"></a>
-NOTE</h1>
-<p>Throughout this manual, you will see references to "user_name". This is a placeholder for the actual username of the user who has installed C-Menu. When you see "user_name", replace it with the actual user name to ensure that the instructions and commands work correctly on your system.</p>
-<h1 class="doxsection"><a class="anchor" id="root-shell"></a>
-ROOT SHELL</h1>
-<p>The root shell used by rsh is defined with the SHELL environment variable.</p>
-<h1 class="doxsection"><a class="anchor" id="shell-mode"></a>
-SHELL MODE</h1>
-<p>The shell is started with the -i (interactive) option and executes /etc/profile and ~/.bashrc if those files exist and are readable.</p>
-<h1 class="doxsection"><a class="anchor" id="root-authority"></a>
-ROOT AUTHORITY</h1>
-<p>C-Menu build installs rsh with root ownership and the setuid bit turned on. This means that when a user executes rsh, it runs with the privileges of the root user, allowing it to perform actions with elevated permissions.</p>
-<p>Although useful, this feature must be used with caution, as it can potentially be exploited if not properly secured. The first line of protection is inherent to the OS. If rsh is not owned by root with its setuid bit turned on, it is no more dangerous than any other binary.</p>
-<p>We will assume the person who installed C-Menu is a trusted user, who understands the implications and takes the necessary precautions to secure the rsh binary and limit its usage to authorized users. While there are compelling reasons for top-level administrators and developers to have and use rsh, there is no case for allowing unrestricted access.</p>
-<h1 class="doxsection"><a class="anchor" id="user-environment-variable"></a>
-USER ENVIRONMENT VARIABLE</h1>
-<p>Some operations require USER=root to function properly as root. Accordingly, USER is set to root. Additionally, XUSER is also set to root.</p>
-<h1 class="doxsection"><a class="anchor" id="red-root-prompt"></a>
-RED ROOT PROMPT</h1>
-<p>Administrators and developers need root access frequently in the normal course of their work. The best practice is to operate with root privileges only as required to accomplish specific tasks. Here's how it works: </p><pre class="fragment">1. Type xx&lt;enter&gt; and you get a red root prompt. You have root privileges.
-2. Type x&lt;enter&gt; and your user prompt returns in its normal color. You now have normal user privileges.
-</pre><p>Requires:</p>
-<p>Environment variables, PS1 and XUSER set appropriately. For example:</p>
-<div class="fragment"><div class="line">export PS1=&quot;\&zwj;[\e[1;32m\&zwj;]\u@\h(\l)\W▶\&zwj;[\e[0m\&zwj;]&quot;</div>
-<div class="line">export XUSER=&quot;$(id -un)&quot;</div>
-<div class="line">[ &quot;$XUSER&quot; = &quot;root&quot; ] &amp;&amp; export PS1=&quot;\&zwj;[\e[1;31m\&zwj;]\u@\h(\l)\W▶\&zwj;[\e[0m\&zwj;]&quot;</div>
-</div><!-- fragment --><p>The functions xx and x defined as follows:</p>
-<div class="fragment"><div class="line">xx() { rsh -i &quot;$@&quot;; }</div>
-<div class="line">x() { exit; }</div>
-</div><!-- fragment --><p>It ain't rocket science. It's just CYA.</p>
-<h1 class="doxsection"><a class="anchor" id="restrict-access-to-rsh"></a>
-RESTRICT ACCESS TO RSH</h1>
-<p>Distribute fully enabled rsh binaries only to trusted users who need administrative access to accomplish their work. Set appropriate file permissions and use access control lists (ACLs) if necessary. For example, you can set the permissions to allow only specific users or groups to execute rsh: </p><pre class="fragment">chmod 4750 /home/user_name/menuapp/bin/rsh
-chown root:admin_group /home/user_name/menuapp/bin/rsh
-</pre><h1 class="doxsection"><a class="anchor" id="monitor-rsh-usage"></a>
-MONITOR RSH USAGE</h1>
-<p>Regularly monitor the usage of rsh to detect any unauthorized access or suspicious activity. This can be done by reviewing system logs and using intrusion detection systems (IDS) to identify potential threats. If you have systemd, use journalctl to audit rsh usage as follows: </p><pre class="fragment">journalctl -r /home/user_name/menuapp/bin/rsh
-</pre><p>Requires rsh to be built with -DRSH_LOG</p>
-<h1 class="doxsection"><a class="anchor" id="pam"></a>
-PAM</h1>
-<p>To mitigate potential vulnerabilities associated with rsh, it is crucial to follow secure practices when using and managing the rsh binary. This includes restricting access to the binary, monitoring its usage, and configuring it to use additional security measures such as PAM (Pluggable Authentication Modules) or ACL (access control lists).</p>
-<p>rsh can be configured to use Pluggable Authentication Modules (PAM) for additional security. This allows for more flexible authentication methods and can help prevent unauthorized access.</p>
-<div class="fragment"><div class="line"># /etc/pam.d/rsh-auth</div>
-<div class="line">auth required pam_env.so</div>
-</div><!-- fragment --><p>Requires rsh to be built with -DRSH_PAM</p>
-<h1 class="doxsection"><a class="anchor" id="usage"></a>
-USAGE</h1>
-<pre class="fragment">rsh [-i] [-D2] [COMMAND_ARGUMENTS...]
-</pre><h1 class="doxsection"><a class="anchor" id="options-5"></a>
-OPTIONS</h1>
-<pre class="fragment">-i  interactive shell
-
-    rsh starts a login shell by default.
-
--D2  display result of authentication
-
-    By default, rsh does not display the result of the authentication process. This option enables the display of authentication results, which can be useful for debugging or verifying that the authentication process is working correctly.
-</pre><h1 class="doxsection"><a class="anchor" id="examples-10"></a>
-EXAMPLES</h1>
-<p>To start a login shell: </p><pre class="fragment">rsh
-</pre><p>To start an interactive root shell: </p><pre class="fragment">rsh -i
-</pre><p>To execute a command with root privileges: </p><pre class="fragment">rsh vi /etc/passwd
-</pre><h1 class="doxsection"><a class="anchor" id="reporting-bugs-2"></a>
-REPORTING BUGS</h1>
-<p>Report bugs to <a href="#" onclick="location.href='mai'+'lto:'+'bil'+'lx'+'wal'+'le'+'r@g'+'ma'+'il.'+'co'+'m'; return false;">billx<span class="obfuscator">.nosp@m.</span>wall<span class="obfuscator">.nosp@m.</span>er@gm<span class="obfuscator">.nosp@m.</span>ail.<span class="obfuscator">.nosp@m.</span>com</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="copyright-9"></a>
-COPYRIGHT</h1>
-<p>Copyright © 2026 Bill Waller.</p>
-<h1 class="doxsection"><a class="anchor" id="license-9"></a>
-LICENSE</h1>
-<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-<h1 class="doxsection"><a class="anchor" id="see-also-10"></a>
-SEE ALSO</h1>
-<p>C-Menu <a class="el" href="../../df/d1b/a03029.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../d2/d76/a03021.html">Form</a>, <a class="el" href="../../d6/def/a03033.html" title="Pick data structure.">Pick</a>, <a class="el" href="../../de/da4/a03005.html">View</a>, RSH, C-Keys</p>
+<div class="textblock"><p><a class="anchor" id="c-menu---a-user-interface-toolkit"></a></p>
+<div class="image">
+<img src="../../installation-guide.png" alt=""/>
+<div class="caption">
+Installation Guide</div></div>
+    <h1 class="doxsection"><a class="anchor" id="table-of-contents-6"></a>
+Table of Contents</h1>
+<ul>
+<li><a class="el" href="../../d0/d9d/a03289.html#introduction" title="Introduction">Introduction</a></li>
+<li><a class="el" href="#c-menu-previews" title="C-Menu Previews">C-Menu Previews</a><ul>
+<li><a class="el" href="#pick-and-view" title="Pick and View">Pick and View</a></li>
+<li><a class="el" href="#menu" title="Menu">Menu</a></li>
+<li><a class="el" href="../../df/d15/a03321.html#form" title="Form">Form</a></li>
+<li><a class="el" href="#view---a-pager-for-viewing-files" title="View - A pager for viewing files">View - A pager for viewing files</a></li>
+<li><a class="el" href="#rsh---a-root-shell-alternative" title="RSH - A Root Shell Alternative">RSH - A Root Shell Alternative</a></li>
+<li><a class="el" href="#lf---a-regular-expression-file-finder" title="lf - A Regular Expression File Finder">lf - A Regular Expression File Finder</a></li>
+</ul>
+</li>
+<li><a class="el" href="#api" title="API">API</a><ul>
+<li><a class="el" href="#completions-in-neovim" title="Completions in Neovim">Completions in Neovim</a></li>
+<li><a class="el" href="#performance-and-footprint" title="Performance and Footprint">Performance and Footprint</a></li>
+</ul>
+</li>
+</ul>
+<p>You may also be interested in the <a class="el" href="../../d7/d35/a03295.html" title="C-Menu-UG">C-Menu User Guide</a></p>
+<h1 class="doxsection"><a class="anchor" id="introduction-6"></a>
+Introduction</h1>
+<p>C-Menu is a user interface development toolkit that gives you the ability to quickly and easily build functional, intuitive, and attractive applications with minimal effort and a tiny footprint. Because C-Menu is written in C and terminal-based, it is perfect for resource constrained environments such as embedded, server, SOC, IOT, DEVOPS, and CI/CD pipelines, or any other situations in which a GUI might be impractical or undesirable.</p>
+<p>C-Menu is also ideal for developers who prefer to work in a terminal environment and want to create powerful applications without the overhead of a GUI framework. C-Menu provides a wide range of components and tools for building menu-driven interfaces, including hierarchical menus, on-../screen forms, object selection, file viewing, and more. With C-Menu, you can create applications that are both efficient and user-friendly, making it a great choice for a wide range of use cases.</p>
+<p>You may also be interested in <a href="https://decision-inc.com">C-Menu Comprehensive HTML Documentation</a></p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="c-menu-previews"></a>
+C-Menu Previews</h1>
+<p>This preview contains screenshots of just a few of the many features included in C-Menu.</p>
+<h2 class="doxsection"><a class="anchor" id="pick-and-view"></a>
+Pick and View</h2>
+<p>Below are screenshots of the UAL features in view, which allow you to view not only text files, but multi-media files as well. As you move the selector bar a preview of each file is displayed on the screen. This includes text and image files. <a class="el" href="../../d1/d60/a03032.html">View</a> is like a modern version of less.</p>
+<div class="image">
+<img src="../../rustlings-a2.png" alt=""/>
+<div class="caption">
+UAL View Feature - View Text Files in Pick</div></div>
+    <div class="image">
+<img src="../../View_Photos.png" alt=""/>
+<div class="caption">
+UAL New View Feature - Photos</div></div>
+    <h2 class="doxsection"><a class="anchor" id="menu"></a>
+Menu</h2>
+<p>In typical use, C-Menu requires only a few lines of code to create hierarchical menus with multiple levels of sub-menus. The Applications <a class="el" href="../../de/dec/a03020.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a> contains an eclectic set of selections designed to demonstrate the diversity of the C-Menu toolkit.</p>
+<div class="image">
+<img src="../../workstation_config.png" alt=""/>
+<div class="caption">
+Hierarchical Menus</div></div>
+    <p>C-Menu is highly customizable, and provides a wide range of options for creating unique and engaging interfaces. The help ../screens below show some of the options available for customizing the appearance and behavior of C-Menu's components.</p>
+<div class="image">
+<img src="../../C-Menu-help.png" alt=""/>
+<div class="caption">
+C-Menu-Help</div></div>
+    <hr  />
+<h2 class="doxsection"><a class="anchor" id="form-1"></a>
+Form</h2>
+<p>Enter, edit, validate, process, and submit data. Notice the chyron at the bottom of the ../screen, which provides helpful instructions and feedback to the user. Of course, all C-Menu components provide navigation by mouse and keyboard, and in many cases by the standard h, j, k, and l keys that programmers are accustomed to.</p>
+<div class="image">
+<img src="../../iloan.png" alt=""/>
+<div class="caption">
+On-Screen Forms</div></div>
+    <hr  />
+<h2 class="doxsection"><a class="anchor" id="view---a-pager-for-viewing-files"></a>
+View - A pager for viewing files</h2>
+<p><a class="el" href="../../d1/d60/a03032.html">View</a> has Unicode support, line numbering, regular expression searching, and a large virtual pad for horizontal scrolling. <a class="el" href="../../d1/d60/a03032.html">View</a> works great with tree-sitter, source-highlight, pygments, bat, manual pages, and other syntax highlighters. <a class="el" href="../../d1/d60/a03032.html">View</a> doesn't alter the file you are viewing. It uses the highlighter in a pipe, and reads the output, so the original file is never changed. And, if you happen to have a file that has been highlighted by another application, view can strip the ANSI codes for convenient editing. <a class="el" href="../../d1/d60/a03032.html">View</a> is lightning fast, especially with huge log files.</p>
+<p>Why is <a class="el" href="../../d1/d60/a03032.html">View</a> so fast? Even if an application has a super-fast buffering scheme, it still has to wait on the kernel to provide data, and then copy data into it's own buffers, duplicating work the Kernel has already done. Why waste the time and memory? To be fair, we must appreciate that many applications were written before direct accesses to the Kernel's demand paged virtual address space was available. Whatever the reason, <a class="el" href="../../d1/d60/a03032.html">View</a> takes advantage of direct-to-Kernel memory mapped files to achieve maximum performance, reliability, and resource economy. If you work with large datasets, you will love view. No fluff, no bloat, no nonsense, just blazing fast performance.</p>
+<div class="image">
+<img src="../../tree-sitter5.png" alt=""/>
+<div class="caption">
+C-Menu View with Syntax Highlighting</div></div>
+    <p><a class="el" href="../../d1/d60/a03032.html">View</a> is great for viewing log files with horizontal scrolling or smart word wrapping.</p>
+<div class="image">
+<img src="../../ui_log.png" alt=""/>
+<div class="caption">
+NEW! UAL Logging</div></div>
+    <p><img src="../../screenshots/nvim-logg" alt="NVIM LSP log" class="inline"/></p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="rsh---a-root-shell-alternative"></a>
+RSH - A Root Shell Alternative</h2>
+<p><b><em>RSH</em></b> - RSH provides an alternative to su and sudo for executing commands with elevated privileges. It allows developers and system administrators to get in and out of root shells and execute commands with root privileges without the need for a password, for example, by authenticating with an ssh key as you would on gethub.</p>
+<p>In the following example, make install requires root privilege, so the user types xx, is authenticated with an ssh key, and then types make install. When the make install is finished, the user types x to exit the root shell and relinquish root privilege.</p>
+<div class="image">
+<img src="../../Makefile-out.png" alt=""/>
+<div class="caption">
+RSH SSH Authentication</div></div>
+    <ul>
+<li>The Green prompt indicates user privilege, and Red indicates root privilege.</li>
+</ul>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="lf---a-regular-expression-file-finder"></a>
+lf - A Regular Expression File Finder</h2>
+<p><b><em>lf</em></b> - is a sleek, easy-to-use, and fast alternative to the Unix find command. The name, lf, can be thought of in the imperative sense as "list files", or in the noun sense, "lightweight find."</p>
+<div class="image">
+<img src="../../lf_help.png" alt=""/>
+<div class="caption">
+lf help</div></div>
+    <p>The ../screenshot above is the help output of lf -? (help) piped through bat and displayed in <a class="el" href="../../d1/d60/a03032.html">View</a>.</p>
+<div class="image">
+<img src="../../lf-dates.png" alt=""/>
+<div class="caption">
+lf File Finder</div></div>
+    <p>The ../screenshot above is an example of how you might use the date-time options of lf to list files between two date-times (after and before) and the sample output. lf is definitely intuitive and very easy to use.</p>
+<p>There is certainly nothing wrong with find or fd. Both work great with C-Menu, so you can use whichever you prefer. However, lf is designed to be portable, super easy to use, and fast.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="api"></a>
+API</h1>
+<p><b><em>API</em></b> - C-Menu provides a simple and consistent API for creating menu-driven user interfaces in C. The API includes tools specific to C-Menu, but also many general purpose tools that can be used in a wide range of applications. The API documentation is available in html and integrated into Neovim's completion engine, making it convenient for developers to learn and use the API effectively.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="completions-in-neovim"></a>
+Completions in Neovim</h2>
+<div class="image">
+<img src="../../api-help1.png" alt=""/>
+<div class="caption">
+C-Menu Completions in Neovim</div></div>
+    <p>C-Menu's API documentation is integrated into Neovim's completion engine, providing developers with easy access to API information and examples while they code. This integration allows developers to quickly look up function signatures, parameter descriptions, and usage examples without leaving their coding environment, enhancing productivity and making it easier to learn and use the C-Menu API effectively.</p>
+<p>Hopefully, you will not find this plug for Neovim, LazyVim, and Lazy.Nvim too gratuitous as they are not prerequisites for C-Menu. Nevertheless, they do add considerably to the development experience. The ../screen below is the LazyVim dashboard in Neovim.</p>
+<div class="image">
+<img src="../../Neovim.png" alt=""/>
+<div class="caption">
+Neovim Integration</div></div>
+    <hr  />
+<h2 class="doxsection"><a class="anchor" id="performance-and-footprint"></a>
+Performance and Footprint</h2>
+<p>All of the C-Menu binaries, including executables and libcm.so are less than 350k, a tiny footprint for such powerful tools, and no GUI is required. The only dependencies are the GNU C Library, GNU Math Library, NCursesw, and a terminal emulator.</p>
+<p>Oh, and C-Menu is free, distributed under the MIT License.</p>
+<p>Are you ready to get started? Below, you will find several options for installing C-Menu on your Linux system. I haven't yet provided a packaged binary distribution, but that will be coming soon in version 0.3.0.</p>
+<p>Choose the option that best suits your needs and follow the instructions to get C-Menu up and running on your system.</p>
+<hr  />
 <div class="fragment"><div class="line">C-Menu - A User Interface Toolkit</div>
 <div class="line">Copyright © Bill Waller 2025, 2026</div>
 <div class="line">MIT License</div>

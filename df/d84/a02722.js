@@ -1,7 +1,17 @@
 var a02722 =
 [
-    [ "ui_iso8601_timestamp", "df/d84/a02722.html#ga4c0f914aa0e24fe38b3abfe689662f9c", null ],
-    [ "ui_log_write", "df/d84/a02722.html#gaef1d854af274c38ccd270612ad80b1ec", null ],
-    [ "ui_open_log", "df/d84/a02722.html#gaeeb45a687c9c4df445e6092e81d75d1e", null ],
-    [ "ui_sub_surface_str", "df/d84/a02722.html#ga456d784c19c4f4cd8dbb68a3cd8d994b", null ]
+    [ "ui_activate_all_chyron_keys", "df/d84/a02722.html#gad7b578b8cfd8382b73e44272d1a5ca8c", null ],
+    [ "ui_activate_chyron_key", "df/d84/a02722.html#ga5ba4973dff975f729781f23a06cfa6eb", null ],
+    [ "ui_assign_chyron_win", "df/d84/a02722.html#ga8091f5fa0ddb889ed2a0c6ba6d291579", null ],
+    [ "ui_compile_chyron", "df/d84/a02722.html#gae7e998534ea17601ca473206547f1c15", null ],
+    [ "ui_deactivate_all_chyron_keys", "df/d84/a02722.html#ga16193415f78c4cc0366884f318729e0b", null ],
+    [ "ui_deactivate_chyron_key", "df/d84/a02722.html#gacc5aab6e3f9d56b328535ebdae8913a8", null ],
+    [ "ui_destroy_chyron", "df/d84/a02722.html#gac1c60440992fcf0d19a88aa52303625b", null ],
+    [ "ui_display_chyron", "df/d84/a02722.html#ga6b49882bc95f73a3465cbab9252bb1ab", null ],
+    [ "ui_get_chyron_key", "df/d84/a02722.html#gac50923021890fb1a1895392312872150", null ],
+    [ "ui_is_set_chyron_key", "df/d84/a02722.html#ga879ae56b99e81720ce08cb1bb92982ed", null ],
+    [ "ui_new_chyron", "df/d84/a02722.html#ga3c26ced65607d420aeca166b6b33ae47", null ],
+    [ "ui_set_chyron_key", "df/d84/a02722.html#ga0b2193e0b21a5c8d5952b4783c239b3c", null ],
+    [ "ui_set_chyron_key_cb", "df/d84/a02722.html#ga7cb9d1a305e5c62b5288043905293521", null ],
+    [ "ui_unset_chyron_key", "df/d84/a02722.html#ga08a24c759382063bd3cf217d63dcf080", null ]
 ];

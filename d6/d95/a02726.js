@@ -1,8 +1,6 @@
 var a02726 =
 [
-    [ "d_ino", "d6/d95/a02726.html#abc5b9e9d45d04a13ebbf8d854f5f70f5", null ],
-    [ "d_name", "d6/d95/a02726.html#aa4e3670a5b0696ef29712b3e1522af61", null ],
-    [ "d_off", "d6/d95/a02726.html#aa98c1214321ef87ba5385e2a32aaa016", null ],
-    [ "d_reclen", "d6/d95/a02726.html#a588b714138a6a1415a0e880f9471fd02", null ],
-    [ "d_type", "d6/d95/a02726.html#aa069f4029719943bd781c04dd5e5f45a", null ]
+    [ "ui_ncurses_compat.h", "d2/d23/a01961.html", null ],
+    [ "ui_ncurses_internal.h", "dd/d19/a01922.html", null ],
+    [ "ui_get_backend", "d6/d95/a02726.html#gaea30042448fa943f23f9579a20524823", null ]
 ];

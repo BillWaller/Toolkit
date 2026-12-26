@@ -1,17 +1,16 @@
 var a02696 =
 [
-    [ "capture_program_tioctl", "dc/d1d/a02713.html#gaf29f9113aec5a5113e3087de7ef81b40", null ],
-    [ "capture_shell_tioctl", "dc/d1d/a02713.html#ga0d6d5d9834cd5c2a9d14349bf7ab6274", null ],
-    [ "di_getch", "dc/d1d/a02713.html#ga11948dfa6be15e54c80072e4b3df0e12", null ],
-    [ "mk_raw_tioctl", "dc/d1d/a02713.html#ga9595fce25a583a656ca51a8b8f7494ae", null ],
-    [ "restore_program_tioctl", "dc/d1d/a02713.html#ga0469f8a2361eaac0cf09c9d86c1ff12c", null ],
-    [ "restore_shell_tioctl", "dc/d1d/a02713.html#gac5e3adb304b78910fc77761ef6a743f0", null ],
-    [ "set_sane_tioctl", "dc/d1d/a02713.html#gab69b11814964ea732c1e8e0ca6d22c1c", null ],
-    [ "f_have_program_tioctl", "d8/da6/a02696.html#aebd44e04e42a44e5c91a05b36725c6de", null ],
-    [ "f_have_shell_tioctl", "d8/da6/a02696.html#a1e8b2f4dea5e88e7af17541140207df0", null ],
-    [ "program_err_tioctl", "d8/da6/a02696.html#ab4b3ca30aaab94a99506600275aca23b", null ],
-    [ "program_in_tioctl", "d8/da6/a02696.html#a8f6264cba18350ec30b5143bef256ce2", null ],
-    [ "program_out_tioctl", "d8/da6/a02696.html#a2b3c6ce8c6eb4db1e423c4438258a66d", null ],
-    [ "program_tioctl", "d8/da6/a02696.html#a5cbc4b5707e37e008d294f9fcb36cee5", null ],
-    [ "shell_tioctl", "d8/da6/a02696.html#a6683c571cfe7d874546506ebf41fc3d3", null ]
+    [ "display_field", "da/d28/a02705.html#ga8691b04c4e4f8baf832b05cf6b89df16", null ],
+    [ "field_editor", "da/d28/a02705.html#ga14cc8bd865f05bcd5b9e59edb5ddf18e", null ],
+    [ "form_display_accept_field", "da/d28/a02705.html#ga6593b86f9d3666f8f3a83262898c2e61", null ],
+    [ "form_display_field", "da/d28/a02705.html#gabd1710f59277202b0a58f840d4da322e", null ],
+    [ "form_display_field_n", "da/d28/a02705.html#ga807531da295fd09484bc01e5aa81d97e", null ],
+    [ "form_fmt_field", "da/d28/a02705.html#ga07a8d9311c88786e7310fef638d34a41", null ],
+    [ "form_validate_field", "da/d28/a02705.html#gad2a5cf5a784d70bcd15fcd82ecc13185", null ],
+    [ "is_valid_date", "da/d28/a02705.html#ga0a88f74830d629ed3304a68dc94349da", null ],
+    [ "is_valid_time", "da/d28/a02705.html#ga39f3d8e17547c1a92649f7909dcb3551", null ],
+    [ "left_justify", "da/d28/a02705.html#ga425021d4c87474159a36d395e4dcdf65", null ],
+    [ "numeric", "da/d28/a02705.html#ga18db59e4c79e823f79310378183ac25c", null ],
+    [ "right_justify", "da/d28/a02705.html#ga3e691d040bc1f3d91824295cc562820c", null ],
+    [ "ff_tbl", "d8/da6/a02696.html#ac367b59c32b05bc7a1a832832ddc1248", null ]
 ];

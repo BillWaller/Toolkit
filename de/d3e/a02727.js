@@ -1,13 +1,7 @@
 var a02727 =
 [
-    [ "alt_screen", "de/d3e/a02727.html#af0287deabe80d42c2dcba575e7668cee", null ],
-    [ "border_style", "de/d3e/a02727.html#a91f3ab49728e4ba809f0796d42291066", null ],
-    [ "cols", "de/d3e/a02727.html#a7df5fc3adde69b1d5d6dd8b6a738c17f", null ],
-    [ "cursor_visible", "de/d3e/a02727.html#aa2dc7999656d86dc35f695d6f23af43c", null ],
-    [ "lines", "de/d3e/a02727.html#ac4640ad255ce92e58a3a10d5daa3ad81", null ],
-    [ "mouse_enabled", "de/d3e/a02727.html#af08332810a017306df606e3e2c0bb607", null ],
-    [ "nc", "de/d3e/a02727.html#a5553a1629187286a644cfd1422633f2a", null ],
-    [ "sio", "de/d3e/a02727.html#a3c481c5dd395d332b218ae98b03f27c5", null ],
-    [ "tty_fd", "de/d3e/a02727.html#af79d1ef960990e4267281c5cca7c13f1", null ],
-    [ "tty_fp", "de/d3e/a02727.html#acc3b3cf50d6e8a4d02be8b3692160298", null ]
+    [ "ui_notcurses_compat.h", "d6/d90/a01964.html", null ],
+    [ "ui_notcurses_internal.h", "d5/d31/a01931.html", null ],
+    [ "_GNU_SOURCE", "de/d3e/a02727.html#ga369266c24eacffb87046522897a570d5", null ],
+    [ "_XOPEN_SOURCE_EXTENDED", "de/d3e/a02727.html#gac7b30cf7f83588cb6bc1c716be66f5a2", null ]
 ];

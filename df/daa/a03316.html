@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C-Menu: C-Menu - A User Interface Toolkit</title>
+<title>C-Menu: Performance</title>
 <link rel="icon" href="../../decision256.png" type="image/x-icon" />
 <link href="../../tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="../../clipboard.js"></script>
@@ -110,141 +110,121 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('df/daa/a03316.
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">C-Menu - A User Interface Toolkit </div></div>
+  <div class="headertitle"><div class="title">Performance </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="c-menu---a-user-interface-toolkit"></a></p>
-<div class="image">
-<img src="../../installation-guide.png" alt=""/>
-<div class="caption">
-Installation Guide</div></div>
-    <h1 class="doxsection"><a class="anchor" id="table-of-contents-5"></a>
-Table of Contents</h1>
+<div class="textblock"><p><a class="anchor" id="autotoc_md100"></a> <img src="../../Performance.png" alt="" class="inline" title="C-Menu Performance"/>    </p>
+<p><b><em>NEW</em></b> C-Menu Installation Guide</p>
+<p><a class="el" href="../../d7/d35/a03295.html" title="C-Menu-UG">C-Menu User Guide</a></p>
+<p><a class="el" href="../../d8/d1e/a03309.html" title="INSTALL">C-Menu Installation Guide</a></p>
+<h1 class="doxsection"><a class="anchor" id="design-philosophy-and-optimizations"></a>
+Design Philosophy and Optimizations</h1>
+<p>To build truly outstanding applications with C-Menu, it is essential to understand the design philosophy and optimizations that C-Menu provides and how to leverage them.</p>
+<p>C-Menu was not meant to replace GUI or shell-based applications, but to compliment them by providing an alternative to users who demand the performance and efficiency possible with terminal-based interfaces. C-Menu's design philosophy is centered around simplicity, efficiency, and directness.</p>
+<p>C-Menu provides a powerful set of internal functions that allow you to create complex and responsive applications while minimizing the need for external executables or shells. By using C-Menu's internal functions and direct execution capabilities, you can achieve performance levels that are orders of magnitude beyond than traditional shell and GUI based menu systems.</p>
+<p>Hard-core, veteran programmers tend to prefer the black screen terminal over flashy GUIs for good reason. It's not just a matter of aesthetics, but a reflection of the underlying design philosophy and optimizations that terminal-based applications can provide. Terminal applications have a more direct and efficient interface to the underlying operating system, resulting in exceptional performance and greater control over resources.</p>
+<p>Understandably, less experienced users prefer a GUI interface because a raw terminal interface, while powerful, can be terse and unforgiving. Becoming truly proficient with the terminal environment requires a significant investment of time and effort. In contrast, GUI interfaces are generally more intuitive and user-friendly, especially for those who are not familiar with the Unix command-line. A GUI provides visual cues and interactive elements that can make it easier for users to navigate and perform tasks without needing to remember complex commands or syntax.</p>
+<p>C-Menu's design objective is to provide the best of both worlds by combining the speed and efficiency of terminal-based applications with an attractive, intuitive, and user-friendly framework. C-Menu's internal functions and direct execution capabilities allow you to create applications that are fast and responsive, while its menu system provides a more accessible, intuitive, and visually appealing interface.</p>
+<p>With the C-Menu applications you create, intelligent users will discover a new sense of freedom, unbridled by slugish response times that wreck continuity of thought.</p>
+<h1 class="doxsection"><a class="anchor" id="lf4-test---using-find-and-fd-for-baseline-comparison"></a>
+lf4 test - using find and fd for baseline comparison</h1>
+<h2 class="doxsection"><a class="anchor" id="performance-comparison---file-finders"></a>
+Performance Comparison - File Finders</h2>
+<p>A file finder is one of the most often used utilities, so it's speed and efficiency can make a significant difference in the overall performance of an application, especially if it is called repetitively.</p>
+<p>The following is a performance comparison of three file finders: <span class="tt">find</span>, <span class="tt">fd</span>, and <span class="tt">lf</span>. The test was conducted on a directory containing 517,821 files. The elapsed time for each file finder to complete the search is recorded below.</p>
+<p>find /home/bill 0.37user 0.48system 0:00.86elapsed 99CPU (0avgtext+0avgdata 35076maxresident)k 0inputs+105400outputs (0major+12106minor)pagefaults 0swaps find found 517821 files</p>
+<p>fd . -H -I /home/bill 0.69user 0.61system 0:00.15elapsed 874CPU (0avgtext+0avgdata 159452maxresident)k 0inputs+105464outputs (0major+4233minor)pagefaults 0swaps fd found 517821 files</p>
+<p>lf -H -T7 /home/bill 0.15user 0.34system 0:00.08elapsed 607CPU (0avgtext+0avgdata 38288maxresident)k 0inputs+105464outputs (0major+1482minor)pagefaults 0swaps lf4 found 517821 files</p>
+<hr  />
+<h3 class="doxsection"><a class="anchor" id="summary"></a>
+Summary</h3>
+<p>All 3 file finders found the same number of files, a testament to the accuracy of each. However, only one was the fastest, and that was C-Menu's lf. The operative word is "was".</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">File Finder  </th><th class="markdownTableHeadNone">Elapsed <a class="el" href="../../d3/d5d/a02900.html">Time</a>  </th><th class="markdownTableHeadNone">Files Found  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">find  </td><td class="markdownTableBodyNone">0.87 seconds  </td><td class="markdownTableBodyNone">517,821  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">fd  </td><td class="markdownTableBodyNone">0.16 seconds  </td><td class="markdownTableBodyNone">517,821  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">lf4  </td><td class="markdownTableBodyNone">0.08 seconds  </td><td class="markdownTableBodyNone">517,821  </td></tr>
+</table>
+<p>The best laid plans of mice and men often go awry, and so it was with lf4 (RIP). In testing, it was discovered that lf was dropping files due to a QUEUE_FULL condition when run on directory trees with many more directories than files. In the interest of reliability, we decided to make the it fully asynchronous so that it would be impossible to lose files due to queue overruns. As you can see lf5 is very fast, maybe not as fast as lf4, but it has proven to be reliable on the most difficult cases. So, we're ditching lf4 in favor of lf5.</p>
+<p>Revised benchmarks for lf5::</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">File Finder  </th><th class="markdownTableHeadNone">Elapsed <a class="el" href="../../d3/d5d/a02900.html">Time</a>  </th><th class="markdownTableHeadNone">Files Found  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">find  </td><td class="markdownTableBodyNone">0.86 seconds  </td><td class="markdownTableBodyNone">518,477  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">fd  </td><td class="markdownTableBodyNone">0.15 seconds  </td><td class="markdownTableBodyNone">518,477  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">lf5  </td><td class="markdownTableBodyNone">0.11 seconds  </td><td class="markdownTableBodyNone">518,477  </td></tr>
+</table>
+<p>The timings were obtained using the following script:</p>
+<div class="fragment"><div class="line">#!/bin/bash</div>
+<div class="line"># lf_tests.sh</div>
+<div class="line">directory=&quot;/home/bill&quot;</div>
+<div class="line">echo find &quot;$directory&quot;</div>
+<div class="line">/bin/time -o time.out find &quot;$directory&quot; | wc -l &gt;find.out 2&gt;/dev/null</div>
+<div class="line">grep -v &quot;^Command&quot; time.out</div>
+<div class="line">echo &quot;find found &quot;$(cat find.out)&quot; files&quot;</div>
+<div class="line">echo</div>
+<div class="line">echo fd . -H -I &quot;$directory&quot;</div>
+<div class="line">/bin/time -o time.out fd . -H -I &quot;$directory&quot; | wc -l &gt;fd.out 2&gt;/dev/null</div>
+<div class="line">grep -v &quot;^Command&quot; time.out</div>
+<div class="line">echo &quot;fd found &quot;$(cat fd.out)&quot; files&quot;</div>
+<div class="line">echo</div>
+<div class="line">echo lf5 -H -T9 &quot;$directory&quot;</div>
+<div class="line">/bin/time -o time.out ./lf5 -H -T9 &quot;$directory&quot; | wc -l &gt;lf.out 2&gt;/dev/null</div>
+<div class="line">grep -v &quot;^Command&quot; time.out</div>
+<div class="line">echo &quot;lf found &quot;$(cat lf.out)&quot; files&quot;</div>
+</div><!-- fragment --><p>The benchmarks between fd and lf5 are too close to call a winner. That's okay because fd and lf5 are both insanely fast.</p>
+<h2 class="doxsection"><a class="anchor" id="c-menu-launcher"></a>
+C-Menu Launcher</h2>
+<p>When you use C-Menu's Example Application <a class="el" href="../../de/dec/a03020.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, you will notice that most menu selections respond instantaneously with no perceptible delay. It just snaps. That level of optimization is achieved in part by avoiding the overhead and unpredictability of using a shell to execute command lines. C-Menu provides direct execution, which results in start-up times an order of magnitude faster than traditional shell-based menu systems. But, C-Menu has something even faster. You can take C-Menu performance to the next level by letting C-Menu call it's internal functions directly, bypassing the start-up overhead of external executables. <a class="el" href="../../de/dec/a03020.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../d5/d99/a03012.html">Form</a>, <a class="el" href="../../d4/dc8/a03024.html" title="Pick data structure.">Pick</a>, <a class="el" href="../../d1/d60/a03032.html">View</a>, and CKeys are internal functions. In the Example Applications <a class="el" href="../../de/dec/a03020.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, all except the first command line are internal function calls, which execute in nanoseconds compared to the milliseconds it takes to launch an external executable.</p>
+<p>Here's a breakdown of the performance levels you can expect when using C-Menu:</p>
+<p>Relative performance:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Performance level  </th><th class="markdownTableHeadNone">Description  </th><th class="markdownTableHeadNone">Elapsed <a class="el" href="../../d3/d5d/a02900.html">Time</a>  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Somewhat Slugish  </td><td class="markdownTableBodyNone">Shell based execution  </td><td class="markdownTableBodyNone">10-100 ms  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Fast  </td><td class="markdownTableBodyNone">Direct execution  </td><td class="markdownTableBodyNone">1-10 ms  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Instantaneous  </td><td class="markdownTableBodyNone">Internal function calls  </td><td class="markdownTableBodyNone">0.001 ms  </td></tr>
+</table>
+<p>At 200 ms response, a user will perceive an application as sluggish. At 20 ms, the user will perceive a smooth and responsive experience. At 1 ms, the user will perceive an instantaneous response. Admittedly, no one really cares whether a program loads in 0.001 ms or 1,000 times slower at 1 ms, but in practical applications iterative processes often take thousands of cycles to complete.</p>
+<p>Sometimes it is expedient to use a shell to execute a command line, such as when you want to use shell features like globbing, variable expansion, or complex command pipelines. In those cases, you can explicitly invoke a shell by including "sh -c" or a shell script on the command line.</p>
+<p>When designing with C-Menu, you should select a method in the following order:</p>
 <ul>
-<li><a class="el" href="../../d0/d9d/a03289.html#introduction" title="Introduction">Introduction</a></li>
-<li><a class="el" href="#c-menu-previews" title="C-Menu Previews">C-Menu Previews</a><ul>
-<li><a class="el" href="#pick-and-view" title="Pick and View">Pick and View</a></li>
-<li><a class="el" href="#menu" title="Menu">Menu</a></li>
-<li><a class="el" href="#form" title="Form">Form</a></li>
-<li><a class="el" href="#view---a-pager-for-viewing-files" title="View - A pager for viewing files">View - A pager for viewing files</a></li>
-<li><a class="el" href="#rsh---a-root-shell-alternative" title="RSH - A Root Shell Alternative">RSH - A Root Shell Alternative</a></li>
-<li><a class="el" href="#lf---a-regular-expression-file-finder" title="lf - A Regular Expression File Finder">lf - A Regular Expression File Finder</a></li>
+<li>C-Menu internals, such as <a class="el" href="../../de/dec/a03020.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a>, <a class="el" href="../../d5/d99/a03012.html">Form</a>, <a class="el" href="../../d4/dc8/a03024.html" title="Pick data structure.">Pick</a>, and <a class="el" href="../../d1/d60/a03032.html">View</a></li>
+<li>direct execution</li>
+<li>shell</li>
 </ul>
-</li>
-<li><a class="el" href="#api" title="API">API</a><ul>
-<li><a class="el" href="#completions-in-neovim" title="Completions in Neovim">Completions in Neovim</a></li>
-<li><a class="el" href="#performance-and-footprint" title="Performance and Footprint">Performance and Footprint</a></li>
-</ul>
-</li>
-</ul>
-<p>You may also be interested in the <a class="el" href="../../d7/d52/a03292.html" title="C-Menu-UG">C-Menu User Guide</a></p>
-<h1 class="doxsection"><a class="anchor" id="introduction-6"></a>
-Introduction</h1>
-<p>C-Menu is a user interface development toolkit that gives you the ability to quickly and easily build functional, intuitive, and attractive applications with minimal effort and a tiny footprint. Because C-Menu is written in C and terminal-based, it is perfect for resource constrained environments such as embedded, server, SOC, IOT, DEVOPS, and CI/CD pipelines, or any other situations in which a GUI might be impractical or undesirable.</p>
-<p>C-Menu is also ideal for developers who prefer to work in a terminal environment and want to create powerful applications without the overhead of a GUI framework. C-Menu provides a wide range of components and tools for building menu-driven interfaces, including hierarchical menus, on-../screen forms, object selection, file viewing, and more. With C-Menu, you can create applications that are both efficient and user-friendly, making it a great choice for a wide range of use cases.</p>
-<p>You may also be interested in <a href="https://decision-inc.com">C-Menu Comprehensive HTML Documentation</a></p>
+<p>If an internal function call will work, use an internal function call. If not, consider direct execution. Finally, if you need features provided by a shell, use a shell. There is nothing wrong with using a shell when it is appropriate, but you should be aware of the performance implications and use it judiciously.</p>
+<p>C-Menu was designed to support internal function calls and direct execution, so it provides the most commonly needed conveniences such as tilde expansion, file location based on the environment, and piped input and output.</p>
+<p>For piped input and output with internal function calls and direct execution, C-Menu allows the specification of providers and receivers for pipe I-O. Instead of using I/O redirection on the command line with pipe symbols, C-Menu provides more controllable alternatives such as "-S" for specifying a command to execute as a provider (source) of input to a form, pick, or view, "-R" for specifying a command to receive standard output from a form, pick, or view, and "-c" for specifying a command to execute with the selected item as an argument. These features allow you to create powerful and flexible menu items that can interact with other applications and scripts in a more controlled and efficient manner.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="c-menu-previews"></a>
-C-Menu Previews</h1>
-<p>This preview contains screenshots of just a few of the many features included in C-Menu.</p>
-<h2 class="doxsection"><a class="anchor" id="pick-and-view"></a>
-Pick and View</h2>
-<p>Below are screenshots of the UAL features in view, which allow you to view not only text files, but multi-media files as well. As you move the selector bar a preview of each file is displayed on the screen. This includes text and image files. <a class="el" href="../../de/da4/a03005.html">View</a> is like a modern version of less.</p>
+ <h1 class="doxsection"><a class="anchor" id="why-rsh"></a>
+Why RSH?</h1>
+<p>Here's just one example:</p>
 <div class="image">
-<img src="../../rustlings-a2.png" alt=""/>
+<img src="../../rsh_su.png" alt=""/>
 <div class="caption">
-UAL View Feature - View Text Files in Pick</div></div>
-    <div class="image">
-<img src="../../View_Photos.png" alt=""/>
-<div class="caption">
-UAL New View Feature - Photos</div></div>
-    <h2 class="doxsection"><a class="anchor" id="menu"></a>
-Menu</h2>
-<p>In typical use, C-Menu requires only a few lines of code to create hierarchical menus with multiple levels of sub-menus. The Applications <a class="el" href="../../df/d1b/a03029.html" title="The Menu structure is the main data structure for the menu application, containing all the informatio...">Menu</a> contains an eclectic set of selections designed to demonstrate the diversity of the C-Menu toolkit.</p>
-<div class="image">
-<img src="../../workstation_config.png" alt=""/>
-<div class="caption">
-Hierarchical Menus</div></div>
-    <p>C-Menu is highly customizable, and provides a wide range of options for creating unique and engaging interfaces. The help ../screens below show some of the options available for customizing the appearance and behavior of C-Menu's components.</p>
-<div class="image">
-<img src="../../C-Menu-help.png" alt=""/>
-<div class="caption">
-C-Menu-Help</div></div>
-    <hr  />
-<h2 class="doxsection"><a class="anchor" id="form"></a>
-Form</h2>
-<p>Enter, edit, validate, process, and submit data. Notice the chyron at the bottom of the ../screen, which provides helpful instructions and feedback to the user. Of course, all C-Menu components provide navigation by mouse and keyboard, and in many cases by the standard h, j, k, and l keys that programmers are accustomed to.</p>
-<div class="image">
-<img src="../../iloan.png" alt=""/>
-<div class="caption">
-On-Screen Forms</div></div>
-    <hr  />
-<h2 class="doxsection"><a class="anchor" id="view---a-pager-for-viewing-files"></a>
-View - A pager for viewing files</h2>
-<p><a class="el" href="../../de/da4/a03005.html">View</a> has Unicode support, line numbering, regular expression searching, and a large virtual pad for horizontal scrolling. <a class="el" href="../../de/da4/a03005.html">View</a> works great with tree-sitter, source-highlight, pygments, bat, manual pages, and other syntax highlighters. <a class="el" href="../../de/da4/a03005.html">View</a> doesn't alter the file you are viewing. It uses the highlighter in a pipe, and reads the output, so the original file is never changed. And, if you happen to have a file that has been highlighted by another application, view can strip the ANSI codes for convenient editing. <a class="el" href="../../de/da4/a03005.html">View</a> is lightning fast, especially with huge log files.</p>
-<p>Why is <a class="el" href="../../de/da4/a03005.html">View</a> so fast? Even if an application has a super-fast buffering scheme, it still has to wait on the kernel to provide data, and then copy data into it's own buffers, duplicating work the Kernel has already done. Why waste the time and memory? To be fair, we must appreciate that many applications were written before direct accesses to the Kernel's demand paged virtual address space was available. Whatever the reason, <a class="el" href="../../de/da4/a03005.html">View</a> takes advantage of direct-to-Kernel memory mapped files to achieve maximum performance, reliability, and resource economy. If you work with large datasets, you will love view. No fluff, no bloat, no nonsense, just blazing fast performance.</p>
-<div class="image">
-<img src="../../tree-sitter5.png" alt=""/>
-<div class="caption">
-C-Menu View with Syntax Highlighting</div></div>
-    <p><a class="el" href="../../de/da4/a03005.html">View</a> is great for viewing log files with horizontal scrolling or smart word wrapping.</p>
-<div class="image">
-<img src="../../ui_log.png" alt=""/>
-<div class="caption">
-NEW! UAL Logging</div></div>
-    <p><img src="../../screenshots/nvim-logg" alt="NVIM LSP log" class="inline"/></p>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="rsh---a-root-shell-alternative"></a>
-RSH - A Root Shell Alternative</h2>
-<p><b><em>RSH</em></b> - RSH provides an alternative to su and sudo for executing commands with elevated privileges. It allows developers and system administrators to get in and out of root shells and execute commands with root privileges without the need for a password, for example, by authenticating with an ssh key as you would on gethub.</p>
-<p>In the following example, make install requires root privilege, so the user types xx, is authenticated with an ssh key, and then types make install. When the make install is finished, the user types x to exit the root shell and relinquish root privilege.</p>
-<div class="image">
-<img src="../../Makefile-out.png" alt=""/>
-<div class="caption">
-RSH SSH Authentication</div></div>
-    <ul>
-<li>The Green prompt indicates user privilege, and Red indicates root privilege.</li>
-</ul>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="lf---a-regular-expression-file-finder"></a>
-lf - A Regular Expression File Finder</h2>
-<p><b><em>lf</em></b> - is a sleek, easy-to-use, and fast alternative to the Unix find command. The name, lf, can be thought of in the imperative sense as "list files", or in the noun sense, "lightweight find."</p>
-<div class="image">
-<img src="../../lf_help.png" alt=""/>
-<div class="caption">
-lf help</div></div>
-    <p>The ../screenshot above is the help output of lf -? (help) piped through bat and displayed in <a class="el" href="../../de/da4/a03005.html">View</a>.</p>
-<div class="image">
-<img src="../../lf-dates.png" alt=""/>
-<div class="caption">
-lf File Finder</div></div>
-    <p>The ../screenshot above is an example of how you might use the date-time options of lf to list files between two date-times (after and before) and the sample output. lf is definitely intuitive and very easy to use.</p>
-<p>There is certainly nothing wrong with find or fd. Both work great with C-Menu, so you can use whichever you prefer. However, lf is designed to be portable, super easy to use, and fast.</p>
-<hr  />
-<h1 class="doxsection"><a class="anchor" id="api"></a>
-API</h1>
-<p><b><em>API</em></b> - C-Menu provides a simple and consistent API for creating menu-driven user interfaces in C. The API includes tools specific to C-Menu, but also many general purpose tools that can be used in a wide range of applications. The API documentation is available in html and integrated into Neovim's completion engine, making it convenient for developers to learn and use the API effectively.</p>
-<hr  />
-<h2 class="doxsection"><a class="anchor" id="completions-in-neovim"></a>
-Completions in Neovim</h2>
-<div class="image">
-<img src="../../api-help1.png" alt=""/>
-<div class="caption">
-C-Menu Completions in Neovim</div></div>
-    <p>C-Menu's API documentation is integrated into Neovim's completion engine, providing developers with easy access to API information and examples while they code. This integration allows developers to quickly look up function signatures, parameter descriptions, and usage examples without leaving their coding environment, enhancing productivity and making it easier to learn and use the C-Menu API effectively.</p>
-<p>Hopefully, you will not find this plug for Neovim, LazyVim, and Lazy.Nvim too gratuitous as they are not prerequisites for C-Menu. Nevertheless, they do add considerably to the development experience. The ../screen below is the LazyVim dashboard in Neovim.</p>
-<div class="image">
-<img src="../../Neovim.png" alt=""/>
-<div class="caption">
-Neovim Integration</div></div>
-    <hr  />
-<h2 class="doxsection"><a class="anchor" id="performance-and-footprint"></a>
-Performance and Footprint</h2>
-<p>All of the C-Menu binaries, including executables and libcm.so are less than 350k, a tiny footprint for such powerful tools, and no GUI is required. The only dependencies are the GNU C Library, GNU Math Library, NCursesw, and a terminal emulator.</p>
-<p>Oh, and C-Menu is free, distributed under the MIT License.</p>
-<p>Are you ready to get started? Below, you will find several options for installing C-Menu on your Linux system. I haven't yet provided a packaged binary distribution, but that will be coming soon in version 0.3.0.</p>
-<p>Choose the option that best suits your needs and follow the instructions to get C-Menu up and running on your system.</p>
-<hr  />
+WHY RSH</div></div>
+    <p>This story is true, but the names have been changed to protect the guilty. The screenshot above illustrates why you use rsh instead of su.</p>
+<h2 class="doxsection"><a class="anchor" id="part-1---su"></a>
+Part 1 - Su</h2>
+<p>Scene 1. execute view to open <a class="el" href="../../d2/d80/a02645.html">view_engine.c</a>. So far, so good. It opens <a class="el" href="../../d2/d80/a02645.html">view_engine.c</a> and displays it in your terminal.</p>
+<p>Scene 2. Use su to switch to root. You enter your password and it seems as if nothing happened, but something big did just happen. You now have root authority, but there is no indication of the peril to which your system is exposed..</p>
+<p>Scene 3. Now, let's repeat the previous command. It doesn't work. That's because it had been opened as "bill" and "root" doesn't have write access. Look at the permissions, ".rw-r-----". Even as root, you can't write to it. <a class="el" href="../../d1/d60/a03032.html">View</a> told you what you needed to do. As root, you can delete the file.</p>
+<p>Scene 4. You type exit to return to your safe user environment, but did it work? There is no indication to confirm that you have relinquished root privileges. Beads of perspiration form on your forehead as you quickly type "whoami", leaving it to the machine to resolve your identity? (Very distressing indeed.)</p>
+<h2 class="doxsection"><a class="anchor" id="part-2---rsh"></a>
+Part 2 - Rsh</h2>
+<p>Scene 5. Now, let's try it with rsh. This will be a much shorter story. You type xx and press enter. Bam! You know you have root authority because you get a bright red prompt labeled, "root".</p>
+<p>Scene 6. Try the command again, and viola: it works. Nothing left to do. Type x to return to your normal user. The prompt changes to green and is labeled with your user name. No need to ask the computer who you are, you know because you use rsh.</p>
 <div class="fragment"><div class="line">C-Menu - A User Interface Toolkit</div>
 <div class="line">Copyright © Bill Waller 2025, 2026</div>
 <div class="line">MIT License</div>

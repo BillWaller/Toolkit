@@ -1,7 +1,8 @@
 var a02648 =
 [
-    [ "_GNU_SOURCE", "dc/dcb/a02648.html#a369266c24eacffb87046522897a570d5", null ],
-    [ "MAXARGS", "dc/dcb/a02648.html#a41101847771d39a4f0a7f9395061c629", null ],
-    [ "MAXLEN", "dc/dcb/a02648.html#ae6648cd71a8bd49d58ae8ed33ba910d1", null ],
-    [ "main", "dc/dcb/a02648.html#a3c04138a5bfe5d72780bb7e82a18e627", null ]
+    [ "translate_po.ask_ollama", "db/d59/a02728.html#aa4ba37bdee2e1c97dc1fee50af24ed98", null ],
+    [ "translate_po.parse_and_translate_po", "db/d59/a02728.html#abd7bac3e2e57ab74dd649dbea094dcc7", null ],
+    [ "translate_po.split_to_po_format", "db/d59/a02728.html#aa70609ac22677487c5db5ea077aa6973", null ],
+    [ "translate_po.MODEL_NAME", "db/d59/a02728.html#ae6836a4e8ebb61302b5322fe4ec527da", null ],
+    [ "translate_po.OLLAMA_API_URL", "db/d59/a02728.html#a4ed585d09e8732c05d1d5800a0021516", null ]
 ];

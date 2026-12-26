@@ -1,7 +1,6 @@
 var a02900 =
 [
-    [ "bits", "d3/d5d/a02900.html#ad2cbec719b35c38f45c1db67d9639f5b", null ],
-    [ "key", "d3/d5d/a02900.html#acca331f2b3d90dc6d818c81fb41d6981", null ],
-    [ "name", "d3/d5d/a02900.html#a5f8d504cacf9d6746076542df82aeb6f", null ],
-    [ "SGR", "d3/d5d/a02900.html#aef5b3c72b6581c73e0b3afb46388d87c", null ]
+    [ "hh", "d3/d5d/a02900.html#a0af4ad09c1ac0a32164a679aa24ba2b7", null ],
+    [ "mm", "d3/d5d/a02900.html#abb1262fdb791db428832c331878c27de", null ],
+    [ "ss", "d3/d5d/a02900.html#ae14cc11b9517d2db42f1438f1d2bce2b", null ]
 ];

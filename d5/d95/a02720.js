@@ -1,7 +1,16 @@
 var a02720 =
 [
-    [ "ui_apply_gamma", "d5/d95/a02720.html#gad517a462fd1094a3bb4c1a5458ed2582", null ],
-    [ "ui_rgb_to_xterm256_idx", "d5/d95/a02720.html#gae6d44dd6cc453b6121d412499ae3556b", null ],
-    [ "ui_xterm256_idx_to_rgb", "d5/d95/a02720.html#ga59dc02fd167c03eed717ed399a2ba2c6", null ],
-    [ "unstr_hex_clr", "d5/d95/a02720.html#gafef26be92c373fb1e1cab24b49ef451c", null ]
+    [ "display_line", "d5/d95/a02720.html#ga16a4b855ead8402d4744e77a5504082a", null ],
+    [ "display_line_eod", "d5/d95/a02720.html#ga1d9ab5876c745e7a0c1e30c99e1c0058", null ],
+    [ "display_prompt", "d5/d95/a02720.html#ga3d81b9c4dd32748b26cd0fd94224d21c", null ],
+    [ "display_split_line", "d5/d95/a02720.html#ga9cae659a86233460c31401a8f77ed861", null ],
+    [ "fmt_line", "d5/d95/a02720.html#ga747411d59b020ad11d4567ab0b3db8c2", null ],
+    [ "log_cc_buf", "d5/d95/a02720.html#ga03e19cccb4b31085554b27ba13e9b738", null ],
+    [ "log_split_lines", "d5/d95/a02720.html#ga0f4cf79e1d0a01c04facb0738e0a679f", null ],
+    [ "log_stripped_line_out", "d5/d95/a02720.html#gaf0953007a3c1b5a5eb695488e0ddddf5", null ],
+    [ "log_strnz", "d5/d95/a02720.html#ga6e061fda16bfd8f35a0abdb70557a42a", null ],
+    [ "pad_refresh", "d5/d95/a02720.html#ga1a2aaed7961f7ff0b171ee01801fcadf", null ],
+    [ "parse_ansi_str", "d5/d95/a02720.html#ga629d3919a040f6deb3b539dfdc6a1cdd", null ],
+    [ "view_display_help", "d5/d95/a02720.html#gad997ba9f8591568c77291fb1b44601b2", null ],
+    [ "view_display_page", "d5/d95/a02720.html#gae6f141401cf9f104dbe14f09603d5178", null ]
 ];
